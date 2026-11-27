@@ -1,0 +1,40 @@
+@19108: 4/2026', categoria:'TI e Tecnologia',          fornecedor:'Compugraf Soluções',     valor:112600.00},
+  {pedido:'PC-4111', data:'14/04/2026', categoria:'Logística e Frete',        fornecedor:'TransLog Cargas',        valor:18900.00},
+  {pedido:'PC-4112', data:'21/04/2026', categoria:'Serviços Profissionais',   fornecedor:'Consultoria Vértice',    valor:47500.00},
+  {pedido:'PC-4113', data:'28/04/2026', categoria:'Materiais de Escritório',  fornecedor:'Suprimais',              valor:12300.00},
+  {pedido:'PC-4114', data:'05/05/2026', categoria:'TI e Tecnologia',          fornecedor:'TechCorp Distribuidora', valor:76200.00}
+];
+
+async function carregarPedidos(){
+  try{
+    var resp=await fetch('api/tabela/pedidos');
+    if(!resp.ok) throw new Error('HTTP '+resp.status);
+    var data=await resp.json();
+    var linhas=data.linhas||data.root||(Array.isArray(data)?data:[]);
+    if(!linhas.length) throw new Error('sem registros');
+    PEDIDOS=linhas.map(normalizarPedido);
+  }catch(e){
+    MODO_DEMO=true;
+    PEDIDOS=DEMO.map(normalizarPedido);
+  }
+  if(MODO_DEMO){
+    document.getElementById('aviso').innerHTML=
+      '<div class="aviso-demo"><b>Modo demonstração.</b> O endpoint <code>api/tabela/pedidos</code> não respondeu — '+
+      'a tela está exibindo dados de exemplo. Ao publicar no Desk Manager, os dados reais entram sozinhos.</div>';
+  }
+  popularFiltros();
+  renderKpis();
+  renderPedidos();
+}
+
+// ============================================================
+// AGREGAÇÕES (calculadas localmente — não dependem da IA)
+// ==========================================================
+
+FUNCS: esc, moeda, moedaCurta, pct, mostrarErro, paraData, dataBR, normalizarPedido, carregarPedidos, agrupar, totalGasto, periodoTexto, renderKpis, gerarSpend, renderSpend, derivarOportunidades, derivarRiscos, distintos, popularFiltros, preencher, pedidosFiltrados, renderPedidos, limparFiltros, abrirPedido, abrirCategoria, abrirModal, fecharModal
+
+SCRIPT_START: <script>
+// ============================================================
+// UTILITÁRIOS
+// ============================================================
+function esc(s){ var d=document.createElement('d

@@ -1,0 +1,75 @@
+{
+  "cenario": "baixo",
+  "titulo": "Baixo - ponta a ponta (smoke, 1 usuario sequencial)",
+  "config": {
+    "workers": 1,
+    "modo": "uma passada de cada operacao de leitura"
+  },
+  "resumo": {
+    "requisicoes": 3,
+    "sucesso": 3,
+    "falhas": 0,
+    "taxa_erro_pct": 0.0,
+    "throughput_rps": 0.3,
+    "latencia_ms": {
+      "min": 994.1,
+      "media": 3041.5,
+      "p50": 2863.4,
+      "p90": 5267.0,
+      "p95": 5267.0,
+      "p99": 5267.0,
+      "max": 5267.0
+    },
+    "erros": {}
+  },
+  "por_operacao": {
+    "rfq_listar": {
+      "requisicoes": 1,
+      "sucesso": 1,
+      "p95_ms": 5267.0,
+      "media_ms": 5267.0
+    },
+    "rfq_dossie": {
+      "requisicoes": 1,
+      "sucesso": 1,
+      "p95_ms": 2863.4,
+      "media_ms": 2863.4
+    },
+    "table26_lista": {
+      "requisicoes": 1,
+      "sucesso": 1,
+      "p95_ms": 994.1,
+      "media_ms": 994.1
+    }
+  },
+  "duracao_s": 9.12,
+  "smoke": [
+    {
+      "operacao": "rfq_listar",
+      "ok": true,
+      "latencia_ms": 5267.0,
+      "erro": null
+    },
+    {
+      "operacao": "rfq_dossie",
+      "ok": true,
+      "latencia_ms": 2863.4,
+      "erro": null
+    },
+    {
+      "operacao": "table26_lista",
+      "ok": true,
+      "latencia_ms": 994.1,
+      "erro": null
+    }
+  ],
+  "ambiente": "iagentics",
+  "prefixo": "iagentics",
+  "timestamp": "2026-10-17T13:25:40",
+  "env_file": ".env",
+  "operacoes_disponiveis": [
+    "rfq_dossie",
+    "rfq_listar",
+    "table26_lista"
+  ]
+}

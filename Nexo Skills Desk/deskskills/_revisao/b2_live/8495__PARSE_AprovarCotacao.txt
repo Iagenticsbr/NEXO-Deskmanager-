@@ -1,0 +1,142 @@
+#python,resultado!
+# BUGN: propostas por pacote
+def logica(memoria):
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid, q=""):
+  import requests
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def _put(H, tid, row):
+  import requests
+  return requests.put("https://api.desk.ms/TablesMaestro%d" % tid, headers=H, json={"TTableMaestro": row}, timeout=30)
+ def _full(row, a, b):
+  return {("Campo%d" % i): (row.get("Campo%d" % i) if row.get("Campo%d" % i) is not None else "") for i in range(a, b)}
+ def _cfg(H):
+  import json as _j
+  def _snap_to_cfg(_sn):
+   return {"Campo26": _sn.get("email_envio",""), "Campo1": _sn.get("prazo_resposta",""),
+    "Campo2": _sn.get("min_cotacoes",""), "Campo3": _sn.get("peso_preco",""),
+    "Campo4": _sn.get("peso_prazo",""), "Campo5": _sn.get("peso_condicoes",""),
+    "Campo6": _sn.get("fup_intervalo",""), "Campo7": _sn.get("fup_max",""),
+    "Campo8": _sn.get("peso_historico",""), "Campo9": _sn.get("prazo_max_entrega",""),
+    "Campo10": _sn.get("peso_qualidade",""), "Campo27": _sn.get("erp_endpoint",""),
+    "Campo28": _sn.get("erp_auth",""), "Campo29": _sn.get("instrucoes_mapa",""),
+    "Campo30": _sn.get("prazos_pagamento_aceitos",""), "Campo31": _sn.get("regras_aceite",""),
+    "Campo37": _sn.get("acompanhar_oc_endpoint",""), "Campo38": _sn.get("erp_resp_map","")}
+  try:
+   _bi = memoria.get("BEGIN_init", {})
+   _rk = str(_bi.get("chaveRFQ") or "").strip()
+   if not _rk:
+    _cf = str(_bi.get("chaveFornecedorRFQ") or "").strip()
+    if _cf:
+     for _c in _rows(H, 6):
+      if str(_c.get("Chave")) == _cf:
+       _rk = str(_c.get("Campo26") or "").strip(); break
+   if not _rk:
+    _oc = str(_bi.get("chaveOC") or "").strip()
+    if _oc:
+     for _o in _rows(H, 11):
+      if str(_o.get("Chave")) == _oc or str(_o.get("Campo26")) == _oc:
+       _rk = str(_o.get("Campo27") or _o.get("Campo26") or "").strip(); break
+   if _rk:
+    for _s in _rows(H, 25):
+     if str(_s.get("Campo26")) == _rk:
+      return _snap_to_cfg(_j.loads(_s.get("Campo27") or "{}"))
+  except Exception:
+   pass
+  rows = _rows(H, 8)
+  return rows[0] if rows else {}
+ def _preco(p):
+  try:
+   v = str(p.get("Campo34") or "").replace(",", ".")
+   if v:
+    return float(v)
+   return float(p.get("Campo1") or 0) / 100.0
+  except Exception:
+   return 0.0
+
+ import datetime
+ b = memoria.get("BEGIN_init", {})
+ H = _api(memoria)
+ out = {"ok": "N", "erro": "", "vencedora": "", "fornecedor": "", "precoOriginal": 0.0, "valorNegociado": 0.0, "economia": 0.0, "economiaPct": 0.0}
+ try:
+  rfq = str(b.get("chaveRFQ", "")).strip()
+  import re as _re_bugn
+  _m_pac_bugn = _re_bugn.match(r"^(RFQ-.+)-(\d{2})$", rfq)
+  _pacote_rfq_bugn = _m_pac_bugn.group(1) if _m_pac_bugn else rfq
+  cp = str(b.get("chaveProposta", "")).strip()
+  aprovador = str(b.get("aprovador", "")).strip()
+  motivo = str(b.get("motivo", "")).strip()
+  forcar = str(b.get("forcar", "")).strip().upper() == "S"
+  if not (rfq and cp and aprovador):
+   out["erro"] = "chaveRFQ, chaveProposta e aprovador sao obrigatorios"
+   return out
+  if [o for o in _rows(H, 11) if str(o.get("Campo27")) == rfq]:
+   out["erro"] = "Ja existe OC gerada para esta RFQ — a cotacao vencedora nao pode ser trocada"
+   return out
+  props = [x for x in _rows(H, 7, _pacote_rfq_bugn) if str(x.get("Campo26")) == rfq or str(x.get("Campo26")) == _pacote_rfq_bugn]
+  alvo = [x for x in props if str(x.get("Chave")) == cp]
+  if not alvo:
+   out["erro"] = "Proposta nao encontrada nesta RFQ"
+   return out
+  cfg = _cfg(H)
+  try:
+   minc = int(float(cfg.get("Campo2") or 1))
+  except Exception:
+   minc = 1
+  if len(props) < minc and not forcar:
+   out["erro"] = "Esta RFQ tem %d proposta(s), abaixo do minimo configurado (%d). Aguarde mais cotacoes ou aprove mesmo assim." % (len(props), minc)
+   out["min_nao_atingido"] = "S"
+   return out
+  precoOriginal = _preco(alvo[0])
+  try:
+   valorNegociado = float(str(b.get("valorNegociado", "")).replace(",", ".")) if str(b.get("valorNegociado", "")).strip() else precoOriginal
+  except Exception:
+   valorNegociado = precoOriginal
+  economia = precoOriginal - valorNegociado
+  economiaPct = (economia / precoOriginal * 100.0) if precoOriginal > 0 else 0.0
+  for p in props:
+   row = _full(p, 26, 35)
+   row["Campo1"] = p.get("Campo1") if p.get("Campo1") is not None else ""
+   row["Chave"] = p.get("Chave")
+   row["Campo33"] = "Vencedora" if str(p.get("Chave")) == cp else "Nao selecionada"
+   if str(p.get("Chave")) == cp:
+    row["Campo35"] = ("%.2f" % valorNegociado)
+    row["Campo36"] = motivo
+   else:
+    row["Campo35"] = p.get("Campo35", "")
+    row["Campo36"] = p.get("Campo36", "")
+   _put(H, 7, row)
+  # BUGN: propagar status para o pacote -- todas as linhas de RFQ que
+  # comecem com o mesmo prefixo (RFQ-{bc}-NN) ganham "Cotacao Aprovada",
+  # nao so a linha do item recebido em chaveRFQ.
+  import re as _re
+  _m_pac = _re.match(r"^(RFQ-.+)-(\d{2})$", rfq)
+  _pacote_rfq = _m_pac.group(1) if _m_pac else rfq
+  rfqs = [x for x in _rows(H, 26, _pacote_rfq) if str(x.get("Campo27")) == rfq or str(x.get("Campo27", "")).startswith(_pacote_rfq + "-")]
+  for q in rfqs:
+   row = _full(q, 26, 53)
+   row["Chave"] = q.get("Chave")
+   row["Campo33"] = "Cotacao Aprovada"
+   row["Campo43"] = aprovador
+   _put(H, 26, row)
+  q = rfqs[0] if rfqs else None
+  agora = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+  detalhe = "Cotacao aprovada por " + aprovador
+  if motivo:
+   detalhe += " - Motivo: " + motivo
+  if abs(economia) > 0.004:
+   detalhe += " - Negociado: %.2f (economia %.2f, %.1f%%)" % (valorNegociado, economia, economiaPct)
+  _put(H, 10, {"Chave": "", "Campo26": rfq, "Campo27": cp, "Campo28": alvo[0].get("Campo28", ""),
+   "Campo29": "resposta", "Campo30": agora, "Campo31": detalhe})
+  out.update({"ok": "S", "vencedora": cp, "fornecedor": alvo[0].get("Campo28", ""), "precoOriginal": precoOriginal,
+   "valorNegociado": valorNegociado, "economia": economia, "economiaPct": economiaPct})
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

@@ -1,0 +1,2 @@
+﻿menu visivel: ['home', 'rc', 'minhas']
+sem erros de console

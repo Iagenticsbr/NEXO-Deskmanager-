@@ -1,0 +1,144 @@
+#python,resultado!
+def logica(memoria):
+ def _nx_guard(memoria, nivel):
+   import base64, hmac, hashlib, json, time, requests
+   b = memoria.get("BEGIN_init", {}) or {}
+   cfg = memoria.get("PARSE_Config28", {}) or {}
+   sec = str(cfg.get("nx_secret") or "")
+   def negar(m):
+    return {"ok": "N", "erro": m}
+   ctx = str(b.get("ctx") or "")
+   if not sec or "." not in ctx:
+    return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+   part, sig = ctx.rsplit(".", 1)
+   esp = base64.urlsafe_b64encode(hmac.new(sec.encode(), ("nx1." + part).encode(), hashlib.sha256).digest()).decode().rstrip("=")
+   if not hmac.compare_digest(esp, sig):
+    return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+   try:
+    d = json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)).decode())
+   except Exception:
+    return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+   if int(d.get("x", 0)) < time.time():
+    return negar("Sessao expirada. Recarregue o Nexo (F5).")
+   email = str(d.get("e", "")).strip().lower()
+   perfis = set()
+   alias = ""
+   if email in [x.strip().lower() for x in str(cfg.get("nx_masters") or "").split(",") if x.strip()]:
+    perfis.add("master")
+   H = {"Authorization": memoria.get("PARSE_Authorization", {}).get("Authorization", ""), "Content-Type": "application/json"}
+   try:
+    r = requests.post("https://api.desk.ms/TablesMaestro21/lista", headers=H, json={"Pesquisa": "PERFIL:" + email, "Ativo": "1"}, timeout=30)
+    linhas = [x for x in ((r.json() or {}).get("root") or []) if x.get("Campo27") == "PerfilAcesso" and str(x.get("Campo26", "")) == "PERFIL:" + email]
+    linhas.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+    if linhas:
+     dd = json.loads(linhas[-1].get("Campo31") or "{}")
+     if str(dd.get("ativo", "S")).upper() != "N":
+      perfis.update([p for p in (dd.get("perfis") or []) if p in ("master", "comprador", "gestor", "superaprovador")])
+     alias = str(dd.get("alias") or "").strip()
+   except Exception:
+    pass
+   if nivel != "qualquer" and nivel not in perfis:
+    return negar("Voce nao tem permissao para esta acao.")
+   b["por"] = str(d.get("n", "")).strip()[:80]
+   b["_email"] = email
+   b["_nome"] = str(d.get("n", "")).strip()
+   b["_alias"] = alias
+   b["_perfis"] = sorted(perfis)
+   return True
+ r = _nx_guard(memoria, 'master')
+ if r is not True:
+  return r
+
+ import requests, json as _j, datetime, re as _re
+ b = memoria.get("BEGIN_init", {})
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ agora = datetime.datetime.now()
+ def _rows(tid, q=""):
+  try:
+   r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=45)
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def _norm(s):
+  return str(s or "").strip().lower()
+ def _num(v):
+  try:
+   return float(str(v or "0").replace("R$", "").replace(" ", "").replace(".", "").replace(",", ".")) if ("," in str(v)) else float(str(v or "0").replace("R$", "").replace(" ", ""))
+  except Exception:
+   return 0.0
+ def _brl(v):
+  return "R$ " + ("{:,.2f}".format(v).replace(",", "X").replace(".", ",").replace("X", "."))
+ def _dt(s):
+  s = str(s or "").strip()
+  for f in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d", "%d/%m/%Y %H:%M:%S", "%d/%m/%Y"):
+   try:
+    return datetime.datetime.strptime(s[:19] if "%H" in f else s[:10], f)
+   except Exception:
+    pass
+  return None
+ def _dias(s):
+  d = _dt(s)
+  return (agora - d).days if d else 0
+ def _pacote(rfq):
+  m = _re.match(r"^(RFQ-.+)-(\d{2})$", str(rfq or ""))
+  return m.group(1) if m else str(rfq or "")
+ def _comp_cfg():
+  ev = [x for x in _rows(21, "COMP:") if x.get("Campo27") == "CompradorConfig" and str(x.get("Campo26", "")).startswith("COMP:")]
+  ev.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+  por = {}
+  for x in ev:
+   try:
+    d = _j.loads(x.get("Campo31") or "{}")
+   except Exception:
+    d = {}
+   op = str(x.get("Campo26", ""))[5:]
+   por[op] = {"op": op, "nome": d.get("nome", ""), "email": _norm(d.get("email")),
+    "categorias": [str((c.get("categoria") if isinstance(c, dict) else c)).strip() for c in (d.get("categorias") or [])],
+    "ativo": str(d.get("ativo", "S")).upper() != "N"}
+  return [v for v in por.values() if v["op"]]
+ def _minhas_cats(email, op):
+  # categorias vinculadas ao comprador logado (por e-mail ou chave operador)
+  cats = set()
+  for c in _comp_cfg():
+   if not c["ativo"]:
+    continue
+   if (email and c["email"] == email) or (op and str(c["op"]) == str(op)):
+    for k in c["categorias"]:
+     if k:
+      cats.add(_norm(k))
+  return cats
+
+ out = {"ok": "N", "erro": "", "descricao": ""}
+ try:
+  ch = str(b.get("chave") or "").strip()
+  desc = " ".join(str(b.get("descricao") or "").split())[:600]
+  if not ch.isdigit():
+   out["erro"] = "Fornecedor invalido."
+   return out
+  if len(desc) < 15 or len(desc.split()) < 3:
+   out["erro"] = "Descricao obrigatoria: informe o que o fornecedor faz e fornece (minimo 15 caracteres e 3 palavras)."
+   return out
+  CLI = "https://api.desk.ms/Clientes"
+  det = requests.post(CLI, headers=H, json={"Chave": ch}, timeout=40).json().get("TCliente") or {}
+  if not det or str(det.get("Fornecedor", "")).upper() not in ("S", "ON", "1"):
+   out["erro"] = "Fornecedor nao encontrado."
+   return out
+  obs = str(det.get("Observacoes") or "")
+  obs2 = _re.sub(r"(?is)(^|\n)\s*descri[cç][aã]o(?:\s+do\s+que\s+(?:faz|fornece))?\s*:.*?(?=\n\s*\n|\n\s*(?:categoria|justificativa|observa[cç][oõ]es)\s*:|\Z)", "", obs).strip()
+  novo = (obs2 + "\n" if obs2 else "") + "Descricao: " + desc
+  rr = requests.put(CLI, headers=H, json={"TCliente": {"Chave": ch, "Observacoes": novo}}, timeout=40)
+  if rr.status_code != 200 or "erro" in rr.text[:40].lower():
+   out["erro"] = "Falha ao gravar: " + rr.text[:80]
+   return out
+  chk = requests.post(CLI, headers=H, json={"Chave": ch}, timeout=40).json().get("TCliente") or {}
+  if ("Descricao: " + desc) not in str(chk.get("Observacoes") or ""):
+   out["erro"] = "A gravacao nao foi confirmada."
+   return out
+  out["descricao"] = desc
+  out["ok"] = "S"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+
+resultado = logica(memoria)

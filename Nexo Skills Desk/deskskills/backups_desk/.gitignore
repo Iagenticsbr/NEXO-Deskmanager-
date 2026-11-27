@@ -1,0 +1,3 @@
+# backups contem segredos: nunca versionar
+*
+!.gitignore

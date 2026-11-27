@@ -1,0 +1,4 @@
+{
+ "name": "CASE_Portal_Proposta",
+ "statement": "{{BEGIN_init.acao}}=\"portal_proposta\""
+}

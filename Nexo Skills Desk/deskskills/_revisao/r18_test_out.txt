@@ -1,0 +1,157 @@
+﻿constantes do 8451: []
+cfg urls efetivas: []
+
+[Sugerir | Notebook corporativo HP EliteBook i7 | cat=TI-HARDWARE] 9.9s -> 3 | aviso: A IA nao respondeu agora: as sugestoes vieram da correspondencia de palavras com o cadastro (categoria e descricao). Alguns cadastros nao tem descricao do que o fornecedor fornece; confirme com ele an | erro: 
+    homologado chave=259   Carvalho Hardware Ltda             cat=TI-HARDWARE                fonte=regra | Categoria TI-HARDWARE (cadastro sem descricao do que fornece) | palavr
+    homologado chave=916   Costa Hardware ME                  cat=TI-HARDWARE                fonte=regra | Categoria TI-HARDWARE (cadastro sem descricao do que fornece) | palavr
+    homologado chave=467   Ferreira Hardware EIRELI           cat=TI-HARDWARE                fonte=regra | Categoria TI-HARDWARE (cadastro sem descricao do que fornece) | palavr
+
+[Sugerir | Notebook corporativo HP EliteBook i7 | cat=] 9.6s -> 1 | aviso: Nenhum dos 1009 fornecedores cadastrados combina com "Notebook corporativo HP EliteBook i7 32GB". Cadastre fornecedores desse ramo (com a descricao do que fornecem) ou use a sugestao de mercado. | erro: 
+    mercado   chave=-     Positivo Tecnologia                cat=                           fonte=ia    | Fabricante brasileira de notebooks e equipamentos para empresas e gove
+
+[Sugerir | Loca├º├úo de equipamento audiovisual - | cat=SERV-MKT] 12.1s -> 3 | aviso: A IA nao respondeu agora: as sugestoes vieram da correspondencia de palavras com o cadastro (categoria e descricao). Alguns cadastros nao tem descricao do que o fornecedor fornece; confirme com ele an | erro: 
+    homologado chave=357   Almeida Equipamentos & Cia         cat=TI-HARDWARE                fonte=regra | Categoria TI-HARDWARE (cadastro sem descricao do que fornece) | palavr
+    homologado chave=605   Equipamentos Almeida Brasil S.A.   cat=TI-HARDWARE                fonte=regra | Categoria TI-HARDWARE (cadastro sem descricao do que fornece) | palavr
+    homologado chave=802   Equipamentos Brasil & Cia          cat=TI-HARDWARE                fonte=regra | Categoria TI-HARDWARE (cadastro sem descricao do que fornece) | palavr
+
+[Sugerir | Caixas de papel├úo para expedi├º├úo | cat=] 8.3s -> 3 | aviso: A IA nao respondeu agora: as sugestoes vieram da correspondencia de palavras com o cadastro (categoria e descricao). Alguns cadastros nao tem descricao do que o fornecedor fornece; confirme com ele an | erro: 
+    homologado chave=549   Almeida Papelaria Ltda             cat=Administrativo e Escritori fonte=regra | Categoria Administrativo e Escritorio (cadastro sem descricao do que f
+    homologado chave=964   Ara├║jo Papelaria Ltda              cat=Administrativo e Escritori fonte=regra | Categoria Administrativo e Escritorio (cadastro sem descricao do que f
+    homologado chave=908   Ara├║jo Papel├úo Carvalho S.A.       cat=LOG-EMBALAGEM              fonte=regra | Categoria LOG-EMBALAGEM (cadastro sem descricao do que fornece) | pala
+
+[Sugerir | Helic├│ptero para resgate | cat=] 3.7s -> 0 | aviso: Nenhum dos 1009 fornecedores cadastrados combina com "Helic├│ptero para resgate". Cadastre fornecedores desse ramo (com a descricao do que fornecem) ou use a sugestao de mercado. | erro: 
+
+[Busca IA | notebooks e inform├ítica | item_rc=Notebook] 9.2s -> 5 | aviso: A IA nao respondeu agora: resultados por correspondencia de palavras com o cadastro (categoria e descricao). Alguns cadastros nao tem descricao do que o fornecedor fornece. | erro: 
+    homologado chave=93    Inform├ítica Brasil EIRELI          cat=TI-HARDWARE                fonte=regra | Categoria TI-HARDWARE (cadastro sem descricao do que fornece) | palavr
+    homologado chave=900   Inform├ítica Express Ltda           cat=TI-HARDWARE                fonte=regra | Categoria TI-HARDWARE (cadastro sem descricao do que fornece) | palavr
+    homologado chave=871   Inform├ítica Express Mendes Ltda    cat=TI-HARDWARE                fonte=regra | Categoria TI-HARDWARE (cadastro sem descricao do que fornece) | palavr
+    homologado chave=811   Inform├ítica Ferreira Brasil Ltda   cat=TI-HARDWARE                fonte=regra | Categoria TI-HARDWARE (cadastro sem descricao do que fornece) | palavr
+    homologado chave=464   Inform├ítica Master Oliveira S.A.   cat=TI-HARDWARE                fonte=regra | Categoria TI-HARDWARE (cadastro sem descricao do que fornece) | palavr
+       compativel_rc=False alerta=Cadastro sem descricao do que fornece; nao ha evidencia de que atende ao item da
+       compativel_rc=False alerta=Cadastro sem descricao do que fornece; nao ha evidencia de que atende ao item da
+       compativel_rc=False alerta=Cadastro sem descricao do que fornece; nao ha evidencia de que atende ao item da
+       compativel_rc=False alerta=Cadastro sem descricao do que fornece; nao ha evidencia de que atende ao item da
+       compativel_rc=False alerta=Cadastro sem descricao do que fornece; nao ha evidencia de que atende ao item da
+
+[Busca IA | eventos e cenografia | item_rc=] 8.3s -> 5 | aviso: A IA nao respondeu agora: resultados por correspondencia de palavras com o cadastro (categoria e descricao). Alguns cadastros nao tem descricao do que o fornecedor fornece. | erro: 
+    homologado chave=519   Ara├║jo Cenografia & Cia            cat=Marketing e Eventos        fonte=regra | Categoria Marketing e Eventos (cadastro sem descricao do que fornece) 
+    homologado chave=169   Barbosa Cenografia EIRELI          cat=Marketing e Eventos        fonte=regra | Categoria Marketing e Eventos (cadastro sem descricao do que fornece) 
+    homologado chave=1005  Cenografia Criativa ME             cat=Marketing e Eventos        fonte=regra | Categoria Marketing e Eventos (cadastro sem descricao do que fornece) 
+    homologado chave=460   Cenografia Impacto Ltda            cat=Marketing e Eventos        fonte=regra | Categoria Marketing e Eventos (cadastro sem descricao do que fornece) 
+    homologado chave=841   Cenografia Impacto Teixeira ME     cat=Marketing e Eventos        fonte=regra | Categoria Marketing e Eventos (cadastro sem descricao do que fornece) 
+       compativel_rc=True alerta=
+       compativel_rc=True alerta=
+       compativel_rc=True alerta=
+       compativel_rc=True alerta=
+       compativel_rc=True alerta=
+
+[Busca IA | parafusos e fixa├º├úo | item_rc=Cadeira de escrit├│rio] 10.4s -> 5 | aviso: A IA nao respondeu agora: resultados por correspondencia de palavras com o cadastro (categoria e descricao). Alguns cadastros nao tem descricao do que o fornecedor fornece. | erro: 
+    homologado chave=350   Almeida Parafusos Ltda             cat=MRO-FIXACAO                fonte=regra | Categoria MRO-FIXACAO (cadastro sem descricao do que fornece) | palavr
+    homologado chave=673   Carvalho Parafusos Ltda            cat=MRO-FIXACAO                fonte=regra | Categoria MRO-FIXACAO (cadastro sem descricao do que fornece) | palavr
+    homologado chave=594   Gomes Parafusos EPP                cat=MRO-FIXACAO                fonte=regra | Categoria MRO-FIXACAO (cadastro sem descricao do que fornece) | palavr
+    homologado chave=249   Martins Parafusos EIRELI           cat=MRO-FIXACAO                fonte=regra | Categoria MRO-FIXACAO (cadastro sem descricao do que fornece) | palavr
+    homologado chave=119   Oliveira Parafusos Carvalho ME     cat=MRO-FIXACAO                fonte=regra | Categoria MRO-FIXACAO (cadastro sem descricao do que fornece) | palavr
+       compativel_rc=False alerta=Cadastro sem descricao do que fornece; nao ha evidencia de que atende ao item da
+       compativel_rc=False alerta=Cadastro sem descricao do que fornece; nao ha evidencia de que atende ao item da
+       compativel_rc=False alerta=Cadastro sem descricao do que fornece; nao ha evidencia de que atende ao item da
+       compativel_rc=False alerta=Cadastro sem descricao do que fornece; nao ha evidencia de que atende ao item da
+       compativel_rc=False alerta=Cadastro sem descricao do que fornece; nao ha evidencia de que atende ao item da
+
+[Cadastro {'categoria': 'TI e Tecnologia'}] 2.3s -> 50 | aviso:  | erro: 
+    None      chave=1025  Sistemas Prime S.A.                cat=TI e Tecnologia            fonte=      | 
+    None      chave=1021  Cloud Nova Ribeiro & Cia           cat=TI e Tecnologia            fonte=      | 
+    None      chave=997   Sistemas Moreira Soft & Cia        cat=TI e Tecnologia            fonte=      | 
+    None      chave=987   Santos Dados Mendes Ltda           cat=TI e Tecnologia            fonte=      | 
+    None      chave=984   Tech Net Lima & Cia                cat=TI e Tecnologia            fonte=      | 
+    None      chave=980   Rocha Software EPP                 cat=TI e Tecnologia            fonte=      | 
+    None      chave=975   Cloud Brasil Souza & Cia           cat=TI e Tecnologia            fonte=      | 
+    None      chave=974   Sistemas Souza Labs Ltda           cat=TI e Tecnologia            fonte=      | 
+    None      chave=958   Tech Labs EIRELI                   cat=TI e Tecnologia            fonte=      | 
+    None      chave=953   Cloud Soft EIRELI                  cat=TI e Tecnologia            fonte=      | 
+    None      chave=948   Mendes Cloud S.A.                  cat=TI e Tecnologia            fonte=      | 
+    None      chave=944   Software Labs & Cia                cat=TI e Tecnologia            fonte=      | 
+    None      chave=940   Carvalho Sistemas Teixeira Ltda    cat=TI e Tecnologia            fonte=      | 
+    None      chave=936   Cloud Labs ME                      cat=TI e Tecnologia            fonte=      | 
+    None      chave=932   Solu├º├Áes em TI Almeida Labs & Cia  cat=TI e Tecnologia            fonte=      | 
+    None      chave=919   Sistemas Brasil Gomes Ltda         cat=TI e Tecnologia            fonte=      | 
+    None      chave=897   Solu├º├Áes em TI Nunes Smart EIRELI  cat=TI e Tecnologia            fonte=      | 
+    None      chave=896   Solu├º├Áes em TI Moreira Smart EIREL cat=TI e Tecnologia            fonte=      | 
+    None      chave=880   Solu├º├Áes em TI Brasil Ltda         cat=TI e Tecnologia            fonte=      | 
+    None      chave=876   Cloud Nova Ltda                    cat=TI e Tecnologia            fonte=      | 
+    None      chave=854   Teixeira Tech Ltda                 cat=TI e Tecnologia            fonte=      | 
+    None      chave=839   Tech Prime Mendes & Cia            cat=TI e Tecnologia            fonte=      | 
+    None      chave=837   Cloud Moreira Labs S.A.            cat=TI e Tecnologia            fonte=      | 
+    None      chave=831   Ferreira Software & Cia            cat=TI e Tecnologia            fonte=      | 
+    None      chave=827   Tech Soft S.A.                     cat=TI e Tecnologia            fonte=      | 
+    None      chave=816   Solu├º├Áes em TI Prime S.A.          cat=TI e Tecnologia            fonte=      | 
+    None      chave=809   Sistemas Nova Ltda                 cat=TI e Tecnologia            fonte=      | 
+    None      chave=807   Dados Nova Carvalho Ltda           cat=TI e Tecnologia            fonte=      | 
+    None      chave=806   Cloud Prime EPP                    cat=TI e Tecnologia            fonte=      | 
+    None      chave=805   Digital Net ME                     cat=TI e Tecnologia            fonte=      | 
+    None      chave=785   Costa Cloud Ltda                   cat=TI e Tecnologia            fonte=      | 
+    None      chave=775   Ribeiro Tech & Cia                 cat=TI e Tecnologia            fonte=      | 
+    None      chave=774   Martins Sistemas EIRELI            cat=TI e Tecnologia            fonte=      | 
+    None      chave=769   Cloud Soft Ferreira S.A.           cat=TI e Tecnologia            fonte=      | 
+    None      chave=765   Dados Net Ltda                     cat=TI e Tecnologia            fonte=      | 
+    None      chave=751   Dados Prime & Cia                  cat=TI e Tecnologia            fonte=      | 
+    None      chave=738   Tech Brasil Pereira EPP            cat=TI e Tecnologia            fonte=      | 
+    None      chave=732   Mendes Tech Ltda                   cat=TI e Tecnologia            fonte=      | 
+    None      chave=730   Solu├º├Áes em TI Brasil Gomes ME     cat=TI e Tecnologia            fonte=      | 
+    None      chave=718   Santos Cloud Ltda                  cat=TI e Tecnologia            fonte=      | 
+    None      chave=715   Solu├º├Áes em TI Nova Ribeiro & Cia  cat=TI e Tecnologia            fonte=      | 
+    None      chave=702   Ribeiro Solu├º├Áes em TI & Cia       cat=TI e Tecnologia            fonte=      | 
+    None      chave=701   Digital Nova EIRELI                cat=TI e Tecnologia            fonte=      | 
+    None      chave=697   Sistemas Carvalho Prime S.A.       cat=TI e Tecnologia            fonte=      | 
+    None      chave=690   Dados Net Santos ME                cat=TI e Tecnologia            fonte=      | 
+    None      chave=687   Software Brasil Ltda               cat=TI e Tecnologia            fonte=      | 
+    None      chave=681   Santos Sistemas Ltda               cat=TI e Tecnologia            fonte=      | 
+    None      chave=680   Nunes Solu├º├Áes em TI Ltda          cat=TI e Tecnologia            fonte=      | 
+    None      chave=628   Teixeira Solu├º├Áes em TI Ltda       cat=TI e Tecnologia            fonte=      | 
+    None      chave=627   Digital Pereira Smart S.A.         cat=TI e Tecnologia            fonte=      | 
+
+[Cadastro {'nome': 'Cloud'}] 3.3s -> 18 | aviso:  | erro: 
+    None      chave=1021  Cloud Nova Ribeiro & Cia           cat=TI e Tecnologia            fonte=      | 
+    None      chave=975   Cloud Brasil Souza & Cia           cat=TI e Tecnologia            fonte=      | 
+    None      chave=953   Cloud Soft EIRELI                  cat=TI e Tecnologia            fonte=      | 
+    None      chave=948   Mendes Cloud S.A.                  cat=TI e Tecnologia            fonte=      | 
+    None      chave=936   Cloud Labs ME                      cat=TI e Tecnologia            fonte=      | 
+    None      chave=876   Cloud Nova Ltda                    cat=TI e Tecnologia            fonte=      | 
+    None      chave=837   Cloud Moreira Labs S.A.            cat=TI e Tecnologia            fonte=      | 
+    None      chave=806   Cloud Prime EPP                    cat=TI e Tecnologia            fonte=      | 
+    None      chave=785   Costa Cloud Ltda                   cat=TI e Tecnologia            fonte=      | 
+    None      chave=769   Cloud Soft Ferreira S.A.           cat=TI e Tecnologia            fonte=      | 
+    None      chave=718   Santos Cloud Ltda                  cat=TI e Tecnologia            fonte=      | 
+    None      chave=540   Cloud Ara├║jo Nova ME               cat=TI e Tecnologia            fonte=      | 
+    None      chave=393   Cloud Net EIRELI                   cat=TI e Tecnologia            fonte=      | 
+    None      chave=276   Cloud Soft Barbosa ME              cat=TI e Tecnologia            fonte=      | 
+    None      chave=248   Cloud Soft Lima Ltda               cat=TI e Tecnologia            fonte=      | 
+    None      chave=150   Cloud Brasil Ltda                  cat=TI e Tecnologia            fonte=      | 
+    None      chave=115   Almeida Cloud EIRELI               cat=TI e Tecnologia            fonte=      | 
+    None      chave=96    Ara├║jo Cloud EIRELI                cat=TI e Tecnologia            fonte=      | 
+
+[Cadastro {'categoria': 'LOG-EMBALAGEM', 'nome': 'Caixas'}] 2.3s -> 15 | aviso:  | erro: 
+    None      chave=1020  Caixas Industrial Ltda             cat=LOG-EMBALAGEM              fonte=      | 
+    None      chave=985   Caixas Brasil Nunes Ltda           cat=LOG-EMBALAGEM              fonte=      | 
+    None      chave=943   Caixas Almeida Brasil & Cia        cat=LOG-EMBALAGEM              fonte=      | 
+    None      chave=931   Caixas Ferreira Brasil EPP         cat=LOG-EMBALAGEM              fonte=      | 
+    None      chave=843   Caixas Flex EIRELI                 cat=LOG-EMBALAGEM              fonte=      | 
+    None      chave=766   Barbosa Caixas & Cia               cat=LOG-EMBALAGEM              fonte=      | 
+    None      chave=753   Caixas Premium Ltda                cat=LOG-EMBALAGEM              fonte=      | 
+    None      chave=726   Caixas Santos Brasil EIRELI        cat=LOG-EMBALAGEM              fonte=      | 
+    None      chave=691   Caixas Martins Industrial Ltda     cat=LOG-EMBALAGEM              fonte=      | 
+    None      chave=499   Caixas Sul EPP                     cat=LOG-EMBALAGEM              fonte=      | 
+    None      chave=378   Ribeiro Caixas EIRELI              cat=LOG-EMBALAGEM              fonte=      | 
+    None      chave=342   Caixas Industrial Teixeira & Cia   cat=LOG-EMBALAGEM              fonte=      | 
+    None      chave=277   Caixas Ribeiro Forte EPP           cat=LOG-EMBALAGEM              fonte=      | 
+    None      chave=141   Caixas Brasil S.A.                 cat=LOG-EMBALAGEM              fonte=      | 
+    None      chave=71    Lima Caixas Ltda                   cat=LOG-EMBALAGEM              fonte=      | 
+
+[Cadastro {'descricao': 'notebooks'}] 2.6s -> 0 | aviso:  | erro: 
+
+[Cadastro {}] 0.0s -> 0 | aviso:  | erro: Informe ao menos 1 filtro: categoria, nome, CNPJ ou o que o fornecedor fornece.
+
+[CNPJ existente (1025)] 1.7s -> {'encontrado': 'S', 'chave': '..', 'nome': '..', 'razaoSocial': '..', 'email': '..', 'descricao': '..'}
+
+[CNPJ inexistente] 1.2s -> {'encontrado': 'N', 'chave': '..', 'nome': '..', 'razaoSocial': '..', 'email': '..', 'descricao': '..'}
+
+[CNPJ curto] 0.0s -> {'encontrado': 'N', 'chave': '..', 'nome': '..', 'razaoSocial': '..', 'email': '..', 'descricao': '..'}

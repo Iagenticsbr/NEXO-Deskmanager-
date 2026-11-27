@@ -1,0 +1,179 @@
+#python,resultado!
+def logica(memoria):
+ def _nx_guard(memoria, nivel):
+  import base64, hmac, hashlib, json, time, requests
+  b = memoria.get("BEGIN_init", {}) or {}
+  cfg = memoria.get("PARSE_Config28", {}) or {}
+  sec = str(cfg.get("nx_secret") or "")
+  def negar(m):
+   return {"ok": "N", "erro": m}
+  ctx = str(b.get("ctx") or "")
+  if not sec or "." not in ctx:
+   return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+  part, sig = ctx.rsplit(".", 1)
+  esp = base64.urlsafe_b64encode(hmac.new(sec.encode(), ("nx1." + part).encode(), hashlib.sha256).digest()).decode().rstrip("=")
+  if not hmac.compare_digest(esp, sig):
+   return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+  try:
+   d = json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)).decode())
+  except Exception:
+   return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+  if int(d.get("x", 0)) < time.time():
+   return negar("Sessao expirada. Recarregue o Nexo (F5).")
+  email = str(d.get("e", "")).strip().lower()
+  perfis = set()
+  alias = ""
+  if email in [x.strip().lower() for x in str(cfg.get("nx_masters") or "").split(",") if x.strip()]:
+   perfis.add("master")
+  H = {"Authorization": memoria.get("PARSE_Authorization", {}).get("Authorization", ""), "Content-Type": "application/json"}
+  try:
+   r = requests.post("https://api.desk.ms/TablesMaestro21/lista", headers=H, json={"Pesquisa": "PERFIL:" + email, "Ativo": "1"}, timeout=30)
+   linhas = [x for x in ((r.json() or {}).get("root") or []) if x.get("Campo27") == "PerfilAcesso" and str(x.get("Campo26", "")) == "PERFIL:" + email]
+   linhas.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+   if linhas:
+    dd = json.loads(linhas[-1].get("Campo31") or "{}")
+    if str(dd.get("ativo", "S")).upper() != "N":
+     perfis.update([p for p in (dd.get("perfis") or []) if p in ("master", "comprador", "gestor")])
+    alias = str(dd.get("alias") or "").strip()
+  except Exception:
+   pass
+  if nivel not in perfis:
+   return negar("Voce nao tem permissao para esta acao.")
+  b["por"] = str(d.get("n", "")).strip()[:80]
+  if nivel == "gestor":
+   nome = alias or str(d.get("n", "")).strip()
+   for k in ("nome_aprovador", "aprovador", "aprovador_original"):
+    if k in b:
+     b[k] = nome
+  return True
+
+ r = _nx_guard(memoria, 'gestor')
+ if r is not True:
+  return r
+ import requests, json as _j
+ b = memoria.get("BEGIN_init", {})
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ out = {"ok": "N", "erro": "", "pendentes_json": "[]", "equipe_json": "[]"}
+ try:
+  nome_aprovador = str(b.get("nome_aprovador", "")).strip()
+  if not nome_aprovador:
+   out["erro"] = "nome_aprovador obrigatorio"
+   return out
+  r1 = requests.post("https://api.desk.ms/TablesMaestro1/lista", headers=H, json={"Pesquisa": "", "Ativo": "1"}, timeout=30)
+  rcs = (r1.json() or {}).get("root") or []
+  r2 = requests.post("https://api.desk.ms/TablesMaestro21/lista", headers=H, json={"Pesquisa": "", "Ativo": "1"}, timeout=30)
+  auditoria = (r2.json() or {}).get("root") or []
+  auditoria = sorted(auditoria, key=lambda x: str(x.get("Campo29", "")))
+  import datetime as _dt
+  _hoje = _dt.date.today().strftime("%Y-%m-%d")
+  _ausencias = {}
+  for a in auditoria:
+   if str(a.get("Campo27")) != "Ausencia":
+    continue
+   try:
+    _d = _j.loads(a.get("Campo31") or "{}")
+   except Exception:
+    _d = {}
+   _tit = str(_d.get("titular_nome") or a.get("Campo28") or "").strip().lower()
+   if _tit:
+    _ausencias[_tit] = _d
+  def _efetivo_com_ausencia(nome, sol_email, sol_nome):
+   nm = str(nome or "").strip().lower()
+   au = _ausencias.get(nm)
+   if au and str(au.get("ativo", "S")).upper() != "N" and str(au.get("inicio", "")) <= _hoje <= str(au.get("fim", "")):
+    deleg = str(au.get("delegado") or "").strip()
+    deleg_em = str(au.get("delegado_email") or "").strip().lower()
+    if deleg and deleg.strip().lower() not in (sol_email, sol_nome) and (not deleg_em or deleg_em != sol_email):
+     return deleg
+   return nome
+  import datetime as _dt
+  _hoje = _dt.date.today().strftime("%Y-%m-%d")
+  _ausencias = {}
+  for a in auditoria:
+   if str(a.get("Campo27")) != "Ausencia":
+    continue
+   try:
+    _d = _j.loads(a.get("Campo31") or "{}")
+   except Exception:
+    _d = {}
+   _tit = str(_d.get("titular_nome") or a.get("Campo28") or "").strip().lower()
+   if _tit:
+    _ausencias[_tit] = _d
+  def _efetivo_com_ausencia(nome, sol_email, sol_nome):
+   nm = str(nome or "").strip().lower()
+   au = _ausencias.get(nm)
+   if au and str(au.get("ativo", "S")).upper() != "N" and str(au.get("inicio", "")) <= _hoje <= str(au.get("fim", "")):
+    deleg = str(au.get("delegado") or "").strip()
+    deleg_em = str(au.get("delegado_email") or "").strip().lower()
+    if deleg and deleg.strip().lower() not in (sol_email, sol_nome) and (not deleg_em or deleg_em != sol_email):
+     return deleg
+   return nome
+  import datetime as _dt
+  _hoje = _dt.date.today().strftime("%Y-%m-%d")
+  _ausencias = {}
+  for a in auditoria:
+   if str(a.get("Campo27")) != "Ausencia":
+    continue
+   try:
+    _d = _j.loads(a.get("Campo31") or "{}")
+   except Exception:
+    _d = {}
+   _tit = str(_d.get("titular_nome") or a.get("Campo28") or "").strip().lower()
+   if _tit:
+    _ausencias[_tit] = _d
+  def _efetivo_com_ausencia(nome, sol_email, sol_nome):
+   nm = str(nome or "").strip().lower()
+   au = _ausencias.get(nm)
+   if au and str(au.get("ativo", "S")).upper() != "N" and str(au.get("inicio", "")) <= _hoje <= str(au.get("fim", "")):
+    deleg = str(au.get("delegado") or "").strip()
+    deleg_em = str(au.get("delegado_email") or "").strip().lower()
+    if deleg and deleg.strip().lower() not in (sol_email, sol_nome) and (not deleg_em or deleg_em != sol_email):
+     return deleg
+   return nome
+  por_pacote = {}
+  for a in auditoria:
+   pac = str(a.get("Campo26", ""))
+   acao = str(a.get("Campo27", ""))
+   if acao not in ("AprovadorIndicadoPendente", "Delegacao"):
+    continue
+   entry = por_pacote.setdefault(pac, {"indicado": "", "efetivo": "", "data_indicado": ""})
+   if acao == "AprovadorIndicadoPendente":
+    entry["indicado"] = a.get("Campo28", "")
+    entry["efetivo"] = a.get("Campo28", "")
+    entry["data_indicado"] = a.get("Campo29", "")
+   elif acao == "Delegacao":
+    try:
+     det = _j.loads(a.get("Campo31") or "{}")
+    except Exception:
+     det = {}
+    entry["efetivo"] = det.get("delegado_para", entry["efetivo"])
+  pendentes = []
+  equipe = []
+  for r in rcs:
+   if str(r.get("Campo33", "")) != "Aguardando Aprovador Indicado":
+    continue
+   pac = str(r.get("Campo52") or r.get("Campo26") or "")
+   info = por_pacote.get(pac) or por_pacote.get(str(r.get("Campo26", ""))) or {}
+   aprovador_efetivo = info.get("efetivo", "")
+   aprovador_efetivo = _efetivo_com_ausencia(aprovador_efetivo, str(r.get("Campo51","")).strip().lower(), str(r.get("Campo32","")).strip().lower())
+   aprovador_efetivo = _efetivo_com_ausencia(aprovador_efetivo, str(r.get("Campo51","")).strip().lower(), str(r.get("Campo32","")).strip().lower())
+   aprovador_efetivo = _efetivo_com_ausencia(aprovador_efetivo, str(r.get("Campo51","")).strip().lower(), str(r.get("Campo32","")).strip().lower())
+   if not aprovador_efetivo:
+    continue
+   item = {"chave": str(r.get("Chave")), "rc": r.get("Campo26", ""), "pacote": pac,
+    "item": r.get("Campo27", ""), "solicitante": r.get("Campo32", ""), "valor": r.get("Campo30", ""),
+    "centro_custo": r.get("Campo31", ""), "data_solicitacao": r.get("Campo34", ""),
+    "aprovador_indicado": info.get("indicado", ""), "aprovador_efetivo": aprovador_efetivo,
+    "solicitante_email": r.get("Campo51", "")}
+   if aprovador_efetivo.strip().lower() == nome_aprovador.strip().lower():
+    pendentes.append(item)
+   else:
+    equipe.append(item)
+  out["pendentes_json"] = _j.dumps(pendentes, ensure_ascii=False)
+  out["equipe_json"] = _j.dumps(equipe[:50], ensure_ascii=False)
+  out["ok"] = "S"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

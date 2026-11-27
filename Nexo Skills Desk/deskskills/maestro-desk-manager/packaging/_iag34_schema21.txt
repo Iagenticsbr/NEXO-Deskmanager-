@@ -1,0 +1,7 @@
+total colunas: 6
+Campo26: rc_ou_pacote
+Campo27: acao
+Campo28: ator
+Campo29: data_hora
+Campo30: justificativa
+Campo31: detalhes_json

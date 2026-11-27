@@ -1,0 +1,12 @@
+BACKUP salvo em backups\IAG-31-P1-8238-20261002T075028
+PASSO 1: ja estava aplicado (idempotente, nada a fazer)
+Tamanho do PARSE_App: antes=67281 depois=67281 (delta=0)
+PASSO 2 OK: acao 'listar_aprovadores' adicionada (mesmo padrao case: ja usado por buscar_catalogo etc)
+Tamanho do PARSE_App: antes=67281 depois=67869 (delta=588)
+TRAVA_OK: nenhum bloco adicionado/removido
+TRAVA_OK: unico bloco alterado foi PARSE_App
+TRAVA_OK: sintaxe Python de PARSE_App valida (ast.parse)
+TRAVA_OK: round-trip base64(urlencode(json)) confere. len_b64=259528
+TENTATIVA 1 -> HTTP-413
+TENTATIVA 2 -> 200 (resp=8238)
+VERIFICACAO: validacao_aprovador_ok=True

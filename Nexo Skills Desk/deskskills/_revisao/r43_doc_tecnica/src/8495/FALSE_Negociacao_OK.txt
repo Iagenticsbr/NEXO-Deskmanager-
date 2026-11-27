@@ -1,0 +1,7 @@
+{
+ "name": "FALSE_Negociacao_OK",
+ "return": {
+  "erro": "{{PARSE_EnviarNegociacao.erro}}",
+  "pass": true
+ }
+}

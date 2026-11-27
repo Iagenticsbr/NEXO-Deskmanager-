@@ -1,0 +1,15 @@
+{
+  "sucesso": true,
+  "rcs_criadas": [
+    "RC-TESTEBUGN1790792323-01",
+    "RC-TESTEBUGN1790792323-02",
+    "RC-TESTEBUGN1790792323-03"
+  ],
+  "chaves_rc": [
+    "965",
+    "966",
+    "967"
+  ],
+  "bc": "TESTEBUGN1790792323",
+  "pac": "PAC-TESTEBUGN1790792323"
+}

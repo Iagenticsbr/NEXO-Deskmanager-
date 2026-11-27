@@ -1,0 +1,3 @@
+PARSE_ListarCompradoresConfig -> count=1
+PARSE_SalvarComprador -> count=0
+PARSE_RemoverComprador -> count=1

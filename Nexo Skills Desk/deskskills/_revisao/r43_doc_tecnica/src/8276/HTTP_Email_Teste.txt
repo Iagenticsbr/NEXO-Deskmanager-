@@ -1,0 +1,24 @@
+{
+ "name": "HTTP_Email_Teste",
+ "request": {
+  "method": "SMTP",
+  "user": "{{PARSE_Email_Teste.usuario}}",
+  "pwd": "{{PARSE_Email_Teste.senha}}",
+  "server": "{{PARSE_Email_Teste.host}}",
+  "port": "{{PARSE_Email_Teste.porta}}",
+  "tls": "{{PARSE_Email_Teste.tls}}",
+  "from": {
+   "email": "{{PARSE_Email_Teste.remetente}}"
+  },
+  "to": [
+   {
+    "email": "{{PARSE_Email_Teste.destino}}"
+   }
+  ],
+  "subject": "{{PARSE_Email_Teste.assunto}}",
+  "body": "{{PARSE_Email_Teste.corpo}}"
+ },
+ "response_model": {
+  "key": ""
+ }
+}

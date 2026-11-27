@@ -1,0 +1,40 @@
+#python,resultado!
+def logica(memoria):
+ import requests, json as _j
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ out = {"ok": "N", "erro": "", "compradores_json": "[]", "categorias_json": "[]", "grupos_json": "[]"}
+ try:
+  from concurrent.futures import ThreadPoolExecutor
+  def _busca_ch(ch):
+   try:
+    rr = requests.post("https://api.desk.ms/TablesMaestro28", headers=H, json={"Chave": ch}, timeout=8)
+    row = (rr.json() or {}).get("TTableMaestro") or {}
+    return row if row.get("Campo26") else None
+   except Exception:
+    return None
+  linhas = []
+  with ThreadPoolExecutor(max_workers=40) as ex:
+   for row in ex.map(_busca_ch, range(1, 1600)):
+    if row:
+     linhas.append(row)
+  compradores = []
+  for x in linhas:
+   if str(x.get("Campo26", "")).startswith("__CONFIG_"):
+    continue
+   if str(x.get("Campo31", "S")).upper() == "N":
+    continue
+   try:
+    cats = _j.loads(x.get("Campo29") or "[]")
+   except Exception:
+    cats = []
+   try:
+    tms = _j.loads(x.get("Campo30") or "[]")
+   except Exception:
+    tms = []
+   compradores.append({"chave": str(x.get("Chave")), "chave_operador": x.get("Campo26", ""),
+    "nome": x.get("Campo27", ""), "email": x.get("Campo28", ""), "categorias": cats, "times": tms,
+    "atualizado_em": x.get("Campo32", "")})
+  out["compradores_json"] = _j.dumps(compradores, ensure_ascii=False)
+
+  # categorias distintas ja usadas em RC (Table 1, Campo37

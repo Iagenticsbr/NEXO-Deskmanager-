@@ -1,0 +1,488 @@
+{
+ "cliente": {
+  "cnpj": "73100001000181",
+  "nome": "Industria Demo Nexo Ltda"
+ },
+ "notas": [
+  {
+   "arquivo": "nfe_1001.xml",
+   "chave": "35261011222333000181550010000010011858224123",
+   "data": "2026-10-08",
+   "total": 11940.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1002.xml",
+   "chave": "35260911222333000181550010000010021149426031",
+   "data": "2026-09-09",
+   "total": 12210.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1003.xml",
+   "chave": "35260811222333000181550010000010031033568860",
+   "data": "2026-08-10",
+   "total": 12480.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1004.xml",
+   "chave": "35260711222333000181550010000010041995292230",
+   "data": "2026-07-08",
+   "total": 12960.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1005.xml",
+   "chave": "35260611222333000181550010000010051369138109",
+   "data": "2026-06-09",
+   "total": 12270.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1006.xml",
+   "chave": "35260511222333000181550010000010061328688280",
+   "data": "2026-05-10",
+   "total": 12180.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1007.xml",
+   "chave": "35260411222333000181550010000010071299588388",
+   "data": "2026-04-08",
+   "total": 12660.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1008.xml",
+   "chave": "35260311222333000181550010000010081187284631",
+   "data": "2026-03-09",
+   "total": 12510.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1009.xml",
+   "chave": "35260211222333000181550010000010091988474939",
+   "data": "2026-02-10",
+   "total": 12240.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1010.xml",
+   "chave": "35260111222333000181550010000010101137566693",
+   "data": "2026-01-08",
+   "total": 12840.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1011.xml",
+   "chave": "35251211222333000181550010000010111908250671",
+   "data": "2025-12-09",
+   "total": 12630.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1012.xml",
+   "chave": "35251111222333000181550010000010121994107414",
+   "data": "2025-11-10",
+   "total": 12420.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1013.xml",
+   "chave": "35261020304050000170550010000010131731978572",
+   "data": "2026-10-03",
+   "total": 577.8,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1014.xml",
+   "chave": "35260920304060000105550010000010141116687326",
+   "data": "2026-09-04",
+   "total": 602.7,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1015.xml",
+   "chave": "35260820304070000140550010000010151792545635",
+   "data": "2026-08-05",
+   "total": 627.6,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1016.xml",
+   "chave": "35260720304080000186550010000010161566293884",
+   "data": "2026-07-06",
+   "total": 652.5,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1017.xml",
+   "chave": "35260620304050000170550010000010171042657999",
+   "data": "2026-06-07",
+   "total": 677.4,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1018.xml",
+   "chave": "35260520304060000105550010000010181039993159",
+   "data": "2026-05-08",
+   "total": 702.3,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1019.xml",
+   "chave": "35260420304070000140550010000010191125755627",
+   "data": "2026-04-09",
+   "total": 727.2,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1020.xml",
+   "chave": "35260320304080000186550010000010201293450920",
+   "data": "2026-03-10",
+   "total": 752.1,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1021.xml",
+   "chave": "35260220304050000170550010000010211312272162",
+   "data": "2026-02-11",
+   "total": 777.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1022.xml",
+   "chave": "35260120304060000105550010000010221678276380",
+   "data": "2026-01-12",
+   "total": 801.9,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1023.xml",
+   "chave": "35251220304070000140550010000010231808015865",
+   "data": "2025-12-13",
+   "total": 826.8,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1024.xml",
+   "chave": "35251120304080000186550010000010241035615970",
+   "data": "2025-11-14",
+   "total": 851.7,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1025.xml",
+   "chave": "35261020304050000170550010000010251753290370",
+   "data": "2026-10-15",
+   "total": 876.6,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1026.xml",
+   "chave": "35260920304060000105550010000010261266875374",
+   "data": "2026-09-16",
+   "total": 901.5,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1027.xml",
+   "chave": "35260820304070000140550010000010271961025251",
+   "data": "2026-08-17",
+   "total": 926.4,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1028.xml",
+   "chave": "35260720304080000186550010000010281872260123",
+   "data": "2026-07-18",
+   "total": 951.3,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1029.xml",
+   "data": "2026-10-05",
+   "total": 7400.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1030.xml",
+   "data": "2026-09-05",
+   "total": 7435.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1031.xml",
+   "data": "2026-08-05",
+   "total": 7470.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1032.xml",
+   "data": "2026-07-05",
+   "total": 7505.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1033.xml",
+   "data": "2026-06-05",
+   "total": 7540.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1034.xml",
+   "data": "2026-05-05",
+   "total": 7575.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1035.xml",
+   "data": "2026-04-05",
+   "total": 7610.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1036.xml",
+   "data": "2026-03-05",
+   "total": 7645.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1037.xml",
+   "data": "2026-02-05",
+   "total": 7680.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1038.xml",
+   "data": "2026-01-05",
+   "total": 7715.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1039.xml",
+   "data": "2026-08-12",
+   "total": 9800.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1040.xml",
+   "data": "2026-05-12",
+   "total": 9800.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1041.xml",
+   "data": "2026-02-12",
+   "total": 9800.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1042.xml",
+   "data": "2026-10-20",
+   "total": 4200.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1043.xml",
+   "data": "2026-09-20",
+   "total": 4350.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1044.xml",
+   "data": "2026-08-20",
+   "total": 4500.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1045.xml",
+   "data": "2026-07-20",
+   "total": 4200.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1046.xml",
+   "data": "2026-06-20",
+   "total": 4350.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1047.xml",
+   "data": "2026-05-20",
+   "total": 4500.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1048.xml",
+   "data": "2026-04-20",
+   "total": 4200.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1049.xml",
+   "data": "2026-03-20",
+   "total": 4350.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1050.xml",
+   "data": "2026-02-20",
+   "total": 4500.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1051.xml",
+   "data": "2026-01-20",
+   "total": 4200.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1052.xml",
+   "data": "2025-12-20",
+   "total": 4350.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfse_1053.xml",
+   "data": "2025-11-20",
+   "total": 4500.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1054.xml",
+   "chave": "35250930405060000155550010000010541941302449",
+   "data": "2025-09-15",
+   "total": 8600.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1055.xml",
+   "chave": "35250630405060000155550010000010551731408077",
+   "data": "2025-06-15",
+   "total": 8600.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1056.xml",
+   "chave": "35250330405060000155550010000010561563069971",
+   "data": "2025-03-15",
+   "total": 8600.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1057.xml",
+   "chave": "35261030405060000155550010000010571295870390",
+   "data": "2026-10-15",
+   "total": 13050.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1058.xml",
+   "chave": "35260730405060000155550010000010581602918173",
+   "data": "2026-07-15",
+   "total": 13050.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1059.xml",
+   "chave": "35260430405060000155550010000010591790899018",
+   "data": "2026-04-15",
+   "total": 13050.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1060.xml",
+   "chave": "35260130405060000155550010000010601373381246",
+   "data": "2026-01-15",
+   "total": 13050.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1061.xml",
+   "chave": "35260840506070000130550010000010611008722488",
+   "data": "2026-08-18",
+   "total": 3600.0,
+   "esperado": "cancelada"
+  },
+  {
+   "arquivo": "nfe_1062.xml",
+   "chave": "35260940506070000130550010000010621214291102",
+   "data": "2026-09-22",
+   "total": 3050.0,
+   "esperado": "cancelada (evento depois)"
+  },
+  {
+   "arquivo": "evento_cancelamento.xml",
+   "esperado": "cancelamento"
+  },
+  {
+   "arquivo": "nfe_1063.xml",
+   "chave": "35260711222333000181550010000010631937026834",
+   "data": "2026-07-02",
+   "total": 820.0,
+   "esperado": "no_gasto"
+  },
+  {
+   "arquivo": "nfe_1064.xml",
+   "chave": "35260773100001000181550010000010641567223441",
+   "data": "2026-07-06",
+   "total": 205.0,
+   "esperado": "fora (devolucao abatida)"
+  },
+  {
+   "arquivo": "nfe_1065.xml",
+   "chave": "35260630405060000155550010000010651456676515",
+   "data": "2026-06-09",
+   "total": 4300.0,
+   "esperado": "fora (remessa)"
+  },
+  {
+   "arquivo": "nfe_1066.xml",
+   "chave": "35260500000000000000550010000010661372952600",
+   "data": "2026-05-09",
+   "total": 9500.0,
+   "esperado": "fora (adiantamento)"
+  },
+  {
+   "arquivo": "nfe_1067.xml",
+   "chave": "35260600000000000000550010000010671208681056",
+   "data": "2026-06-09",
+   "total": 9500.0,
+   "esperado": "no_gasto (CNPJ com letras)"
+  },
+  {
+   "arquivo": "nfe_1068.xml",
+   "chave": "35260820304050000170550010000010681288989234",
+   "data": "2026-08-04",
+   "total": 249.0,
+   "esperado": "problema (outro CNPJ)"
+  },
+  {
+   "arquivo": "nfse_1069.xml",
+   "data": "2026-07-14",
+   "total": 3500.0,
+   "esperado": "no_gasto (CPF mascarado)"
+  },
+  {
+   "arquivo": "nfe_1070.xml",
+   "chave": "35260920304060000105550010000010701451769559",
+   "data": "2026-09-05",
+   "total": 360.0,
+   "esperado": "revisao"
+  },
+  {
+   "arquivo": "invoices_usd.json",
+   "esperado": "3 notas em USD (Estados Unidos)"
+  },
+  {
+   "arquivo": "duplicada_nfe_1001.xml",
+   "esperado": "ja_existia"
+  },
+  {
+   "arquivo": "nao_e_nota.xml",
+   "esperado": "nao_e_nota"
+  }
+ ]
+}

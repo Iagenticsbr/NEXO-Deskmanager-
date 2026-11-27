@@ -1,0 +1,8 @@
+total colunas: 7
+Campo26: ChaveOperador
+Campo27: NomeComprador
+Campo28: EmailComprador
+Campo29: Categorias
+Campo30: Times
+Campo31: Ativo
+Campo32: AtualizadoEm

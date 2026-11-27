@@ -1,0 +1,185 @@
+{
+  "cenario": "extremo",
+  "titulo": "Extremo - ramp de concorrencia ate quebrar por carga (somente leitura)",
+  "config": {
+    "operacao": "rfq_listar",
+    "degraus_workers": [
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300
+    ],
+    "duracao_por_degrau_s": 8,
+    "marco_degradacao": "p95>=8000ms",
+    "marco_ruptura": "taxa_erro>=20%",
+    "parada": "taxa_erro>=50% ou fim dos degraus ou salvaguarda"
+  },
+  "degraus": [
+    {
+      "workers": 10,
+      "requisicoes": 17,
+      "sucesso": 17,
+      "falhas": 0,
+      "taxa_erro_pct": 0.0,
+      "throughput_rps": 0.5,
+      "latencia_ms": {
+        "min": 3487.1,
+        "media": 11137.6,
+        "p50": 4567.3,
+        "p90": 26013.5,
+        "p95": 26307.9,
+        "p99": 28060.6,
+        "max": 28060.6
+      },
+      "erros": {}
+    },
+    {
+      "workers": 25,
+      "requisicoes": 49,
+      "sucesso": 49,
+      "falhas": 0,
+      "taxa_erro_pct": 0.0,
+      "throughput_rps": 0.7,
+      "latencia_ms": {
+        "min": 3453.2,
+        "media": 11061.9,
+        "p50": 4077.8,
+        "p90": 26467.5,
+        "p95": 45931.7,
+        "p99": 67348.4,
+        "max": 67348.4
+      },
+      "erros": {}
+    },
+    {
+      "workers": 50,
+      "requisicoes": 79,
+      "sucesso": 79,
+      "falhas": 0,
+      "taxa_erro_pct": 0.0,
+      "throughput_rps": 1.6,
+      "latencia_ms": {
+        "min": 3481.0,
+        "media": 13177.5,
+        "p50": 4651.6,
+        "p90": 25127.9,
+        "p95": 27919.6,
+        "p99": 47299.2,
+        "max": 48432.8
+      },
+      "erros": {}
+    },
+    {
+      "workers": 75,
+      "requisicoes": 134,
+      "sucesso": 134,
+      "falhas": 0,
+      "taxa_erro_pct": 0.0,
+      "throughput_rps": 1.2,
+      "latencia_ms": {
+        "min": 3338.8,
+        "media": 12614.9,
+        "p50": 4256.6,
+        "p90": 26150.2,
+        "p95": 46238.9,
+        "p99": 67640.0,
+        "max": 110602.1
+      },
+      "erros": {}
+    },
+    {
+      "workers": 100,
+      "requisicoes": 169,
+      "sucesso": 169,
+      "falhas": 0,
+      "taxa_erro_pct": 0.0,
+      "throughput_rps": 1.8,
+      "latencia_ms": {
+        "min": 3261.4,
+        "media": 11585.9,
+        "p50": 4237.7,
+        "p90": 25368.0,
+        "p95": 25998.0,
+        "p99": 68607.6,
+        "max": 88226.9
+      },
+      "erros": {}
+    },
+    {
+      "workers": 150,
+      "requisicoes": 251,
+      "sucesso": 251,
+      "falhas": 0,
+      "taxa_erro_pct": 0.0,
+      "throughput_rps": 4.8,
+      "latencia_ms": {
+        "min": 3353.3,
+        "media": 11999.7,
+        "p50": 4388.6,
+        "p90": 27110.3,
+        "p95": 28499.2,
+        "p99": 46314.1,
+        "max": 50976.3
+      },
+      "erros": {}
+    },
+    {
+      "workers": 200,
+      "requisicoes": 391,
+      "sucesso": 391,
+      "falhas": 0,
+      "taxa_erro_pct": 0.0,
+      "throughput_rps": 14.0,
+      "latencia_ms": {
+        "min": 3352.9,
+        "media": 7240.1,
+        "p50": 3972.7,
+        "p90": 19461.3,
+        "p95": 22747.7,
+        "p99": 24170.4,
+        "max": 24870.1
+      },
+      "erros": {}
+    },
+    {
+      "workers": 300,
+      "requisicoes": 494,
+      "sucesso": 494,
+      "falhas": 0,
+      "taxa_erro_pct": 0.0,
+      "throughput_rps": 19.0,
+      "latencia_ms": {
+        "min": 3593.7,
+        "media": 8625.8,
+        "p50": 6121.8,
+        "p90": 21066.1,
+        "p95": 23297.5,
+        "p99": 24544.9,
+        "max": 25926.5
+      },
+      "erros": {}
+    }
+  ],
+  "ponto_degradacao": {
+    "workers": 10,
+    "p95_ms": 26307.9,
+    "taxa_erro_pct": 0.0
+  },
+  "ponto_ruptura": null,
+  "agregado": {
+    "requisicoes": 1584,
+    "falhas": 0
+  },
+  "ambiente": "hmg",
+  "prefixo": "iagenticshmg",
+  "timestamp": "2026-10-17T13:36:20",
+  "env_file": ".env.hmg",
+  "operacoes_disponiveis": [
+    "rfq_listar",
+    "table26_lista"
+  ]
+}

@@ -1,0 +1,1 @@
+{"sucesso": "Inicio Maestro... \n\nBEGIN_init Iniciando... \nPARSE_Authorization Iniciando... \nPARSE_Authorization200-Conclu\u00eddo!\n\nIF_Existe_Tipo_de_Acao Iniciando... \nIF_Existe_Tipo_de_Acao 200-TRUE\n\nTRUE_Existe_Tipo_de_Acao Iniciando... \nTRUE_Existe_Tipo_de_Acao 200-TRUECASE_Listar Iniciando... \n500-FALSE! \n\n500-FALSE! \n\n500-FALSE! \n\n"}

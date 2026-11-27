@@ -1,0 +1,4 @@
+{
+ "name": "CASE_SalvarConfigRFQ",
+ "statement": "{{BEGIN_init.acao}}=\"SalvarConfigRFQ\""
+}

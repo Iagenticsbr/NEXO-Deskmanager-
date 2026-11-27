@@ -1,0 +1,8 @@
+{
+  "name": "PARSE_Log_FUP",
+  "jsonata": "#python,resultado!\ndef logica(memoria):\n import requests, datetime\n p = memoria.get(\"PARSE_FUP\", {})\n out = {\"ok\": \"N\", \"registrado\": \"N\"}\n try:\n  if str(p.get(\"ok\")) != \"S\":\n   return out\n  H = {\"Authorization\": memoria.get(\"PARSE_Authorization\", {}).get(\"Authorization\", \"\"), \"Content-Type\": \"application/json\"}\n  requests.put(\"https://api.desk.ms/TablesMaestro10\", headers=H, json={\"TTableMaestro\": {\"Chave\": \"\",\n   \"Campo26\": p.get(\"rfq\", \"\"), \"Campo27\": p.get(\"convite\", \"\"), \"Campo28\": p.get(\"fornecedor\", \"\"),\n   \"Campo29\": \"lembrete\", \"Campo30\": datetime.datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\"),\n   \"Campo31\": p.get(\"tentativa_txt\", \"Lembrete enviado\")}}, timeout=30)\n  out.update({\"ok\": \"S\", \"registrado\": \"S\"})\n except Exception:\n  pass\n return out\nresultado = logica(memoria)\n",
+  "response_model": {
+    "ok": "",
+    "registrado": ""
+  }
+}

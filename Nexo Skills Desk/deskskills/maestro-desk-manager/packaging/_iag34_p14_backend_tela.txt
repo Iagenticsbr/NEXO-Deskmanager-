@@ -1,0 +1,13 @@
+BACKUP salvo em backups\IAG-34-P14-008784-20261002T094413
+Blocos 'CASE_ListarPendenciasAprovadorIndicado'/'PARSE_ListarPendenciasAprovadorIndicado' adicionados
+Blocos 'CASE_AprovarRCIndicada'/'PARSE_AprovarRCIndicada' adicionados
+Blocos 'CASE_ReprovarRCIndicada'/'PARSE_ReprovarRCIndicada' adicionados
+Blocos 'CASE_DelegarAprovacaoIndicada'/'PARSE_DelegarAprovacaoIndicada' adicionados
+TRAVA_OK: todos os blocos originais continuam presentes (total agora: 23)
+TRAVA_OK: sintaxe Python de 'PARSE_ListarPendenciasAprovadorIndicado' valida
+TRAVA_OK: sintaxe Python de 'PARSE_AprovarRCIndicada' valida
+TRAVA_OK: sintaxe Python de 'PARSE_ReprovarRCIndicada' valida
+TRAVA_OK: sintaxe Python de 'PARSE_DelegarAprovacaoIndicada' valida
+TRAVA_OK: round-trip confere. len_b64=84076
+TENTATIVA 1 -> 200
+VERIFICACAO: listar=True aprovar=True reprovar=True delegar=True | blocos totais=23

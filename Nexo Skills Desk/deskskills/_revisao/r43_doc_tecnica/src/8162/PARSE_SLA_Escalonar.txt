@@ -1,0 +1,133 @@
+#python,resultado!
+def logica(memoria):
+ import requests, json, datetime
+ rows = memoria.get("HTTP_Registros_RC", {}).get("root") or []
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ out = {"ok": "N", "erro": "", "verificadas": 0, "escaladas": 0, "notificar": "N", "destino": "", "assunto": "",
+        "corpo_html": "", "smtpServer": "", "smtpPorta": "", "smtpUser": "", "smtpSenha": "", "smtpFrom": ""}
+ try:
+  r5 = requests.post("https://api.desk.ms/TablesMaestro5/lista", headers=H, json={"Pesquisa": "", "Ativo": "1"}, timeout=30)
+  cfgrows = (r5.json() or {}).get("root") or []
+  cfg = cfgrows[0] if cfgrows else {}
+  if str(cfg.get("Campo47", "")).strip().upper() not in ("S", "ON", "1", "SIM"):
+   out["ok"] = "S"
+   out["erro"] = "SLA desativado em Nexo_Alcada_Config"
+   return out
+  try:
+   dias_limite = int(str(cfg.get("Campo48", "") or "3").strip())
+  except Exception:
+   dias_limite = 3
+  destino_cfg = str(cfg.get("Campo51", "") or "").strip()
+  agora = datetime.datetime.now()
+
+  r21 = requests.post("https://api.desk.ms/TablesMaestro21/lista", headers=H, json={"Pesquisa": "Escalonamento_SLA", "Ativo": "1"}, timeout=30)
+  aud_rows = (r21.json() or {}).get("root") or []
+  ja_escaladas = set(str(a.get("Campo26", "")).strip() for a in aud_rows if str(a.get("Campo27", "")).strip() == "Escalonamento_SLA")
+
+  itens = []
+  for row in rows:
+   status = str(row.get("Campo33", "")).strip()
+   if status in ("", "Aprovado", "Reprovado"):
+    continue
+   out["verificadas"] = out["verificadas"] + 1
+   rc_code = str(row.get("Campo26", "")).strip()
+   if not rc_code or rc_code in ja_escaladas:
+    continue
+   data_str = str(row.get("Campo34", "")).strip()
+   try:
+    dt = datetime.datetime.strptime(data_str[:19], "%Y-%m-%d %H:%M:%S")
+   except Exception:
+    continue
+   dias_parado = (agora - dt).days
+   if dias_parado < dias_limite:
+    continue
+   itens.append({"rc": rc_code, "item": row.get("Campo27", ""), "valor": row.get("Campo30", ""), "aprovador": row.get("Campo42", ""), "dias": dias_parado})
+   aud = {"Chave": "", "Campo26": rc_code, "Campo27": "Escalonamento_SLA", "Campo28": "sistema",
+          "Campo29": agora.strftime("%Y-%m-%d %H:%M:%S"),
+          "Campo30": "Parada ha " + str(dias_parado) + " dia(s) aguardando decisao (limite configurado: " + str(dias_limite) + ")",
+          "Campo31": json.dumps({"aprovador": row.get("Campo42", ""), "valor": row.get("Campo30", "")}, ensure_ascii=False)}
+   try:
+    requests.put("https://api.desk.ms/TablesMaestro21", headers=H, json={"TTableMaestro": aud}, timeout=15)
+   except Exception:
+    pass
+
+  out["escaladas"] = len(itens)
+  out["ok"] = "S"
+  if not itens:
+   return out
+
+  # Fase 8 (2026-09-09): notificacao multicanal (Slack/Teams) do escalonamento
+  # de SLA, 100% opcional e configuravel. Nunca derruba a varredura se falhar.
+  try:
+   evento = "sla"
+   titulo = str(len(itens)) + " requisicao(oes) parada(s) ha mais de " + str(dias_limite) + " dia(s)"
+   linhas_msg = "\n".join("- " + i["rc"] + " (" + str(i["dias"]) + " dias, aprovador: " + (str(i["aprovador"]) or "nao definido") + ")" for i in itens)
+   msg = titulo + ":\n" + linhas_msg
+   slack_url = str(cfg.get("Campo52", "") or "").strip()
+   try: slack_eventos = json.loads(cfg.get("Campo53") or "[]")
+   except Exception: slack_eventos = []
+   if slack_url and evento in slack_eventos:
+    requests.post(slack_url, json={"text": msg}, timeout=10)
+   teams_url = str(cfg.get("Campo54", "") or "").strip()
+   try: teams_eventos = json.loads(cfg.get("Campo55") or "[]")
+   except Exception: teams_eventos = []
+   if teams_url and evento in teams_eventos:
+    requests.post(teams_url, json={"@type": "MessageCard", "@context": "http://schema.org/extensions", "summary": titulo, "themeColor": "E8A33D", "title": titulo, "text": msg}, timeout=10)
+  except Exception:
+   pass
+
+  if not destino_cfg:
+   return out
+
+  r4 = requests.post("https://api.desk.ms/TablesMaestro4/lista", headers=H, json={"Pesquisa": "", "Ativo": "1"}, timeout=30)
+  rows4 = (r4.json() or {}).get("root") or []
+  em = None
+  for x in rows4:
+   if str(x.get("Campo26") or "").strip() == "RC_SMTP":
+    em = x
+    break
+  if em is None and rows4:
+   em = rows4[0]
+  em = em or {}
+  smtpServer = em.get("Campo27", "")
+  smtpSenha = em.get("Campo28", "")
+  smtpUser = em.get("Campo29", "")
+  smtpFrom = em.get("Campo30", "")
+  smtpPorta = str(em.get("Campo1", "") or "587")
+  if not (smtpServer and smtpUser and smtpSenha and smtpFrom):
+   return out
+
+  linhas = []
+  for i in itens:
+   linhas.append(
+    "<tr><td style='padding:6px;border-bottom:1px solid #eee;'>" + str(i["rc"]) + "</td>"
+    + "<td style='padding:6px;border-bottom:1px solid #eee;'>" + str(i["item"]) + "</td>"
+    + "<td style='padding:6px;border-bottom:1px solid #eee;'>R$ " + str(i["valor"]) + "</td>"
+    + "<td style='padding:6px;border-bottom:1px solid #eee;'>" + (str(i["aprovador"]) or "(sem aprovador definido)") + "</td>"
+    + "<td style='padding:6px;border-bottom:1px solid #eee;text-align:center;'>" + str(i["dias"]) + "</td></tr>"
+   )
+  corpo = (
+   "<!DOCTYPE html><html><body style='margin:0;background:#EEF2FB;font-family:Arial,sans-serif;padding:22px;'>"
+   + "<div style='max-width:640px;margin:auto;background:#fff;border-radius:12px;overflow:hidden;'>"
+   + "<div style='background:#060E28;padding:20px 28px;'><h2 style='color:#fff;margin:0;font-size:19px;'>Requisicoes paradas ha mais de " + str(dias_limite) + " dia(s)</h2>"
+   + "<p style='color:#0062FF;margin:4px 0 0;font-size:12px;'><b>Central de Compras - Nexo</b></p></div>"
+   + "<div style='padding:20px 28px;color:#333;font-size:13px;'>"
+   + "<p>" + str(len(itens)) + " requisicao(oes) estao aguardando aprovacao ha mais tempo do que o limite configurado. Confira e decida assim que possivel.</p>"
+   + "<table width='100%' cellpadding='0' style='border-collapse:collapse;font-size:13px;'>"
+   + "<tr style='background:#F7F9FE;text-align:left;'><th style='padding:6px;'>RC</th><th style='padding:6px;'>Item</th><th style='padding:6px;'>Valor</th><th style='padding:6px;'>Aprovador</th><th style='padding:6px;'>Dias</th></tr>"
+   + "".join(linhas) + "</table></div></div></body></html>"
+  )
+  out["notificar"] = "S"
+  out["destino"] = destino_cfg
+  out["assunto"] = "Nexo: " + str(len(itens)) + " requisicao(oes) parada(s) ha mais de " + str(dias_limite) + " dia(s)"
+  out["corpo_html"] = corpo
+  out["smtpServer"] = smtpServer
+  out["smtpPorta"] = smtpPorta
+  out["smtpUser"] = smtpUser
+  out["smtpSenha"] = smtpSenha
+  out["smtpFrom"] = smtpFrom
+ except Exception as e:
+  out["erro"] = str(e)[:300]
+ return out
+resultado = logica(memoria)

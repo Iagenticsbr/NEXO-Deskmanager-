@@ -1,0 +1,207 @@
+{
+ "cron_auth": "000005",
+ "maestros": {
+  "interface": "8950",
+  "recebimento": "8951",
+  "motor": "8952",
+  "api": "8953",
+  "ocr": "8972",
+  "decisoes": "8973",
+  "certificado": "9007",
+  "space": "9021"
+ },
+ "tables": {
+  "notas": {
+   "tid": 45,
+   "titulo": "NexoSpend NF - Notas",
+   "cols": {
+    "chave_unica": "Campo26",
+    "tipo": "Campo27",
+    "numero": "Campo28",
+    "serie": "Campo29",
+    "data_emissao": "Campo30",
+    "fornecedor_doc": "Campo31",
+    "fornecedor_nome": "Campo32",
+    "comprador_doc": "Campo33",
+    "pais_fornecedor": "Campo34",
+    "moeda": "Campo35",
+    "valor_total": "Campo36",
+    "taxa_brl": "Campo37",
+    "data_taxa": "Campo38",
+    "valor_brl": "Campo39",
+    "status": "Campo40",
+    "motivo": "Campo41",
+    "origens": "Campo42",
+    "dados_json": "Campo43",
+    "historico_json": "Campo44",
+    "recebida_em": "Campo45",
+    "situacao": "Campo46",
+    "alertas": "Campo47",
+    "natureza": "Campo48",
+    "valor_gasto_brl": "Campo49",
+    "categoria_principal": "Campo50",
+    "arquivos_json": "Campo51"
+   }
+  },
+  "fornecedores": {
+   "tid": 46,
+   "titulo": "NexoSpend NF - Fornecedores",
+   "cols": {
+    "documento": "Campo26",
+    "tipo_doc": "Campo27",
+    "razao_social": "Campo28",
+    "nome_fantasia": "Campo29",
+    "cidade": "Campo30",
+    "uf": "Campo31",
+    "pais": "Campo32",
+    "atividade": "Campo33",
+    "cnae": "Campo34",
+    "porte": "Campo35",
+    "situacao_cadastral": "Campo36",
+    "tem_contrato": "Campo37",
+    "contrato_vigencia": "Campo38",
+    "estrategico": "Campo39",
+    "enriquecido_em": "Campo40",
+    "observacao": "Campo41"
+   }
+  },
+  "categorias": {
+   "tid": 47,
+   "titulo": "NexoSpend NF - Categorias",
+   "cols": {
+    "categoria": "Campo26",
+    "subcategoria": "Campo27",
+    "descricao": "Campo28",
+    "exemplos": "Campo29",
+    "ncm_prefixos": "Campo30",
+    "servico_codigos": "Campo31",
+    "cnae_prefixos": "Campo32",
+    "natureza": "Campo33",
+    "ativa": "Campo34",
+    "palavras": "Campo35"
+   }
+  },
+  "regras": {
+   "tid": 48,
+   "titulo": "NexoSpend NF - Regras de Classificacao",
+   "cols": {
+    "fornecedor_doc": "Campo26",
+    "item_norm": "Campo27",
+    "categoria": "Campo28",
+    "subcategoria": "Campo29",
+    "criada_por": "Campo30",
+    "criada_em": "Campo31",
+    "ativa": "Campo32",
+    "origem": "Campo33",
+    "aplicacoes": "Campo34"
+   }
+  },
+  "recomendacoes": {
+   "tid": 49,
+   "titulo": "NexoSpend NF - Recomendacoes",
+   "cols": {
+    "escopo_id": "Campo26",
+    "tipo": "Campo27",
+    "titulo": "Campo28",
+    "acao": "Campo29",
+    "porque": "Campo30",
+    "score": "Campo31",
+    "prioridade": "Campo32",
+    "enderecavel_brl": "Campo33",
+    "economia_min_brl": "Campo34",
+    "economia_max_brl": "Campo35",
+    "premissa": "Campo36",
+    "status": "Campo37",
+    "responsavel": "Campo38",
+    "adiada_ate": "Campo39",
+    "motivo_descarte": "Campo40",
+    "notas_json": "Campo41",
+    "fatores_json": "Campo42",
+    "escopo_json": "Campo43",
+    "historico_json": "Campo44",
+    "criada_em": "Campo45",
+    "atualizada_em": "Campo46",
+    "enderecavel_descarte_brl": "Campo47",
+    "aviso": "Campo48",
+    "ativa": "Campo49",
+    "economia_realizada_brl": "Campo50",
+    "resultado": "Campo51",
+    "proximo_passo": "Campo52"
+   }
+  },
+  "config": {
+   "tid": 44,
+   "titulo": "NexoSpend NF - Configuracoes",
+   "cols": {
+    "chave": "Campo26",
+    "valor_json": "Campo27",
+    "alterado_por": "Campo28",
+    "alterado_em": "Campo29"
+   }
+  },
+  "usuarios": {
+   "tid": 50,
+   "titulo": "NexoSpend NF - Usuarios e Perfis",
+   "cols": {
+    "operador_cod": "Campo26",
+    "nome": "Campo27",
+    "email": "Campo28",
+    "perfis": "Campo29",
+    "categorias": "Campo30",
+    "ativo": "Campo31",
+    "avisos_json": "Campo32",
+    "criado_em": "Campo33"
+   }
+  },
+  "auditoria": {
+   "tid": 51,
+   "titulo": "NexoSpend NF - Auditoria",
+   "cols": {
+    "entidade": "Campo26",
+    "referencia": "Campo27",
+    "acao": "Campo28",
+    "ator": "Campo29",
+    "data_hora": "Campo30",
+    "detalhe": "Campo31"
+   }
+  },
+  "cambio": {
+   "tid": 52,
+   "titulo": "NexoSpend NF - Cambio PTAX",
+   "cols": {
+    "moeda": "Campo26",
+    "data_ref": "Campo27",
+    "taxa_venda": "Campo28",
+    "data_cotacao": "Campo29"
+   }
+  },
+  "avisos": {
+   "tid": 53,
+   "titulo": "NexoSpend NF - Avisos",
+   "cols": {
+    "destino": "Campo26",
+    "tipo": "Campo27",
+    "texto": "Campo28",
+    "link": "Campo29",
+    "data_hora": "Campo30",
+    "lido_por": "Campo31"
+   }
+  },
+  "arquivos": {
+   "tid": 54,
+   "titulo": "NexoSpend NF - Arquivos das Notas",
+   "cols": {
+    "nota_chave": "Campo26",
+    "nome": "Campo27",
+    "tipo": "Campo28",
+    "origem": "Campo29",
+    "conteudo": "Campo30",
+    "recebido_em": "Campo31"
+   }
+  }
+ },
+ "embed": "000016",
+ "cron_motor": "000006",
+ "embed_space": "000017",
+ "cron_sefaz": "000007"
+}

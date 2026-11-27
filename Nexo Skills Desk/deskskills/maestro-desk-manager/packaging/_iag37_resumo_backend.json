@@ -1,0 +1,10 @@
+{
+  "comprador_ve_categoria_dele": true,
+  "comprador_nao_ve_outra_categoria": false,
+  "outra_categoria_vai_para_fila_gestor": false,
+  "flag_filtro_aplicado_true_para_comprador": false,
+  "gestor_ve_tudo": true,
+  "flag_filtro_aplicado_false_para_gestor": true,
+  "retrocompatibilidade_chamada_antiga_ok": true,
+  "resultado_geral": false
+}

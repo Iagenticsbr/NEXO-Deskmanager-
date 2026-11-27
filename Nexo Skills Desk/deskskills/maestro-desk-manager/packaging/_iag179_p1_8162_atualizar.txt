@@ -1,0 +1,21 @@
+BACKUP salvo em backups\IAG-179-P1-8162-20261002T061026
+Blocos 'CASE_ListarRegistros'/'PARSE_ListarRegistros' adicionados ao config
+Tree atualizada com CASE/PARSE de ListarRegistros
+PASSO 2a OK: botao 'Atualizar' + timestamp inseridos no card-head
+PASSO 2b OK: funcoes marcarAtualizado()/atualizarDados() adicionadas
+PASSO 2c OK: timestamp inicial marcado no load da pagina
+Tamanho do PARSE_Page_Html: antes=33394 depois=34728 (delta=1334)
+TRAVA_OK: todos os 40 blocos originais continuam presentes (total agora: 42)
+TRAVA_OK: blocos alterados/adicionados -> ['CASE_ListarRegistros', 'PARSE_ListarRegistros', 'PARSE_Page_Html'] (dentro do escopo esperado)
+TRAVA_OK: sintaxe Python de PARSE_ListarRegistros valida (ast.parse)
+TRAVA_OK: node --check no JS final OK
+TRAVA_OK: round-trip base64(urlencode(json)) confere. len_b64=205832
+TENTATIVA 1 -> HTTP-413
+TENTATIVA 2 -> HTTP-413
+TENTATIVA 3 -> HTTP-413
+TENTATIVA 4 -> HTTP-413
+TENTATIVA 5 -> HTTP-413
+TENTATIVA 6 -> HTTP-413
+TENTATIVA 7 -> HTTP-413
+TENTATIVA 8 -> 200 (resp=8162)
+VERIFICACAO: backend_ok=True funcao_front_ok=True botao_ok=True | blocos totais depois=42

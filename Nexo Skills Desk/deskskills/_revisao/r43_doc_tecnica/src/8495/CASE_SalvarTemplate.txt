@@ -1,0 +1,4 @@
+{
+ "name": "CASE_SalvarTemplate",
+ "statement": "{{BEGIN_init.acao}}=\"SalvarTemplate\""
+}

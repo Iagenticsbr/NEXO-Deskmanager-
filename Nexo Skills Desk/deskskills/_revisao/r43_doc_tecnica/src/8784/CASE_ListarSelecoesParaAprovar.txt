@@ -1,0 +1,4 @@
+{
+ "name": "CASE_ListarSelecoesParaAprovar",
+ "statement": "{{BEGIN_init.acao}}=\"ListarSelecoesParaAprovar\""
+}

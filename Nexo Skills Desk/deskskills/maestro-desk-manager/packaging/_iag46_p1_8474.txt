@@ -1,0 +1,7 @@
+BACKUP salvo em backups\IAG46-P1-8474-20260930T154333
+BEGIN_init.response_model ganhou 'itens_json'
+TRAVA_OK: sintaxe Python valida
+TRAVA_OK: blocos alterados -> ['BEGIN_init', 'PARSE_Enviar']
+FLUXO_B64 110424 ROUNDTRIP_OK
+TENTATIVA 1 -> 200 (resp=8474)
+VERIFICACAO: marcador_presente=True

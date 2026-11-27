@@ -1,0 +1,93 @@
+--- TablesMaestro8 @ 7001 ---
+ = ""
+smtp_senha = ""
+smtp_usuario = ""
+smtp_email_from = ""
+smtp_porta = "587"
+prazo_resposta = ""
+try:
+    rc8 = requests.post("https://api.desk.ms/TablesMaestro8/lista", headers=headers_json, json={"Pesquisa": "", "Ativo": "1"})
+    cfg_rfq = (rc8.json().get("root") or [{}])[0]
+    id_uso = str(cfg_rfq.get("Campo26") or "").strip()
+    dias_prazo = int(float(cfg_rf
+
+--- prazo_resposta @ 6931 ---
+= (erro or "") + " | erro_gravar_fornecedor: " + str(e)
+
+smtp_servidor = ""
+smtp_senha = ""
+smtp_usuario = ""
+smtp_email_from = ""
+smtp_porta = "587"
+prazo_resposta = ""
+try:
+    rc8 = requests.post("https://api.desk.ms/TablesMaestro8/lista", headers=headers_json, json={"Pesquisa": "", "Ativo": "1"})
+    cfg_rfq = (rc8.json().get("root") or [{}])[0]
+    id_uso = str(c
+
+--- chave_rfq @ 509 ---
+chave_cliente = begin.get("chave_cliente", "")
+nome = begin.get("nome", "Fornecedor")
+email = begin.get("email", "")
+motivo = begin.get("motivo", "")
+chave_rfq = begin.get("chaveRFQ", "")
+chave_rc = begin.get("chaveRC", "")
+item = begin.get("item", "")
+
+clientes_url = cfg.get("clientes_url", "https://api.desk.ms/Clientes")
+usuarios_url = cfg.get("usuarios_url", "https
+
+--- chaveRFQ @ 532 ---
+et("chave_cliente", "")
+nome = begin.get("nome", "Fornecedor")
+email = begin.get("email", "")
+motivo = begin.get("motivo", "")
+chave_rfq = begin.get("chaveRFQ", "")
+chave_rc = begin.get("chaveRC", "")
+item = begin.get("item", "")
+
+clientes_url = cfg.get("clientes_url", "https://api.desk.ms/Clientes")
+usuarios_url = cfg.get("usuarios_url", "https://api.desk.ms/Usuarios
+
+--- TablesMaestro4 @ 863 ---
+ios_url", "https://api.desk.ms/Usuarios")
+table_fornecedores_url = "https://api.desk.ms/TablesMaestro6"
+table_email_config_url = "https://api.desk.ms/TablesMaestro4"
+
+def _chave_de(resp):
+    if resp is None or resp.status_code != 200:
+        return None
+    txt = (resp.text or "").strip()
+    if "erro" in txt.lower():
+        return None
+    try:
+        j = json.lo
+
+--- smtp_servidor @ 6838 ---
+""
+        }
+    })
+    chave_fornecedor_rfq = _chave_de(r4)
+except Exception as e:
+    erro = (erro or "") + " | erro_gravar_fornecedor: " + str(e)
+
+smtp_servidor = ""
+smtp_senha = ""
+smtp_usuario = ""
+smtp_email_from = ""
+smtp_porta = "587"
+prazo_resposta = ""
+try:
+    rc8 = requests.post("https://api.desk.ms/TablesMaestro8/lista", headers=headers_json, json={"Pesqu
+
+--- cfg @ 182 ---
+s, json, uuid, random, string, datetime
+
+auth = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+begin = memoria.get("BEGIN_init", {})
+cfg = memoria.get("PARSE_Config_Sourcing", {})
+headers_json = {"Authorization": auth, "Content-Type": "application/json"}
+
+tipo = begin.get("tipo", "mercado")
+hard_fail = False
+chave_cliente = begin.get("chave_cliente", 

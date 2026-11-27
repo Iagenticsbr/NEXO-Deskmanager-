@@ -1,0 +1,6 @@
+BACKUP salvo em backups\IAG171-P1-8195-20260930T165321
+TRAVA_OK: sintaxe Python valida
+TRAVA_OK: apenas PARSE_Dossie mudou
+FLUXO_B64 204704 ROUNDTRIP_OK
+TENTATIVA 1 -> 200 (resp=8195)
+VERIFICACAO: marcador_presente=True

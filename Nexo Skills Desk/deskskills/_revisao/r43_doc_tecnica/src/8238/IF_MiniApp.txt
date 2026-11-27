@@ -1,0 +1,4 @@
+{
+ "name": "IF_MiniApp",
+ "statement": "$exists({{BEGIN_init.operador_cod}})"
+}

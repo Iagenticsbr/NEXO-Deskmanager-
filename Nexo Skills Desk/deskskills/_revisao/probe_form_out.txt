@@ -1,0 +1,2 @@
+flag=S -> {"hidden": false, "disabled": false, "required": true, "opts": ["Selecione o aprovador…", "ronaldo"], "tag": "SELECT", "label": "Sugerir aprovador"} | erros=[]
+flag=N -> {"hidden": true, "disabled": true, "required": false, "opts": ["Selecione o aprovador…", "ronaldo"], "tag": "SELECT", "label": "Sugerir aprovador"} | erros=[]

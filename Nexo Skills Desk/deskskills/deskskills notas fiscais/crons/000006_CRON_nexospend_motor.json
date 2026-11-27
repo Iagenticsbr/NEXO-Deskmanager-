@@ -1,0 +1,11 @@
+{
+ "chave": "000006",
+ "nome": "CRON_nexospend_motor",
+ "tipo": 1,
+ "request": "{\"method\": \"POST\", \"header\": [{\"key\": \"Content-Type\", \"value\": \"application/json\"}], \"body\": {\"acao\": \"cron\", \"chave\": \"***\"}, \"url\": \"<webhook do Maestro>\"}",
+ "agenda": {
+  "Ativar": "S",
+  "TimeZone": "America/Sao_Paulo",
+  "Timer": "0 6 * * ? ?"
+ }
+}

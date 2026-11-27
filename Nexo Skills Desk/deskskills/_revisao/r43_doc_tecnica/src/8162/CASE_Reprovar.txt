@@ -1,0 +1,4 @@
+{
+ "name": "CASE_Reprovar",
+ "statement": "{{BEGIN_init.acao}}=\"Reprovar\""
+}

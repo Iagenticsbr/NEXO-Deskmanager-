@@ -1,0 +1,32 @@
+
+== NIVEL LEVE | prod (https://iagentics.desk.ms) | ondas=[2] | email=real ==
+backup config global: aprovacao_gestor=N | faixas_alcada=0
+IAG-31 (liga/desliga flag, 1x): OK off(ativo=False,obrig=False) on(ativo=True,obrig=True)
+   [leve 2u] 2 usuarios simultaneos | 2 linhas/RC | email=real | chegada em 1s | tag=712C6
+      U0001 OK  229.2s | etapas 17/17 | concluidos 1/2
+      U0002 OK  243.8s | etapas 17/17 | concluidos 2/2
+   => 2/2 fluxos 100% | nucleo 2/2 | fluxo media 236.5s p95 243.8s | parede 244.8s | HTTP 216 req, 0.00% erro, 0.9 req/s
+      etapas mais lentas: 5. Convite a 3 fornecedores -> convites =28.5s; 9. Aprovacao por alcada de VALOR: nivel =27.4s; O2-IAG40. Editar RC pendente OK; recusa =15.6s
+gravado tier_leve_prod_20261018T104219.json
+config global restaurada: OK (flag=N, faixas=0)
+residuo [TESTE REG]: 0 
+
+== NIVEL MEDIO | prod (https://iagentics.desk.ms) | ondas=[10] | email=real ==
+backup config global: aprovacao_gestor=N | faixas_alcada=0
+IAG-31 (liga/desliga flag, 1x): OK off(ativo=False,obrig=False) on(ativo=True,obrig=True)
+   [medio 10u] 10 usuarios simultaneos | 2 linhas/RC | email=real | chegada em 5s | tag=40FAE
+      U0002 OK  227.4s | etapas 17/17 | concluidos 1/10
+      U0008 OK  231.7s | etapas 17/17 | concluidos 2/10
+      U0009 OK  236.5s | etapas 17/17 | concluidos 3/10
+      U0003 OK  241.0s | etapas 17/17 | concluidos 4/10
+      U0010 OK  237.4s | etapas 17/17 | concluidos 5/10
+      U0005 OK  241.9s | etapas 17/17 | concluidos 6/10
+      U0004 OK  246.4s | etapas 17/17 | concluidos 7/10
+      U0006 OK  246.0s | etapas 17/17 | concluidos 8/10
+      U0001 OK  248.9s | etapas 17/17 | concluidos 9/10
+      U0007 OK  250.8s | etapas 17/17 | concluidos 10/10
+   => 10/10 fluxos 100% | nucleo 10/10 | fluxo media 240.8s p95 250.8s | parede 254.1s | HTTP 1080 req, 0.00% erro, 4.2 req/s
+      etapas mais lentas: 5. Convite a 3 fornecedores -> convites =38.5s; 9. Aprovacao por alcada de VALOR: nivel =24.2s; O2-IAG40. Editar RC pendente OK; recusa =14.6s
+gravado tier_medio_prod_20261018T104719.json
+config global restaurada: OK (flag=N, faixas=0)
+residuo [TESTE REG]: 0 

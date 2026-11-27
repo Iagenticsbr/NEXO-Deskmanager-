@@ -1,0 +1,93 @@
+﻿===== 8784 ImportarFornecedores 6085
+r = _nx_guard(memoria, 'master')
+ if r is not True:
+  return r
+ import requests, json as _j, datetime, re
+ b = memoria.get("BEGIN_init", {})
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ T = "https://api.desk.ms/TablesMaestro21"
+ CLI = "https://api.desk.ms/Clientes"
+ PERMITIDAS = ("aprovacao_gestor",)
+ def cat_de(obs):
+  m = re.search(r"Categoria:\s*([^\n\r]+)", str(obs or ""), re.IGNORECASE)
+  return m.group(1).strip() if m else ""
+ def ler_cfg():
+  r = requests.post(T + "/lista", headers=H, json={"Pesquisa": "CFG:", "Ativo": "1"}, timeout=40)
+  ev = [x for x in ((r.json() or {}).get("root") or []) if x.get("Campo27") == "ConfigNexo" and str(x.get("Campo26", "")).startswith("CFG:")]
+  ev.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+  cfg = {}
+  for x in ev:
+   try:
+    cfg[str(x.get("Campo26", ""))[4:]] = _j.loads(x.get("Campo31") or "{}")
+   except Exception:
+    pass
+  return cfg
+ def fornecedores():
+  r = requests.post(CLI + "/lista", headers=H, json={"Pesquisa": "", "Ativo": "1", "Colunas": {"Chave": "on", "Fornecedor": "on", "Fantasia": "on", "RazaoSocial": "on", "Email": "on", "Cnpj": "on", "Observacoes": "on"}}, timeout=60)
+  res = []
+  for c in ((r.json() or {}).get("root") or []):
+   if str(c.get("Fornecedor", "")).upper() != "S":
+    continue
+   res.append({"chave": str(c.get("Chave")), "nome": c.get("Fantasia", ""), "razao": c.get("RazaoSocial", ""), "email": c.get("Email", ""),
+    "cnpj": c.get("Cnpj", ""), "categoria": cat_de(c.get("Observacoes"))})
+  return res
+
+ out = {"ok": "N", "erro": "", "criados": 0, "existentes": 0, "invalidos_json": "[]"}
+ try:
+  rows = b.get("linhas") or []
+  if not isinstance(rows, list) or not rows:
+   out["erro"] = "Nenhuma linha para importar."
+   return out
+  rows = rows[:40]
+  ex = fornecedores()
+  dig = lambda s: re.sub(r"\D", "", str(s or ""))
+  por_cnpj = set(dig(x["cnpj"]) for x in ex if dig(x["cnpj"]))
+  por_mail = set(str(x["email"]).strip().lower() for x in ex if x["email"])
+  por_nome = set(str(x["nome"]).strip().lower() for x in ex)
+  inval = []
+  for i, ln in enumerate(rows):
+   if not isinstance(ln, dict):
+    continue
+   nome = str(ln.get("nome", "")).strip()[:120]
+   email = str(ln.get("email", "")).strip()[:120]
+   cnpj = dig(ln.get("cnpj"))
+   cat = str(ln.get("categoria", "")).strip()[:80]
+   if not nome:
+    inval.append({"linha": ln.get("n", i + 1), "motivo": "Nome vazio"})
+    continue
+   if cnpj and len(cnpj) != 14:
+    inval.append({"linha": ln.get("n", i + 1), "motivo": "CNPJ invalido: " + str(ln.get("cnpj"))[:20]})
+    continue
+   if email and "@" not in email:
+    inval.append({"linha": ln.get("n", i + 1), "motivo": "E-mail invalido"})
+    continue
+   if (cnpj and cnpj in por_cnpj) or (email and email.lower() in por_mail) or nome.lower() in por_nome:
+    out["existentes"] += 1
+    continue
+   mask = ("%s.%s.%s/%s-%s" % (cnpj[0:2], cnpj[2:5], cnpj[5:8], cnpj[8:12], cnpj[12:14])) if cnpj else ""
+   tc = {"Chave": "", "Juridico": "S", "Fornecedor": "on", "Fantasia": nome, "RazaoSocial": nome, "Email": email, "Cnpj": mask}
+   if cat:
+    tc["Observacoes"] = "Categoria: " + cat
+   rr = requests.put(CLI, headers=H, json={"TCliente": tc}, timeout=30)
+   if rr.status_code == 200 and "erro" not in rr.text[:40].lower():
+    out["criados"] += 1
+    if cnpj:
+     por_cnpj.add(cnpj)
+    if email:
+     por_mail.add(email.lower())
+    por_nome.add(nome.lower())
+   else:
+    inval.append({"linha": ln.get("n", i + 1), "motivo": "Falha ao gravar: " + rr.text[:60]})
+  out["invalidos_json"] = _j.dumps(inval, ensure_ascii=False)
+  out["ok"] = "S"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)
+
+===== 8784 front: importar fornecedores
+40978 |'Falha ao salvar.',true)}} var FORN=[],FO_LINHAS=[]; async function carregarFornecedores(){el('lista_fornecedores').innerHTML='<div class="spin">CarregandoÔÇª</div>';var r=await api
+41326 ecedores_json||'[]')}catch(e){FORN=[]}renderFornecedores()} function renderFornecedores(){var q=((el('fo_busca')||{}).value||'').toLowerCase();var l=FORN.filter(function(f){return 
+43999 ; email; categoria.</div>'};rd.readAsText(f,'utf-8')} async function importarFornecedores(){var lote=FO_LINHAS.slice(),tot={c:0,e:0,inv:[]};var box=el('fo_preview'); for(var i=0;i<
+44265 length)+' de '+lote.length+'ÔÇª</div>';var r=await api({acao:'ImportarFornecedores',linhas:lote.slice(i,i+40)}); if(r.ok!=='S'){box.innerHTML='<div class="box-err">Falha: '+esc(r.err

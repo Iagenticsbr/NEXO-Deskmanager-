@@ -1,0 +1,4 @@
+{
+ "name": "IF_Portal",
+ "statement": "$exists({{BEGIN_init.usuario_cod}})"
+}

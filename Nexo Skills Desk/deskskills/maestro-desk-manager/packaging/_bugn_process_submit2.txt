@@ -1,0 +1,96 @@
+ row = {
+                        "Chave": "", "Campo26": rc, "Campo27": nm, "Campo28": format(qtd, "f"), "Campo29": urg,
+                        "Campo30": format(val.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP), "f"), "Campo31": cc,
+                        "Campo32": user["name"], "Campo33": status0, "Campo34": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                        "Campo35": need, "Campo36": cod, "Campo37": catlabel,
+                        "Campo38": un, "Campo39": format(uval, "f"), "Campo40": moeda,
+                        "Campo41": contac, "Campo42": aprov,
+                        "Campo43": forn, "Campo44": forncnpj, "Campo45": condpag,
+                        "Campo46": prazoent, "Campo47": numcot,
+                        "Campo48": just, "Campo49": obs, "Campo50": "", "Campo51": user["email"], "Campo52": pac, "Campo53": escopo
+                    }
+                    key = ""
+                    ja_existe = False
+                planned.append({"row": row, "rc": rc, "key": key, "item": nm, "qtd": qtd, "un": un, "val": val, "ja_existe": ja_existe, "suf": suf, "categoria_item": cat_item, "sem_cadastro": sem_cadastro})
+
+            # Gate: 1 chamada de IA valida a RC inteira (nao mais 1 por linha); alcada por formula deterministica.
+            novos = [p for p in planned if not p["ja_existe"]]
+            relatorio_json = ""
+            relatorio_ts = ""
+            cat_negocio = ""
+            if novos:
+                cfg_alcada = load_alcada_config()
+                # Fase 3 (2026-09-09): deteccao de RC duplicada -- 100% deterministica
+                # (sem IA), mesmo solicitante + mesmo item + dentro de uma janela de
+                # dias configuravel em Configuracoes RC. So bloqueia se o front nao
+                # confirmar explicitamente (payload.forcar_duplicata == "S"), no
+                # mesmo padrao de confirmacao ja usado no RFQ (ex.: AprovarCotacao).
+                if str(cfg_alcada.get("Campo45", "")).strip().upper() in ("S", "ON", "1", "SIM") and clean(payload.get("forcar_duplicata"), 5).upper() != "S":
+                    try:
+                        janela = int(clean(cfg_alcada.get("Campo46"), 10) or "30")
+                    except Exception:
+                        janela = 30
+                    achadas = []
+                    for p in novos:
+                        try:
+                            rows_dup = table_list(p["item"][:60])
+                        except Exception:
+                            rows_dup = []
+                        nlow = p["item"].strip().lower()
+                        for r in rows_dup:
+                            if str(r.get("Campo51", "")).strip().lower() != user["email"].strip().lower(): continue
+                            if str(r.get("Campo27", "")).strip().lower() != nlow: continue
+                            try:
+                                dprev = datetime.strptime(str(r.get("Campo34", ""))[:10], "%Y-%m-%d").date()
+                            except Exception:
+                                continue
+                            if (date.today() - dprev).days <= janela:
+                                achadas.append({"item": p["item"], "rc_anterior": r.get("Campo26", ""), "data": r.get("Campo34", ""), "status": r.get("Campo33", "")})
+                                break
+                    if achadas:
+                        return {"ok": False, "duplicata_detectada": True, "duplicatas": achadas,
+                                "error": "Você já registrou uma solicitação parecida nos últimos " + str(janela) + " dias. Envie novamente com forcar_duplicata=\"S\" se quiser mesmo assim.",
+                                "correlation_id": corr}
+                todos_do_catalogo = all(p["categoria_item"] for p in novos)
+                valor_total = Decimal("0")
+                for p in novos: valor_total += p["val"]
+                fornecedores_sug = resolver_fornecedores(forn, forncnpj)
+                if todos_do_catalogo:
+                    cats_itens = {p["categoria_item"] for p in novos}
+                    cat_negocio = next(iter(cats_itens)) if len(cats_itens) == 1 else ""
+                    cat_final = cat_negocio or catlabel
+                    alc = calcular_alcada(valor_total, cat_final, cfg_alcada, user.get("email") if isinstance(user, dict) else None)
+                    relatorio_ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                    relatorio = {
+                        "gerado_em": relatorio_ts, "origem_analise": "catalogo_v1",
+                        "requisicao_valida": True, "motivo_invalidez": "",
+                        "categoria": cat_final, "categoria_autocategoria": catlabel, "subcategoria": "",
+                        "urgencia_informada": urg, "urgencia_avaliada": urg,
+                        "resumo_para_comprador": "Item(ns) selecionado(s) diretamente do cat\u00e1logo de Master Data \u2014 sem an\u00e1lise por IA (categoria e especifica\u00e7\u00e3o j\u00e1 v\u00eam confirmadas do cadastro).",
+                        "riscos": [],
+                        "perguntas_pendentes": [], "condicoes_sugeridas": [], "comprador_sugerido": "",
+                        "fornecedores_sugeridos": fornecedores_sug,
+                        "itens_avaliados": [{"indice": n, "item": p["item"], "valida": True, "motivo": "", "perguntas": [], "categoria_catalogo": p["categoria_item"]} for n, p in enumerate(novos, start=1)],
+                        "valor_total_estimado": format(valor_total, "f"),
+                        "dentro_alcada": alc["dentro_alcada"],
+                        "nivel_aprovacao_necessario": alc["nivel_aprovacao_necessario"],
+                        "cadeia_escalonamento": alc["cadeia_escalonamento"],
+                        "regra_alcada_aplicada": alc["regra_aplicada"],
+                        "justificativa": alc["justificativa"],
+                        "recomendacao": alc["recomendacao"]
+                    }
+                    relatorio_json = json.dumps(relatorio, ensure_ascii=False)[:9000]
+                else:
+                    try:
+                        val = validar_via_backend(novos, {"categoria": catlabel, "urgencia": urg, "data_necessidade": need, "centro_custo": cc, "justificativa": just, "observacoes": obs, "escopo_tecnico": escopo})
+                    except Exception as ie:
+                        return {"ok": False, "error": "N\u00e3o foi poss\u00edvel validar a solicita\u00e7\u00e3o agora, tente novamente: " + str(ie)[:200], "correlation_id": corr}
+                    itens_av = val.get("itens") if isinstance(val.get("itens"), list) else []
+                    by_idx = {}
+                    for it in itens_av:
+                        if isinstance(it, dict):
+                            try: by_idx[int(it.get("indice"))] = it
+                            except Exception: pass
+                    reprovados = []
+                    for n, p in enumerate(novos, start=1):
+                        it = by_idx.g

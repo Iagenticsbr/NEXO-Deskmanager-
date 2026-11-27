@@ -1,0 +1,4 @@
+{
+ "name": "CASE_AcompanharOC",
+ "statement": "{{BEGIN_init.acao}}=\"AcompanharOC\""
+}

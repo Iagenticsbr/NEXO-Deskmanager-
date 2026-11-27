@@ -1,0 +1,164 @@
+﻿tree: BEGIN_init;BEGIN_init.PARSE_Config;BEGIN_init.PARSE_Config.IF_MiniApp;BEGIN_init.PARSE_Config.IF_MiniApp.TRUE_MiniApp;BEGIN_init.PARSE_Config.IF_MiniApp.TRUE_MiniApp.PARSE_MiniApp;BEGIN_init.PARSE_Config.IF_MiniApp.TRUE_MiniApp.PARSE_MiniApp.PARSE_External_MiniApp;BEGIN_init.PARSE_Config.IF_MiniApp.FALSE_MiniApp;BEGIN_init.PARSE_Config.IF_MiniApp.FALSE_MiniApp.PARSE_App;
+cron: ['CRON_comprai_auth'] | constantes: ['CST_API_BASE', 'CST_TABLE_RC_URL', 'CST_MAESTRO_URL', 'CST_SESSION_SECRET', 'CST_AUTOCAT_MAP_B64', 'CST_AUTOCAT_CAD_FORNECEDOR', 'CST_STATUS_PENDENTE', 'CST_STATUS_ABERTO', 'CST_STATUS_SEM_CHAMADO', 'CST_STATUS_ERRO_CHAMADO', 'CST_ENVIA_EMAIL', 'CST_SESSION_TTL', 'CST_PREFIXO_AMBIENTE', 'CST_SOLICITACAO_PORTAL', 'CST_IMPACTO_PADRAO', 'CST_URGENCIA_BAIXA', 'CST_URGENCIA_MEDIA', 'CST_URGENCIA_ALTA', 'CST_URGENCIA_CRITICA', 'CST_CLIENTE_FORNECEDOR_DEFAULTS_B64', 'CST_FORM_TEMPLATE_LZSS', 'CST_VALIDADOR_URL', 'CST_NX_SECRET', 'CST_NX_MASTERS', 'CST_NX_FRAMES_B64']
+
+===== bloco PARSE_MiniApp 7249
+def build_nx(memoria):
+    import requests, json, base64, hmac, hashlib, time
+    out = {"nome": "", "email": "", "op": "", "alias": "", "perfis": ["solicitante"], "frames": {}, "ctx": "", "ok": False}
+    try:
+        cfg = memoria.get("PARSE_Config", {}) or {}
+        cron = memoria.get("CRON_comprai_auth", {}) or {}
+        begin = memoria.get("BEGIN_init", {}) or {}
+        api = str(cfg.get("api_base") or "https://api.desk.ms").rstrip("/")
+        H = {"Authorization": cron.get("access_token", ""), "Content-Type": "application/json"}
+        opid = str(begin.get("operador_cod") or "")
+        od = requests.post(api + "/Operadores", headers=H, json={"Chave": opid}, timeout=30).json().get("TOperador", {}) or {}
+        email = str(od.get("Email", "")).strip().lower()
+        nome = (str(od.get("Nome", "")).strip() + " " + str(od.get("Sobrenome", "")).strip()).strip() or email
+        out["nome"] = nome
+        out["email"] = email
+        out["op"] = opid
+        perfis = set(["solicitante"])
+        masters = [x.strip().lower() for x in str(cfg.get("nx_masters") or "").split(",") if x.strip()]
+        if email in masters:
+            perfis.add("master")
+        try:
+            r = requests.post(api + "/TablesMaestro21/lista", headers=H, json={"Pesquisa": "PERFIL:" + email, "Ativo": "1"}, timeout=40)
+            linhas = [x for x in ((r.json() or {}).get("root") or []) if x.get("Campo27") == "PerfilAcesso" and str(x.get("Campo26", "")) == "PERFIL:" + email]
+            linhas.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+            if linhas:
+                dd = json.loads(linhas[-1].get("Campo31") or "{}")
+                if str(dd.get("ativo", "S")).upper() != "N":
+                    perfis.update([p for p in (dd.get("perfis") or []) if p in ("master", "comprador", "gestor", "superaprovador")])
+                out["alias"] = str(dd.get("alias") or "").strip()
+        except Exception:
+            pass
+        frames = json.loads(base64.b64decode(cfg.get("nx_frames_b64") or "e30=").decode())
+        exige = {"alc": "comprador", "rfq": "comprador", "spend": "comprador", "apr": "gestor", "adm": "master", "cfg": "master", "torre": "master", "mia": "solicitante", "minhas": "solicitante", "ausencia": "gestor", "destravar": "superaprovador"}
+        out["frames"] = dict((k, v) for k, v in frames.items() if (exige.get(k) in perfis) or (k == "destravar" and "master" in perfis))
+        out["perfis"] = sorted(perfis)
+        sec = str(cfg.get("nx_secret") or "")
+        if sec and email:
+            part = base64.urlsafe_b64encode(json.dumps({"e": email, "n": nome, "x": int(time.time()) + 43200}, separators=(",", ":")).encode()).decode().rstrip("=")
+            sig = base64.urlsafe_b64encode(hmac.new(sec.encode(), ("nx1." + part).encode(), hashlib.sha256).digest()).decode().rstrip("=")
+            out["ctx"] = part + "." + sig
+        out["ok"] = True
+    except Exception as exc:
+        out["erro"] = str(exc)[:120]
+    return out
+
+response=build_miniapp_form(memoria)
+try:
+    import json as _nj, base64 as _nb
+    response["nx_b64"]=_nb.b64encode(_nj.dumps(build_nx(memoria), ensure_ascii=False).encode("utf-8")).decode()
+except Exception:
+    response["nx_b64"]=""
+
+
+===== bloco PARSE_External_MiniApp 64586
+<!DOCTYPE htm>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexo ÔÇö Central de Compras Inteligente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--escuro:#060E28;--vibrante:#0237FF;--azul:#0062FF;--claro:#A9DBFF;--cinza:#EEF2FB;--white:#fff;--muted:#4A5565;--faint:#8B96A8;--line:rgba(6,14,40,.10);--line-soft:rgba(6,14,40,.06);--ok:#009B3A;--warn:#B9770E;--err:#D92D20;--roxo:#6020EE;--grad:linear-gradient(120deg,#0237FF 0%,#6020EE 62%,#8426EA 100%);--font:'Hanken Grotesk',system-ui,'Segoe UI',Arial,sans-serif;--sw:268px;--sc:72px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font);background:var(--cinza);color:var(--escuro);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+.tb{height:56px;background:var(--white);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 16px;flex-shrink:0;z-index:40}
+.ib{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--white);display:inline-flex;align-items:center;justify-content:center;color:var(--muted);flex-shrink:0}
+.ib:hover{background:var(--cinza);color:var(--escuro)}
+.ib:focus-visible,.ni:focus-visible,.chipx:focus-visible,.icard:focus-visible,.send:focus-visible,.pri:focus-visible,.brandx:focus-visible{outline:2px solid var(--vibrante);outline-offset:2px}
+.brandx{display:inline-flex;align-items:center;gap:9px;background:none;border:0;color:var(--escuro);font-weight:800;font-size:18px;letter-spacing:-.02em;padding:4px 6px;border-radius:8px}
+.sp{flex:1}
+.user{display:flex;align-items:center;gap:10px;min-width:0;text-align:right}
+.av{width:34px;height:34px;border-radius:50%;background:var(--grad);color:#fff;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.un{display:block;font-size:13.5px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.ub{display:block;font-size:11px;color:var(--faint);font-weight:600;letter-spacing:.02em}
+.lay{display:flex;flex:1;min-height:0;position:relative}
+.side{width:var(--sw);background:var(--white);border-right:1px solid var(--line);display:flex;flex-direction:column;flex-shrink:0;overflow-x:hidden;overflow-y:auto;transition:width .18s ease}
+.nav{padding:8px 10px 0;flex:1}
+.ns{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:14px 12px 6px;white-space:nowrap}
+.ni{display:flex;align-items:center;gap:12px;width:100%;padding:0 12px;height:40px;border-radius:12px;border:0;background:none;col
+
+===== bloco PARSE_App 80674
+#python,response!
+def portal_rc_app(memoria):
+    import requests
+    import json
+    import base64
+    import hashlib
+    import hmac
+    import html
+    import re
+    import time
+    import uuid
+    from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+    from datetime import datetime, date
+    def decode_template(encoded):
+        data = base64.b64decode(encoded)
+        out = bytearray()
+        i = 0
+        while i < len(data):
+            flags = data[i]
+            i += 1
+            for bit in range(8):
+                if i >= len(data): break
+                if flags & (1 << bit):
+                    a, b = data[i], data[i + 1]
+                    i += 2
+                    distance = ((a << 4) | (b >> 4)) + 1
+                    length = (b & 15) + 3
+                    for _ in range(length): out.append(out[-distance])
+                else:
+                    out.append(data[i]); i += 1
+        return out.decode("utf-8")
+    begin = memoria.get("BEGIN_init", {}) or {}
+    cfg = memoria.get("PARSE_Config", {}) or {}
+    cron = memoria.get("CRON_comprai_auth", {}) or {}
+    if isinstance(cron, str):
+        try:
+            cron = json.loads(cron)
+        except Exception:
+            cron = {}
+    def cfgv(name, default=""):
+        value = cfg.get(name)
+        if value is None or value == "":
+            return default
+        return str(value)
+    HTML_TEMPLATE = decode_template(cfgv("form_template_lzss"))
+    # Fase 3 (2026-09-09): Tables dedicadas de rascunho/auditoria do modulo Nexo.
+    # Numero fixo no Python (nao via CST_*), seguindo o padrao recomendado em
+    # knowledge/fluxo-completo-rfq-testado.md apos as constantes CST_TABLE_*
+    # se mostrarem pouco confiaveis nalguns Maestros mais antigos.
+    RASCUNHO_TID = 20  # TablesMaestro20 = Nexo_RC_Rascunhos
+    AUDITORIA_TID = 21  # TablesMaestro21 = Nexo_Alcada_Auditoria
+    api_base = cfgv("api_base", "https://api.desk.ms").rstrip("/")
+    table_url = cfgv("table_url", "https://api.desk.ms/TablesMaestro1").rstrip("/")
+    maestro_url = cfgv("maestro_url")
+    secret = cfgv("session_secret")
+    supplier_id = cfgv("supplier_autocat", "7983")
+    send_email = cfgv("send_email", "S").upper()
+    solicitation_code = cfgv("solicitation_code", "000001")
+    default_impact = cfgv("default_impact", "000002")
+    urgency_codes = {
+        "baixa": cfgv("urgency_low", "000003"),
+        "media": cfgv("urgency_medium", "000002"),
+        "alta": cfgv("urgency_high", "000001"),
+        "critica": cfgv("urgency_critical", "000001")
+    }
+    ttl = int(cfgv("session_ttl", "1800"))
+    access_token = cron.get("access_token", "") if isinstance(cron, dict) else ""
+    try:
+        categories = json.loads(base64.b64decode(cfgv("autocat_map_b64")).decode("utf-8"))
+    except Exception:
+        categories = []
+    category_by_id = {str(item.get("id")): item for item in categories if isinstance(item, dict)}
+    try:
+        client_defaults = json.loads(base64.b64decode(cfgv("client_def

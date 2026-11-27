@@ -1,0 +1,10 @@
+{
+  "tem_aba_aprovacoes": true,
+  "tem_campo_nome_aprovador": true,
+  "tem_lista_pendentes": true,
+  "tem_lista_equipe": true,
+  "tem_funcao_aprovar": true,
+  "tem_funcao_reprovar": true,
+  "tem_funcao_delegar": true,
+  "resultado_geral": true
+}

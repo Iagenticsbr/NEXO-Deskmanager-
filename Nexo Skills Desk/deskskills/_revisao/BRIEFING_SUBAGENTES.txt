@@ -1,0 +1,53 @@
+BRIEFING PARA SUBAGENTES — NEXO (Desk Manager / IAgentics) — leia inteiro antes de agir
+=====================================================================================
+Idioma: portugues (codigo/comentarios tecnicos podem ser simples; UI SEMPRE com acentuacao correta).
+Raiz: C:\Users\Bueno\Documents\deskskills   (Windows, PowerShell)
+
+ONDE ESTAO AS COISAS
+- Especificacao das tarefas (cartoes IAG-xx: objetivo, decisao, como fazer, "pronto quando"): nexo-desk-proxima-fase\references\tarefas.md  (o escopo de cada tarefa e EXATAMENTE "Como fazer" + "Pronto quando")
+- Historico tecnico: maestro-desk-manager\memory.md (entradas mais recentes no TOPO; leia as 2 primeiras), RELEASE_NOTES.md (raiz), maestro-desk-manager\knowledge\*.md, maestro-desk-manager\SKILL.md (API de Maestros), maestro-desk-manager\references\api-oficial.md (538KB; so faca grep)
+- Helpers de deploy/teste: _revisao\  (dm_deploy.py, fix_*.py, *_backend.py, guard.py, t_shell3.py, deploy_shell_v3.py, shell_v3.html, backups\)
+- Suite de regressao: nexo-regressao\regress.py  (RODAR apos cada tarefa: `python regress.py --ui --no-write` em nexo-regressao; tem que terminar 100% PASS. Adicione verificacoes @check novas para o que voce entregar.)
+- Credenciais: maestro-desk-manager\.env, lidas por maestro-desk-manager\packaging\_dm_conn.py. NUNCA imprimir/gravar segredos, tokens ou chaves em respostas, arquivos novos ou logs.
+
+MAESTROS (chave: funcao)
+8238 NEXO: casca (shell) + formulario de RC (template LZSS em constante CST_FORM_TEMPLATE_LZSS) + PARSE_App (backend do formulario: submit_rc, mia_chat, listar_aprovadores...)
+8162 Alcada (classificacao/aprovacao por alcada; pagina em cards) | 8195 RFQ Agent (kanban/dossie/setup/mapa; backend Listar/Dossie/GerarRFQ/SalvarSetupRFQ...; pagina ~85KB)
+8451 Sourcing/convite de fornecedores | 8474 Portal do fornecedor (publico, por token) | 8495 Operacoes da cotacao (FUP, mapa comparativo IA, aprovar cotacao, empacotar OC, ERP) | 8557 Negociacao automatica IA
+8784 Central (perfis/acessos, compradores, aprovacoes do gestor indicado, MiaHome, config Nexo, fornecedores) | 8704 Sala de Comando (dashboards do master) | 8276 Configuracoes (alcada/SMTP/RFQ/master data) | 8197 Spend | 8653 catalogo | 8657 validacao IA | 8684 conector ERP
+Tables (TablesMaestro<N>): 1 RC_Compras (Campo26 cod RC "RC-<HEX>-NN", 27 item, 28 qtd, 29 urgencia, 30 valor, 31 centro custo, 32 solicitante, 33 status, 34 data, 37 categoria, 51 email solicitante, 52 pacote "PAC-..") | 26 RFQ (26 cod RC, 27 cod RFQ, 28 item, 29 qtd, 31 valor, 33 status, 34 requisitante, 38 categoria, 51 aprovador gestor, 52 email) | 6 convites (26 cod RFQ, 31 nome, 32 email, 34 status, 36 data convite, 37 data resposta) | 7 propostas | 11 OC | 10 FUP/timeline | 25 snapshot config por RFQ | 27 templates de setup | 8 config RFQ | 9 templates de e-mail | 4 contas SMTP | 5 config alcada (Chave 70) | 21 EVENTOS/AUDITORIA (Campo26 chave, 27 acao, 28 autor, 29 'YYYY-MM-DD HH:MM:SS', 30 motivo, 31 JSON) — padrao para guardar configuracao nova como eventos (ultimo evento por chave vale): PerfilAcesso ('PERFIL:<email>'), CompradorConfig ('COMP:<op>'), ConfigNexo ('CFG:<chave>'), AprovadorIndicadoPendente/Delegacao/AprovadoPeloAprovadorIndicado...
+**Table 28 esta TRAVADA para escrita e lista — NAO USAR.** Nunca altere o SCHEMA de uma Table (limite de operacoes de schema; incidentes 000003/000004). Para dado novo: eventos na Table 21, ou reuso de campos existentes.
+Lista das Tables e eventualmente consistente (leia de novo com pequeno retry em testes).
+
+PADROES DE IMPLEMENTACAO (copie, nao reinvente)
+- Ler/alterar Maestro: dm_deploy.pull(chave) -> (d, fluxo, token); backup(); put(chave, fluxo, token) (PUT com retry; HTTP 413 repetido e NORMAL — limite intermitente ~190KB de Fluxo em base64; 8162/8195/8238/8784 ja estao acima e funcionam com retries; se o helper esgotar 39 tentativas, rode de novo). patch_block(chave, bloco, fn, tag, apply=) altera so um bloco (HTML). node_check(html, tag) valida o JS.
+- MANTENHA O PESO: cada byte de HTML/Python conta no limite. CSS/JS enxutos; nada de bibliotecas; reaproveite classes existentes.
+- Blocos Python de acao: 1a linha '#python,resultado!', `def logica(memoria):` ... `return out`, `resultado = logica(memoria)`. TODAS as funcoes auxiliares precisam ficar ANINHADAS dentro de logica() (o runtime nao enxerga funcoes de modulo). Indentacao de 1 espaco nos arquivos *_backend.py.
+- Nova acao: CASE_<Acao> (statement '{{BEGIN_init.acao}}="<Acao>"') + PARSE_<Acao> pendurados em ...TRUE_Existe_Tipo_de_Acao na 'tree' (string de caminhos separados por ';'). Exemplos prontos: _revisao\perfis_backend.py, master_backend.py, mia_backend.py (add_cases). Confira a arvore do Maestro-alvo antes (8704/8195 tem prefixos diferentes de 8784).
+- Seguranca por acao: guard HMAC (_revisao\guard.py `proteger(code, nivel)` com nivel 'master'|'gestor'|'comprador'|'qualquer'); precisa do bloco de config com nx_secret/nx_masters no Maestro (ver _revisao\fix_8195_visibilidade.py: PARSE_ConfigNX + constantes CST_NX_SECRET/CST_NX_MASTERS copiadas do 8238 + reescrita da tree). O guard preenche BEGIN_init._email/_nome/_alias/_perfis. 8784 e 8704 e 8195 ja tem; 8162, 8238(PARSE_App usa contexto proprio), 8495 etc. NAO tem — adicione se a acao for sensivel.
+- Front: a casca injeta window.NX_CTX={nome,email,op,ctx,perfis} e window.NX_VIEW nas telas; toda chamada a backend deve enviar ctx: (window.NX_CTX&&window.NX_CTX.ctx)||''. Ha shim de localStorage no <head>. Casca = _revisao\shell_v3.html (FONTE DA VERDADE; implantar com `python deploy_shell_v3.py --apply`, que grava PARSE_External_MiniApp do 8238). MENU da casca: itens {id,t,ic,d,n(perfil minimo),f(chave do frame),v(visao)}; frames = dict em constante CST_NX_FRAMES_B64 do 8238 (urls de webhook por tela) — para nova tela sobre Maestro existente use `v` (NX_VIEW) e o mesmo frame.
+- Nenhum `{{` literal em HTML/JS de blocos (o Maestro interpola) exceto placeholders ja existentes.
+- Identidade do usuario: ctx HMAC assinado (secret em CST_NX_SECRET do 8238; veja regress.py funcao sign()). Perfis: solicitante (todos), gestor, comprador, master; master = emails em CST_NX_MASTERS (Ronaldo Bueno).
+- IA: POST https://integrations.desk.ms/v1/deskmanager.ai.prompt {"system","user"} com Authorization = token; resposta {"response": texto}. Peça JSON e faça parse defensivo (ver mia_chat no PARSE_App do 8238 e MiaHome no 8784).
+- Form da RC (8238): decodificar/comprimir com maestro-desk-manager\packaging\_lzss.py (decode_template/compress); exemplo completo: _revisao\fix_aprovador_8238.py. Teste local do form: _revisao\t_form.py.
+
+ARMADILHAS DE AMBIENTE
+- Shell e PowerShell: NAO use one-liners com aspas/pipes complexos; escreva scripts .py em arquivo e rode (working_dir correto). O stdout do shell CORTA texto nao-ASCII: para ver conteudo com acentos grave em arquivo utf-8 e leia com a ferramenta read.
+- Playwright (python, channel chrome, headless) ja instalado. Harness da casca por perfil: `python t_shell3.py <perfil> <W> <H> <tag> [--itens a,b] [--ask "pergunta"] [--click "seletor" --frame <id>]` em _revisao (salva PNGs em _revisao\shots\). OLHE os PNGs com a ferramenta read (modo Image) e corrija problemas visuais.
+- Teste real do backend: chame o webhook do Maestro por HTTP (urls dos frames: regress.py monta FRAMES). Dados de teste: prefixo "[TESTE REG]" e LIMPE no final (existem scripts de limpeza em maestro-desk-manager\packaging\_e2e_limpar.py / _iag*_limpar*.py como modelo). Nao deixe RC/RFQ/proposta/OC de teste na base: a suite de regressao e o usuario leem essas tabelas.
+- Submit real do form da RC exige sessao do Portal (SSO): para testar regras de negocio, grave direto na Table 1 como o PARSE_App faz, ou isole a funcao (ver memory.md IAG-29).
+
+PADRAO DE UI (minimalista, igual ao resto do Nexo)
+Fonte Hanken Grotesk; tokens --escuro #060E28, --vibrante #0237FF, --claro #A9DBFF, --cinza #EEF2FB, --ok #009B3A, --warn #B9770E, --err #D92D20; cartoes brancos borda hairline raio 12-16px; listas em CARDS como a tela de RFQ (ver `.rfq-card` em 8195 e `.rc-card` em 8162); chips de status; grade responsiva 390-1366px; foco visivel; sem alert/confirm/prompt nativos (use toast/painel); acentuacao correta; estados de carregando/erro/vazio honestos; botao "Atualizar" com horario quando houver lista.
+
+PROCESSO POR TAREFA (obrigatorio)
+1. Ler o cartao IAG-xx e o estado atual do codigo (pull do Maestro; nao sobrescreva trabalho recente — use patch cirurgico e confira `git`-like: compare blocos antes/depois; backup antes de cada PUT).
+2. Implementar (backend + front) com validacao: compile() do Python, node --check do JS, assert de ancoras unicas nas trocas de texto.
+3. Deploy e releitura (pull) para confirmar.
+4. Teste REAL ponta a ponta da tarefa, contra os criterios "Pronto quando" (dados reais de teste, depois limpos).
+5. Screenshots (1366x768 e 390x800) das telas novas/alteradas, inspecionadas.
+6. Adicionar verificacoes @check em nexo-regressao\regress.py cobrindo os criterios; rodar `python regress.py --ui --no-write` => 100% PASS (se algo nao-relacionado falhar, investigue: pode ser regressao sua).
+7. Acrescentar entrada CURTA no topo de maestro-desk-manager\memory.md (o que mudou, Maestros/blocos, decisoes, limitacoes, backups).
+Nao faca git commit/push. Nao apague arquivos existentes. Nao altere constantes/segredos alem do necessario. Se algo for impossivel (ex.: dependencia externa), entregue a parte viavel, documente o bloqueio com evidencia e siga adiante — nao trave a fila.
+
+RELATORIO FINAL (curto): por tarefa IAG-xx: entregue S/N, Maestros/blocos alterados, criterios "Pronto quando" atendidos (com a evidencia do teste), limitacoes, caminhos dos screenshots, resultado do regress.py. Sem colar codigo longo.

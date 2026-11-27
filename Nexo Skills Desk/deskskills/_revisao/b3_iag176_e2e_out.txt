@@ -1,0 +1,22 @@
+faixas atuais (backup): []
+Selecao concluida total=508000.0
+Faixas salvas: {'ok': 'S', 'erro': '', 'qtd': 2}
+CRITERIO: SalvarAlcadaCompra nega nao-master OK
+Sugestao: {"pacote": "RFQ-REG1766AC63542", "total": 508000.0, "faixa": {"empresa": "", "min": 100000.01, "max": 100000000.0, "aprovador": "Aprovador Reg 176", "aprovador_email": "reg.aprovador176@teste.local", "papel": ""}, "aprovador_sugerido": "Aprovador Reg 176", "aprovador_sugerido_email": "reg.aprovador176@teste.local", "aprovadores_elegiveis": [{"email": "ronaldo.bueno@iagentics.com.br", "nome": "ronaldo", "perfis": ["master", "gestor"]}, {"email": "jesse.guimaraes@iagentics.com.br", "nome": "Jesse Guimarães", "perfis": ["gestor", "master"]}], "exige_aprovacao": true, "estado": "nenhuma", "tem_faixas": true}
+CRITERIO: aprovador sugerido = diretor (acima da faixa do comprador) OK
+EmpacotarOC antes da aprovacao => {"ok": "N", "erro": "A selecao precisa ser aprovada por alcada de valor antes de avancar (gerar OC / aprovar cotacao).", "oc": "", "chaveOC": "", "status": "", "aprovacao_pendente": "S"}
+CRITERIO: EmpacotarOC BLOQUEADO ate aprovacao da selecao OK
+Solicitar com auto-indicacao => {"ok": "N", "erro": "Voce nao pode aprovar a propria selecao. Indique outro aprovador."}
+CRITERIO: comprador NAO pode indicar a si mesmo OK
+Aprovacao solicitada ao diretor OK
+Decidir pelo proprio solicitante => {"ok": "N", "erro": "Voce solicitou esta aprovacao e nao pode aprova-la.", "decisao": ""}
+CRITERIO: solicitante NAO aprova a propria selecao OK
+CRITERIO: 'Selecoes para aprovar' lista o pacote para o diretor OK
+Selecao APROVADA por Aprovador Reg 176 em 2026-10-07 12:04:54
+EmpacotarOC apos aprovacao => {"ok": "S", "erro": "", "oc": "OC-REG1766AC63542-01-F01", "chaveOC": "", "status": "OC Gerada", "ocs_pacote": "OC-REG1766AC63542-01-F01,OC-REG1766AC63542-01-F02", "por_selecao": "S"}
+CRITERIO: apos aprovacao do nivel correto, EmpacotarOC AVANCA OK
+Cadeia nao resolveu RC avulsa (sem pacote vinculado) — etapa validada via APROVSEL event
+CRITERIO: aprovador e data aparecem na trilha da RFQ OK -> Selecao APROVADA por Aprovador Reg 176
+
+==== TODOS OS CRITERIOS IAG-176 OK ====
+cleanup done

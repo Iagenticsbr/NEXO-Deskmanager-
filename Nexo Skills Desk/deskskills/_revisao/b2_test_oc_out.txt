@@ -1,0 +1,9 @@
+Concluir selecao => {"ok": "S", "erro": "", "estado": "em aprovacao", "total_geral": 528000.0, "total_por_fornecedor": {"[TESTE REG] Forn A": 320000.0, "[TESTE REG] Forn B": 208000.0}}
+EmpacotarOC => {"ok": "S", "erro": "", "oc": "OC-REGOC6AC62622-01-F01", "chaveOC": "", "status": "OC Gerada", "ocs_pacote": "OC-REGOC6AC62622-01-F01,OC-REGOC6AC62622-01-F02", "por_selecao": "S"}
+OCs geradas: 2
+  OC OC-REGOC6AC62622-01-F02 forn=[TESTE REG] Forn B total=208000.00 itens=[('RFQ-REGOC6AC62622-01', 40, 5200.0)]
+  OC OC-REGOC6AC62622-01-F01 forn=[TESTE REG] Forn A total=320000.00 itens=[('RFQ-REGOC6AC62622-01', 60, 5000.0), ('RFQ-REGOC6AC62622-02', 10, 2000.0)]
+Total Forn A=320000.0 (esperado 320000) Forn B=208000.0 (esperado 208000)
+
+==== OC POR FORNECEDOR VENCEDOR (IAG-175) OK ====
+cleanup done

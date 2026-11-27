@@ -1,0 +1,129 @@
+#python,resultado!
+def logica(memoria):
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid, q=""):
+  import requests
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def _put(H, tid, row):
+  import requests
+  return requests.put("https://api.desk.ms/TablesMaestro%d" % tid, headers=H, json={"TTableMaestro": row}, timeout=30)
+ def _full(row, a, b):
+  return {("Campo%d" % i): (row.get("Campo%d" % i) if row.get("Campo%d" % i) is not None else "") for i in range(a, b)}
+ def _cfg(H):
+  import json as _j
+  def _snap_to_cfg(_sn):
+   return {"Campo26": _sn.get("email_envio",""), "Campo1": _sn.get("prazo_resposta",""),
+    "Campo2": _sn.get("min_cotacoes",""), "Campo3": _sn.get("peso_preco",""),
+    "Campo4": _sn.get("peso_prazo",""), "Campo5": _sn.get("peso_condicoes",""),
+    "Campo6": _sn.get("fup_intervalo",""), "Campo7": _sn.get("fup_max",""),
+    "Campo8": _sn.get("peso_historico",""), "Campo9": _sn.get("prazo_max_entrega",""),
+    "Campo10": _sn.get("peso_qualidade",""), "Campo27": _sn.get("erp_endpoint",""),
+    "Campo28": _sn.get("erp_auth",""), "Campo29": _sn.get("instrucoes_mapa",""),
+    "Campo30": _sn.get("prazos_pagamento_aceitos",""), "Campo31": _sn.get("regras_aceite",""),
+    "Campo37": _sn.get("acompanhar_oc_endpoint",""), "Campo38": _sn.get("erp_resp_map","")}
+  try:
+   _bi = memoria.get("BEGIN_init", {})
+   _rk = str(_bi.get("chaveRFQ") or "").strip()
+   if not _rk:
+    _cf = str(_bi.get("chaveFornecedorRFQ") or "").strip()
+    if _cf:
+     for _c in _rows(H, 6):
+      if str(_c.get("Chave")) == _cf:
+       _rk = str(_c.get("Campo26") or "").strip(); break
+   if not _rk:
+    _oc = str(_bi.get("chaveOC") or "").strip()
+    if _oc:
+     for _o in _rows(H, 11):
+      if str(_o.get("Chave")) == _oc or str(_o.get("Campo26")) == _oc:
+       _rk = str(_o.get("Campo27") or _o.get("Campo26") or "").strip(); break
+   if _rk:
+    for _s in _rows(H, 25):
+     if str(_s.get("Campo26")) == _rk:
+      return _snap_to_cfg(_j.loads(_s.get("Campo27") or "{}"))
+  except Exception:
+   pass
+  rows = _rows(H, 8)
+  return rows[0] if rows else {}
+ def _get_path(obj, path):
+  cur = obj
+  for part in str(path).split("."):
+   if isinstance(cur, dict):
+    cur = cur.get(part)
+   else:
+    return None
+  return cur
+
+ import requests, json
+ b = memoria.get("BEGIN_init", {})
+ H = _api(memoria)
+ out = {"ok": "N", "erro": "", "status": "", "mudou": "N", "info": ""}
+ try:
+  ck = str(b.get("chaveOC", "")).strip()
+  if not ck:
+   out["erro"] = "chaveOC obrigatoria"
+   return out
+  ocs = [x for x in _rows(H, 11) if str(x.get("Chave")) == ck or str(x.get("Campo26")) == ck]
+  if not ocs:
+   out["erro"] = "OC nao encontrada"
+   return out
+  oc = ocs[0]
+  status_atual = str(oc.get("Campo35", ""))
+  out["status"] = status_atual
+  if status_atual not in ("Enviada ao ERP", "Aprovacao Pendente (ERP)"):
+   out.update({"ok": "S", "info": "Sem necessidade de consulta de status nesse momento (status atual: %s)." % status_atual})
+   return out
+  cfg = _cfg(H)
+  endpoint_tpl = str(cfg.get("Campo37") or "").strip()
+  if not endpoint_tpl:
+   out.update({"ok": "S", "info": "Endpoint de status do ERP nao configurado em Configuracoes RFQ (Campo37)."})
+   return out
+  endpoint = endpoint_tpl.replace("{oc}", str(oc.get("Campo26", "")))
+  auth = str(cfg.get("Campo28") or "").strip()
+  hh = {}
+  if auth:
+   hh["Authorization"] = auth
+  try:
+   mapeamento = json.loads(cfg.get("Campo38") or "{}")
+  except Exception:
+   mapeamento = {}
+  campo_resp = mapeamento.get("campo", "status")
+  aprovados = [str(v).lower() for v in (mapeamento.get("aprovado") or ["approved", "aprovado"])]
+  pendentes = [str(v).lower() for v in (mapeamento.get("pendente") or ["pending", "pendente"])]
+  rejeitados = [str(v).lower() for v in (mapeamento.get("rejeitado") or ["rejected", "rejeitado", "reprovado"])]
+  try:
+   rr = requests.get(endpoint, headers=hh, timeout=30)
+   corpo_txt = rr.text[:500]
+   try:
+    dados = rr.json()
+   except Exception:
+    dados = {}
+  except Exception as e:
+   out["erro"] = "Falha ao consultar ERP: " + str(e)[:200]
+   return out
+  raw_val = str(_get_path(dados, campo_resp) or "").strip().lower()
+  if raw_val in aprovados:
+   novo_status = "Aprovacao Concluida (ERP)"
+  elif raw_val in rejeitados:
+   novo_status = "Rejeitada no ERP"
+  elif raw_val in pendentes or not raw_val:
+   novo_status = "Aprovacao Pendente (ERP)"
+  else:
+   novo_status = "Aprovacao Pendente (ERP)"
+  mudou = novo_status != status_atual
+  if mudou:
+   row = _full(oc, 26, 42)
+   row["Chave"] = oc.get("Chave")
+   row["Campo35"] = novo_status
+   row["Campo40"] = corpo_txt
+   _put(H, 11, row)
+  out.update({"ok": "S", "status": novo_status, "mudou": "S" if mudou else "N", "info": corpo_txt})
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

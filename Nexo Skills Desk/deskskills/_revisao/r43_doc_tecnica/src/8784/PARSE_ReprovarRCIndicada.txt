@@ -1,0 +1,86 @@
+#python,resultado!
+def logica(memoria):
+ def _nx_guard(memoria, nivel):
+  import base64, hmac, hashlib, json, time, requests
+  b = memoria.get("BEGIN_init", {}) or {}
+  cfg = memoria.get("PARSE_Config28", {}) or {}
+  sec = str(cfg.get("nx_secret") or "")
+  def negar(m):
+   return {"ok": "N", "erro": m}
+  ctx = str(b.get("ctx") or "")
+  if not sec or "." not in ctx:
+   return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+  part, sig = ctx.rsplit(".", 1)
+  esp = base64.urlsafe_b64encode(hmac.new(sec.encode(), ("nx1." + part).encode(), hashlib.sha256).digest()).decode().rstrip("=")
+  if not hmac.compare_digest(esp, sig):
+   return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+  try:
+   d = json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)).decode())
+  except Exception:
+   return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+  if int(d.get("x", 0)) < time.time():
+   return negar("Sessao expirada. Recarregue o Nexo (F5).")
+  email = str(d.get("e", "")).strip().lower()
+  perfis = set()
+  alias = ""
+  if email in [x.strip().lower() for x in str(cfg.get("nx_masters") or "").split(",") if x.strip()]:
+   perfis.add("master")
+  H = {"Authorization": memoria.get("PARSE_Authorization", {}).get("Authorization", ""), "Content-Type": "application/json"}
+  try:
+   r = requests.post("https://api.desk.ms/TablesMaestro21/lista", headers=H, json={"Pesquisa": "PERFIL:" + email, "Ativo": "1"}, timeout=30)
+   linhas = [x for x in ((r.json() or {}).get("root") or []) if x.get("Campo27") == "PerfilAcesso" and str(x.get("Campo26", "")) == "PERFIL:" + email]
+   linhas.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+   if linhas:
+    dd = json.loads(linhas[-1].get("Campo31") or "{}")
+    if str(dd.get("ativo", "S")).upper() != "N":
+     perfis.update([p for p in (dd.get("perfis") or []) if p in ("master", "comprador", "gestor")])
+    alias = str(dd.get("alias") or "").strip()
+  except Exception:
+   pass
+  if nivel not in perfis:
+   return negar("Voce nao tem permissao para esta acao.")
+  b["por"] = str(d.get("n", "")).strip()[:80]
+  if nivel == "gestor":
+   nome = alias or str(d.get("n", "")).strip()
+   for k in ("nome_aprovador", "aprovador", "aprovador_original"):
+    if k in b:
+     b[k] = nome
+  return True
+
+ r = _nx_guard(memoria, 'gestor')
+ if r is not True:
+  return r
+ import requests, json as _j, datetime
+ b = memoria.get("BEGIN_init", {})
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ out = {"ok": "N", "erro": ""}
+ try:
+  pacote = str(b.get("rc_pacote", "")).strip()
+  aprovador = str(b.get("aprovador", "")).strip()
+  motivo = str(b.get("motivo", "")).strip()
+  if not pacote or not aprovador:
+   out["erro"] = "rc_pacote e aprovador sao obrigatorios"
+   return out
+  if not motivo:
+   out["erro"] = "motivo e obrigatorio ao reprovar"
+   return out
+  r1 = requests.post("https://api.desk.ms/TablesMaestro1/lista", headers=H, json={"Pesquisa": pacote, "Ativo": "1"}, timeout=30)
+  rows = [x for x in (r1.json() or {}).get("root") or [] if str(x.get("Campo52") or x.get("Campo26")) == pacote]
+  if not rows:
+   out["erro"] = "RC/pacote nao encontrado"
+   return out
+  for row in rows:
+   upd = dict(row)
+   upd["Campo33"] = "Reprovado pelo Aprovador Indicado"
+   upd["Campo49"] = (("Motivo da reprovacao: " + motivo + " | ") + str(row.get("Campo49") or ""))[:2000]
+   requests.put("https://api.desk.ms/TablesMaestro1", headers=H, json={"TTableMaestro": upd}, timeout=30)
+  requests.put("https://api.desk.ms/TablesMaestro21", headers=H, json={"TTableMaestro": {"Chave": "",
+   "Campo26": pacote, "Campo27": "ReprovadoPeloAprovadorIndicado", "Campo28": aprovador,
+   "Campo29": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "Campo30": motivo,
+   "Campo31": _j.dumps({"itens": len(rows)}, ensure_ascii=False)}}, timeout=30)
+  out["ok"] = "S"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

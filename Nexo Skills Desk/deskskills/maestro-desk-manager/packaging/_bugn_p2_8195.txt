@@ -1,0 +1,7 @@
+BACKUP salvo em backups\BUGN-P2-8195-20260930T151805
+TRAVA_OK: sintaxe Python valida
+TRAVA_OK: apenas PARSE_GerarRFQ mudou
+FLUXO_B64 202988 ROUNDTRIP_OK
+TENTATIVA 1 -> HTTP-413
+TENTATIVA 2 -> 200 (resp=8195)
+VERIFICACAO: com_logica_pacote=True

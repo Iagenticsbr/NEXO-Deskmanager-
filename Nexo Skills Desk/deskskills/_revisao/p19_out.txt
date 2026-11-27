@@ -1,0 +1,10 @@
+ID miaOverlay @10312
+ID miaClose @10426
+ID miaMsgs @10484
+ID miaInput @10532
+ID miaSend @10640
+FN miaAddMsg @29071
+FN applyMiaFields @31347
+FN miaSendMsg @32694
+---- fab html
+mulário certo abre logo abaixo. Prefere conversar? Use a MIA no canto da tela.</p><div id="secoes"></div><p class="legenda-star">&#9733; = solicitações mais frequentes</p></div> <button type="button" class="mia-fab" id="btnMia" title="Abrir RC com a MIA">🐱</button> <div class="mia-panel" id="miaOverlay"><div class="mia-head"><b>🐱 MIA — assistente de compras</b><button type="button" class="mia-close" id="miaClose">&times;</button></div><div class="mia-msgs" id="miaMsgs"></div><div class="mia-foot"><input id="miaInput" placeholder="Descreva o que você precisa comprar..." autocomplete="off"><button type="button" id="miaSend">Enviar</button></div></div> <div class="rc-modal-overlay" id="rcPopupOverlay"><div class="rc-modal"><button type="button" class="rc-close-x" id="rcPopupClose">&times;</button><div id="rcPopupBody"></div><div class="rc-actions"><button type="button" class="btn btn-primary" id="rcPopupOk">Entendi</button></div></div></div> <form id="form" class="card hidden" novalidate> <div class="selecionado"><div><div class="lbl">Solicitação selecionada</div><div class="val" id="se

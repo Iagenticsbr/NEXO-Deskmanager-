@@ -1,0 +1,4 @@
+total RCs: 20
+status distintos: ['Aberto', 'Aprovado', 'Sistema', 'aprovado']
+RCs com Campo42(aprovador) preenchido: 16
+exemplo: {"Chave": 875, "Campo26": "RC-7995F1FA62F64704-01", "Campo33": "Aprovado", "Campo32": "Rodrigo Bueno", "Campo42": "Rodrigo"}

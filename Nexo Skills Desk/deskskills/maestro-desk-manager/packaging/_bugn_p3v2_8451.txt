@@ -1,0 +1,6 @@
+BACKUP salvo em backups\BUGN-P3v2-8451-20260930T152326
+TRAVA_OK: sintaxe Python valida
+TRAVA_OK: apenas PARSE_Provisionar_Fornecedor mudou
+FLUXO_B64 71124 ROUNDTRIP_OK
+TENTATIVA 1 -> 200 (resp=8451)
+VERIFICACAO: marcador_presente=True tem_chave_rfq_item=True tem_itens_pacote_txt=True

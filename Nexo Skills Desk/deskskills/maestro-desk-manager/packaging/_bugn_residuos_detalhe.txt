@@ -1,0 +1,20 @@
+tabela=1 termo=TESTEBUGN Chave=994 Campo26=RC-TESTEBUGNFINAL1790793225-02 Campo27=[TESTE BUGNFINAL] Toner adicional
+tabela=1 termo=TESTEBUGN Chave=993 Campo26=RC-TESTEBUGNFINAL1790793225-01 Campo27=[TESTE BUGNFINAL] Impressora laser
+tabela=1 termo=TESTEBUGNFINAL Chave=994 Campo26=RC-TESTEBUGNFINAL1790793225-02 Campo27=[TESTE BUGNFINAL] Toner adicional
+tabela=1 termo=TESTEBUGNFINAL Chave=993 Campo26=RC-TESTEBUGNFINAL1790793225-01 Campo27=[TESTE BUGNFINAL] Impressora laser
+tabela=6 termo=TESTEBUGN Chave=1000 Campo26=RFQ-TESTEBUGNFINAL1790793225 Campo27=RC-TESTEBUGNFINAL1790793225-01
+tabela=6 termo=TESTEBUGNFINAL Chave=1000 Campo26=RFQ-TESTEBUGNFINAL1790793225 Campo27=RC-TESTEBUGNFINAL1790793225-01
+tabela=7 termo=TESTEBUGN Chave=1002 Campo26=RFQ-TESTEBUGNFINAL1790793225 Campo27=1000
+tabela=7 termo=TESTEBUGNFINAL Chave=1002 Campo26=RFQ-TESTEBUGNFINAL1790793225 Campo27=1000
+tabela=10 termo=TESTEBUGN Chave=1003 Campo26=RFQ-TESTEBUGNFINAL1790793225 Campo27=1000
+tabela=10 termo=TESTEBUGN Chave=1001 Campo26=RFQ-TESTEBUGNFINAL1790793225 Campo27=1000
+tabela=10 termo=TESTEBUGNFINAL Chave=1003 Campo26=RFQ-TESTEBUGNFINAL1790793225 Campo27=1000
+tabela=10 termo=TESTEBUGNFINAL Chave=1001 Campo26=RFQ-TESTEBUGNFINAL1790793225 Campo27=1000
+tabela=25 termo=TESTEBUGN Chave=998 Campo26=RFQ-TESTEBUGNFINAL1790793225-01 Campo27={"email_envio": "", "prazo_resposta": "7", "min_cotacoes": "1", "peso_preco": "50", "peso_prazo": "30", "peso_condicoes": "20", "fup_intervalo": "2", "fup_max": "3", "peso_historico": "", "prazo_max_entrega": "", "peso_qualidade": "", "erp_endpoint": "", "erp_auth": "", "instrucoes_mapa": "", "prazos_pagamento_aceitos": "", "regras_aceite": "", "setup": {"modelo_base": "", "cabecalho": [], "colunas": [], "variar_por_fornecedor": false}}
+tabela=25 termo=TESTEBUGN Chave=996 Campo26=RFQ-TESTEBUGNFINAL1790793225-02 Campo27={"email_envio": "", "prazo_resposta": "7", "min_cotacoes": "1", "peso_preco": "50", "peso_prazo": "30", "peso_condicoes": "20", "fup_intervalo": "2", "fup_max": "3", "peso_historico": "", "prazo_max_entrega": "", "peso_qualidade": "", "erp_endpoint": "", "erp_auth": "", "instrucoes_mapa": "", "prazos_pagamento_aceitos": "", "regras_aceite": "", "setup": {"modelo_base": "", "cabecalho": [], "colunas": [], "variar_por_fornecedor": false}}
+tabela=25 termo=TESTEBUGNFINAL Chave=998 Campo26=RFQ-TESTEBUGNFINAL1790793225-01 Campo27={"email_envio": "", "prazo_resposta": "7", "min_cotacoes": "1", "peso_preco": "50", "peso_prazo": "30", "peso_condicoes": "20", "fup_intervalo": "2", "fup_max": "3", "peso_historico": "", "prazo_max_entrega": "", "peso_qualidade": "", "erp_endpoint": "", "erp_auth": "", "instrucoes_mapa": "", "prazos_pagamento_aceitos": "", "regras_aceite": "", "setup": {"modelo_base": "", "cabecalho": [], "colunas": [], "variar_por_fornecedor": false}}
+tabela=25 termo=TESTEBUGNFINAL Chave=996 Campo26=RFQ-TESTEBUGNFINAL1790793225-02 Campo27={"email_envio": "", "prazo_resposta": "7", "min_cotacoes": "1", "peso_preco": "50", "peso_prazo": "30", "peso_condicoes": "20", "fup_intervalo": "2", "fup_max": "3", "peso_historico": "", "prazo_max_entrega": "", "peso_qualidade": "", "erp_endpoint": "", "erp_auth": "", "instrucoes_mapa": "", "prazos_pagamento_aceitos": "", "regras_aceite": "", "setup": {"modelo_base": "", "cabecalho": [], "colunas": [], "variar_por_fornecedor": false}}
+tabela=26 termo=TESTEBUGN Chave=997 Campo26=RC-TESTEBUGNFINAL1790793225-01 Campo27=RFQ-TESTEBUGNFINAL1790793225-01
+tabela=26 termo=TESTEBUGN Chave=995 Campo26=RC-TESTEBUGNFINAL1790793225-02 Campo27=RFQ-TESTEBUGNFINAL1790793225-02
+tabela=26 termo=TESTEBUGNFINAL Chave=997 Campo26=RC-TESTEBUGNFINAL1790793225-01 Campo27=RFQ-TESTEBUGNFINAL1790793225-01
+tabela=26 termo=TESTEBUGNFINAL Chave=995 Campo26=RC-TESTEBUGNFINAL1790793225-02 Campo27=RFQ-TESTEBUGNFINAL1790793225-02

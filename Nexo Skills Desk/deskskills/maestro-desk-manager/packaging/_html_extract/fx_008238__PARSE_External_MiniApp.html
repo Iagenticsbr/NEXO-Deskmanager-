@@ -1,0 +1,226 @@
+<!DOCTYPE htm>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[E] Nexo — Central de Compras Inteligente | Desk Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --escuro:#060E28;--vibrante:#0237FF;--azul:#0062FF;--claro:#A9DBFF;
+  --cinza:#EEF2FB;--white:#FFFFFF;--ink:#060E28;--muted:#4A5565;--faint:#99A1AF;
+  --line:rgba(6,14,40,.10);--line-soft:rgba(6,14,40,.06);
+  --ok:#009B3A;--ok-soft:#E4F3EA;--warn:#C98A00;--warn-soft:#FAF0D6;
+  --font:'Hanken Grotesk',system-ui,'Segoe UI',Arial,sans-serif;
+  --r:16px;--r-sm:12px;
+  --shadow:0 1px 2px rgba(6,14,40,.04),0 14px 40px rgba(6,14,40,.07);
+  --sidebar-w:280px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--cinza);color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+
+/* Topbar */
+.topbar{background:var(--white);border-bottom:1px solid var(--line);height:56px;display:flex;align-items:center;gap:16px;padding:0 24px;flex-shrink:0;z-index:10}
+.brand{display:flex;align-items:center;gap:10px}
+
+.brand .brand-name{font-weight:700;font-size:15px;letter-spacing:-.01em;color:var(--escuro)}
+.topbar .divider{width:1px;height:20px;background:var(--line)}
+.topbar .app-title{font-size:14px;color:var(--muted);font-weight:500}
+.topbar .spacer{flex:1}
+.topbar .env{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--azul);background:var(--cinza);border:1px solid var(--line);padding:4px 11px;border-radius:100px}
+.topbar .env .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* Layout */
+.layout{display:flex;flex:1;overflow:hidden}
+
+/* Sidebar */
+.sidebar{width:var(--sidebar-w);background:var(--white);border-right:1px solid var(--line);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+.sidebar-head{padding:20px 20px 12px;border-bottom:1px solid var(--line-soft)}
+.sidebar-head .eyebrow{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--vibrante);margin-bottom:4px}
+.sidebar-head h2{font-size:1rem;font-weight:600;color:var(--escuro)}
+
+.nav-section{padding:16px 12px 8px}
+.nav-section .nav-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:0 8px;margin-bottom:8px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;transition:background .12s,color .12s;font-size:13.5px;font-weight:500;color:var(--muted);text-decoration:none}
+.nav-item:hover{background:var(--cinza);color:var(--escuro)}
+.nav-item.active{background:rgba(2,55,255,.06);color:var(--vibrante);font-weight:600}
+.nav-item .num{font-size:11px;font-weight:700;color:var(--faint);min-width:20px}
+.nav-item.active .num{color:var(--vibrante)}
+.nav-item .icon{width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:13px}
+
+.sidebar-footer{margin-top:auto;padding:16px 20px;border-top:1px solid var(--line-soft)}
+.sidebar-footer a{color:var(--azul);font-size:12.5px;font-weight:600;text-decoration:none}
+.sidebar-footer p{color:var(--faint);font-size:11px;margin-top:2px;font-style:italic}
+
+/* Content */
+.content{flex:1;overflow:hidden;position:relative;background:var(--cinza)}
+.content iframe{width:100%;height:100%;border:none;display:none}
+.content iframe.active{display:block}.frame-aviso{padding:28px;color:var(--muted);font-size:14px;text-align:center}.frame-aviso a{color:var(--azul);font-weight:600}
+
+/* Placeholder quando nenhum embed está carregado */
+.placeholder{display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:12px;color:var(--faint)}
+.placeholder .ph-icon{font-size:48px;opacity:.3}
+.placeholder p{font-size:14px}
+
+/* Mobile */
+@media(max-width:768px){
+  .sidebar{width:220px;position:absolute;left:0;top:56px;bottom:0;z-index:5;transform:translateX(-100%);transition:transform .2s}
+  .sidebar.open{transform:translateX(0);box-shadow:4px 0 20px rgba(0,0,0,.1)}
+  .menu-btn{display:flex!important}
+}
+.menu-btn{display:none;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--white);cursor:pointer;font-size:18px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="menu-btn" onclick="document.querySelector('.sidebar').classList.toggle('open')">&#9776;</button>
+  <div class="brand"><span style="background:#060E28;padding:4px 10px;border-radius:8px;display:inline-block"><img src="https://d26ms337shgvg4.cloudfront.net/2160fc84ee4e40fe089692f129e5717466bf1e7704826ebfacca9d15d2002bc6426f0650f03caa2d68b5fea944e35edcb88dc9988233de3c072aaf6b/logo-deskmanager-branca.png" alt="Desk Manager" style="height:20px;vertical-align:middle"></span></div>
+  <span class="divider"></span>
+  <span class="app-title">Nexo</span>
+  <span class="spacer"></span>
+  <span class="env"><span class="dot"></span>RC_Compras</span>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <div class="eyebrow">IAgentics · Desk Manager</div>
+      <h2>Nexo</h2>
+    </div>
+       <div class="nav-section">
+      <div class="nav-label">Requisição de Compra</div>
+      <a class="nav-item" onclick="navegar(8, this)">
+        <span class="num">00</span>Abertura de RC
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Classificação</div>
+      <a class="nav-item active" id="nav_classificacao" onclick="navegar(0, this)">
+        <span class="num">01</span>Classificação e Alçadas
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Cotação RFQ</div>
+      <a class="nav-item" onclick="navegar(1, this)">
+        <span class="num">02</span>Central de Cotações RFQ
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Análise</div>
+      <a class="nav-item" onclick="navegar(5, this)">
+        <span class="num">03</span>Spend Analysis
+      </a>
+    </div>
+
+    <div class="sidebar-footer">
+         <div class="nav-section">
+      <div class="nav-label">Configurações</div>
+      <a class="nav-item" onclick="navegar(7, this)">
+        <span class="num">04</span>Configuração de RC
+      </a>
+    </div>
+      <a href="https://deskmanager.com.br" target="_blank">deskmanager.com.br</a>
+      <p>Orquestramos serviços.<br>Inteligência em movimento.</p>
+      <p id="build_tag" style="font-size:10px;color:#99A1AF;margin-top:6px">build G</p>
+    </div>
+  </aside>
+
+  <main class="content" id="content">
+    <iframe id="frame_0" title="frame_0" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe>
+    <iframe id="frame_1" title="frame_1" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe>
+    <iframe id="frame_5" title="frame_5" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe>
+    <iframe id="frame_7" title="frame_7" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe>
+    <iframe id="frame_8" data-b64="{{PARSE_MiniApp.form_base64}}" title="frame_8" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe>
+ </main>
+</div>
+
+<script>
+var frames=document.querySelectorAll('#content iframe');
+var items=document.querySelectorAll('.nav-item');
+var currentFrame=-1;
+
+var _h='https://ue2pct2dnqdukbie6pcb'+'shugcq0pkxcf.lambda-url.us-east-1.on.aws';
+var _T={'frame_0':['8162','A7h0Y5TLseFdfD8KPR3I','zpUGyKkeDfGLMFUromEZuBp2ag2nt6Irgx9nBP4RhCTZ','get=true'],'frame_1':['8195','2g9PNn8d35woBLgVPfYy','ej7VAfOuaw3mGczBY4qECDpl71Xx2HZz4i661nDvsMWb','get=true'],'frame_5':['8197','tasXiwYkGM5E7lekf421','mSQaR0HJnuPUIHcdfsFJVxTj0iL5oYVo3dmcDANWeE1n','get=true'],'frame_7':['8276','xbmQICvfkbcqTcQZVY9O','sCodazU93pSBpnwXr7GHmYiNBWXugRyL4qlF50de5tg1','get=true']};
+var URLS={};
+for(var _k in _T){URLS[_k]=_h+'/?token='+'iagentics.'+_T[_k][0]+'.'+_T[_k][1]+_T[_k][2]+'&'+_T[_k][3];}
+
+function aviso(frame,msg,url){
+  var box=document.getElementById('aviso_'+frame.id);
+  if(!box){box=document.createElement('div');box.id='aviso_'+frame.id;box.className='frame-aviso';frame.parentNode.appendChild(box);}
+  box.innerHTML='<p>'+msg+'</p>'+(url?'<p><a href="'+url+'" target="_blank" rel="noopener">Abrir esta tela em uma nova aba</a></p>':'');
+  box.style.display='block';
+  frame.classList.remove('active');
+}
+function limpaAviso(frame){var b=document.getElementById('aviso_'+frame.id);if(b)b.style.display='none';}
+
+// A CAUSA DO "Erro ao carregar": o shell roda na origem do lambda. Se a tela
+// tambem ficar nessa origem, o fetch dela (credentials:'same-origin' por
+// padrao) manda os cookies da sessao do embed, e o lambda passa a resolver o
+// maestro pela SESSAO em vez do token da URL -- a tela 02 pedia dados ao 8195
+// e recebia a pagina do 8238.
+//
+// Por isso cada aba vai num iframe com sandbox proprio SEM allow-same-origin:
+// origem opaca, nenhum cookie anexado, o token da URL volta a mandar.
+// Consequencia: blob: nao carrega em origem opaca, entao usamos srcdoc.
+function montar(frame,html,url){
+  var pronto=false;
+  frame.addEventListener('load',function(){pronto=true;frame.setAttribute('data-ok','1');limpaAviso(frame);},{once:true});
+  frame.srcdoc=html;
+  setTimeout(function(){ if(!pronto) aviso(frame,'Nao foi possivel abrir esta tela aqui dentro.',url); },20000);
+}
+function carregar(frame){
+  var b64=frame.getAttribute('data-b64');
+  if(b64){
+    try{
+      var bin=atob(b64),u8=new Uint8Array(bin.length),z;
+      for(z=0;z<bin.length;z++){u8[z]=bin.charCodeAt(z);}
+      montar(frame,new TextDecoder('utf-8').decode(u8),'');
+    }catch(e){aviso(frame,'Falha ao montar o formulario: '+e,'');}
+    return;
+  }
+  var base=URLS[frame.id];
+  if(!base){aviso(frame,'Tela nao configurada.','');return;}
+  var url=base+'&_v='+(new Date()).getTime();
+  fetch(url,{credentials:'omit',cache:'no-store'})
+    .then(function(r){return r.text();})
+    .then(function(txt){
+      var t=(txt||'').trim();
+      if(t.charAt(0)!=='<'){
+        aviso(frame,'O servidor devolveu dados em vez da tela. Recarregue a pagina.',base);
+        return;
+      }
+      montar(frame,t,base);
+    })
+    .catch(function(e){aviso(frame,'Nao foi possivel buscar esta tela: '+e,base);});
+}
+function navegar(idx,el){
+  items.forEach(function(item){item.classList.remove('active');});
+  frames.forEach(function(f){f.classList.remove('active');});
+  document.querySelectorAll('.frame-aviso').forEach(function(a){a.style.display='none';});
+  if(el)el.classList.add('active');
+  var frame=document.getElementById('frame_'+idx);
+  if(frame){
+    if(frame.getAttribute('data-carregado')!=='1'){
+      frame.setAttribute('data-carregado','1');
+      carregar(frame);
+    }
+    var av=document.getElementById('aviso_'+frame.id);
+    if(av&&frame.getAttribute('data-ok')!=='1')av.style.display='block';
+    frame.classList.add('active');
+  }
+  currentFrame=idx;
+  document.querySelector('.sidebar').classList.remove('open');
+}
+
+navegar(0, document.getElementById('nav_classificacao'));
+
+</script>
+</body>
+</html>

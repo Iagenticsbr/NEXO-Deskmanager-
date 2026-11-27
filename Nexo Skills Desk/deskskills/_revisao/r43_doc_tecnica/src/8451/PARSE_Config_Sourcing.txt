@@ -1,0 +1,5 @@
+{
+  "clientes_url": {{CST_CLIENTES_URL}},
+  "usuarios_url": {{CST_USUARIOS_URL}},
+  "ai_url": {{CST_AI_URL}}
+}

@@ -1,0 +1,49 @@
+ "RFQ nao encontrada"
+   return out
+  q = rfqs[0]
+
+  # IAG-37: comprador nao acessa por chaveRFQ direta uma RFQ fora das suas categorias
+  chave_op = str(b.get("chaveOperador", "")).strip()
+  papel = str(b.get("papel", "")).strip().lower()
+  if chave_op and papel != "gestor":
+   try:
+    linhas28 = _rows(H, 28)
+    vinculo = next((x for x in linhas28 if str(x.get("Campo26")) == chave_op and str(x.get("Campo31", "S")).upper() != "N"), None)
+    if vinculo:
+     cats_json = json.loads(vinculo.get("Campo29") or "[]")
+     categorias_comprador = set(str(c.get("categoria", "")).strip().lower() for c in cats_json if isinstance(c, dict) and c.get("categoria"))
+     cat_rfq = str(q.get("Campo38") or "").strip().lower()
+     if cat_rfq and cat_rfq not in categorias_comprador:
+      out["erro"] = "RFQ nao encontrada"
+      return out
+   except Exception:
+    pass
+
+  fups = [f for f in _rows(H, 10, rfq) if str(f.get("Campo26")) == rfq]
+  convs = []
+  for c in _rows(H, 6, rfq):
+   if str(c.get("Campo26")) != rfq:
+    continue
+   lem = len([f for f in fups if str(f.get("Campo27")) == str(c.get("Chave")) and str(f.get("Campo29")) == "lembrete"])
+   convs.append({"chave": str(c.get("Chave")), "nome": c.get("Campo31", ""), "email": c.get("Campo32", ""),
+    "tipo": c.get("Campo28", ""), "motivo": c.get("Campo33", ""), "status": c.get("Campo34", ""),
+    "data_convite": c.get("Campo36", ""), "data_resposta": c.get("Campo37", ""), "lembretes": lem})
+  propostas = []
+  for p in _rows(H, 7, rfq):
+   if str(p.get("Campo26")) != rfq:
+    continue
+   anexos = []
+   try:
+    ra = requests.post("https://files.desk.ms/v1/lista", headers=H, json={"codtable": str(p.get("Chave")), "tables": "TablesMaestro7"}, timeout=20)
+    anexos = [{"nome": a.get("name"), "url": a.get("urltmp", "")} for a in ((ra.json() or {}).get("root") or [])]
+   except Exception:
+    pass
+   valorNeg = p.get("Campo35", "")
+   economia = None
+   economiaPct = None
+   if valorNeg:
+    try:
+     vn = float(str(valorNeg).replace(",", "."))
+     eco = _preco(p) - vn
+     economia = ("%.2f" % eco)
+     economiaPct = ("%.1f" 

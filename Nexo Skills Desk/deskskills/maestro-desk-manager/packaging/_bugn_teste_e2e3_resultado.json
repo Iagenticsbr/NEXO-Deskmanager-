@@ -1,0 +1,16 @@
+{
+  "bc": "TESTEBUGN31790792913",
+  "pac": "PAC-TESTEBUGN31790792913",
+  "rcs_criadas": [
+    "RC-TESTEBUGN31790792913-01",
+    "RC-TESTEBUGN31790792913-02",
+    "RC-TESTEBUGN31790792913-03"
+  ],
+  "chaves_rc": [
+    "981",
+    "982",
+    "983"
+  ],
+  "chave_convite": 991,
+  "sucesso": true
+}

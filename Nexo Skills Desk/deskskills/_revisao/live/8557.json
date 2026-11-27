@@ -1,0 +1,10 @@
+{
+ "config": [
+  {
+   "name": "BEGIN_init",
+   "response_model": []
+  }
+ ],
+ "tree": "BEGIN_init;",
+ "constants": []
+}

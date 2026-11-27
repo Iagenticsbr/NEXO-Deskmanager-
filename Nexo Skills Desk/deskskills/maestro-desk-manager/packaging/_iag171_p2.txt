@@ -1,0 +1,16 @@
+BACKUP salvo em backups\IAG171-P2-8195-20260930T165814
+HTML das abas renomeado + botoes Anterior/Proximo adicionados
+function tab() convertida em navegacao sequencial + etapaAnterior/etapaProximo
+renderDossie() reescrito: cabecalho com 3 pessoas, aba RC completa, aba RFQ nova, Mapa com insights embutidos
+TRAVA_OK: apenas PARSE_Page_Html mudou
+TRAVA_OK: round-trip base64(urlencode(json)) confere. len_b64=212308
+TENTATIVA 1 -> HTTP-413
+TENTATIVA 2 -> HTTP-413
+TENTATIVA 3 -> HTTP-413
+TENTATIVA 4 -> HTTP-413
+TENTATIVA 5 -> HTTP-413
+TENTATIVA 6 -> HTTP-413
+TENTATIVA 7 -> HTTP-413
+TENTATIVA 8 -> HTTP-413
+TENTATIVA 9 -> 200 (resp=8195)
+VERIFICACAO: marcador_presente=True

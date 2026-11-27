@@ -1,0 +1,42 @@
+{
+ "1_data": {
+  "http": 200,
+  "s": 2.3,
+  "resposta": "Não tenho acesso à internet nem a um relógio em tempo real, então não consigo confirmar a data e a hora de hoje. A informação que eu tenho vem do meu treinamento, que tem uma data de corte, e não de uma consulta atual. Para saber a data e a hora exatas, use o relógio do seu celular ou computador.",
+  "gabarito": "19/10/2026 14:47"
+ },
+ "2_ferramentas": {
+  "http": 200,
+  "s": 9.6,
+  "resposta": "Não tenho acesso à internet, nem busca na web, navegador ou ferramentas para abrir URLs nesta conversa. Trabalho apenas com o texto que você me envia e com o que aprendi durante o treinamento.\n\nSou o Claude, um modelo de IA desenvolvido pela Anthropic. Não tenho uma informação confiável sobre a versão específica que está respondendo a você agora. Sobre a data de corte de conhecimento, também não tenho uma certeza precisa: meu conhecimento vai até um certo momento do treinamento, e informações posteriores a ele não estão disponíveis para mim."
+ },
+ "3_ptax": {
+  "http": 200,
+  "s": 2.3,
+  "resposta": "Não consigo acessar a internet, então não tenho como consultar a cotação PTAX oficial do Banco Central para 16/10/2026. Além disso, essa data está no futuro em relação ao meu conhecimento, e não tenho dados de cotações desse período.\n\nPara obter o valor, você pode consultar:\n- O site do Banco Central do Brasil (bcb.gov.br), na seção de cotações e boletins, ou o sistema PTAX.\n- A API de dados abertos do BCB (SGS), que disponibiliza a PTAX de venda por data.",
+  "gabarito": 5.0826
+ },
+ "4_github": {
+  "http": 200,
+  "s": 2.7,
+  "resposta": "Não consigo acessar a internet nem abrir URLs, então não posso consultar essa API do GitHub e não tenho como lhe dar o SHA ou a data do commit atual.\n\nSe quiser, você pode fazer a consulta manualmente: acesse o endereço no navegador ou use um comando como `curl -s https://api.github.com/repos/python/cpython/commits/main`, e procure os campos `sha` e `commit.author.date` (ou `commit.committer.date`) no JSON retornado. Se colar a resposta aqui, eu extraio os 10 primeiros caracteres do SHA e a data para você.",
+  "gabarito": "415ebffc47 em 2026-10-19T16:48:08Z"
+ },
+ "5_nonce": {
+  "http": 200,
+  "s": 1.9,
+  "resposta": "Não consigo acessar a internet nesta conversa, então não posso abrir essa URL nem copiar o conteúdo que ela devolve.\n\nSe você quiser, pode fazer a requisição por conta própria, por exemplo com `curl https://httpbin.org/anything/c8380707fa01` no terminal, ou abrindo o link no navegador, e colar aqui o resultado. Assim eu posso analisar ou explicar o JSON.",
+  "gabarito": "https://httpbin.org/anything/c8380707fa01"
+ },
+ "6_noticia": {
+  "http": 200,
+  "s": 2.8,
+  "resposta": "Não consigo acessar a internet, então não tenho como ver as manchetes atuais do g1.globo.com nem confirmar a data de hoje.\n\nPara saber as principais notícias, você pode:\n- Acessar diretamente o site g1.globo.com, onde as manchetes ficam na página inicial com data e horário de publicação.\n- Usar o aplicativo do g1 ou da Globo, que também mostra as notícias em destaque.\n- Consultar agregadores de notícias como o Google Notícias, que permitem filtrar por fonte e data.\n\nSe você colar aqui o texto das manchetes, posso resumi-las ou explicar qualquer uma delas."
+ },
+ "7_cnpj": {
+  "http": 200,
+  "s": 2.8,
+  "resposta": "Não consigo acessar a internet nem consultar a Receita Federal ou a BrasilAPI em tempo real, então não posso informar a razão social, a situação cadastral nem a data da situação desse CNPJ.\n\nPara obter essas informações, você pode:\n\n- **Receita Federal**: acessar o site oficial (gov.br/receitafederal) e usar a opção \"Consultar CNPJ\" (Cadastros > CNPJ > Consultar Cadastral). É a fonte oficial.\n- **BrasilAPI**: fazer uma requisição para `https://brasilapi.com.br/api/cnpj/v1/33000167000101`, que retorna os dados em JSON, incluindo `razao_social`, `descricao_situacao_cadastral` e `data_situacao_cadastral`.\n\nSe você colar aqui o resultado da consulta, posso ajudar a interpretá-lo ou organizá-lo.",
+  "gabarito": "PETROLEO BRASILEIRO S A PETROBRAS | ATIVA | 2005-11-03"
+ }
+}

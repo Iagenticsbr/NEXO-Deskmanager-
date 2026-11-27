@@ -1,0 +1,86 @@
+[
+ {
+  "key": "CST_API_BASE",
+  "len": 19
+ },
+ {
+  "key": "CST_TABLE_RC_URL",
+  "len": 34
+ },
+ {
+  "key": "CST_MAESTRO_URL",
+  "len": 155
+ },
+ {
+  "key": "CST_SESSION_SECRET",
+  "len": 64
+ },
+ {
+  "key": "CST_AUTOCAT_MAP_B64",
+  "len": 1564
+ },
+ {
+  "key": "CST_AUTOCAT_CAD_FORNECEDOR",
+  "len": 4
+ },
+ {
+  "key": "CST_STATUS_PENDENTE",
+  "len": 28
+ },
+ {
+  "key": "CST_STATUS_ABERTO",
+  "len": 6
+ },
+ {
+  "key": "CST_STATUS_SEM_CHAMADO",
+  "len": 22
+ },
+ {
+  "key": "CST_STATUS_ERRO_CHAMADO",
+  "len": 21
+ },
+ {
+  "key": "CST_ENVIA_EMAIL",
+  "len": 1
+ },
+ {
+  "key": "CST_SESSION_TTL",
+  "len": 4
+ },
+ {
+  "key": "CST_PREFIXO_AMBIENTE",
+  "len": 9
+ },
+ {
+  "key": "CST_SOLICITACAO_PORTAL",
+  "len": 6
+ },
+ {
+  "key": "CST_IMPACTO_PADRAO",
+  "len": 6
+ },
+ {
+  "key": "CST_URGENCIA_BAIXA",
+  "len": 6
+ },
+ {
+  "key": "CST_URGENCIA_MEDIA",
+  "len": 6
+ },
+ {
+  "key": "CST_URGENCIA_ALTA",
+  "len": 6
+ },
+ {
+  "key": "CST_URGENCIA_CRITICA",
+  "len": 6
+ },
+ {
+  "key": "CST_CLIENTE_FORNECEDOR_DEFAULTS_B64",
+  "len": 1892
+ },
+ {
+  "key": "CST_FORM_TEMPLATE_LZSS",
+  "len": 16988
+ }
+]

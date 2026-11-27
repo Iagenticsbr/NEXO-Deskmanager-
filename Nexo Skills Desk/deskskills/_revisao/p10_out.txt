@@ -1,0 +1,79 @@
+async function abrirDossie(rfq){abrir('ov_dossie');MAPA=null;SUGS=[];el('d_titulo').textContent=rfq;el('d_meta').innerHTML='';el('d_status').textContent='…';['resumo','forn','prop','oc','hist'].forEach(function(t){el('tb_'+t).innerHTML='<div class="spin">Carregando…</div>'});tab('resumo');var d=await api(W95,{acao:'Dossie',chaveRFQ:rfq});if(d.ok!=='S'){el('tb_resumo').innerHTML='<div class="empty">'+esc(d.erro||'Erro')+'</div>';return}DOS=JSON.parse(d.dossie_json);renderDossie();marcarDossieAtualizado();}
+function marcarDossieAtualizado(){var el2=el('dossie_ultima_atualizacao');if(!el2)return;var d=new Date();var hh=String(d.getHours()).padStart(2,'0'),mm=String(d.getMinutes()).padStart(2,'0'),ss=String(d.getSeconds()).padStart(2,'0');el2.textContent='Atualizado às '+hh+':'+mm+':'+ss;}
+async function atualizarDossie(){if(!DOS||!DOS.rfq||!DOS.rfq.rfq)return;await abrirDossie(DOS.rfq.rfq);}var ETAPAS_ORDEM=['rc','rfq','forn','mapa','prop','oc'];
+function tab(t){document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('ativa',b.dataset.tab===t)});['rc','rfq','forn','mapa','prop','oc','hist','insights'].forEach(function(x){var elx=el('tb_'+x);if(elx)elx.style.display=x===t?'block':'none'});var idx=ETAPAS_ORDEM.indexOf(t);var bA=el('btn_etapa_anterior'),bP=el('btn_etapa_proximo');if(bA)bA.disabled=idx<=0;if(bP)bP.textContent=idx===ETAPAS_ORDEM.length-1?'Concluído':'Próximo ?';}
+function etapaAtual(){var ativa=document.querySelector('.tab.ativa');return ativa?ativa.dataset.tab:ETAPAS_ORDEM[0]}
+function etapaAnterior(){var idx=ETAPAS_ORDEM.indexOf(etapaAtual());if(idx>0)tab(ETAPAS_ORDEM[idx-1]);}
+function etapaProximo(){var idx=ETAPAS_ORDEM.indexOf(etapaAtual());if(idx<ETAPAS_ORDEM.length-1)tab(ETAPAS_ORDEM[idx+1]);}function stepperHtml(){var etapas=[{label:'Fornecedores',done:DOS.fornecedores.length>0},{label:'Propostas',done:DOS.propostas.length>0},{label:'Aprovação',done:(DOS.rfq.status||'').toLowerCase()==='cotacao aprovada'},{label:'OC gerada',done:!!DOS.oc},{label:'Enviada ao ERP',done:!!(DOS.oc&&DOS.oc.status==='Enviada ao ERP')}];var atualIdx=-1;for(var i=0;i<etapas.length;i++){if(!etapas[i].done){atualIdx=i;break}}return etapas.map(function(e,i){var cls=e.done?'done':(i===atualIdx?'ativo':'');var icone=e.done?'?':(i+1);var linha=i>0?('<span class="step-line'+(etapas[i-1].done?' done':'')+'"></span>'):'';return linha+'<div class="step '+cls+'"><span class="dot">'+icone+'</span>'+esc(e.label)+'</div>';}).join('');}function renderDossie(){va
+
+=====RENDERDOSSIE=====
+function renderDossie(){var q=DOS.rfq;el('d_titulo').textContent=q.rfq;
+el('d_meta').innerHTML='<span>'+esc(q.rc)+'</span>'+
+ '<span title="Requisitante">&#128100; '+esc(q.requisitante||q.solicitante||'—')+'</span>'+
+ '<span title="Aprovador gestor (RC)">&#9989; '+esc(q.aprovador_gestor||'—')+'</span>'+
+ (q.aprovador_compras?'<span title="Aprovador de compras">&#128181; '+esc(q.aprovador_compras)+'</span>':'');
+el('d_status').outerHTML=chipStatus(q.status).replace('class="chip','id="d_status" class="chip');
+el('d_stepper').innerHTML=stepperHtml();
+el('tb_rc').innerHTML='<dl class="kv">'+
+ '<div><dt>Item</dt><dd>'+esc(q.item)+'</dd></div>'+
+ '<div><dt>Código do item</dt><dd>'+esc(q.codigo_item||'—')+'</dd></div>'+
+ '<div><dt>Quantidade</dt><dd>'+esc(q.qtd)+'</dd></div>'+
+ '<div><dt>Unidade</dt><dd>'+esc(q.unidade||'—')+'</dd></div>'+
+ '<div><dt>Valor estimado</dt><dd>'+fmoney(q.valor)+'</dd></div>'+
+ '<div><dt>Moeda</dt><dd>'+esc(q.moeda||'BRL')+'</dd></div>'+
+ '<div><dt>Categoria</dt><dd>'+esc(q.categoria||'—')+'</dd></div>'+
+ '<div><dt>Centro de custo</dt><dd>'+esc(q.centro_custo||'—')+'</dd></div>'+
+ '<div><dt>Data da solicitação</dt><dd>'+fdate(q.data_solicitacao)+'</dd></div>'+
+ '<div><dt>Necessário até</dt><dd>'+fdate(q.data_necessidade)+'</dd></div>'+
+ '<div><dt>Condição de pagamento</dt><dd>'+esc(q.condicao_pagamento||'—')+'</dd></div>'+
+ '<div><dt>Prazo de entrega</dt><dd>'+esc(q.prazo_entrega||'—')+'</dd></div>'+
+ '<div><dt>Requisitante</dt><dd>'+esc(q.requisitante||q.solicitante||'—')+'</dd></div>'+
+ '<div><dt>Aprovador gestor</dt><dd>'+esc(q.aprovador_gestor||'—')+'</dd></div>'+
+ '</dl>'+
+ (q.justificativa?'<div style="margin-top:14px"><b style="font-size:12px;color:var(--mut)">Justificativa</b><p style="margin-top:4px;font-size:13.5px">'+esc(q.justificativa)+'</p></div>':'')+
+ (q.observacoes?'<div style="margin-top:12px"><b style="font-size:12px;color:var(--mut)">Observações</b><p style="margin-top:4px;font-size:13.5px">'+esc(q.observacoes)+'</p></div>':'');
+el('tb_rfq').innerHTML='<dl class="kv">'+
+ '<div><dt>RFQ</dt><dd>'+esc(q.rfq)+'</dd></div>'+
+ '<div><dt>Status</dt><dd>'+esc(q.status||'—')+'</dd></div>'+
+ '<div><dt>Nº de cotações mínimo</dt><dd>'+esc(q.num_cotacoes||'—')+'</dd></div>'+
+ '<div><dt>Fornecedores convidados</dt><dd>'+DOS.fornecedores.length+'</dd></div>'+
+ '<div><dt>Propostas recebidas</dt><dd>'+DOS.propostas.length+'</dd></div>'+
+ '</dl>'+
+ '<div class="callout">Fluxo: convide fornecedores, acompanhe as propostas, gere o map
+
+=====HTML MODAL=====
+ou solicitante…" oninput="renderLista()">
+<select id="f_status" onchange="renderLista()"><option value="">Todos os status</option></select>
+</div>
+<div class="grid" id="lista_rfqs"></div>
+<div class="empty" id="vazio_rfqs" style="display:none">Nenhuma RFQ encontrada.</div>
+</div>
+</div>
+
+<div class="overlay" id="ov_dossie"><div class="painel">
+<div class="painel-head"><div><h2 id="d_titulo"></h2><div class="meta" id="d_meta"></div><div style="display:flex;align-items:center;gap:8px;margin-top:4px"><button type="button" class="btn ghost mini" onclick="atualizarDossie()">Atualizar</button><span id="dossie_ultima_atualizacao" style="font-size:11px;color:var(--faint)"></span></div></div><span class="chip blue" id="d_status"></span><button class="fechar" onclick="fechar('ov_dossie')">×</button></div>
+<div class="stepper" id="d_stepper"></div><button class="btn ghost mini" style="margin-top:6px" onclick="abrirSetup(el('d_titulo').textContent)">Setup do formulário</button>
+<div class="tabs">
+<!-- IAG-171-STEPPER-NAV -->
+<button class="tab ativa" data-tab="rc" onclick="tab('rc')">RC</button>
+<button class="tab" data-tab="rfq" onclick="tab('rfq')">RFQ</button>
+<button class="tab" data-tab="forn" onclick="tab('forn')">Fornecedores</button>
+<button class="tab" data-tab="mapa" onclick="tab('mapa')">Mapa</button>
+<button class="tab" data-tab="prop" onclick="tab('prop')">Propostas</button>
+<button class="tab" data-tab="oc" onclick="tab('oc')">Seleção</button>
+</div>
+<div class="tab-body" id="tb_rc"></div>
+<div class="tab-body" id="tb_rfq" style="display:none"></div>
+<div class="tab-body" id="tb_forn" style="display:none"></div>
+<div class="tab-body" id="tb_mapa" style="display:none"></div>
+<div class="tab-body" id="tb_prop" style="display:none"></div>
+<div class="tab-body" id="tb_oc" style="display:none"></div>
+<div class="tab-body" id="tb_hist" style="display:none"></div>
+<div class="tab-body" id="tb_insights" style="display:none"></div>
+<div class="acao-bar" style="justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
+<button type="button" class="btn ghost" id="btn_etapa_anterior" onclick="etapaAnterior()">&larr; Anterior</button>
+<button type="button" class="btn" id="btn_etapa_proximo" onclick="etapaProximo()">Próximo &rarr;</button>
+</div>
+</div></div>
+
+<div class="overlay" id="ov_tpl"><div class="painel" style="max-width:64

@@ -1,0 +1,4 @@
+{
+ "name": "IF_PdfOC_OK",
+ "statement": "{{PARSE_EnviarPdfOC.ok}}=\"S\""
+}

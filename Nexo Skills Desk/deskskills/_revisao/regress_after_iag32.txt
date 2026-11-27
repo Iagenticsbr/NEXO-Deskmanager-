@@ -1,0 +1,20 @@
+﻿== Regressao Nexo | RFQs na Table 26: 17 | frames: adm,alc,apr,cfg,mia,rfq,spend,torre ==
+[PASS] RFQ-01 Listar sem identidade mostra todas as RFQs -> 17/17 (4.7s)
+[PASS] RFQ-02 Operador SEM vinculo de categoria (shell antigo mandava chaveOperador) continua vendo todas -> 3 operadores sem vinculo veem 17 (17.3s)
+[PASS] RFQ-03 Master (ctx assinado) ve todas, mesmo mandando chaveOperador -> 17/17 (4.7s)
+[PASS] RFQ-04 Usuario autenticado sem perfil/vinculo nao fica com tela vazia -> 17/17 (3.9s)
+[PASS] RFQ-05 Dossie abre para operador sem vinculo e para master -> RFQ-142105AD98A14883-01 (15.8s)
+[PASS] ACL-01 ListarPerfis: master OK, sem ctx / forjado / expirado / secret errado NEGADOS -> 4 perfis cadastrados; 5 negativas OK (5.7s)
+[PASS] ACL-02 Ronaldo Bueno e master (constante) e enxerga todas as telas no mapa de frames -> masters=ronaldo.bueno@iagentics.com.br (0.0s)
+[PASS] CFG-01 Aprovacao do gestor: master liga/desliga, formulario RC reflete, nao-master e negado -> liga/desliga OK, gestores no dropdown=['ronaldo', 'Jesse Guimar├úes'], restaurado=N (21.0s)
+[PASS] CFG-02 Base de fornecedores: listar e importar (dedupe + validacao) so para master -> 5 fornecedores; dedupe/validacao OK (7.3s)
+[PASS] MIA-01 MiaHome: escopo por perfil, rastreio de RC, intencao de compra, sem ctx negado -> master kpis=16 RCs, insights=4; rastreio OK; escopo solicitante OK; intencao de compra OK (13.2s)
+[PASS] UI-01 Todas as telas (alcada, rfq, spend, cfg, adm, apr, torre) servem HTML valido -> adm=36KB, alc=82KB, apr=36KB, cfg=50KB, mia=36KB, rfq=82KB, spend=36KB, torre=21KB (8.6s)
+[PASS] API-01 Torre 8704: acao Resumo (compat) devolve rc/rfq/oc e serve HTML da Sala de Comando -> Resumo rc=20 rfq=17 oc=3; HTML Sala de Comando OK (2.7s)
+[PASS] DASH-01 Sala de Comando (8704): master recebe kpis e todas as secoes; sem ctx / forjado / nao-master NEGADOS -> kpis+6 secoes OK; funil RFQ=17; 5 negativas OK; 30d=6/tudo=20 RCs (8.6s)
+[PASS] SHELL-solicitante menu correto, retratil, sem erros JS -> menu=['home', 'rc'] (8.0s)
+[PASS] SHELL-gestor menu correto, retratil, sem erros JS -> menu=['apr', 'home', 'rc'] (8.4s)
+[PASS] SHELL-comprador menu correto, retratil, sem erros JS, RFQs visiveis -> menu=['alc', 'home', 'rc', 'rfq', 'spend'] cards=17 (16.4s)
+[PASS] SHELL-master menu correto, retratil, sem erros JS, RFQs visiveis -> menu=['adm', 'alc', 'apr', 'cfg_alc', 'cfg_md', 'cfg_rfq', 'cfg_smtp', 'fluxo', 'forn', 'home', 'rc', 'rfq', 'spend', 'torre'] cards=17 (16.7s)
+
+== RESUMO: 17/17 verificacoes OK ==

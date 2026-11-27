@@ -1,0 +1,123 @@
+#python,resultado!
+def logica(memoria):
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid, q=""):
+  import requests
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def _put(H, tid, row):
+  import requests
+  return requests.put("https://api.desk.ms/TablesMaestro%d" % tid, headers=H, json={"TTableMaestro": row}, timeout=30)
+ def _full(row, a, b):
+  return {("Campo%d" % i): (row.get("Campo%d" % i) if row.get("Campo%d" % i) is not None else "") for i in range(a, b)}
+ def _cfg(H):
+  import json as _j
+  def _snap_to_cfg(_sn):
+   return {"Campo26": _sn.get("email_envio",""), "Campo1": _sn.get("prazo_resposta",""),
+    "Campo2": _sn.get("min_cotacoes",""), "Campo3": _sn.get("peso_preco",""),
+    "Campo4": _sn.get("peso_prazo",""), "Campo5": _sn.get("peso_condicoes",""),
+    "Campo6": _sn.get("fup_intervalo",""), "Campo7": _sn.get("fup_max",""),
+    "Campo8": _sn.get("peso_historico",""), "Campo9": _sn.get("prazo_max_entrega",""),
+    "Campo10": _sn.get("peso_qualidade",""), "Campo27": _sn.get("erp_endpoint",""),
+    "Campo28": _sn.get("erp_auth",""), "Campo29": _sn.get("instrucoes_mapa",""),
+    "Campo30": _sn.get("prazos_pagamento_aceitos",""), "Campo31": _sn.get("regras_aceite",""),
+    "Campo37": _sn.get("acompanhar_oc_endpoint",""), "Campo38": _sn.get("erp_resp_map","")}
+  try:
+   _bi = memoria.get("BEGIN_init", {})
+   _rk = str(_bi.get("chaveRFQ") or "").strip()
+   if not _rk:
+    _cf = str(_bi.get("chaveFornecedorRFQ") or "").strip()
+    if _cf:
+     for _c in _rows(H, 6):
+      if str(_c.get("Chave")) == _cf:
+       _rk = str(_c.get("Campo26") or "").strip(); break
+   if not _rk:
+    _oc = str(_bi.get("chaveOC") or "").strip()
+    if _oc:
+     for _o in _rows(H, 11):
+      if str(_o.get("Chave")) == _oc or str(_o.get("Campo26")) == _oc:
+       _rk = str(_o.get("Campo27") or _o.get("Campo26") or "").strip(); break
+   if _rk:
+    for _s in _rows(H, 25):
+     if str(_s.get("Campo26")) == _rk:
+      return _snap_to_cfg(_j.loads(_s.get("Campo27") or "{}"))
+  except Exception:
+   pass
+  rows = _rows(H, 8)
+  return rows[0] if rows else {}
+ def _smtp(H, cfg):
+  rows = _rows(H, 4)
+  alvo = rows[0] if rows else {}
+  idu = str(cfg.get("Campo26") or "").strip()
+  for x in rows:
+   if idu and str(x.get("Campo26") or "").strip() == idu:
+    alvo = x
+    break
+  return {"host": alvo.get("Campo27", ""), "senha": alvo.get("Campo28", ""), "user": alvo.get("Campo29", ""),
+   "from": alvo.get("Campo30", ""), "porta": str(alvo.get("Campo1", "") or "587")}
+
+ import requests, json, datetime
+ b = memoria.get("BEGIN_init", {})
+ H = _api(memoria)
+ out = {"ok": "N", "erro": "", "destino": "", "assunto": "", "corpo": "", "tentativa": "", "rfq": "", "convite": "", "fornecedor": "", "tentativa_txt": "",
+  "smtpHost": "", "smtpUser": "", "smtpSenha": "", "smtpFrom": "", "smtpPorta": ""}
+ try:
+  ck = str(b.get("chaveFornecedorRFQ", "")).strip()
+  if not ck:
+   out["erro"] = "chaveFornecedorRFQ obrigatoria"
+   return out
+  convs = [x for x in _rows(H, 6) if str(x.get("Chave")) == ck]
+  if not convs:
+   out["erro"] = "Convite nao encontrado"
+   return out
+  c = convs[0]
+  if str(c.get("Campo34", "")).lower() == "respondido":
+   out["erro"] = "Fornecedor ja respondeu — FUP desnecessario"
+   return out
+  cfg = _cfg(H)
+  maxt = int(float(cfg.get("Campo7") or 3))
+  feitos = [x for x in _rows(H, 10, str(c.get("Campo26", ""))) if str(x.get("Campo27")) == ck and str(x.get("Campo29")) == "lembrete"]
+  if len(feitos) >= maxt:
+   out["erro"] = "Limite de %d lembretes atingido para este fornecedor" % maxt
+   return out
+  rfq = str(c.get("Campo26", ""))
+  rfqs = [x for x in _rows(H, 26, rfq) if str(x.get("Campo27")) == rfq]
+  item = rfqs[0].get("Campo28", "") if rfqs else ""
+  qtd = rfqs[0].get("Campo29", "") if rfqs else ""
+  dias = int(float(cfg.get("Campo1") or 7))
+  prazo = (datetime.datetime.now() + datetime.timedelta(days=2)).strftime("%d/%m/%Y")
+  tpl = None
+  for t in _rows(H, 9):
+   if str(t.get("Campo30", "S")).upper() != "N" and "lembrete" in str(t.get("Campo26", "")).lower():
+    tpl = t
+    break
+  link = "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8474.St5e7xQ2PvihMaMcXGsuZEWIzZwtd6ghPJjs9BSHRFUcb6zad3KyyXNl7qvRrWTA&get=true&t=" + str(c.get("Campo35", ""))
+  nomef = c.get("Campo31", "")
+  assunto = (tpl.get("Campo28") if tpl else "Lembrete: cotacao {rfq} aguarda resposta | Central de Compras")
+  corpo = (tpl.get("Campo29") if tpl else "<p>Ola, <b>{fornecedor}</b>!</p><p>Lembrete: a cotacao <b>{rfq}</b> ({item}, qtd {qtd}) ainda aguarda sua resposta.</p>")
+  for k, v in [("{fornecedor}", nomef), ("{item}", item), ("{qtd}", str(qtd)), ("{rfq}", rfq), ("{prazo}", prazo), ("{link}", link)]:
+   assunto = assunto.replace(k, v)
+   corpo = corpo.replace(k, v)
+  corpo += ("<p style='text-align:center;margin-top:18px;'><a href='" + link + "' style='background:#0062FF;color:#fff;text-decoration:none;padding:11px 26px;border-radius:8px;font-weight:bold;'>Registrar Proposta</a></p>"
+   "<p style='font-size:12px;color:#888;'>Link direto: " + link + "</p>")
+  corpo = ("<!DOCTYPE html><html><body style='margin:0;background:#EEF2FB;font-family:Arial,sans-serif;padding:22px;'>"
+   "<div style='max-width:560px;margin:auto;background:#fff;border-radius:12px;overflow:hidden;'>"
+   "<div style='background:#060E28;padding:18px 26px;'><h2 style='color:#fff;margin:0;font-size:18px;'>Lembrete de Cotacao</h2>"
+   "<p style='color:#0062FF;margin:4px 0 0;font-size:12px;'><b>Central de Compras - IAgentics</b></p></div>"
+   "<div style='padding:22px 26px;color:#333;font-size:14px;'>" + corpo + "</div></div></body></html>")
+  s = _smtp(H, cfg)
+  if not (s["host"] and s["user"] and s["senha"]):
+   out["erro"] = "Configuracao SMTP incompleta"
+   return out
+  out.update({"rfq": rfq, "convite": ck, "fornecedor": nomef, "tentativa_txt": "Lembrete %d/%d enviado para %s" % (len(feitos) + 1, maxt, c.get("Campo32", "")), "ok": "S", "destino": c.get("Campo32", ""), "assunto": assunto, "corpo": corpo,
+   "tentativa": str(len(feitos) + 1), "smtpHost": s["host"], "smtpUser": s["user"], "smtpSenha": s["senha"],
+   "smtpFrom": s["from"], "smtpPorta": s["porta"]})
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

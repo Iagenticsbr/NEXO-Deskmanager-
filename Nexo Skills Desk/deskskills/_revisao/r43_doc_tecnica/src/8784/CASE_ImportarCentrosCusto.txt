@@ -1,0 +1,4 @@
+{
+ "name": "CASE_ImportarCentrosCusto",
+ "statement": "{{BEGIN_init.acao}}=\"ImportarCentrosCusto\""
+}

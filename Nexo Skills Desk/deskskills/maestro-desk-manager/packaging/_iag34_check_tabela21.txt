@@ -1,0 +1,1 @@
+200 {"root":[{"Chave":1346,"Campo26":"RC-TESTE-ONDA1-FINAL-1790932957","Campo27":"Aprovacao","Campo28":"Teste Onda1 Final","Campo29":"2026-10-02 09:22:47","Campo30":"","Campo31":"{\"valor\": \"1200.00\", \"rfq_code\": \"RFQ-TESTE-ONDA1-FINAL-1790932957\", \"rfq_criada\": \"S\", \"itens_aprovados\": \"1\

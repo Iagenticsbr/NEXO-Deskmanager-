@@ -1,0 +1,227 @@
+#python,resultado!
+def logica(memoria):
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid, q=""):
+  import requests
+  if tid == 28:
+   r28 = requests.post("https://api.desk.ms/TablesMaestro21/lista", headers=H, json={"Pesquisa": "COMP:", "Ativo": "1"}, timeout=30)
+   import json as _j28
+   ev28 = [x for x in ((r28.json() or {}).get("root") or []) if x.get("Campo27") == "CompradorConfig" and str(x.get("Campo26", "")).startswith("COMP:")]
+   ev28.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+   por28 = {}
+   for x28 in ev28:
+    try:
+     d28 = _j28.loads(x28.get("Campo31") or "{}")
+    except Exception:
+     d28 = {}
+    op28 = str(x28.get("Campo26", ""))[5:]
+    por28[op28] = {"Chave": op28, "Campo26": op28, "Campo27": d28.get("nome", ""), "Campo28": d28.get("email", ""),
+     "Campo29": _j28.dumps(d28.get("categorias") or [], ensure_ascii=False), "Campo31": "N" if str(d28.get("ativo", "S")).upper() == "N" else "S"}
+   return [v for v in por28.values() if v["Campo26"]]
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def _put(H, tid, row):
+  import requests
+  return requests.put("https://api.desk.ms/TablesMaestro%d" % tid, headers=H, json={"TTableMaestro": row}, timeout=30)
+ def _preco(p):
+  try:
+   v = str(p.get("Campo34") or "").replace(",", ".")
+   if v:
+    return float(v)
+   return float(p.get("Campo1") or 0) / 100.0
+  except Exception:
+   return 0.0
+
+ def _nx_visibilidade(memoria, H, _rows, b):
+  import base64, hmac, hashlib, json as _jv, time
+  info = {"email": "", "perfis": [], "ctx_ok": False, "sem_vinculo": False}
+  try:
+   cfg = memoria.get("PARSE_ConfigNX", {}) or {}
+   sec = str(cfg.get("nx_secret") or "")
+   masters = [x.strip().lower() for x in str(cfg.get("nx_masters") or "").split(",") if x.strip()]
+   email = ""
+   ctx = str(b.get("ctx") or "")
+   if sec and "." in ctx:
+    part, sig = ctx.rsplit(".", 1)
+    esp = base64.urlsafe_b64encode(hmac.new(sec.encode(), ("nx1." + part).encode(), hashlib.sha256).digest()).decode().rstrip("=")
+    if hmac.compare_digest(esp, sig):
+     dd = _jv.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)).decode())
+     if int(dd.get("x", 0)) >= time.time():
+      email = str(dd.get("e", "")).strip().lower()
+      info["ctx_ok"] = True
+   info["email"] = email
+   if email and email in masters:
+    info["perfis"] = ["master"]
+    return None, info
+   if (not info["ctx_ok"]) and str(b.get("papel", "")).strip().lower() == "gestor":
+    return None, info
+   chave_op = str(b.get("chaveOperador", "")).strip()
+   vinculo = None
+   for x in _rows(H, 28):
+    if str(x.get("Campo31", "S")).upper() == "N":
+     continue
+    if (email and str(x.get("Campo28", "")).strip().lower() == email) or (chave_op and str(x.get("Campo26")) == chave_op):
+     vinculo = x
+     break
+   cats = set()
+   if vinculo:
+    for c in _jv.loads(vinculo.get("Campo29") or "[]"):
+     if isinstance(c, dict) and c.get("categoria"):
+      cats.add(str(c.get("categoria")).strip().lower())
+   if not cats:
+    info["sem_vinculo"] = True
+    return None, info
+   info["perfis"] = ["comprador"]
+   return cats, info
+  except Exception:
+   return None, info
+
+ def _dias_desde(dstr):
+  import datetime
+  s = str(dstr or "").strip()
+  if not s:
+   return None
+  for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d", "%d/%m/%Y %H:%M:%S", "%d/%m/%Y"):
+   try:
+    d = datetime.datetime.strptime(s[:len(datetime.datetime.now().strftime(fmt))], fmt)
+    return max(0, (datetime.datetime.now() - d).days)
+   except Exception:
+    continue
+  return None
+ def _criticidade(urg):
+  # Selo de criticidade derivado da urgencia da RC (Table 26 Campo30 / Table 1 Campo29).
+  u = str(urg or "").strip().lower()
+  if not u:
+   return {"nivel": 0, "rotulo": "", "urgencia": ""}
+  if any(k in u for k in ("critic", "urgent", "emergenc", "altiss", "muito alta")):
+   return {"nivel": 3, "rotulo": "Critica", "urgencia": str(urg)}
+  if any(k in u for k in ("alta", "high", "priorit")):
+   return {"nivel": 2, "rotulo": "Alta", "urgencia": str(urg)}
+  if any(k in u for k in ("media", "normal", "medium")):
+   return {"nivel": 1, "rotulo": "Media", "urgencia": str(urg)}
+  if any(k in u for k in ("baixa", "low")):
+   return {"nivel": 0, "rotulo": "Baixa", "urgencia": str(urg)}
+  return {"nivel": 1, "rotulo": str(urg), "urgencia": str(urg)}
+ def _status_detalhado(st, n_conv, n_resp, n_prop_env, tem_oc, oc_status, tem_setup, tem_venc):
+  # Status de RFQ DERIVADO (IAG-44), sem alterar schema. Fonte: convites(6), propostas(7),
+  # status(26), OC(11), setup/snapshot(25). O campo "status" cru continua existindo (compat).
+  s = str(st or "").strip().lower()
+  ocs = str(oc_status or "").strip().lower()
+  if any(k in s for k in ("cancel",)):
+   return "cancelada"
+  if tem_oc or "enviada ao erp" in ocs:
+   return "fechada"
+  if "cotacao aprovada" in s or "cotacao vencedora" in s or tem_venc:
+   return "em aprovacao" if not tem_oc else "fechada"
+  if n_prop_env > 0:
+   if n_conv > 0 and n_resp >= n_conv:
+    return "propostas preenchidas"
+   return "aguardando propostas"
+  if n_conv > 0:
+   return "convites enviados"
+  if tem_setup:
+   return "em setup"
+  return "rascunho"
+
+ import json
+ b = memoria.get("BEGIN_init", {})
+ H = _api(memoria)
+ out = {"ok": "N", "erro": "", "dados_json": ""}
+ try:
+  rcs = _rows(H, 1)
+  rfqs = _rows(H, 26)
+  convs = _rows(H, 6)
+  props = _rows(H, 7)
+  ocs = _rows(H, 11)
+  snaps = _rows(H, 25)
+  setup_rfqs = set(str(s.get("Campo26")) for s in snaps if (s.get("Campo27") or "").strip() not in ("", "{}"))
+  tpls = _rows(H, 9)
+  cfg_rows = _rows(H, 8)
+  emails = _rows(H, 4)
+  cfg = cfg_rows[0] if cfg_rows else {}
+  rfq_codes = set(str(q.get("Campo26", "")) for q in rfqs)
+  rcs_sem = []
+  for r in rcs:
+   if str(r.get("Campo33", "")).lower() == "aprovado" and str(r.get("Campo26", "")) not in rfq_codes:
+    rcs_sem.append({"chave": str(r.get("Chave")), "rc": r.get("Campo26", ""), "item": r.get("Campo27", ""),
+     "qtd": r.get("Campo28", ""), "valor": r.get("Campo30", ""), "solicitante": r.get("Campo32", ""),
+     "urgencia": r.get("Campo29", ""), "categoria": r.get("Campo37", "")})
+
+  # IAG-37 (rev. 2026-10-07): so restringe quando o MASTER vinculou categorias a este comprador.
+  # Master, sem vinculo, sem identidade ou erro => mostra TUDO (nunca esconder RFQs por falta de configuracao).
+  categorias_comprador, _quem = _nx_visibilidade(memoria, H, _rows, b)
+
+  fila_gestor_rcs = []
+  if categorias_comprador is not None:
+   rcs_filtradas = []
+   for item_rc in rcs_sem:
+    cat_rc = str(item_rc.get("categoria") or "").strip().lower()
+    if cat_rc and cat_rc in categorias_comprador:
+     rcs_filtradas.append(item_rc)
+    elif not cat_rc or cat_rc not in categorias_comprador:
+     fila_gestor_rcs.append(item_rc)
+   rcs_sem = rcs_filtradas
+  lista = []
+  fila_gestor_rfqs = []
+  for q in rfqs:
+   code = str(q.get("Campo27", ""))
+   cv = [c for c in convs if str(c.get("Campo26")) == code]
+   pp = [p for p in props if str(p.get("Campo26")) == code]
+   oc = [o for o in ocs if str(o.get("Campo27")) == code]
+   n_resp = len([c for c in cv if str(c.get("Campo34", "")).lower() == "respondido"])
+   n_prop_env = len([p for p in pp if str(p.get("Campo33", "")).strip().lower() not in ("", "rascunho")])
+   tem_venc = any(str(p.get("Campo33", "")).strip().lower() == "vencedora" for p in pp)
+   tem_oc = len(oc) > 0
+   oc_status_v = (oc[0].get("Campo35", "") if oc else "")
+   tem_setup = str(q.get("Campo27", "")) in setup_rfqs
+   data_criacao = q.get("Campo35", "")
+   dias_ab = _dias_desde(data_criacao)
+   crit = _criticidade(q.get("Campo30", ""))
+   stat_det = _status_detalhado(q.get("Campo33", ""), len(cv), n_resp, n_prop_env, tem_oc, oc_status_v, tem_setup, tem_venc)
+   aberta = stat_det not in ("fechada", "cancelada")
+   item_lista = {"chave": str(q.get("Chave")), "rfq": code, "rc": q.get("Campo26", ""), "item": q.get("Campo28", ""),
+    "qtd": q.get("Campo29", ""), "valor": q.get("Campo31", ""), "status": q.get("Campo33", ""),
+    "solicitante": q.get("Campo34", ""), "urgencia": q.get("Campo30", ""),
+    "convidados": len(cv), "respondidos": n_resp,
+    "propostas": len(pp), "oc": (oc[0].get("Campo26", "") if oc else ""), "oc_status": oc_status_v,
+    "categoria": q.get("Campo38", ""),
+    "status_detalhado": stat_det, "data_criacao_rfq": data_criacao, "dias_aberto": dias_ab,
+    "criticidade": crit["rotulo"], "criticidade_nivel": crit["nivel"],
+    "fornecedores_cotados": n_prop_env, "aberta": aberta}
+   if categorias_comprador is not None:
+    cat_q = str(item_lista.get("categoria") or "").strip().lower()
+    if cat_q and cat_q in categorias_comprador:
+     lista.append(item_lista)
+    else:
+     fila_gestor_rfqs.append(item_lista)
+   else:
+    lista.append(item_lista)
+  templates = [{"chave": str(t.get("Chave")), "nome": t.get("Campo26", ""), "categoria": t.get("Campo27", ""),
+   "assunto": t.get("Campo28", ""), "corpo": t.get("Campo29", ""), "ativo": t.get("Campo30", "S")} for t in tpls]
+  config = {"email_envio": cfg.get("Campo26", ""), "prazo_resposta": str(cfg.get("Campo1", "") or ""),
+   "min_cotacoes": str(cfg.get("Campo2", "") or ""), "peso_preco": str(cfg.get("Campo3", "") or ""),
+   "peso_prazo": str(cfg.get("Campo4", "") or ""), "peso_condicoes": str(cfg.get("Campo5", "") or ""),
+   "fup_intervalo": str(cfg.get("Campo6", "") or ""), "fup_max": str(cfg.get("Campo7", "") or ""),
+   "erp_endpoint": cfg.get("Campo27", ""), "erp_auth": cfg.get("Campo28", ""), "instrucoes_mapa": cfg.get("Campo29", ""),
+   "prazo_max_entrega": str(cfg.get("Campo9", "") or ""), "prazos_pagamento_aceitos": cfg.get("Campo30", ""),
+   "regras_aceite": cfg.get("Campo31", "")}
+  contas = [str(e.get("Campo26", "")) for e in emails if e.get("Campo26")]
+  _abertas = [x for x in lista if x.get("aberta")]
+  _criticos = [x for x in _abertas if int(x.get("criticidade_nivel") or 0) >= 3]
+  _prazos = [int(x.get("dias_aberto")) for x in _abertas if x.get("dias_aberto") is not None]
+  kpis = {"abertas": len(_abertas), "itens_criticos": len(_criticos),
+   "prazo_medio_dias": (int(round(sum(_prazos) / len(_prazos))) if _prazos else 0), "total": len(lista)}
+  out["dados_json"] = json.dumps({"rcs_sem_rfq": rcs_sem, "rfqs": lista, "templates": templates, "kpis": kpis,
+   "config": config, "contas_email": contas, "fila_gestor_rcs": fila_gestor_rcs,
+   "fila_gestor_rfqs": fila_gestor_rfqs, "filtro_aplicado": categorias_comprador is not None,
+   "sem_vinculo": bool(_quem.get("sem_vinculo")), "perfil_resolvido": _quem.get("perfis", [])}, ensure_ascii=False)
+  out["ok"] = "S"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

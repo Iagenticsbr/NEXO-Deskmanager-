@@ -1,0 +1,4 @@
+{
+ "name": "CASE_AtualizarDescricaoFornecedor",
+ "statement": "{{BEGIN_init.acao}}=\"AtualizarDescricaoFornecedor\""
+}

@@ -1,0 +1,9 @@
+{
+  "estado_inicial_desligado_com_3_aprovadores": true,
+  "etapa_liga_e_reflete_imediatamente": true,
+  "pagina_tem_datalist": true,
+  "pagina_tem_js": true,
+  "etapa_desliga_e_reflete_imediatamente": true,
+  "dados_alcada_originais_preservados": true,
+  "resultado_geral": true
+}

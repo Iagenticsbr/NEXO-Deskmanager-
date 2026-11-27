@@ -1,0 +1,10 @@
+BACKUP salvo em backups\IAG-34-P8-8238-20261002T092802
+PASSO OK: load_alcada_config() usa rota singular (Chave=1365) para o toggle
+Tamanho PARSE_App: antes=68315 depois=68160
+TRAVA_OK: nenhum bloco adicionado/removido
+TRAVA_OK: unico bloco alterado foi PARSE_App
+TRAVA_OK: sintaxe Python valida
+TRAVA_OK: round-trip confere. len_b64=261240
+TENTATIVA 1 -> HTTP-413
+TENTATIVA 2 -> 200
+VERIFICACAO: fix_ok=True

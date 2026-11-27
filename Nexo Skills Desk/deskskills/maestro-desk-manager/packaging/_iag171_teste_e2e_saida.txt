@@ -1,0 +1,27 @@
+== 1. Criando RC ==
+RC criada: RC-TESTEIAG171-1790798395 chave=1316
+
+== 2. Aprovando (aprovador GESTOR da RC) ==
+Resp: {"success": "true"}
+
+== 3. Convidando fornecedor ==
+Resp: {"success": "true"}
+
+== 4. Fornecedor envia proposta ==
+Resp: {"ok": "S", "erro": "", "chave_proposta": "1322", "atualizada": "N", "anexo": "N", "anexo_tipo": "", "anexo_analisado": "N"}
+
+== 5. Mapa Comparativo ==
+
+== 6. Aprovando cotacao (aprovador de COMPRAS) ==
+Resp: {"ok": "S", "erro": "", "vencedora": "1322", "fornecedor": "Fornecedor Teste IAG171", "precoOriginal": 4800, "valorNegociado": 4800, "economia": 0, "economiaPct": 0}
+
+== 7. Chamando Dossie (8195) e confirmando as 3 pessoas + dados da RC ==
+requisitante: Requisitante Teste IAG171 (esperado: Requisitante Teste IAG171)
+aprovador_gestor: Gestor Aprovador Teste IAG171 (esperado: Gestor Aprovador Teste IAG171)
+aprovador_compras: Comprador Aprovador Teste IAG171 (esperado: Comprador Aprovador Teste IAG171)
+justificativa: 
+observacoes: Preferencia por marca ja homologada
+condicao_pagamento: 30 dias
+prazo_entrega: 10
+
+=== RESULTADO: True ===

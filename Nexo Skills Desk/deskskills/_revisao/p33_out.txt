@@ -1,0 +1,123 @@
+###GERAR
+async function gerarSpend(){
+  var btn=document.getElementById('btn_sp'), load=document.getElementById('load_sp');
+  var out=document.getElementById('sp_out');
+  btn.disabled=true; load.style.display='block';
+  var ia=null;
+  try{
+    var resp=await fetch('api/spend-analysis',{
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({})
+    });
+    if(resp.ok){
+      var data=await resp.json();
+      if(data && !data.erro) ia=data;
+    }
+  }catch(e){
+    ia=null; // segue com a análise local
+  }finally{
+    btn.disabled=false; load.style.display='none';
+  }
+  renderSpend(ia);
+}
+
+function renderSpend(ia){
+  var out=document.getElementById('sp_out');
+  var total=totalGasto(PEDIDOS);
+  var cats=agrupar(PEDIDOS,'categoria');
+  var forns=agrupar(PEDIDOS,'fornecedor');
+
+  var linhasCat=cats.map(function(c){
+    return '<tr class="clicavel" tabindex="0" onclick="abrirCategoria(\''+esc(c.chave).replace(/'/g,"\\'")+'\')"'+
+      ' onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.click();}">'+
+      '<td><span class="chave">'+esc(c.chave)+'</span></td>'+
+      '<td class="num">'+moeda(c.valor)+'</td>'+
+      '<td class="num">'+c.pedidos+'</td>'+
+      '<td><div class="share"><span class="bar"><i style="width:'+Math.min(c.percentual,100).toFixed(1)+'%"></i></span>'+
+        '<b>'+pct(c.percentual)+'</b></div></td>'+
+      '<td class="chevron">&rsaquo;</td></tr>';
+  }).join('');
+
+  var linhasForn=forns.slice(0,6).map(function(f){
+    var alerta = f.percentual>=40 ? ' <span class="badge urg">concentração</span>' : '';
+    return '<tr><td><span class="chave">'+esc(f.chave)+'</span>'+alerta+'</td>'+
+      '<td class="num">'+moeda(f.valor)+'</td>'+
+      '<td class="num">'+f.pedidos+'</td>'+
+      '<td><div class="share"><span class="bar"><i style="width:'+Math.min(f.percentual,100).toFixed(1)+'%"></i></span>'+
+        '<b>'+pct(f.percentual)+'</b></div></td></tr>';
+  }).join('');
+
+  var html=
+    '<div class="grid-info">'+
+      '<div class="info"><div class="info-k">Gasto total</div><div class="info-v tnum">'+moeda(total)+'</div></div>'+
+      '<div class="info"><div class="info-k">Pedidos</div><div class="info-v tnum">'+PEDIDOS.length+'</div></div>'+
+      '<div class="info"><div class="info-k">Período</div><div class="info-v">'+esc(periodoTexto(PEDIDOS)||'—')+'</div></div>'+
+      '<div class="info"><div class="info-k">Fornecedores</div><div class="info-v tnum">'+forns.length+'</div></div>'+
+    '</div>';
+
+  html+='<div class="sec-block" style="margin-top:22px"><div class="sec-title">Gasto por categori
+###KPIS
+function renderKpis(){
+  var total=totalGasto(PEDIDOS);
+  var cats=agrupar(PEDIDOS,'categoria');
+  var forns=agrupar(PEDIDOS,'fornecedor');
+  var maiorForn=forns[0];
+  var ticket= PEDIDOS.length ? total/PEDIDOS.length : 0;
+
+  document.getElementById('kpis').innerHTML=
+    '<div class="kpi"><div class="k">Gasto total</div><div class="v destaque tnum">'+moedaCurta(total)+'</div>'+
+      '<div class="sub">'+PEDIDOS.length+' pedidos no período</div></div>'+
+    '<div class="kpi"><div class="k">Ticket médio</div><div class="v tnum">'+moedaCurta(ticket)+'</div>'+
+      '<div class="sub">por pedido de compra</div></div>'+
+    '<div class="kpi"><div class="k">Categorias</div><div class="v tnum">'+cats.length+'</div>'+
+      '<div class="sub">maior: '+esc(cats.length?cats[0].chave:'—')+'</div></div>'+
+    '<div class="kpi"><div class="k">Concentração</div><div class="v tnum">'+(maiorForn?pct(maiorForn.percentual):'—')+'</div>'+
+      '<div class="sub">'+esc(maiorForn?maiorForn.chave:'—')+'</div></div>';
+
+  var pl=document.getElementById('periodo_label');
+  if(pl) pl.textContent=periodoTexto(PEDIDOS);
+}
+
+// ============================================================
+// SPEND ANALYSIS
+// ============================================================
+// Agregação é local; oportunidades/riscos/relatório vêm da IA quando disponível.
+async function gerarSpend(){
+  var btn=document.getElementById('btn_sp'), load=document.getElementById('load_sp');
+  var out=document.getElementById('sp_out');
+  btn.disabled=true; load.style.display='block';
+  var ia=null;
+  try{
+    var resp=await fetch('api/spend-analysis',{
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({})
+    });
+    if(resp.ok){
+      var data=await resp.json();
+      if(data && !data.erro) ia=
+###TOTAL
+function totalGasto(lista){ return lista.reduce(function(s,p){ return s+p.valor; },0); }
+function periodoTexto(lista){
+  var datas=lista.map(function(p){ return paraData(p.data); }).filter(Boolean).sort(function(a,b){ return a-b; });
+  if(!datas.length) return '';
+  var f=function(d){ return String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear(); };
+  var ini=f(datas[0]), fim=f(datas[datas.length-1]);
+  return ini===fim ? ini : ini+' — '+fim;
+}
+
+function renderKpis(){
+  var total=totalGasto(
+###HTML AVISO
+    <p>Consolidação dos pedidos de compra da tabela PedidosCompra: gasto por categoria, concentração por fornecedor e leitura de oportunidades e riscos para a próxima negociação.</p>
+  </div>
+
+  <div id="aviso"></div>
+
+  <!-- KPIs -->
+  <div class="kpis" id="kpis"></div>
+
+  <!-- ANÁLISE -->
+  <div class="card">
+    <div class="card-head">
+      <h2>Análise de gastos</h2>
+      <span class="count" id="periodo_label"></span>
+    </div>
+    <div class="fonte"><span class="vivo"></span>Fonte: Tabela

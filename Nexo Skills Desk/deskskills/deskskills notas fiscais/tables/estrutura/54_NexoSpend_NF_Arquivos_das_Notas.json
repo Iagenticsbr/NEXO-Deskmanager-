@@ -1,0 +1,37 @@
+{
+ "tid": 54,
+ "titulo": "NexoSpend NF - Arquivos das Notas",
+ "colunas": [
+  {
+   "campo": "Campo26",
+   "rotulo": "nota_chave",
+   "descricao": "chave_unica da nota"
+  },
+  {
+   "campo": "Campo27",
+   "rotulo": "nome",
+   "descricao": "nome do arquivo"
+  },
+  {
+   "campo": "Campo28",
+   "rotulo": "tipo",
+   "descricao": "xml | pdf | imagem | csv"
+  },
+  {
+   "campo": "Campo29",
+   "rotulo": "origem",
+   "descricao": "Upload | E-mail | ERP"
+  },
+  {
+   "campo": "Campo30",
+   "rotulo": "conteudo",
+   "descricao": "conteudo comprimido (z:)"
+  },
+  {
+   "campo": "Campo31",
+   "rotulo": "recebido_em",
+   "descricao": ""
+  }
+ ],
+ "registros": 71
+}

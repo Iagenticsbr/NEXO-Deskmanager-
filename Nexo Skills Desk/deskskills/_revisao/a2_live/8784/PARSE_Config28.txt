@@ -1,0 +1,5 @@
+{
+  "indice_chaves_28": {{CST_INDICE_CHAVES_28}},
+  "nx_secret": {{CST_NX_SECRET}},
+  "nx_masters": {{CST_NX_MASTERS}}
+}

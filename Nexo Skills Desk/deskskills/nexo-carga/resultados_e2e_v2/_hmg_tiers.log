@@ -1,0 +1,93 @@
+
+== NIVEL ALTO | hmg (https://iagenticshmg.desk.ms) | ondas=[30] | email=sim ==
+backup config global: aprovacao_gestor=N | faixas_alcada=0
+IAG-31 (liga/desliga flag, 1x): OK off(ativo=False,obrig=False) on(ativo=True,obrig=True)
+   [alto 30u] 30 usuarios simultaneos | 2 linhas/RC | email=sim | chegada em 15s | tag=30053
+      U0026 FAL  21.8s | etapas 1/2 -> EXCECAO no fluxo (HTTPError: HTTP Error 504: GATEWAY_TIMEOUT) | concluidos 1/30
+      U0003 OK  183.4s | etapas 17/17 | concluidos 3/30
+      U0007 OK  185.1s | etapas 17/17 | concluidos 6/30
+      U0028 OK  177.3s | etapas 17/17 | concluidos 9/30
+      U0019 OK  183.5s | etapas 17/17 | concluidos 12/30
+      U0027 OK  180.1s | etapas 17/17 | concluidos 15/30
+      U0005 OK  198.2s | etapas 17/17 | concluidos 18/30
+      U0018 OK  194.3s | etapas 17/17 | concluidos 21/30
+      U0009 OK  202.7s | etapas 17/17 | concluidos 24/30
+      U0002 OK  212.9s | etapas 17/17 | concluidos 27/30
+      U0013 OK  216.6s | etapas 17/17 | concluidos 30/30
+   => 29/30 fluxos 100% | nucleo 29/30 | fluxo media 185.7s p95 212.9s | parede 222.8s | HTTP 3061 req, 0.03% erro, 13.7 req/s
+      etapas mais lentas: 9. Aprovacao por alcada de VALOR: nivel =23.8s; O2-IAG40. Editar RC pendente OK; recusa =14.4s; 3. Alcada + RFQ gerada (GerarRFQ) -> N l=13.4s
+gravado tier_alto_hmg_20261018T105215.json
+config global restaurada: OK (flag=N, faixas=0)
+residuo [TESTE REG]: 0 
+
+== NIVEL EXTREMO | hmg (https://iagenticshmg.desk.ms) | ondas=[30, 60, 100, 200, 300] | email=sim ==
+backup config global: aprovacao_gestor=N | faixas_alcada=0
+IAG-31 (liga/desliga flag, 1x): OK off(ativo=False,obrig=False) on(ativo=True,obrig=True)
+   [extremo 30u] 30 usuarios simultaneos | 2 linhas/RC | email=sim | chegada em 15s | tag=7DB78
+      U0007 OK  178.9s | etapas 17/17 | concluidos 3/30
+      U0011 OK  178.0s | etapas 17/17 | concluidos 6/30
+      U0008 OK  181.8s | etapas 17/17 | concluidos 9/30
+      U0023 OK  176.7s | etapas 17/17 | concluidos 12/30
+      U0015 OK  181.8s | etapas 17/17 | concluidos 15/30
+      U0009 OK  185.4s | etapas 17/17 | concluidos 18/30
+      U0025 OK  177.9s | etapas 17/17 | concluidos 21/30
+      U0026 OK  180.4s | etapas 17/17 | concluidos 24/30
+      U0017 OK  187.7s | etapas 17/17 | concluidos 27/30
+      U0019 OK  200.2s | etapas 17/17 | concluidos 30/30
+   => 30/30 fluxos 100% | nucleo 30/30 | fluxo media 181.6s p95 195.9s | parede 209.5s | HTTP 3150 req, 0.00% erro, 15.0 req/s
+      etapas mais lentas: 9. Aprovacao por alcada de VALOR: nivel =21.5s; O2-IAG40. Editar RC pendente OK; recusa =14.5s; 3. Alcada + RFQ gerada (GerarRFQ) -> N l=12.4s
+   [extremo 60u] 60 usuarios simultaneos | 2 linhas/RC | email=sim | chegada em 30s | tag=3FD12
+      U0014 OK  174.2s | etapas 17/17 | concluidos 6/60
+      U0021 OK  177.4s | etapas 17/17 | concluidos 12/60
+      U0026 OK  181.1s | etapas 17/17 | concluidos 18/60
+      U0044 OK  174.9s | etapas 17/17 | concluidos 24/60
+      U0032 OK  183.2s | etapas 17/17 | concluidos 30/60
+      U0020 OK  192.7s | etapas 17/17 | concluidos 36/60
+      U0052 OK  179.4s | etapas 17/17 | concluidos 42/60
+      U0058 OK  183.0s | etapas 17/17 | concluidos 48/60
+      U0041 OK  198.0s | etapas 17/17 | concluidos 54/60
+      U0054 OK  198.7s | etapas 17/17 | concluidos 60/60
+   => 60/60 fluxos 100% | nucleo 60/60 | fluxo media 184.9s p95 198.4s | parede 225.6s | HTTP 6300 req, 0.00% erro, 27.9 req/s
+      etapas mais lentas: 9. Aprovacao por alcada de VALOR: nivel =21.6s; O2-IAG40. Editar RC pendente OK; recusa =13.7s; 6. Propostas pelo portal (token): A parc=13.2s
+   [extremo 100u] 100 usuarios simultaneos | 2 linhas/RC | email=sim | chegada em 50s | tag=B3A55
+      U0017 OK  177.5s | etapas 17/17 | concluidos 10/100
+      U0042 OK  171.6s | etapas 17/17 | concluidos 20/100
+      U0043 OK  175.2s | etapas 17/17 | concluidos 30/100
+      U0023 OK  190.6s | etapas 17/17 | concluidos 40/100
+      U0061 OK  174.9s | etapas 17/17 | concluidos 50/100
+      U0034 OK  193.6s | etapas 17/17 | concluidos 60/100
+      U0077 OK  177.6s | etapas 17/17 | concluidos 70/100
+      U0091 OK  174.2s | etapas 17/17 | concluidos 80/100
+      U0090 OK  178.8s | etapas 17/17 | concluidos 90/100
+      U0099 OK  193.3s | etapas 17/17 | concluidos 100/100
+   => 100/100 fluxos 100% | nucleo 100/100 | fluxo media 180.9s p95 193.8s | parede 242.8s | HTTP 10500 req, 0.00% erro, 43.2 req/s
+      etapas mais lentas: 9. Aprovacao por alcada de VALOR: nivel =23.8s; O2-IAG40. Editar RC pendente OK; recusa =14.0s; 3. Alcada + RFQ gerada (GerarRFQ) -> N l=12.4s
+   [extremo 200u] 200 usuarios simultaneos | 2 linhas/RC | email=sim | chegada em 60s | tag=D9FDE
+      U0021 OK  181.3s | etapas 17/17 | concluidos 20/200
+      U0037 OK  182.0s | etapas 17/17 | concluidos 40/200
+      U0079 OK  177.4s | etapas 17/17 | concluidos 60/200
+      U0089 OK  180.8s | etapas 17/17 | concluidos 80/200
+      U0121 OK  178.6s | etapas 17/17 | concluidos 100/200
+      U0136 OK  180.0s | etapas 17/17 | concluidos 120/200
+      U0177 OK  175.6s | etapas 17/17 | concluidos 140/200
+      U0076 OK  213.4s | etapas 17/17 | concluidos 160/200
+      U0161 OK  192.8s | etapas 17/17 | concluidos 180/200
+      U0187 OK  213.1s | etapas 17/17 | concluidos 200/200
+   => 200/200 fluxos 100% | nucleo 200/200 | fluxo media 185.1s p95 200.3s | parede 269.2s | HTTP 21000 req, 0.00% erro, 78.0 req/s
+      etapas mais lentas: 9. Aprovacao por alcada de VALOR: nivel =23.7s; O2-IAG40. Editar RC pendente OK; recusa =14.1s; 3. Alcada + RFQ gerada (GerarRFQ) -> N l=12.7s
+   [extremo 300u] 300 usuarios simultaneos | 2 linhas/RC | email=sim | chegada em 60s | tag=7A903
+      U0064 OK  190.6s | etapas 17/17 | concluidos 30/300
+      U0069 OK  203.1s | etapas 17/17 | concluidos 60/300
+      U0120 OK  197.5s | etapas 17/17 | concluidos 90/300
+      U0156 OK  198.8s | etapas 17/17 | concluidos 120/300
+      U0185 OK  200.3s | etapas 17/17 | concluidos 150/300
+      U0139 OK  214.0s | etapas 17/17 | concluidos 180/300
+      U0244 OK  198.8s | etapas 17/17 | concluidos 210/300
+      U0278 OK  197.9s | etapas 17/17 | concluidos 240/300
+      U0195 OK  220.5s | etapas 17/17 | concluidos 270/300
+      U0298 OK  219.3s | etapas 17/17 | concluidos 300/300
+   => 300/300 fluxos 100% | nucleo 300/300 | fluxo media 204.0s p95 220.0s | parede 278.9s | HTTP 31500 req, 0.00% erro, 112.9 req/s
+      etapas mais lentas: 9. Aprovacao por alcada de VALOR: nivel =29.1s; O2-IAG40. Editar RC pendente OK; recusa =15.5s; 3. Alcada + RFQ gerada (GerarRFQ) -> N l=12.8s
+gravado tier_extremo_hmg_20261018T111627.json
+config global restaurada: OK (flag=N, faixas=0)
+residuo [TESTE REG]: 0 

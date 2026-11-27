@@ -1,0 +1,42 @@
+#python,resultado!
+def logica(memoria):
+ import requests
+ H = {"Authorization": memoria.get("PARSE_Authorization", {}).get("Authorization", ""), "Content-Type": "application/json"}
+ b = memoria.get("BEGIN_init", {})
+ out = {"ok": "N", "erro": ""}
+ try:
+  r = requests.post("https://api.desk.ms/TablesMaestro8/lista", headers=H, json={"Pesquisa": "", "Ativo": "1"}, timeout=20)
+  rows = (r.json() or {}).get("root") or []
+  atual = rows[0] if rows else {}
+  def pega(campo_out, default_atual):
+   v = b.get(campo_out, None)
+   return v if v not in (None, "") else default_atual
+  novo = {
+   "Chave": atual.get("Chave", ""),
+   "Campo26": pega("email_envio", atual.get("Campo26", "")),
+   "Campo1": pega("prazo_resposta", atual.get("Campo1", "")),
+   "Campo2": pega("min_cotacoes", atual.get("Campo2", "")),
+   "Campo3": pega("peso_preco", atual.get("Campo3", "")),
+   "Campo4": pega("peso_prazo", atual.get("Campo4", "")),
+   "Campo5": pega("peso_condicoes", atual.get("Campo5", "")),
+   "Campo6": pega("fup_intervalo", atual.get("Campo6", "")),
+   "Campo7": pega("fup_max", atual.get("Campo7", "")),
+   "Campo8": pega("peso_historico", atual.get("Campo8", "")),
+   "Campo9": pega("prazo_max_entrega", atual.get("Campo9", "")),
+   "Campo10": pega("peso_qualidade", atual.get("Campo10", "")),
+   "Campo27": pega("erp_endpoint", atual.get("Campo27", "")),
+   "Campo28": pega("erp_auth", atual.get("Campo28", "")),
+   "Campo29": pega("instrucoes_mapa", atual.get("Campo29", "")),
+   "Campo30": pega("prazos_pagamento_aceitos", atual.get("Campo30", "")),
+   "Campo31": pega("regras_aceite", atual.get("Campo31", "")),
+   "Campo37": pega("acompanhar_oc_endpoint", atual.get("Campo37", "")),
+   "Campo38": pega("erp_resp_map", atual.get("Campo38", "")),
+  }
+  rp = requests.put("https://api.desk.ms/TablesMaestro8", headers=H, json={"TTableMaestro": novo}, timeout=30)
+  out["ok"] = "S" if rp.status_code == 200 else "N"
+  if rp.status_code != 200:
+   out["erro"] = "Falha ao gravar config (%d)" % rp.status_code
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

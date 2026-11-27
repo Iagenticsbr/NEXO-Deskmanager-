@@ -1,0 +1,20 @@
+===== BEGIN_init =====
+  [response_model] {"acao": "Ping", "chaveRFQ": "", "chaveProposta": "", "chaveOC": "", "chaveFornecedorRFQ": "", "aprovador": "", "nome": "", "assunto": "", "corpo": "", "categoria": "", "ativo": "", "chave": "", "excluir": "", "email_envio": "", "prazo_resposta": "", "min_cotacoes": "", "peso_preco": "", "peso_prazo": "", "peso_condicoes": "", "fup_intervalo": "", "fup_max": "", "erp_endpoint": "", "erp_auth": "", "instrucoes_mapa": ""}
+
+===== IF_Existe_Tipo_de_Acao =====
+  [statement] $exists({{BEGIN_init.acao}})
+
+===== TRUE_Existe_Tipo_de_Acao =====
+  [return] {"msg": "", "pass": true}
+
+===== FALSE_Existe_Tipo_de_Acao =====
+  [return] {"msg": "backend RFQ Operacoes — use o MiniApp comprAI", "pass": true}
+
+===== PARSE_Authorization =====
+  [jsonata] {
+  "Authorization":{{CRON_comprai_auth.access_token}}
+}
+  [response_model] {"Authorization": ""}
+
+TREE (len=5949):
+BEGIN_init;BEGIN_init.PARSE_Authorization;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.FALSE_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_FUP;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_FUP.PARSE_FUP;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_FUP.PARSE_FUP.IF_FUP_OK;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_FUP.PARSE_FUP.IF_FUP_OK.TRUE_FUP_OK;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_FUP.PARSE_FUP.IF_FUP_OK.TRUE_FUP_OK.HTTP_Email_FUP;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_FUP.PARSE_FUP.IF_FUP_OK.TRUE_FUP_OK.HTTP_Email_FUP.PARSE_Log_FUP;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_FUP.PARSE_FUP.IF_FUP_OK.FALSE_FUP_OK;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_FUPAuto;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_FUPAuto.PARSE_FUPAuto;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_Mapa;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_Mapa.PARSE_Mapa;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_AprovarCotacao;BEGIN_init.PARSE_Authorization.IF_Existe

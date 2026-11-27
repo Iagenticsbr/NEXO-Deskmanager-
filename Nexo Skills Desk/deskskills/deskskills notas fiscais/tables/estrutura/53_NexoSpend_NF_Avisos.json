@@ -1,0 +1,37 @@
+{
+ "tid": 53,
+ "titulo": "NexoSpend NF - Avisos",
+ "colunas": [
+  {
+   "campo": "Campo26",
+   "rotulo": "destino",
+   "descricao": "operador_cod ou perfil:"
+  },
+  {
+   "campo": "Campo27",
+   "rotulo": "tipo",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo28",
+   "rotulo": "texto",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo29",
+   "rotulo": "link",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo30",
+   "rotulo": "data_hora",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo31",
+   "rotulo": "lido_por",
+   "descricao": "JSON de operadores que leram"
+  }
+ ],
+ "registros": 11
+}

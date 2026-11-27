@@ -1,0 +1,29 @@
+﻿shell 27185 bytes | difs=['PARSE_External_MiniApp']
+  tentativa 1 -> HTTP 413
+  tentativa 2 -> HTTP 413
+  tentativa 3 -> HTTP 413
+  tentativa 4 -> HTTP 413
+  tentativa 5 -> HTTP 413
+  tentativa 6 -> HTTP 413
+  tentativa 7 -> HTTP 413
+  tentativa 8 -> conexao
+  tentativa 9 -> HTTP 413
+  tentativa 10 -> HTTP 413
+  tentativa 11 -> HTTP 413
+  tentativa 12 -> conexao
+  tentativa 13 -> HTTP 413
+  tentativa 14 -> conexao
+  tentativa 15 -> HTTP 413
+  tentativa 16 -> HTTP 413
+  tentativa 17 -> HTTP 413
+  tentativa 18 -> HTTP 413
+  tentativa 19 -> HTTP 413
+  tentativa 20 -> HTTP 413
+  tentativa 21 -> HTTP 413
+  tentativa 22 -> HTTP 413
+  tentativa 23 -> HTTP 413
+  tentativa 24 -> HTTP 413
+  tentativa 25 -> HTTP 413
+  tentativa 26 -> HTTP 413
+  tentativa 27 -> HTTP 413
+DEPLOY OK b64=341956 backup=C:\Users\Bueno\Documents\deskskills\_revisao\backups\IAG-30-SHELL-ONLY-8238-20261007T045903

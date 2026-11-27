@@ -1,0 +1,2 @@
+MSG_RC={aprovada:'Requisição de compras aprovada',reprovada:'Requisição de compras reprovada'};
+function toastMsg(texto,tipo){var id='toast_

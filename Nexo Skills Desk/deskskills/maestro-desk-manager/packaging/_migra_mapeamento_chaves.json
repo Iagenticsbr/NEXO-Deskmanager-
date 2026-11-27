@@ -1,0 +1,74 @@
+[
+  {
+    "chave_antiga": 72,
+    "chave_nova": "881",
+    "rc": "RC-17859487103965EADA7A",
+    "rfq": "RFQ-17859487103965EADA7A"
+  },
+  {
+    "chave_antiga": 143,
+    "chave_nova": "882",
+    "rc": "RC-178595378663382D822C",
+    "rfq": "RFQ-178595378663382D822C"
+  },
+  {
+    "chave_antiga": 144,
+    "chave_nova": "883",
+    "rc": "RC-1785954378176534C695",
+    "rfq": "RFQ-1785954378176534C695"
+  },
+  {
+    "chave_antiga": 164,
+    "chave_nova": "884",
+    "rc": "RC-1786047710876F8F0EC2",
+    "rfq": "RFQ-1786047710876F8F0EC2"
+  },
+  {
+    "chave_antiga": 177,
+    "chave_nova": "885",
+    "rc": "RC-TESTEE2E-1786129924",
+    "rfq": "RFQ-TESTEE2E-1786129924"
+  },
+  {
+    "chave_antiga": 203,
+    "chave_nova": "886",
+    "rc": "RC-TESTE-E2E-1786593244675",
+    "rfq": "RFQ-TESTE-E2E-1786593244675"
+  },
+  {
+    "chave_antiga": 250,
+    "chave_nova": "887",
+    "rc": "RC-TESTEPACK1786380-02",
+    "rfq": "RFQ-TESTEPACK1786380-02"
+  },
+  {
+    "chave_antiga": 253,
+    "chave_nova": "888",
+    "rc": "RC-TESTEINLINEAI178-01",
+    "rfq": "RFQ-TESTEINLINEAI178-01"
+  },
+  {
+    "chave_antiga": 263,
+    "chave_nova": "889",
+    "rc": "RC-TESTERENOVACAO17-01",
+    "rfq": "RFQ-TESTERENOVACAO17-01"
+  },
+  {
+    "chave_antiga": 291,
+    "chave_nova": "890",
+    "rc": "RC-TESTEPACK1786380-01",
+    "rfq": "RFQ-TESTEPACK1786380-01"
+  },
+  {
+    "chave_antiga": 847,
+    "chave_nova": "891",
+    "rc": "RC-37DC65F6175B46D0-01",
+    "rfq": "RFQ-37DC65F6175B46D0-01"
+  },
+  {
+    "chave_antiga": 855,
+    "chave_nova": "892",
+    "rc": "RC-4B92BC3119774040-01",
+    "rfq": "RFQ-4B92BC3119774040-01"
+  }
+]

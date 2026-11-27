@@ -1,0 +1,60 @@
+#python,resultado!
+def logica(memoria):
+ import requests, json, datetime
+ b = memoria.get("BEGIN_init", {})
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ out = {"ok": "N", "erro": "", "fornecedor": "", "email": "", "rfq": "", "rc": "", "item": "", "qtd": "",
+  "urgencia": "", "data_necessidade": "", "prazo_resposta": "", "status_convite": "", "data_convite": "",
+  "proposta_existente": "N", "p_preco": "", "p_prazo": "", "p_condicao": "", "p_obs": "", "p_data": "",
+  "p_preco_net": "", "p_moeda": "", "p_unidade": "", "campos_extras_config": "[]", "p_campos_extras": "{}"}
+ try:
+  t = str(b.get("t", "")).strip()
+  if not t or len(t) < 8:
+   out["erro"] = "Token de acesso ausente ou invalido."
+   return out
+  r = requests.post("https://api.desk.ms/TablesMaestro6/lista", headers=H, json={"Pesquisa": t, "Ativo": "1"}, timeout=30)
+  convs = [x for x in ((r.json() or {}).get("root") or []) if str(x.get("Campo35", "")).strip() == t]
+  if not convs:
+   out["erro"] = "Convite nao encontrado. Verifique o link recebido por e-mail."
+   return out
+  conv = convs[0]
+  out.update({"fornecedor": conv.get("Campo31", ""), "email": conv.get("Campo32", ""),
+   "rfq": conv.get("Campo26", ""), "rc": conv.get("Campo27", ""),
+   "status_convite": conv.get("Campo34", ""), "data_convite": conv.get("Campo36", "")})
+  r2 = requests.post("https://api.desk.ms/TablesMaestro3/lista", headers=H, json={"Pesquisa": out["rfq"], "Ativo": "1"}, timeout=30)
+  rfqs = [x for x in ((r2.json() or {}).get("root") or []) if str(x.get("Campo27", "")) == out["rfq"]]
+  if rfqs:
+   q = rfqs[0]
+   out.update({"item": q.get("Campo28", ""), "qtd": q.get("Campo29", ""), "urgencia": q.get("Campo30", ""), "data_necessidade": q.get("Campo36", "")})
+  r3 = requests.post("https://api.desk.ms/TablesMaestro8/lista", headers=H, json={"Pesquisa": "", "Ativo": "1"}, timeout=30)
+  cfg = ((r3.json() or {}).get("root") or [{}])[0]
+  dias = int(float(cfg.get("Campo1") or 7))
+  # Fase 4 (2026-09-10): campos extras do portal, definidos pelo admin em
+  # Nexo_RFQ_Config -- o front renderiza dinamicamente, sem precisar de deploy.
+  try:
+   extras_cfg = json.loads(cfg.get("Campo33") or "[]")
+   if not isinstance(extras_cfg, list):
+    extras_cfg = []
+  except Exception:
+   extras_cfg = []
+  out["campos_extras_config"] = json.dumps(extras_cfg, ensure_ascii=False)
+  base_dt = None
+  if out["data_convite"]:
+   try: base_dt = datetime.datetime.strptime(out["data_convite"][:10], "%Y-%m-%d")
+   except Exception: base_dt = None
+  if base_dt is None: base_dt = datetime.datetime.now()
+  out["prazo_resposta"] = (base_dt + datetime.timedelta(days=dias)).strftime("%d/%m/%Y")
+  r4 = requests.post("https://api.desk.ms/TablesMaestro7/lista", headers=H, json={"Pesquisa": str(conv.get("Chave", "")), "Ativo": "1"}, timeout=30)
+  props = [x for x in ((r4.json() or {}).get("root") or []) if str(x.get("Campo27", "")) == str(conv.get("Chave", ""))]
+  if props:
+   p = props[0]
+   out.update({"proposta_existente": "S", "p_preco": str(p.get("Campo34") or p.get("Campo1", "")), "p_prazo": p.get("Campo29", ""),
+    "p_condicao": p.get("Campo30", ""), "p_obs": p.get("Campo31", ""), "p_data": p.get("Campo32", ""),
+    "p_preco_net": p.get("Campo40", ""), "p_moeda": p.get("Campo39", "") or "BRL", "p_unidade": p.get("Campo41", "") or "UN",
+    "p_campos_extras": p.get("Campo45") or "{}"})
+  out["ok"] = "S"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

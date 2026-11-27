@@ -1,0 +1,103 @@
+[
+  {
+    "chave": 8557,
+    "status": "OK-200",
+    "b64_len": 240,
+    "body_len": 412,
+    "nome": "RFQ - Negociacao Automatica (IA)"
+  },
+  {
+    "chave": 8704,
+    "status": "OK-200",
+    "b64_len": 12876,
+    "body_len": 13050,
+    "nome": "Nexo - Spend - Torre de Controle Geral"
+  },
+  {
+    "chave": 8657,
+    "status": "OK-200",
+    "b64_len": 30616,
+    "body_len": 30788,
+    "nome": "Nexo - RC - Validacao de Requisicoes (IA)"
+  },
+  {
+    "chave": 8653,
+    "status": "OK-200",
+    "b64_len": 32308,
+    "body_len": 32480,
+    "nome": "Nexo - RC - Catalogo de Materiais e Servicos"
+  },
+  {
+    "chave": 8286,
+    "status": "OK-200",
+    "b64_len": 42672,
+    "body_len": 42844,
+    "nome": "Formulario_Compras_Abertura_RC"
+  },
+  {
+    "chave": 8684,
+    "status": "OK-200",
+    "b64_len": 43876,
+    "body_len": 44052,
+    "nome": "Nexo - MasterData - Conector ERP"
+  },
+  {
+    "chave": 8451,
+    "status": "OK-200",
+    "b64_len": 65676,
+    "body_len": 65848,
+    "nome": "RFQ - Sourcing de Fornecedores (IA)"
+  },
+  {
+    "chave": 8474,
+    "status": "OK-200",
+    "b64_len": 100612,
+    "body_len": 100788,
+    "nome": "RFQ - Portal do Fornecedor"
+  },
+  {
+    "chave": 8197,
+    "status": "OK-200",
+    "b64_len": 100832,
+    "body_len": 101006,
+    "nome": "Spend Analysis Agent"
+  },
+  {
+    "chave": 8195,
+    "status": "OK-200",
+    "b64_len": 161780,
+    "body_len": 161956,
+    "nome": "RFQ Agent"
+  },
+  {
+    "chave": 8276,
+    "status": "HTTP-413",
+    "b64_len": 187924,
+    "body_len": 188098,
+    "server": "Apache",
+    "nome": "Configurações RC"
+  },
+  {
+    "chave": 8162,
+    "status": "OK-200",
+    "b64_len": 190744,
+    "body_len": 190922,
+    "nome": "Alçada de Requisições Agent"
+  },
+  {
+    "chave": 8495,
+    "status": "HTTP-413",
+    "b64_len": 195320,
+    "body_len": 195496,
+    "server": "Apache",
+    "nome": "RFQ - Operacoes de Cotacao"
+  },
+  {
+    "chave": 8238,
+    "status": "HTTP-413",
+    "b64_len": 254424,
+    "body_len": 254600,
+    "server": "Apache",
+    "nome": "NEXO"
+  }
+]

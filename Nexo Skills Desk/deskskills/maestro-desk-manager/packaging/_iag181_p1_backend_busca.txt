@@ -1,0 +1,12 @@
+BACKUP salvo em backups\IAG-181-P1-8451-20261002T040201
+Blocos 'CASE_Buscar_Fornecedor_Cadastro'/'PARSE_Buscar_Fornecedor_Cadastro' adicionados ao config
+Tree atualizada com CASE/PARSE de Buscar Fornecedor Cadastro
+Blocos 'CASE_Consultar_CNPJ_Cadastro'/'PARSE_Consultar_CNPJ_Cadastro' adicionados ao config
+Tree atualizada com CASE/PARSE de Consultar CNPJ Cadastro
+TRAVA_OK: todos os 14 blocos originais continuam presentes (total agora: 18)
+TRAVA_OK: blocos alterados/adicionados -> ['CASE_Buscar_Fornecedor_Cadastro', 'CASE_Consultar_CNPJ_Cadastro', 'PARSE_Buscar_Fornecedor_Cadastro', 'PARSE_Consultar_CNPJ_Cadastro'] (dentro do escopo esperado)
+TRAVA_OK: sintaxe Python de 'PARSE_Buscar_Fornecedor_Cadastro' valida (ast.parse)
+TRAVA_OK: sintaxe Python de 'PARSE_Consultar_CNPJ_Cadastro' valida (ast.parse)
+TRAVA_OK: round-trip base64(urlencode(json)) confere. len_b64=86328
+TENTATIVA 1 -> 200 (resp=8451)
+VERIFICACAO: busca_cadastro_ok=True consultar_cnpj_ok=True | blocos totais depois=18

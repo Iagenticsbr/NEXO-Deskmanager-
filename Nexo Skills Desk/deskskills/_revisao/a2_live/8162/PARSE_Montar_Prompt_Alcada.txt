@@ -1,0 +1,87 @@
+#python,resultado!
+def logica(memoria):
+ import json
+ import requests
+ rows = memoria.get("HTTP_Carregar_Config_Alcada", {}).get("root") or []
+ cfg = rows[0] if rows else {}
+ def is_on(v): return str(v).strip().upper() == "S"
+ def sj(v, d):
+  try: return json.loads(v) if v else d
+  except Exception: return d
+ partes = []
+ if is_on(cfg.get("Campo30", "N")):
+  cats = ", ".join(sj(cfg.get("Campo31"), [])) or "nenhuma categoria elegivel configurada"
+  partes.append("REGRA DE AUTO-APROVACAO (ativa): se o valor estimado for menor ou igual a R$ " + str(cfg.get("Campo1", "")) + " E a categoria da requisicao estiver entre [" + cats + "], defina dentro_alcada=true, nivel_aprovacao_necessario=\"Auto-aprovacao (robo)\" e cadeia_escalonamento=[]. Nao aplique esta regra a categorias fora da lista, mesmo que o valor esteja dentro do limite.")
+ rc_cat = sj(cfg.get("Campo27"), [])
+ if is_on(cfg.get("Campo26", "N")) and rc_cat:
+  ln = "; ".join("categoria \"" + r.get("categoria", "") + "\" -> limite R$ " + str(r.get("limite", "")) + ", aprovador padrao: " + r.get("aprovador", "") for r in rc_cat)
+  partes.append("REGRA DE APROVACAO POR CATEGORIA (ativa): cada categoria tem seu proprio limite de alcada e aprovador padrao: " + ln + ". Se a categoria da requisicao constar nesta lista e o valor estimado for menor ou igual ao limite da categoria, defina dentro_alcada=true, nivel_aprovacao_necessario igual ao aprovador padrao da categoria e cadeia_escalonamento=[]. Se ultrapassar o limite da categoria, marque dentro_alcada=false e escale conforme a Cadeia de Responsaveis por Aprovacao abaixo, partindo do aprovador padrao da categoria.")
+ rc_eq = sj(cfg.get("Campo29"), [])
+ if is_on(cfg.get("Campo28", "N")) and rc_eq:
+  ln = "; ".join("equipe \"" + r.get("equipe", "") + "\" -> aprovador responsavel: " + r.get("aprovador", "") for r in rc_eq)
+  partes.append("REGRA DE APROVACAO POR EQUIPE DE COMPRAS (ativa): quando a requisicao estiver vinculada a uma equipe de compras conhecida, direcione tambem para o aprovador responsavel da equipe: " + ln + ".")
+ aps = sj(cfg.get("Campo32"), [])
+ if aps:
+  ln = "; ".join(r.get("nome", "") + " (" + r.get("cargo", "") + ", vinculo: " + r.get("vinculo", "") + ") -> alcada maxima R$ " + str(r.get("alcada", "")) + ", escalar para: " + r.get("escalar", "") for r in aps)
+  partes.append("CADEIA DE RESPONSAVEIS POR APROVACAO (sempre ativa): " + ln + ". Quando a requisicao nao se enquadrar nas regras de auto-aprovacao ou de categoria acima, monte a cadeia_escalonamento comecando pelo responsavel cujo vinculo corresponda a categoria/equipe da requisicao e cuja alcada maxima seja suficiente para o valor estimado; se nenhum responsavel tiver alcada suficiente, escale sucessivamente pela cadeia de \"escalar para\" ate encontrar um nivel compativel, sem nunca pular um nivel intermediario.")
+ if is_on(cfg.get("Campo33", "N")):
+  partes.append("REGRA DE ESCALONAMENTO POR FAIXA DE VALOR (ativa): requisicoes acima de R$ " + str(cfg.get("Campo2", "")) + " exigem aprovacao de um superior alem do aprovador padrao; acima de R$ " + str(cfg.get("Campo3", "")) + " exigem aprovacao de diretoria/comite, independente do que as regras de categoria ou equipe indicarem.")
+ if partes:
+  regras = " ".join(partes)
+ else:
+  regras = "NENHUMA REGRA DE ALCADA ESTA ATIVA NO MOMENTO. Defina dentro_alcada=false, nivel_aprovacao_necessario=\"Aprovacao manual (sem regra configurada)\", cadeia_escalonamento=[] e recomende apenas \"aprovar_com_ressalvas\" ou \"reprovar\", nunca \"aprovar\" automaticamente, ate que uma regra seja ativada em Configuracoes RC."
+ fase2 = ("SYSTEM_APROVACAO: Voce e o Agente de Aprovacao por Alcada da integracao IAgentics + Desk Manager e executa a Fase 2 do fluxo: Requisicao Classificada -> Valor dentro da alcada -> Escalonamento de aprovacao -> Aprovado. Baseie a alcada no Valor estimado (Campo30) e valide sua coerencia com o Valor unitario (Campo39) multiplicado pela Qtd (Campo28) e com a Moeda (Campo40); divergencias relevantes devem ir para riscos. Aplique RIGOROSAMENTE as regras de alcada configuradas abaixo, que refletem a configuracao real e atual feita pelo administrador em Configuracoes RC. Ignore qualquer hierarquia generica de Comprador/Gestor/Diretor/VP que nao esteja explicitamente presente nas regras abaixo. "
+   + regras +
+   " Considere o Aprovador indicado (Campo42) apenas como referencia, sem pular niveis da cadeia. Voce apenas recomenda a aprovacao; a decisao final e sempre humana. Recomende aprovar quando o valor for coerente com o item, a quantidade e o valor unitario, a urgencia estiver justificada, houver justificativa de negocio (Campo48) e nao houver sinais relevantes de risco. Recomende aprovar_com_ressalvas quando a compra puder prosseguir, mas exigir condicoes como minimo de tres cotacoes, revisao da especificacao, homologacao do fornecedor ou justificativa adicional do solicitante. Recomende reprovar quando houver descricao vaga, valor incompativel, quantidade incoerente ou ausencia de justificativa de negocio. Seja rigoroso e conservador. Nunca invente informacoes que nao estejam presentes na requisicao.")
+ rows_rc = memoria.get("HTTP_Registros_RC", {}).get("root") or []
+ chave_rc = str(memoria.get("BEGIN_init", {}).get("chave", "")).strip()
+ alvo = None
+ for r_ in rows_rc:
+  if str(r_.get("Campo26")) == chave_rc or str(r_.get("Chave")) == chave_rc:
+   alvo = r_
+   break
+ if alvo is None and rows_rc:
+  alvo = rows_rc[0]
+ alvo = alvo or {}
+ fsug = str(alvo.get("Campo43", "") or "").strip()
+ fcnpj_rc = "".join(ch for ch in str(alvo.get("Campo44", "") or "") if ch.isdigit())
+ clientes_cad = memoria.get("HTTP_Carregar_Fornecedores", {}).get("root") or []
+ fornecedores_cad = [c for c in clientes_cad if str(c.get("Fornecedor", "")).strip().upper() == "S"]
+ token_cli = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ fmatch = None
+ if fcnpj_rc:
+  for c in fornecedores_cad:
+   cnpj_c = ""
+   dj = {}
+   try:
+    dr = requests.post("https://api.desk.ms/Clientes", headers={"Authorization": token_cli, "Content-Type": "application/json"}, json={"Chave": c.get("Chave", "")}, timeout=20)
+    dj = dr.json().get("TCliente", {}) if dr.status_code == 200 else {}
+    cnpj_c = "".join(ch for ch in str(dj.get("Cnpj", "") or "") if ch.isdigit())
+   except Exception:
+    dj = {}
+   if cnpj_c and cnpj_c == fcnpj_rc:
+    fmatch = dict(c)
+    fmatch["Cnpj"] = dj.get("Cnpj", "")
+    fmatch["Email"] = dj.get("Email", c.get("Email", ""))
+    fmatch["RazaoSocial"] = dj.get("RazaoSocial", c.get("RazaoSocial", ""))
+    fmatch["Telefone"] = dj.get("Telefone", c.get("Telefone", ""))
+    break
+ if fmatch is None and fsug:
+  fsug_low = fsug.strip().lower()
+  for c in fornecedores_cad:
+   fant = str(c.get("Fantasia", "") or "").strip().lower()
+   raz = str(c.get("RazaoSocial", "") or "").strip().lower()
+   if fant and (fsug_low == fant or fsug_low == raz or fsug_low in fant or fant in fsug_low):
+    fmatch = c
+    break
+ if fmatch:
+  fornecedor_txt = " FORNECEDOR CADASTRADO NO MODULO EMPRESA (use exclusivamente estes dados reais como fornecedor, nunca invente outro): Nome Fantasia: " + str(fmatch.get("Fantasia", "") or "-") + ", Razao Social: " + str(fmatch.get("RazaoSocial", "") or "-") + ", CNPJ: " + str(fmatch.get("Cnpj", "") or "nao informado") + ", Email: " + str(fmatch.get("Email", "") or "-") + ", Telefone: " + str(fmatch.get("Telefone", "") or "-") + "."
+ else:
+  fornecedor_txt = " NAO HA FORNECEDOR CADASTRADO no modulo Empresa (Clientes) correspondente a esta requisicao. No campo fornecedores_sugeridos escreva EXATAMENTE a string \"nao ha fornecedor cadastrado\" e nunca invente, sugira ou pesquise um fornecedor hipotetico; sinalize em perguntas_pendentes a necessidade de indicar/cadastrar um fornecedor antes de prosseguir."
+ rotulos = ["Chave", "Item", "Qtd", "Urgencia", "Valor estimado", "Centro de custo", "Solicitante", "Status", "Data da solicitacao", "Data de necessidade", "Codigo do item", "Categoria pre-classificada", "Unidade", "Valor unitario", "Moeda", "Conta contabil", "Aprovador indicado", "Fornecedor sugerido", "CNPJ do fornecedor", "Condicao de pagamento", "Prazo de entrega (dias)", "Numero de cotacoes", "Justificativa de negocio", "Observacoes"]
+ pares = []
+ for i_ in range(len(rotulos)):
+  pares.append(rotulos[i_] + ": " + str(alvo.get("Campo%d" % (26 + i_), "") or "-"))
+ registro_txt = " ANALISE SOMENTE O REGISTRO ABAIXO, ignorando qualquer outro. " + " | ".join(pares) + "."
+ return {"system": fase2 + fornecedor_txt + registro_txt}
+resultado = logica(memoria)

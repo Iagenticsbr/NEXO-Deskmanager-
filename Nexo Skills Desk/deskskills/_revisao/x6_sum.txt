@@ -1,0 +1,23 @@
+('h1', 'Configuração de Alçada,<br>Aprovação de RC e Cotação (RFQ)', None, None, None)
+('h2', 'Regras de aprovação de RC', None, None, None)
+('h3', 'Aprovação por Categoria', None, None, None)
+('h3', 'Aprovação por Equipe de Compras Responsável', None, None, None)
+('h2', 'Regra de auto-aprovação', None, None, None)
+('h3', 'Auto-aprovação ativa', None, None, None)
+('h2', 'Quem aprova o quê, e quando escalar', None, None, None)
+('h3', 'Responsáveis por aprovação', None, None, None)
+('h3', 'Escalonamento por valor', None, None, None)
+('h2', 'Configuração de SMTP', None, None, None)
+('h2', 'Configuração de Cotação de Fornecedores', None, None, None)
+('h2', 'Cadastro de Materiais e Serviços (Master Data)', None, None, None)
+('h3', 'Status atual', None, None, None)
+('h3', 'Subir planilha (CSV ou XLSX)', None, None, None)
+('h3', 'Sincronização automática via ERP', None, None, None)
+
+len 51769
+smtp: 61
+MasterData: 10
+fornecedor: 7
+Fornecedor: 1
+csv: 5
+CSV: 3

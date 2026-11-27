@@ -1,0 +1,136 @@
+<!DOCTYPE htm>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Torre de Controle · Nexo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!--@css tokens components-->
+<style>
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap;margin-bottom:var(--s-6)}
+.hd .nx-head{margin:0}
+.up{display:flex;align-items:center;gap:var(--s-3);color:var(--ink-3);font-size:var(--fs-sm)}
+.flow{display:grid;grid-template-columns:1fr .7fr 1fr 1fr 1.15fr;padding:0;overflow:hidden;margin-bottom:var(--s-6)}
+.st{position:relative;padding:var(--s-5) var(--s-5) var(--s-4);min-width:0}
+.st+.st{border-left:1px solid var(--line)}
+.st.sl{background:var(--surface-2)}
+.st.cr{border-left:1px solid var(--line-strong)}
+.ar{position:absolute;left:0;top:50%;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink-3);z-index:1}
+.ar::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-left:-2px}
+.st .k{font-size:var(--fs-2xs);font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);display:flex;align-items:center;gap:6px}
+.st .v{font-size:36px;font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-top:var(--s-2);font-variant-numeric:tabular-nums}
+.st .s{font-size:var(--fs-sm);color:var(--ink-2);margin-top:2px}
+.st.sl .s{margin-top:var(--s-3);font-weight:600;font-size:var(--fs-md)}
+.st .v.bad{color:var(--err)}.st .v.good{color:var(--ok)}
+.pr{height:4px;border-radius:var(--r-full);background:var(--surface-3);margin-top:var(--s-3);overflow:hidden}
+.pr i{display:block;height:100%;background:var(--brand);border-radius:inherit}
+.fh{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);flex-wrap:wrap;margin-bottom:var(--s-4)}
+.fh h2{font-size:var(--fs-lg);font-weight:700;letter-spacing:-.02em}
+.fs{display:flex;gap:var(--s-2);flex-wrap:wrap}
+.fs .nx-chip{min-height:40px;padding:0 var(--s-4)}
+.fs .nx-chip b{font-variant-numeric:tabular-nums;font-weight:700}
+.cl{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.ci{display:grid;grid-template-columns:52px 170px 1fr auto;gap:var(--s-3);align-items:center;padding:14px var(--s-4);border-bottom:1px solid var(--line-2);border-left:3px solid var(--warn-line)}
+.ci:last-child{border-bottom:0}
+.ci.err{border-left-color:var(--err)}.ci.warn{border-left-color:var(--warn)}
+.ci .ck{font-weight:600;color:var(--ink);white-space:nowrap}
+.ci .dt{color:var(--ink-2);font-size:var(--fs-md);min-width:0}
+.ci .mt{display:flex;gap:var(--s-2);justify-content:flex-end;flex-wrap:wrap}
+.nx-badge .nx-i{width:12px;height:12px}
+#msg .nx-callout{margin-bottom:var(--s-4)}
+@media (max-width:900px){.flow{grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}.st{background:var(--surface);border:0!important}.st.sl{display:none}}
+@media (max-width:720px){.ci{grid-template-columns:auto 1fr;gap:6px var(--s-3)}.ci .dt,.ci .mt{grid-column:1/-1;justify-content:flex-start}.st .v{font-size:30px}.st{padding:var(--s-4)}}
+</style>
+</head>
+<body>
+<!--@icons-->
+<header class="nx-topbar"><span class="nx-brand"><svg viewBox="0 0 330 243"><use href="#nx-mark"/></svg>IAgentics<span class="sep"></span><span class="prod">Nexo</span></span><span class="title">Torre de Controle</span><span class="spacer"></span></header>
+<main class="nx-page">
+<div class="hd">
+<div class="nx-head"><div class="nx-eyebrow">Visão geral</div><h1>Torre de Controle</h1><p>O fluxo de compras de ponta a ponta e os casos que pedem atenção agora.</p></div>
+<div class="up"><span id="upd" role="status" aria-live="polite"></span><button class="nx-btn secondary" id="rf" type="button"><svg class="nx-i" aria-hidden="true"><use href="#i-refresh"/></svg>Atualizar</button></div>
+</div>
+<div id="msg"></div>
+<section class="nx-card flow" id="flow" aria-label="Fluxo de compras: RC, alçada, RFQ e OC" aria-busy="true"></section>
+<section aria-labelledby="h-cr" id="cs" hidden>
+<div class="fh"><h2 id="h-cr">Casos críticos</h2><div class="fs" id="fs" role="group" aria-label="Filtrar por tipo"></div></div>
+<div id="lst" aria-live="polite"></div>
+</section>
+</main>
+<!--DEV--><script src="/src/dev/mock-store.js"></script><script src="/src/dev/mock-torre.js"></script><!--/DEV-->
+<script>
+var URL_8704='__URL_8704__';
+var D=null,FIL='',BUSY=false,$=function(i){return document.getElementById(i)};
+try{if(window.self!==window.top)document.documentElement.classList.add('is-embedded')}catch(e){document.documentElement.classList.add('is-embedded')}
+function E(v){var x=document.createElement('div');x.textContent=v==null?'':v;return x.innerHTML.replace(/"/g,'&quot;')}
+function icon(n,c){return '<svg class="nx-i '+(c||'')+'" aria-hidden="true"><use href="#i-'+n+'"/></svg>'}
+function api(p){
+var m=window.NX_MOCK;
+if(m)return new Promise(function(ok){setTimeout(function(){ok(m(URL_8704,p))},window.NX_LAG||350)});
+var c=window.AbortController?new AbortController():null,t=c&&setTimeout(function(){c.abort()},45000);
+return fetch(URL_8704,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p),signal:c&&c.signal})
+.then(function(r){return r.text()}).then(function(s){var j=JSON.parse(s);if(j&&j.RESPONSE_BODY!==undefined){j=j.RESPONSE_BODY;if(typeof j==='string')j=JSON.parse(j)}return j||{}})
+.catch(function(e){return {ok:'N',erro:(e&&e.name==='AbortError')?'Tempo esgotado. Tente novamente.':'Sem resposta do servidor.'}})
+.then(function(x){if(t)clearTimeout(t);return x});
+}
+function fam(t){t=String(t||'');return /rfq|cota/i.test(t)?'RFQ':(/^oc\b|ordem/i.test(t)?'OC':(/^rc\b|requis/i.test(t)?'RC':'Outros'))}
+function sev(c){var d=Number(c.dias);if(d>=10||/erro|falha/i.test(c.tipo+' '+c.detalhe))return 'err';return 'warn'}
+function tot(o){return Number(o&&o.total)||0}
+function skel(){
+$('flow').setAttribute('aria-busy','true');
+var c=function(x){return '<div class="st'+(x||'')+'"><div class="nx-skel" style="height:14px;width:40%"></div><div class="nx-skel" style="height:34px;width:55%;margin-top:12px"></div><div class="nx-skel" style="height:14px;width:70%;margin-top:12px"></div></div>'};
+$('flow').innerHTML=c()+c(' sl')+c()+c()+c(' cr');
+}
+function proporcao(n,base){return base>0?Math.min(100,Math.round(n/base*100)):0}
+function conta(cr){var by={RC:0,RFQ:0,OC:0,Outros:0};cr.forEach(function(c){by[fam(c.tipo)]++});return by}
+function cell(o){return '<div class="st nx-reveal'+(o.cls||'')+'">'+(o.ar?'<span class="ar" aria-hidden="true"></span>':'')+'<div class="k">'+(o.ki||'')+o.k+'</div>'+(o.v!=null?'<div class="v '+(o.vc||'')+'">'+o.v+'</div>':'')+(o.s?'<div class="s">'+o.s+'</div>':'')+(o.x||'')+'</div>'}
+function render(){
+var rc=tot(D.rc),rfq=tot(D.rfq),oc=tot(D.oc),cr=D.criticos,mx=Math.max(rc,rfq,oc,1),by=conta(cr);
+function bar(n,l){return '<div class="pr" role="img" aria-label="'+l+': '+n+'"><i style="width:'+proporcao(n,mx)+'%"></i></div>'}
+function pc(n){return rc?' · '+proporcao(n,rc)+'% do nº de RCs':''}
+var parts=['RC','RFQ','OC','Outros'].filter(function(k){return by[k]}).map(function(k){return by[k]+' '+k}).join(' · ');
+$('flow').innerHTML=cell({k:'RC',v:rc,s:'requisições de compra',x:bar(rc,'RCs')})
++cell({k:'Alçada',cls:' sl',ar:1,s:'Aprovação por alçada'})
++cell({k:'RFQ',v:rfq,ar:1,s:'cotações'+pc(rfq),x:bar(rfq,'RFQs')})
++cell({k:'OC',v:oc,ar:1,s:'ordens de compra'+pc(oc),x:bar(oc,'OCs')})
++cell({k:'Casos críticos',v:cr.length,vc:cr.length?'bad':'good',cls:' cr',s:cr.length?E(parts):'Nada crítico agora'});
+$('flow').setAttribute('aria-busy','false');$('cs').hidden=false;
+lista(by,cr);
+}
+function lista(by,cr){
+var fs=[['','Todos',cr.length]].concat(['RC','RFQ','OC','Outros'].filter(function(k){return by[k]||k===FIL}).map(function(k){return [k,k,by[k]]}));
+$('fs').innerHTML=fs.map(function(f){return '<button class="nx-chip'+(FIL===f[0]?' is-on':'')+'" type="button" data-f="'+f[0]+'" aria-pressed="'+(FIL===f[0])+'">'+f[1]+' <b>'+f[2]+'</b></button>'}).join('');
+var L=cr.filter(function(c){return !FIL||fam(c.tipo)===FIL}).map(function(c,i){return {c:c,i:i,s:sev(c)}}).sort(function(a,b){return (a.s==='err'?0:1)-(b.s==='err'?0:1)||(Number(b.c.dias)||0)-(Number(a.c.dias)||0)||a.i-b.i});
+if(!L.length){$('lst').innerHTML='<div class="nx-empty">'+icon('check-circle')+'<b>'+(cr.length?'Nenhum caso deste tipo':'Nada crítico agora')+'</b><span>'+(cr.length?'Escolha outro tipo para ver os demais casos.':'Nenhuma pendência exige ação neste momento.')+'</span></div>';return}
+$('lst').innerHTML='<ul class="cl">'+L.map(function(x,i){var c=x.c,e=x.s==='err',d=Number(c.dias);
+return '<li class="ci '+x.s+' nx-reveal" style="--i:'+Math.min(i,10)+'"><span class="nx-badge tp">'+fam(c.tipo)+'</span><span class="nx-mono ck">'+E(c.chave)+'</span><span class="dt">'+E(c.detalhe||c.tipo)+'</span><span class="mt">'
++(d>0?'<span class="nx-badge sm">'+d+(d===1?' dia':' dias')+'</span>':'')
++'<span class="nx-badge '+(e?'err':'warn')+'">'+(e?icon('alert'):'')+(e?'Urgente':'Atenção')+'</span></span></li>'}).join('')+'</ul>';
+}
+function hora(s){var m=String(s||'').match(/(\d{2}:\d{2})/);return m?m[1]:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
+function carregar(){
+if(BUSY)return;BUSY=true;var b=$('rf');b.disabled=true;$('msg').innerHTML='';
+if(!D){skel();$('cs').hidden=false;$('lst').innerHTML='<div class="nx-skel" style="height:56px;margin-bottom:8px"></div><div class="nx-skel" style="height:56px;margin-bottom:8px"></div>'}
+$('upd').textContent='Atualizando…';
+api({acao:'Resumo'}).then(function(r){
+BUSY=false;b.disabled=false;
+var falha=!r||r.ok==='N'||(r.erro&&r.ok!=='S')||!r.rc;
+if(falha){
+$('upd').textContent=D?'Última atualização às '+D.hora:'';
+$('msg').innerHTML='<div class="nx-callout err" role="alert">'+icon('alert')+'<div><div class="ttl">Não foi possível carregar a torre</div>'+E((r&&r.erro)||'Resposta inesperada do servidor.')+'<div class="nx-mt-2"><button class="nx-btn sm ghost" id="rt" type="button">Tentar novamente</button></div></div></div>';
+$('rt').onclick=carregar;
+if(!D){$('cs').hidden=true;$('flow').innerHTML='';$('flow').setAttribute('aria-busy','false');$('fs').innerHTML='';$('lst').innerHTML=''}
+return}
+D=r;D.criticos=r.criticos||[];D.hora=hora(r.gerado_em);
+$('upd').textContent='Atualizado às '+D.hora;
+render();
+});
+}
+$('rf').onclick=carregar;
+$('fs').onclick=function(e){var b=e.target.closest('[data-f]');if(!b||!D)return;FIL=b.dataset.f;lista(conta(D.criticos),D.criticos)};
+carregar();
+</script>
+<!--DEV--><script>/* estados: ?state=vazio | erro | load | cheio  (e ?f=RC filtra por tipo) */
+(function(){var f=new URLSearchParams(location.search).get('f');if(f)setTimeout(function(){var b=document.querySelector('[data-f="'+f+'"]');if(b)b.click()},900)})();
+</script><!--/DEV-->
+</body></html>

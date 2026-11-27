@@ -1,0 +1,7 @@
+MAESTRO 8286 Nome='Formulario_Compras_Abertura_RC' Versao=4 Ativo=S
+PLUS_COUNT 17
+BLOCOS 2
+  - BEGIN_init (26 chars)
+  - PARSE_Html (18043 chars)
+CONSTS []
+BACKUP backups\fase-proxima-20260925T080724\maestro-8286.json

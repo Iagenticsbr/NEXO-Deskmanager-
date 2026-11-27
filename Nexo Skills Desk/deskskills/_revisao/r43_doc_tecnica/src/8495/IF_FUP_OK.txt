@@ -1,0 +1,4 @@
+{
+ "name": "IF_FUP_OK",
+ "statement": "{{PARSE_FUP.ok}}=\"S\""
+}

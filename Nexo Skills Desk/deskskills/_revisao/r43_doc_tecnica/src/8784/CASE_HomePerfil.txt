@@ -1,0 +1,4 @@
+{
+ "name": "CASE_HomePerfil",
+ "statement": "{{BEGIN_init.acao}}=\"HomePerfil\""
+}

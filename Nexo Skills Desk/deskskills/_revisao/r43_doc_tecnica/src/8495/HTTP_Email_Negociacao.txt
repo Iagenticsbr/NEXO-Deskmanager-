@@ -1,0 +1,29 @@
+{
+ "name": "HTTP_Email_Negociacao",
+ "request": {
+  "method": "SMTP",
+  "user": "{{PARSE_EnviarNegociacao.smtpUser}}",
+  "pwd": "{{PARSE_EnviarNegociacao.smtpSenha}}",
+  "server": "{{PARSE_EnviarNegociacao.smtpHost}}",
+  "port": "{{PARSE_EnviarNegociacao.smtpPorta}}",
+  "tls": "1",
+  "from": {
+   "email": "{{PARSE_EnviarNegociacao.smtpFrom}}"
+  },
+  "to": [
+   {
+    "email": "{{PARSE_EnviarNegociacao.destino}}"
+   }
+  ],
+  "subject": "{{PARSE_EnviarNegociacao.assunto}}",
+  "body": "{{PARSE_EnviarNegociacao.corpo}}",
+  "reply-to": [
+   {
+    "email": "{{PARSE_EnviarNegociacao.replyTo}}"
+   }
+  ]
+ },
+ "response_model": {
+  "key": ""
+ }
+}

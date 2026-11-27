@@ -1,0 +1,142 @@
+{
+ "tid": 49,
+ "titulo": "NexoSpend NF - Recomendacoes",
+ "colunas": [
+  {
+   "campo": "Campo26",
+   "rotulo": "escopo_id",
+   "descricao": "tipo|fornecedor|subcategoria|item"
+  },
+  {
+   "campo": "Campo27",
+   "rotulo": "tipo",
+   "descricao": "contrato | formalizar | tail | consolidar | preco | volume"
+  },
+  {
+   "campo": "Campo28",
+   "rotulo": "titulo",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo29",
+   "rotulo": "acao",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo30",
+   "rotulo": "porque",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo31",
+   "rotulo": "score",
+   "descricao": "0-100"
+  },
+  {
+   "campo": "Campo32",
+   "rotulo": "prioridade",
+   "descricao": "ALTA | MEDIA | BAIXA"
+  },
+  {
+   "campo": "Campo33",
+   "rotulo": "enderecavel_brl",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo34",
+   "rotulo": "economia_min_brl",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo35",
+   "rotulo": "economia_max_brl",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo36",
+   "rotulo": "premissa",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo37",
+   "rotulo": "status",
+   "descricao": "nova | analise | aceita | execucao | concluida | adiada | descartada"
+  },
+  {
+   "campo": "Campo38",
+   "rotulo": "responsavel",
+   "descricao": "operador_cod"
+  },
+  {
+   "campo": "Campo39",
+   "rotulo": "adiada_ate",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo40",
+   "rotulo": "motivo_descarte",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo41",
+   "rotulo": "notas_json",
+   "descricao": "notas que sustentam (comprimido)"
+  },
+  {
+   "campo": "Campo42",
+   "rotulo": "fatores_json",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo43",
+   "rotulo": "escopo_json",
+   "descricao": "fornecedores, itens, categoria"
+  },
+  {
+   "campo": "Campo44",
+   "rotulo": "historico_json",
+   "descricao": "quem fez o que (comprimido)"
+  },
+  {
+   "campo": "Campo45",
+   "rotulo": "criada_em",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo46",
+   "rotulo": "atualizada_em",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo47",
+   "rotulo": "enderecavel_descarte_brl",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo48",
+   "rotulo": "aviso",
+   "descricao": "ex.: voltou porque cresceu X%"
+  },
+  {
+   "campo": "Campo49",
+   "rotulo": "ativa",
+   "descricao": "S/N"
+  },
+  {
+   "campo": "Campo50",
+   "rotulo": "economia_realizada_brl",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo51",
+   "rotulo": "resultado",
+   "descricao": "condicao negociada informada"
+  },
+  {
+   "campo": "Campo52",
+   "rotulo": "proximo_passo",
+   "descricao": "rfq | contrato | fora"
+  }
+ ],
+ "registros": 14
+}

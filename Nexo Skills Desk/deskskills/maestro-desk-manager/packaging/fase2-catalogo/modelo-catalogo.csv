@@ -1,0 +1,6 @@
+codigo,descricao,categoria,subcategoria,unidade,preco_referencia,moeda,fornecedor_padrao,ncm,conta_contabil,ativo,palavras_chave
+MAT-0001,Notebook Dell Latitude 5450 i7 32GB,TI e Tecnologia,Equipamentos,UN,7200.00,BRL,Dell Computadores do Brasil,84713012,4.1.2.01,S,"laptop,notebook,dell,latitude"
+MAT-0010,Monitor LG 27 polegadas Full HD IPS,TI e Tecnologia,Perifericos,UN,1150.00,BRL,,85285210,4.1.2.01,S,"tela,monitor,lg"
+SRV-0007,Licenca Microsoft 365 Business Standard anual,TI e Tecnologia,Software,Licenca,1350.00,BRL,Microsoft,,4.1.3.05,S,"office,m365,microsoft 365,assinatura"
+MAT-0100,Cadeira de escritorio ergonomica com apoio lombar,Administrativo e Escritorio,Mobiliario,UN,920.00,BRL,,94013000,4.1.4.02,S,"poltrona,assento,cadeira"
+SRV-0020,Manutencao preventiva de ar condicionado (por unidade),Facilities e Infraestrutura,Manutencao,Servico,480.00,BRL,,,4.1.5.03,S,"climatizacao,hvac,ar-condicionado"

@@ -1,0 +1,2 @@
+Chave=193 RC=RC-TESTEPACK1786380-02 Item=[TESTE PACK] Mesa para escritorio Status=Aprovado
+Chave=192 RC=RC-TESTEPACK1786380-01 Item=[TESTE PACK] Cadeira ergonomica Status=Aprovado

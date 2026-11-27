@@ -1,0 +1,338 @@
+#python,resultado!
+def logica(memoria):
+ def _nx_guard(memoria, nivel):
+   import base64, hmac, hashlib, json, time, requests
+   b = memoria.get("BEGIN_init", {}) or {}
+   cfg = memoria.get("PARSE_Config28", {}) or {}
+   sec = str(cfg.get("nx_secret") or "")
+   def negar(m):
+    return {"ok": "N", "erro": m}
+   ctx = str(b.get("ctx") or "")
+   if not sec or "." not in ctx:
+    return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+   part, sig = ctx.rsplit(".", 1)
+   esp = base64.urlsafe_b64encode(hmac.new(sec.encode(), ("nx1." + part).encode(), hashlib.sha256).digest()).decode().rstrip("=")
+   if not hmac.compare_digest(esp, sig):
+    return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+   try:
+    d = json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)).decode())
+   except Exception:
+    return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+   if int(d.get("x", 0)) < time.time():
+    return negar("Sessao expirada. Recarregue o Nexo (F5).")
+   email = str(d.get("e", "")).strip().lower()
+   perfis = set()
+   alias = ""
+   if email in [x.strip().lower() for x in str(cfg.get("nx_masters") or "").split(",") if x.strip()]:
+    perfis.add("master")
+   H = {"Authorization": memoria.get("PARSE_Authorization", {}).get("Authorization", ""), "Content-Type": "application/json"}
+   try:
+    r = requests.post("https://api.desk.ms/TablesMaestro21/lista", headers=H, json={"Pesquisa": "PERFIL:" + email, "Ativo": "1"}, timeout=30)
+    linhas = [x for x in ((r.json() or {}).get("root") or []) if x.get("Campo27") == "PerfilAcesso" and str(x.get("Campo26", "")) == "PERFIL:" + email]
+    linhas.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+    if linhas:
+     dd = json.loads(linhas[-1].get("Campo31") or "{}")
+     if str(dd.get("ativo", "S")).upper() != "N":
+      perfis.update([p for p in (dd.get("perfis") or []) if p in ("master", "comprador", "gestor", "superaprovador")])
+     alias = str(dd.get("alias") or "").strip()
+   except Exception:
+    pass
+   if nivel != "qualquer" and nivel not in perfis:
+    return negar("Voce nao tem permissao para esta acao.")
+   b["por"] = str(d.get("n", "")).strip()[:80]
+   b["_email"] = email
+   b["_nome"] = str(d.get("n", "")).strip()
+   b["_alias"] = alias
+   b["_perfis"] = sorted(perfis)
+   return True
+ r = _nx_guard(memoria, 'qualquer')
+ if r is not True:
+  return r
+
+ import requests, json as _j, datetime, re as _re
+ b = memoria.get("BEGIN_init", {})
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ agora = datetime.datetime.now()
+ def _rows(tid, q=""):
+  try:
+   r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=45)
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def _norm(s):
+  return str(s or "").strip().lower()
+ def _num(v):
+  try:
+   return float(str(v or "0").replace("R$", "").replace(" ", "").replace(".", "").replace(",", ".")) if ("," in str(v)) else float(str(v or "0").replace("R$", "").replace(" ", ""))
+  except Exception:
+   return 0.0
+ def _brl(v):
+  return "R$ " + ("{:,.2f}".format(v).replace(",", "X").replace(".", ",").replace("X", "."))
+ def _dt(s):
+  s = str(s or "").strip()
+  for f in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d", "%d/%m/%Y %H:%M:%S", "%d/%m/%Y"):
+   try:
+    return datetime.datetime.strptime(s[:19] if "%H" in f else s[:10], f)
+   except Exception:
+    pass
+  return None
+ def _dias(s):
+  d = _dt(s)
+  return (agora - d).days if d else 0
+ def _pacote(rfq):
+  m = _re.match(r"^(RFQ-.+)-(\d{2})$", str(rfq or ""))
+  return m.group(1) if m else str(rfq or "")
+ def _comp_cfg():
+  ev = [x for x in _rows(21, "COMP:") if x.get("Campo27") == "CompradorConfig" and str(x.get("Campo26", "")).startswith("COMP:")]
+  ev.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+  por = {}
+  for x in ev:
+   try:
+    d = _j.loads(x.get("Campo31") or "{}")
+   except Exception:
+    d = {}
+   op = str(x.get("Campo26", ""))[5:]
+   por[op] = {"op": op, "nome": d.get("nome", ""), "email": _norm(d.get("email")),
+    "categorias": [str((c.get("categoria") if isinstance(c, dict) else c)).strip() for c in (d.get("categorias") or [])],
+    "ativo": str(d.get("ativo", "S")).upper() != "N"}
+  return [v for v in por.values() if v["op"]]
+ def _minhas_cats(email, op):
+  # categorias vinculadas ao comprador logado (por e-mail ou chave operador)
+  cats = set()
+  for c in _comp_cfg():
+   if not c["ativo"]:
+    continue
+   if (email and c["email"] == email) or (op and str(c["op"]) == str(op)):
+    for k in c["categorias"]:
+     if k:
+      cats.add(_norm(k))
+  return cats
+
+ out = {"ok": "N", "erro": "", "home_json": "{}"}
+ try:
+  email = _norm(b.get("_email"))
+  nome = str(b.get("_nome") or "").strip()
+  alias = str(b.get("_alias") or "").strip()
+  op = str(b.get("op") or "").strip()
+  perfis = set(b.get("_perfis") or [])
+  eh_master = "master" in perfis
+  eh_comp = eh_master or "comprador" in perfis
+  eh_gestor = eh_master or "gestor" in perfis
+  nl = _norm(nome)
+  al = _norm(alias)
+  T1 = _rows(1)
+  T26 = _rows(26)
+  T6 = _rows(6)
+  T11 = _rows(11)
+  T21 = _rows(21)
+  def meu(r):
+   return (email and _norm(r.get("Campo51")) == email) or (nl and _norm(r.get("Campo32")) == nl)
+  rcs = [r for r in T1 if str(r.get("Campo26", "")).startswith("RC-") and _norm(r.get("Campo33")) != "sistema"]
+  conv = {}
+  for c in T6:
+   conv.setdefault(str(c.get("Campo26")), []).append(c)
+  rfq_por_rc = {}
+  for q in T26:
+   rfq_por_rc.setdefault(str(q.get("Campo26")), []).append(q)
+  oc_por_rfq = {}
+  for o in T11:
+   oc_por_rfq.setdefault(str(o.get("Campo27")), []).append(o)
+  def etapa(r):
+   st = str(r.get("Campo33", "")).strip()
+   sl = st.lower()
+   cod = str(r.get("Campo26"))
+   if "reprov" in sl:
+    return ("Reprovada", "err")
+   if sl.startswith("aprovado"):
+    qs = rfq_por_rc.get(cod, [])
+    if not qs:
+     return ("Aprovada, aguardando cotacao", "warn")
+    q = qs[0]
+    if oc_por_rfq.get(str(q.get("Campo27"))):
+     return ("OC emitida", "ok")
+    cs = conv.get(str(q.get("Campo27")), [])
+    rs = len([c for c in cs if _norm(c.get("Campo34")) == "respondido"])
+    return ("Em cotacao: %d/%d responderam" % (rs, len(cs)), "info")
+   if sl.startswith("aguardando aprovador"):
+    return ("Aguardando aprovador indicado", "warn")
+   return ("Em aprovacao", "warn")
+  def pacotes(lista):
+   pp = {}
+   for r in lista:
+    pp.setdefault(str(r.get("Campo52") or r.get("Campo26")), []).append(r)
+   res = []
+   for k, v in pp.items():
+    v.sort(key=lambda x: str(x.get("Campo26")))
+    e = etapa(v[0])
+    res.append({"pacote": k, "rc": str(v[0].get("Campo26")), "itens": len(v),
+     "item": str(v[0].get("Campo27", ""))[:50] + ((" +%d" % (len(v) - 1)) if len(v) > 1 else ""),
+     "valor": sum(_num(x.get("Campo30")) for x in v), "valor_fmt": _brl(sum(_num(x.get("Campo30")) for x in v)),
+     "etapa": e[0], "tom": e[1], "data": str(v[0].get("Campo34", ""))[:10], "dias": _dias(v[0].get("Campo34")),
+     "solicitante": str(v[0].get("Campo32", "")), "categoria": str(v[0].get("Campo37", "")), "status": str(v[0].get("Campo33", ""))})
+   res.sort(key=lambda x: x["data"], reverse=True)
+   return res
+  home = {}
+  atuacao = {}
+  # -------- SOLICITANTE
+  minhas = pacotes([r for r in rcs if meu(r)])
+  rasc = []
+  if op:
+   for r in _rows(20):
+    if str(r.get("Campo26", "")) == op:
+     rasc.append({"chave": str(r.get("Chave", "")), "label": r.get("Campo27", "") or "Rascunho", "atualizado_em": str(r.get("Campo30", ""))[:16]})
+   rasc.sort(key=lambda x: x["atualizado_em"], reverse=True)
+  home["solicitante"] = {"minhas": minhas[:12], "rascunhos": rasc[:8],
+   "kpis": [{"l": "Minhas RCs", "v": len(minhas)}, {"l": "Em andamento", "v": len([p for p in minhas if p["tom"] in ("warn", "info")])}, {"l": "Rascunhos", "v": len(rasc)}]}
+  atuacao["solicitante"] = len(minhas) + len(rasc)
+  # -------- APROVADOR (gestor)
+  if eh_gestor:
+   meunome = (al or nl)
+   efet = {}
+   aud = sorted(T21, key=lambda z: str(z.get("Campo29", "")))
+   ausencias = {}
+   for a in aud:
+    if str(a.get("Campo27")) == "Ausencia":
+     try:
+      dd = _j.loads(a.get("Campo31") or "{}")
+     except Exception:
+      dd = {}
+     tit = _norm(dd.get("titular_nome") or a.get("Campo28"))
+     if tit:
+      ausencias[tit] = dd
+    if str(a.get("Campo27")) == "AprovadorIndicadoPendente":
+     efet[str(a.get("Campo26"))] = _norm(a.get("Campo28"))
+    elif str(a.get("Campo27")) == "Delegacao":
+     try:
+      efet[str(a.get("Campo26"))] = _norm(_j.loads(a.get("Campo31") or "{}").get("delegado_para", efet.get(str(a.get("Campo26")), "")))
+     except Exception:
+      pass
+   hoje = agora.date().strftime("%Y-%m-%d")
+   def efetivo(nmz, sol_e, sol_n):
+    au = ausencias.get(_norm(nmz))
+    if au and str(au.get("ativo", "S")).upper() != "N" and str(au.get("inicio", "")) <= hoje <= str(au.get("fim", "")):
+     dg = str(au.get("delegado") or "").strip()
+     dge = _norm(au.get("delegado_email"))
+     if dg and _norm(dg) not in (sol_e, sol_n) and (not dge or dge != sol_e):
+      return _norm(dg)
+    return _norm(nmz)
+   pend = []
+   for r in rcs:
+    if not str(r.get("Campo33", "")).lower().startswith("aguardando aprovador"):
+     continue
+    pac = str(r.get("Campo52") or r.get("Campo26"))
+    ap = efetivo(efet.get(pac, ""), _norm(r.get("Campo51")), _norm(r.get("Campo32")))
+    if eh_master or (ap and ap == meunome):
+     pend.append(r)
+   pend_pac = pacotes(pend)
+   # selecoes para aprovar (APROVSEL:)
+   sel_para = []
+   ult = {}
+   for x in sorted([e for e in T21 if str(e.get("Campo26", "")).startswith("APROVSEL:")], key=lambda z: (str(z.get("Campo29", "")), int(z.get("Chave") or 0))):
+    ult[str(x.get("Campo26"))] = x
+   for chave, x in ult.items():
+    if str(x.get("Campo27")) != "AprovacaoSelecaoSolicitada":
+     continue
+    try:
+     ped = _j.loads(x.get("Campo31") or "{}")
+    except Exception:
+     ped = {}
+    apr_e = _norm(ped.get("aprovador_email"))
+    apr_n = _norm(ped.get("aprovador"))
+    mine = eh_master or (apr_e and apr_e == email) or (not apr_e and apr_n and apr_n in (nl, al))
+    if mine and not (email and email == _norm(ped.get("solicitante_email"))):
+     sel_para.append({"pacote": ped.get("pacote", chave[9:]), "total": ped.get("total", 0), "total_fmt": _brl(float(ped.get("total") or 0)),
+      "solicitante": ped.get("solicitante", ""), "solicitado_em": ped.get("solicitado_em", x.get("Campo29", ""))})
+   # minha ausencia/delegacao vigente
+   deleg = None
+   mi_au = ausencias.get(meunome)
+   if mi_au and str(mi_au.get("ativo", "S")).upper() != "N":
+    deleg = {"inicio": mi_au.get("inicio", ""), "fim": mi_au.get("fim", ""), "delegado": mi_au.get("delegado", ""),
+     "vigente": (str(mi_au.get("inicio", "")) <= hoje <= str(mi_au.get("fim", "")))}
+   home["aprovador"] = {"pendencias": pend_pac[:12], "selecoes": sel_para[:8], "delegacao": deleg,
+    "kpis": [{"l": "Aguardando voce", "v": len(pend_pac)}, {"l": "Selecoes a aprovar", "v": len(sel_para)}, {"l": "Paradas 3+ dias", "v": len([p for p in pend_pac if p["dias"] >= 3])}]}
+   atuacao["aprovador"] = len(pend_pac) * 3 + len(sel_para) * 3 + (1 if deleg else 0)
+  # -------- COMPRADOR
+  if eh_comp:
+   cats = _minhas_cats(email, op)
+   restrito = bool(cats) and not eh_master
+   def na_fila(p):
+    if not restrito:
+     return True
+    return _norm(p["categoria"]) in cats
+   todos_pac = pacotes(rcs)
+   aprovadas = [p for p in todos_pac if p["status"].lower().startswith("aprovado")]
+   fila = [p for p in aprovadas if na_fila(p)]
+   # agrupar por categoria
+   por_cat = {}
+   for p in fila:
+    por_cat.setdefault(p["categoria"] or "(sem categoria)", []).append(p)
+   fila_cat = [{"categoria": k, "qtd": len(v), "valor_fmt": _brl(sum(x["valor"] for x in v)),
+    "itens": sorted(v, key=lambda z: -z["dias"])[:5]} for k, v in sorted(por_cat.items(), key=lambda kv: -len(kv[1]))]
+   # KPIs RFQ do escopo
+   rfqs_escopo = []
+   for q in T26:
+    cat = _norm(q.get("Campo38"))
+    if restrito and cat and cat not in cats:
+     continue
+    rfqs_escopo.append(q)
+   abertas = [q for q in rfqs_escopo if "cotacao aprovada" not in _norm(q.get("Campo33")) and not oc_por_rfq.get(str(q.get("Campo27")))]
+   sem_resp = []
+   for q in abertas:
+    cs = conv.get(str(q.get("Campo27")), [])
+    if cs and not [c for c in cs if _norm(c.get("Campo34")) == "respondido"] and _dias(cs[0].get("Campo36")) >= 3:
+     sem_resp.append(q)
+   criticos = [p for p in fila if _norm(p["categoria"]) and p["dias"] >= 7]
+   sem_cot = [p for p in fila if p["etapa"].startswith("Aprovada, aguardando")]
+   home["comprador"] = {"fila_categoria": fila_cat, "sem_resposta": [{"rfq": q.get("Campo27"), "item": str(q.get("Campo28", ""))[:50]} for q in sem_resp[:8]],
+    "sem_cotacao": sem_cot[:8], "restrito": "S" if restrito else "N", "categorias": sorted(cats),
+    "kpis": [{"l": "RFQs abertas", "v": len(abertas)}, {"l": "Sem resposta", "v": len(sem_resp)}, {"l": "Itens criticos", "v": len(criticos)}, {"l": "Aprovadas sem cotacao", "v": len(sem_cot)}]}
+   atuacao["comprador"] = len(fila) * 2 + len(abertas)
+  # -------- GESTOR DE COMPRAS / MASTER
+  if eh_master or eh_gestor:
+   todos_pac = pacotes(rcs)
+   # categorias sem comprador
+   comps = [c for c in _comp_cfg() if c["ativo"]]
+   cats_cobertas = set()
+   for c in comps:
+    for k in c["categorias"]:
+     if k:
+      cats_cobertas.add(_norm(k))
+   cats_rc = {}
+   for p in todos_pac:
+    k = p["categoria"] or "(sem categoria)"
+    cats_rc[k] = cats_rc.get(k, 0) + 1
+   sem_comp = [{"categoria": k, "rcs": v} for k, v in sorted(cats_rc.items(), key=lambda kv: -kv[1]) if k and k != "(sem categoria)" and _norm(k) not in cats_cobertas]
+   criticos = [p for p in todos_pac if p["dias"] >= 7 and p["tom"] in ("warn", "info", "err")]
+   em_aprov = [p for p in todos_pac if p["etapa"].startswith(("Em aprova", "Aguardando aprovador"))]
+   total_rfq = len(T26)
+   sla = []
+   for p in sorted(criticos, key=lambda z: -z["dias"])[:8]:
+    sla.append({"rc": p["rc"], "item": p["item"], "dias": p["dias"], "etapa": p["etapa"], "tom": p["tom"]})
+   home["gestor"] = {"sem_comprador": sem_comp[:10], "criticos": sla, "compradores": len(comps),
+    "times": sorted(set(t for c in comps for t in [] )),
+    "kpis": [{"l": "Requisicoes", "v": len(todos_pac)}, {"l": "Em aprovacao", "v": len(em_aprov)}, {"l": "Cotacoes", "v": total_rfq}, {"l": "Itens criticos (7+ dias)", "v": len(criticos)}, {"l": "Categorias sem comprador", "v": len(sem_comp)}, {"l": "Compradores ativos", "v": len(comps)}]}
+   atuacao["gestor"] = len(sem_comp) * 2 + len(criticos) + len(comps)
+  # ------- papeis disponiveis + papel de maior atuacao
+  papeis = []
+  rot = {"solicitante": "Como solicitante", "aprovador": "Como aprovador", "comprador": "Como comprador", "gestor": "Como gestor"}
+  ordem = ["solicitante", "aprovador", "comprador", "gestor"]
+  disp = ["solicitante"]
+  if eh_gestor:
+   disp.append("aprovador")
+  if eh_comp:
+   disp.append("comprador")
+  if eh_master or eh_gestor:
+   disp.append("gestor")
+  for p in ordem:
+   if p in disp and p in home:
+    papeis.append({"id": p, "rotulo": rot[p], "atuacao": atuacao.get(p, 0)})
+  papel_padrao = max(papeis, key=lambda x: x["atuacao"])["id"] if papeis else "solicitante"
+  res = {"papeis": papeis, "papel_padrao": papel_padrao, "home": home,
+   "usuario": {"nome": nome, "alias": alias, "perfis": sorted(perfis)}}
+  out["home_json"] = _j.dumps(res, ensure_ascii=False)
+  out["ok"] = "S"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

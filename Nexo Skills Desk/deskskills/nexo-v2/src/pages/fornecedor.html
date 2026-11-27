@@ -1,0 +1,148 @@
+<!DOCTYPE htm>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portal do Fornecedor · IAgentics comprAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!--@css tokens components-->
+<style>
+.pf-top{display:flex;align-items:center;gap:var(--s-3);padding:var(--s-4) var(--s-5);background:var(--surface);border-bottom:1px solid var(--line)}
+.pf-top .nx-logo{height:26px}
+.pf-top span{color:var(--ink-3);font-size:var(--fs-sm);font-weight:600;padding-left:var(--s-3);border-left:1px solid var(--line-strong)}
+.pf-card{margin-bottom:var(--s-4)}
+.pf-h{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s-3);flex-wrap:wrap;margin-bottom:var(--s-4)}
+.pf-h h1{font-size:var(--fs-2xl);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:4px 0}
+.pf-ck{display:grid;gap:6px;font-size:var(--fs-sm);color:var(--ink-3)}
+.pf-ck li{display:flex;gap:8px;align-items:center}
+.pf-ck li.on{color:var(--ok)}
+.pf-f{display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap}
+.pf-c{text-align:center;padding:var(--s-10) var(--s-5)}
+.pf-foot{text-align:center;color:var(--ink-3);font-size:var(--fs-xs);margin:var(--s-6) 0}
+</style>
+</head>
+<body>
+<!--@icons-->
+<header class="pf-top"><!--@logo--><span>Portal do Fornecedor</span></header>
+<main class="nx-page narrow">
+<div id="ld" class="nx-card pf-c" role="status"><span class="nx-spinner"></span><p class="muted nx-mt-3">Carregando seu convite de cotação…</p></div>
+<div id="er" class="nx-card pf-c" hidden><svg class="nx-i xl faint"><use href="#i-lock"/></svg><h1 class="nx-mt-3">Não foi possível abrir o convite</h1><p class="muted nx-mt-2" id="er-t"></p></div>
+<div id="app" hidden>
+<div class="nx-card pf-card">
+<div class="pf-h"><div><div class="nx-eyebrow">Convite de cotação</div><h1>Cotação <span class="nx-mono" id="v-rfq"></span></h1><p class="muted">Olá, <b id="v-for"></b>. Você foi convidado a apresentar proposta para o item abaixo.</p></div><span class="nx-badge dot" id="v-st"></span></div>
+<dl class="nx-kv" id="v-kv"></dl>
+</div>
+<div class="nx-card pf-card" id="rc" hidden></div>
+<form class="nx-card pf-card" id="fm" novalidate>
+<div class="pf-h"><div><h2 id="fm-t">Enviar proposta</h2><p class="muted nx-fs-sm" id="fm-s">Preencha os dados da sua cotação. Você pode atualizar a proposta até o encerramento.</p></div></div>
+<div class="nx-grid c2" id="fm-g"></div>
+<ul class="pf-ck nx-mt-4" id="ck" aria-label="Conferência antes de enviar"></ul>
+<div class="pf-f nx-mt-4"><button type="submit" class="nx-btn lg nx-grow" id="bt">Enviar proposta</button></div>
+<div class="nx-mt-3" id="m" role="status" aria-live="polite"></div>
+</form>
+</div>
+<p class="pf-foot">Central de Compras · IAgentics comprAI</p>
+</main>
+<!--@js core-->
+<!--DEV--><script src="/src/dev/mock-store.js"></script><script>
+(function(){var S=new URLSearchParams(location.search).get('state')||'';if(S==='loading')window.NX_MOCK=function(){return new Promise(function(){})}})();
+</script><!--/DEV-->
+<script>
+var URL_8474='__URL_8474__';
+const $=i=>document.getElementById(i),E=NX.esc,T=new URLSearchParams(location.search).get('t')||'',
+ UN=['UN','Serviço','Licença','Mensalidade','Diária','Hora','Kg','Caixa','Outro'],MO={BRL:'R$ Real (BRL)',USD:'US$ Dólar (USD)',EUR:'€ Euro (EUR)'},
+ MAXB=3*1024*1024;
+var EX=[],FILE=null,ISUP=0,CUR={};
+function F(id,l,a,h,cls){return '<div class="nx-field'+(cls||'')+'"><label for="'+id+'">'+l+'</label>'+a+(h?'<span class="nx-hint">'+h+'</span>':'')+'<span class="nx-error-msg" hidden></span></div>'}
+const inp=(id,t,x)=>'<input class="nx-input" id="'+id+'" type="'+t+'" '+(x||'')+'>';
+function show(w){['ld','er','app'].forEach(i=>{$(i).hidden=i!==w})}
+function fail(t){$('er-t').textContent=t;show('er')}
+function build(){
+ const sel=(id,o)=>'<select class="nx-select" id="'+id+'">'+o+'</select>';
+ $('fm-g').innerHTML=F('f-preco','Preço cheio, com impostos (R$)',inp('f-preco','number','step=0.01 min=0.01 inputmode=decimal'),'',' req')
+ +F('f-net','Preço net, sem impostos (R$)',inp('f-net','number','step=0.01 min=0 inputmode=decimal'),'opcional')
+ +F('f-moeda','Moeda',sel('f-moeda',Object.keys(MO).map(k=>'<option value="'+k+'">'+MO[k]+'</option>').join('')))
+ +F('f-prazo','Prazo de entrega (dias)',inp('f-prazo','number','step=1 min=1 inputmode=numeric'),'',' req')
+ +F('f-un','Unidade cotada',sel('f-un',UN.map(u=>'<option>'+u+'</option>').join('')))
+ +F('f-cond','Condição de pagamento',inp('f-cond','text','maxlength=120 placeholder="Ex.: 30 dias após entrega"'),'',' req')
+ +F('f-obs','Observações (opcional)','<textarea class="nx-textarea" id="f-obs" maxlength=800 placeholder="Garantia, frete, validade da proposta…"></textarea>','',' nx-span-all')
+ +EX.map((c,i)=>F('x'+i,E(c.label)+(c.obrigatorio?'':' (opcional)'),inp('x'+i,c.tipo==='numero'?'number':c.tipo==='data'?'date':'text',c.tipo==='numero'?'step=any':''),'',c.obrigatorio?' req':''))
+ +F('f-file','Anexo da cotação','<input type="file" id="f-file" hidden accept=".pdf,.png,.jpg,.jpeg,.xlsx,.xls,.doc,.docx"><div class="pf-f"><button type="button" class="nx-btn secondary sm" id="b-file">'+NX.icon('paperclip','sm')+'Anexar arquivo</button><span class="nx-fs-sm muted" id="fn">Nenhum arquivo</span><button type="button" class="nx-btn link sm" id="b-rm" hidden>Remover</button></div>','Opcional · PDF, imagem ou planilha, até 3 MB',' nx-span-all');
+ $('b-file').onclick=()=>$('f-file').click();
+ $('b-rm').onclick=()=>{$('f-file').value='';pick()};
+ $('f-file').onchange=pick;
+}
+function err(id,t){const f=$(id).closest('.nx-field');f.classList.toggle('is-invalid',!!t);const m=f.querySelector('.nx-error-msg');m.hidden=!t;m.textContent=t||''}
+function pick(){
+ const f=$('f-file').files[0];FILE=f||null;$('b-rm').hidden=!f;
+ $('fn').textContent=f?f.name+' · '+(f.size>1048576?(f.size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(f.size/1024))+' KB'):'Nenhum arquivo';
+ err('f-file',f&&f.size>MAXB?'Anexo acima de 3 MB.':'');check();
+}
+function ok(id){const e=$(id);return !!(e&&String(e.value).trim())}
+function check(){
+ const it=[['Preço informado',+$('f-preco').value>0],['Prazo de entrega informado',+$('f-prazo').value>=1],['Condição de pagamento informada',ok('f-cond')]];
+ if(EX.some(c=>c.obrigatorio))it.push(['Campos obrigatórios preenchidos',EX.every((c,i)=>!c.obrigatorio||ok('x'+i))]);
+ if(FILE)it.push(['Anexo dentro do limite de 3 MB',FILE.size<=MAXB]);
+ $('ck').innerHTML=it.map(x=>'<li class="'+(x[1]?'on':'')+'">'+(x[1]?NX.icon('check-circle','sm'):NX.icon('clock','sm'))+x[0]+'</li>').join('');
+}
+function badge(t,c){const b=$('v-st');b.textContent=t;b.className='nx-badge dot '+c}
+function setMode(up){
+ ISUP=up;$('fm-t').textContent=up?'Atualizar proposta':'Enviar proposta';$('bt').textContent=up?'Atualizar proposta':'Enviar proposta';
+ $('fm-s').textContent=up?'Sua proposta já foi registrada. Se precisar, ajuste os dados e reenvie.':'Preencha os dados da sua cotação. Você pode atualizar a proposta até o encerramento.';
+}
+function receipt(d,up,when,anexo){
+ const k=[['Enviada em',when],['Preço cheio',NX.money(d.preco,{cur:d.moeda})],['Preço net',d.preco_net?NX.money(d.preco_net,{cur:d.moeda}):'—'],['Prazo de entrega',d.prazo+' dias'],['Unidade',d.unidade],['Condição de pagamento',d.condicao]];
+ if(d.obs)k.push(['Observações',d.obs]);
+ EX.forEach(c=>{const v=d.campos_extras[c.label];if(v)k.push([c.label,v])});
+ if(anexo)k.push(['Anexo',anexo]);
+ const r=$('rc');r.hidden=false;
+ r.innerHTML='<div class="nx-callout ok">'+NX.icon('check-circle')+'<div><div class="ttl">Proposta '+(up?'atualizada':'enviada')+' com sucesso!</div>Guarde este resumo como comprovante. Você pode alterar a proposta abaixo até o encerramento.</div></div><dl class="nx-kv nx-mt-4">'+k.map(x=>'<div><dt>'+E(x[0])+'</dt><dd>'+E(x[1])+'</dd></div>').join('')+'</dl>';
+ r.scrollIntoView({block:'start'});
+}
+async function load(){
+ if(!T)return fail('Link inválido: token de acesso ausente. Use o link recebido por e-mail.');
+ const d=await NX.api(URL_8474,{acao:'carregar',t:T});
+ if(d.ok!=='S')return fail(d.erro||'Convite não encontrado.');
+ $('v-rfq').textContent=d.rfq;$('v-for').textContent=d.fornecedor;
+ $('v-kv').innerHTML=[['Item',d.item],['Quantidade',d.qtd],['Urgência',d.urgencia],['Necessário até',NX.date(d.data_necessidade)],['Responder até',NX.date(d.prazo_resposta)]].map(x=>'<div><dt>'+x[0]+'</dt><dd>'+E(x[1]||'—')+'</dd></div>').join('');
+ EX=NX.parseJSON(d.campos_extras_config||'[]',[]);if(!Array.isArray(EX))EX=[];
+ const pv=NX.parseJSON(d.p_campos_extras||'{}',{})||{};
+ build();
+ EX.forEach((c,i)=>{$('x'+i).value=pv[c.label]||''});
+ if(d.proposta_existente==='S'){
+  badge('Proposta enviada em '+(d.p_data||'').substring(0,16),'ok');setMode(1);
+  $('f-preco').value=d.p_preco;$('f-prazo').value=d.p_prazo;$('f-cond').value=d.p_condicao;$('f-obs').value=d.p_obs||'';
+  if(d.p_preco_net)$('f-net').value=d.p_preco_net;if(d.p_moeda)$('f-moeda').value=d.p_moeda;if(d.p_unidade)$('f-un').value=d.p_unidade;
+ }else badge('Aguardando sua proposta','warn');
+ check();show('app');
+}
+function b64(f){return new Promise(res=>{if(!f)return res({b64:'',nome:'',tipo:''});const r=new FileReader();r.onload=()=>res({b64:String(r.result).split(',')[1]||'',nome:f.name,tipo:f.type||'application/octet-stream'});r.onerror=()=>res({erro:'Falha ao ler o anexo.'});r.readAsDataURL(f)})}
+async function submit(e){
+ e.preventDefault();
+ const v=i=>$(i).value.trim(),m=$('m');let bad=null;
+ const chk=(id,c,t)=>{err(id,c?'':t);if(!c&&!bad)bad=id};
+ chk('f-preco',+$('f-preco').value>0,'Informe um preço válido.');
+ chk('f-prazo',+$('f-prazo').value>=1,'Informe o prazo de entrega em dias.');
+ chk('f-cond',!!v('f-cond'),'Informe a condição de pagamento.');
+ EX.forEach((c,i)=>chk('x'+i,!c.obrigatorio||!!$('x'+i).value,'Preencha o campo: '+c.label));
+ chk('f-file',!FILE||FILE.size<=MAXB,'Anexo acima de 3 MB.');
+ if(bad){$(bad).focus();m.innerHTML='';return}
+ const ax=await b64(FILE);if(ax.erro){m.innerHTML='<div class="nx-callout err">'+NX.icon('alert')+'<div>'+ax.erro+'</div></div>';return}
+ const ex={};EX.forEach((c,i)=>{ex[c.label]=$('x'+i).value||''});
+ const pl={acao:'enviar_proposta',t:T,preco:$('f-preco').value,prazo:$('f-prazo').value,condicao:v('f-cond'),obs:v('f-obs'),preco_net:$('f-net').value,moeda:$('f-moeda').value,unidade:$('f-un').value,campos_extras:ex,anexo_b64:ax.b64,anexo_nome:ax.nome,anexo_tipo:ax.tipo};
+ const b=$('bt');NX.busy(b,1);m.innerHTML='<span class="muted">Enviando proposta…</span>';
+ const d=await NX.api(URL_8474,pl);NX.busy(b,0);
+ if(d.ok!=='S'){m.innerHTML='<div class="nx-callout err">'+NX.icon('alert')+'<div>'+E(d.erro||'Falha ao enviar. Tente novamente.')+'</div></div>';return}
+ const up=d.atualizada==='S',w=new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+ m.innerHTML=d.anexo==='ERRO'?'<div class="nx-callout warn">'+NX.icon('alert')+'<div>Falha no anexo — reenvie se necessário.</div></div>':'';
+ receipt(pl,up,w,d.anexo==='S'?ax.nome:'');
+ badge('Proposta enviada em '+w,'ok');setMode(1);
+}
+NX.ready(()=>{$('fm').addEventListener('submit',submit);$('fm').addEventListener('input',()=>check());load()});
+</script>
+<!--DEV-->
+<script>
+if(/state=sucesso/.test(location.search))NX.ready(function(){setTimeout(function(){$('f-preco').value='25500';$('f-prazo').value='12';$('f-cond').value='30 dias após entrega';$('f-obs').value='Validade da proposta: 15 dias.';check();$('fm').requestSubmit()},700)});
+</script>
+<!--/DEV-->
+</body></html>

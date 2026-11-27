@@ -1,0 +1,23 @@
+BACKUP salvo em backups\IAG-37-P1-8195-20261002T071011
+PASSO 1 OK: BEGIN_init.response_model com chaveOperador/papel (9 campos)
+PASSO 2a OK: PARSE_Listar le BEGIN_init (b)
+PASSO 2b OK: logica de filtro de categoria inserida (rcs_sem_rfq)
+PASSO 2c OK: logica de filtro de categoria inserida (lista de RFQs)
+PASSO 2d OK: dados_json inclui fila_gestor_rcs/rfqs + flag filtro_aplicado
+Tamanho do PARSE_Listar: antes=3618 depois=5182 (delta=1564)
+TRAVA_OK: nenhum bloco adicionado/removido
+TRAVA_OK: blocos alterados dentro do esperado -> ['BEGIN_init', 'PARSE_Listar']
+TRAVA_OK: sintaxe Python de PARSE_Listar valida (ast.parse)
+TRAVA_OK: round-trip base64(urlencode(json)) confere. len_b64=224780
+TENTATIVA 1 -> HTTP-413
+TENTATIVA 2 -> HTTP-413
+TENTATIVA 3 -> HTTP-413
+TENTATIVA 4 -> HTTP-413
+TENTATIVA 5 -> HTTP-413
+TENTATIVA 6 -> HTTP-413
+TENTATIVA 7 -> HTTP-413
+TENTATIVA 8 -> HTTP-413
+TENTATIVA 9 -> HTTP-413
+TENTATIVA 10 -> HTTP-413
+TENTATIVA 11 -> 200 (resp=8195)
+VERIFICACAO: begin_init_ok=True parse_listar_ok=True

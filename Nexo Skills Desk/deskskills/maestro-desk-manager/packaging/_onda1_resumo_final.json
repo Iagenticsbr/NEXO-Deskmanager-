@@ -1,0 +1,18 @@
+{
+  "iag29_rc_sem_cotacoes_justificativa": true,
+  "iag39_aprovar_funciona": true,
+  "rc_aprovada_status_ok": true,
+  "iag179_listarregistros_8162_ok": true,
+  "rfq_gerada_ok": true,
+  "iag179_listar_8195_ok": true,
+  "iag179_dossie_8195_ok": true,
+  "iag181_busca_cnpj_ok": true,
+  "iag181_convite_ok": true,
+  "iag171_tem_requisitante": true,
+  "iag171_tem_aprovador_gestor": true,
+  "fornecedor_convidado_aparece_no_dossie": true,
+  "proposta_enviada_ok": true,
+  "mapa_comparativo_ok": true,
+  "aprovacao_cotacao_ok": true,
+  "resultado_geral": true
+}

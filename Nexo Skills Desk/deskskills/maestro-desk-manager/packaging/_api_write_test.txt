@@ -1,0 +1,26 @@
+[
+  {
+    "chave": 8704,
+    "host": "ENV",
+    "b64_len": 12876,
+    "body_len": 13050,
+    "status": "OK-200",
+    "resp_head": "{\"TMaestro\":{\"Fluxo\":\"\",\"TokenEmail\":\"@desk.ms\",\"TokenEmailFUrl\":\".furl@desk.ms\",\"Token\":\"https:\\/\\/ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws\\/?token=\",\"TokenGet\":\"https:\\/\\/ue2pct2"
+  },
+  {
+    "chave": 8238,
+    "host": "ENV",
+    "b64_len": 254424,
+    "body_len": 254600,
+    "status": "OK-200",
+    "resp_head": "{\"TMaestro\":{\"Fluxo\":\"\",\"TokenEmail\":\"@desk.ms\",\"TokenEmailFUrl\":\".furl@desk.ms\",\"Token\":\"https:\\/\\/ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws\\/?token=\",\"TokenGet\":\"https:\\/\\/ue2pct2"
+  },
+  {
+    "chave": 8238,
+    "host": "API",
+    "b64_len": 254424,
+    "body_len": 254600,
+    "status": "OK-200",
+    "resp_head": "{\"TMaestro\":{\"Fluxo\":\"\",\"TokenEmail\":\"@desk.ms\",\"TokenEmailFUrl\":\".furl@desk.ms\",\"Token\":\"https:\\/\\/ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws\\/?token=\",\"TokenGet\":\"https:\\/\\/ue2pct2"
+  }
+]

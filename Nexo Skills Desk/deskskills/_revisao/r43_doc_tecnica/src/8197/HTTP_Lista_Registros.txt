@@ -1,0 +1,28 @@
+{
+ "name": "HTTP_Lista_Registros",
+ "request": {
+  "method": "POST",
+  "header": [
+   {
+    "key": "Authorization",
+    "value": "{{PARSE_Authorization.Authorization}}"
+   }
+  ],
+  "body": {
+   "Pesquisa": "",
+   "Ativo": "1"
+  },
+  "url": "https://api.desk.ms/TablesMaestro1/lista"
+ },
+ "response_model": {
+  "Chave": "",
+  "Campo26": "",
+  "Campo27": "",
+  "Campo28": "",
+  "Campo29": "",
+  "Campo30": "",
+  "Campo31": "",
+  "Campo32": "",
+  "Campo33": ""
+ }
+}

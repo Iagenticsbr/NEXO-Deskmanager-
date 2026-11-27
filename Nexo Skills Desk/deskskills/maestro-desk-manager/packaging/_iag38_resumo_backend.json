@@ -1,0 +1,8 @@
+{
+  "listar_operadores_ok": true,
+  "salvar_comprador_ok": true,
+  "regra_padrao_unico_por_categoria_ok": true,
+  "categorias_e_grupos_populados": true,
+  "remover_comprador_ok": true,
+  "resultado_geral": true
+}

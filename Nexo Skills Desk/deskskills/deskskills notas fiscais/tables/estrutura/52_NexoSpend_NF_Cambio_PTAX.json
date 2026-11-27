@@ -1,0 +1,27 @@
+{
+ "tid": 52,
+ "titulo": "NexoSpend NF - Cambio PTAX",
+ "colunas": [
+  {
+   "campo": "Campo26",
+   "rotulo": "moeda",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo27",
+   "rotulo": "data_ref",
+   "descricao": "data de emissao da nota"
+  },
+  {
+   "campo": "Campo28",
+   "rotulo": "taxa_venda",
+   "descricao": "PTAX venda"
+  },
+  {
+   "campo": "Campo29",
+   "rotulo": "data_cotacao",
+   "descricao": "dia util da cotacao"
+  }
+ ],
+ "registros": 5
+}

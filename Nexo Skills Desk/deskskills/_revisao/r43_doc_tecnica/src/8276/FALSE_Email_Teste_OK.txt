@@ -1,0 +1,7 @@
+{
+ "name": "FALSE_Email_Teste_OK",
+ "return": {
+  "erro": "{{PARSE_Email_Teste.erro}}",
+  "pass": true
+ }
+}

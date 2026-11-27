@@ -1,0 +1,1040 @@
+{
+ "resumo": {
+  "8162": {
+   "nome": "Alçada de Requisições Agent",
+   "blocos": 42,
+   "acoes": 5,
+   "parse_sem_case": [
+    "PARSE_Authorization",
+    "PARSE_Page_Html",
+    "PARSE_Montar_Prompt_Alcada",
+    "PARSE_Persistir_Classificacao",
+    "PARSE_Aprovar_RC",
+    "PARSE_Reprovar_RC",
+    "PARSE_Notificar_Interno_Aprovado",
+    "PARSE_Notificar_Interno_Reprovado",
+    "PARSE_SLA_Escalonar"
+   ]
+  },
+  "8195": {
+   "nome": "RFQ Agent",
+   "blocos": 19,
+   "acoes": 6,
+   "parse_sem_case": [
+    "PARSE_Authorization",
+    "PARSE_Page_Html",
+    "PARSE_ConfigNX"
+   ]
+  },
+  "8238": {
+   "nome": "NEXO",
+   "blocos": 8,
+   "acoes": 0,
+   "parse_sem_case": [
+    "PARSE_Config",
+    "PARSE_MiniApp",
+    "PARSE_External_MiniApp",
+    "PARSE_App"
+   ]
+  },
+  "8276": {
+   "nome": "Configurações RC",
+   "blocos": 28,
+   "acoes": 7,
+   "parse_sem_case": [
+    "PARSE_Authorization",
+    "PARSE_Page_Html",
+    "PARSE_Montar_Prompt_Alcada",
+    "PARSE_Email_Teste",
+    "PARSE_Carregar_Config",
+    "PARSE_Salvar_Config",
+    "PARSE_Carregar_Config_RFQ",
+    "PARSE_Salvar_Config_RFQ"
+   ]
+  },
+  "8197": {
+   "nome": "Spend Analysis Agent",
+   "blocos": 13,
+   "acoes": 2,
+   "parse_sem_case": [
+    "PARSE_Authorization",
+    "PARSE_Tipo_da_acao",
+    "PARSE_Page_Html"
+   ]
+  },
+  "8653": {
+   "nome": "Nexo - RC - Catalogo de Materiais e Servicos",
+   "blocos": 2,
+   "acoes": 0,
+   "parse_sem_case": [
+    "PARSE_Router"
+   ]
+  },
+  "8657": {
+   "nome": "Nexo - RC - Validacao de Requisicoes (IA)",
+   "blocos": 2,
+   "acoes": 0,
+   "parse_sem_case": [
+    "PARSE_Validador"
+   ]
+  },
+  "8704": {
+   "nome": "Nexo - Spend - Torre de Controle Geral",
+   "blocos": 13,
+   "acoes": 3,
+   "parse_sem_case": [
+    "PARSE_Authorization",
+    "PARSE_Page_Html",
+    "PARSE_ConfigNX"
+   ]
+  },
+  "8784": {
+   "nome": "Nexo - Central de Compradores",
+   "blocos": 75,
+   "acoes": 34,
+   "parse_sem_case": [
+    "PARSE_Config28",
+    "PARSE_Authorization",
+    "PARSE_Page_Html"
+   ]
+  },
+  "8451": {
+   "nome": "RFQ - Sourcing de Fornecedores (IA)",
+   "blocos": 18,
+   "acoes": 5,
+   "parse_sem_case": [
+    "PARSE_Authorization",
+    "PARSE_Config_Sourcing",
+    "PARSE_Provisionar_Fornecedor"
+   ]
+  },
+  "8474": {
+   "nome": "RFQ - Portal do Fornecedor",
+   "blocos": 16,
+   "acoes": 3,
+   "parse_sem_case": [
+    "PARSE_Authorization",
+    "PARSE_Page_Html",
+    "PARSE_Portal"
+   ]
+  },
+  "8495": {
+   "nome": "RFQ - Operacoes de Cotacao",
+   "blocos": 69,
+   "acoes": 24,
+   "parse_sem_case": [
+    "PARSE_Authorization",
+    "PARSE_Log_FUP",
+    "PARSE_Log_Negociacao",
+    "PARSE_Log_PdfOC",
+    "PARSE_EmailEntrada"
+   ]
+  },
+  "8557": {
+   "nome": "RFQ - Negociacao Automatica (IA)",
+   "blocos": 1,
+   "acoes": 0,
+   "parse_sem_case": []
+  },
+  "8684": {
+   "nome": "Nexo - MasterData - Conector ERP",
+   "blocos": 2,
+   "acoes": 0,
+   "parse_sem_case": [
+    "PARSE_Router"
+   ]
+  }
+ },
+ "acoes": [
+  {
+   "maestro": "8162",
+   "acao": "Classificar",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 0,
+   "tem_parse": false
+  },
+  {
+   "maestro": "8162",
+   "acao": "Aprovar",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 0,
+   "tem_parse": false
+  },
+  {
+   "maestro": "8162",
+   "acao": "Reprovar",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 0,
+   "tem_parse": false
+  },
+  {
+   "maestro": "8162",
+   "acao": "SLAEscalonar",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 0,
+   "tem_parse": false
+  },
+  {
+   "maestro": "8162",
+   "acao": "ListarRegistros",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 531,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8195",
+   "acao": "Listar",
+   "nivel": "hmac(outro)",
+   "grava": true,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 10908,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8195",
+   "acao": "Dossie",
+   "nivel": "hmac(outro)",
+   "grava": true,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 8282,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8195",
+   "acao": "GerarRFQ",
+   "nivel": "-",
+   "grava": true,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 5471,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8195",
+   "acao": "SalvarSetupRFQ",
+   "nivel": "-",
+   "grava": true,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 1867,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8195",
+   "acao": "SalvarTemplateSetup",
+   "nivel": "-",
+   "grava": true,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 1784,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8195",
+   "acao": "ListarTemplatesSetup",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 1028,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8276",
+   "acao": "Classificar",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 0,
+   "tem_parse": false
+  },
+  {
+   "maestro": "8276",
+   "acao": "CarregarConfigAlcada",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 0,
+   "tem_parse": false
+  },
+  {
+   "maestro": "8276",
+   "acao": "SalvarConfigAlcada",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 0,
+   "tem_parse": false
+  },
+  {
+   "maestro": "8276",
+   "acao": "EnviarEmailTeste",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 0,
+   "tem_parse": false
+  },
+  {
+   "maestro": "8276",
+   "acao": "CarregarConfigRFQ",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 0,
+   "tem_parse": false
+  },
+  {
+   "maestro": "8276",
+   "acao": "SalvarConfigRFQ",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 0,
+   "tem_parse": false
+  },
+  {
+   "maestro": "8276",
+   "acao": "MasterData",
+   "nivel": "-",
+   "grava": true,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 9313,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8197",
+   "acao": "Classificar",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 0,
+   "tem_parse": false
+  },
+  {
+   "maestro": "8197",
+   "acao": "ListarPedidos",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 1323,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8704",
+   "acao": "Dashboards",
+   "nivel": "master(8704)",
+   "grava": false,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 13793,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8704",
+   "acao": "Resumo",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 2057,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8704",
+   "acao": "Historicos",
+   "nivel": "master(8704)",
+   "grava": false,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 12371,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "ListarCompradoresConfig",
+   "nivel": "-",
+   "grava": true,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 3808,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "ListarOperadoresDisponiveis",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 930,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "SalvarComprador",
+   "nivel": "master",
+   "grava": true,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 5861,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "RemoverComprador",
+   "nivel": "master",
+   "grava": true,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 4710,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "ListarPendenciasAprovadorIndicado",
+   "nivel": "gestor",
+   "grava": false,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 8084,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "AprovarRCIndicada",
+   "nivel": "gestor",
+   "grava": true,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 4069,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "ReprovarRCIndicada",
+   "nivel": "gestor",
+   "grava": true,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 4041,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "DelegarAprovacaoIndicada",
+   "nivel": "gestor",
+   "grava": true,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 3420,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "ListarPerfis",
+   "nivel": "master",
+   "grava": false,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 3803,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "SalvarPerfil",
+   "nivel": "master",
+   "grava": true,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 5243,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "LerConfigNexo",
+   "nivel": "master",
+   "grava": false,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 4165,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "SalvarConfigNexo",
+   "nivel": "master",
+   "grava": true,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 4971,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "ListarFornecedores",
+   "nivel": "master",
+   "grava": false,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 4182,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "ImportarFornecedores",
+   "nivel": "master",
+   "grava": true,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 6085,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "MiaHome",
+   "nivel": "qualquer",
+   "grava": false,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 19160,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "ListarMinhasRequisicoes",
+   "nivel": "qualquer",
+   "grava": false,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 6173,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "EditarRC",
+   "nivel": "qualquer",
+   "grava": true,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 9785,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "ImportarCentrosCusto",
+   "nivel": "master",
+   "grava": true,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 5248,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "ListarCentrosCusto",
+   "nivel": "qualquer",
+   "grava": false,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 4548,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "CadeiaAprovacaoRC",
+   "nivel": "qualquer",
+   "grava": false,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 13513,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "SalvarAusencia",
+   "nivel": "gestor",
+   "grava": true,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 6237,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "ListarAusencia",
+   "nivel": "gestor",
+   "grava": false,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 3652,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "CancelarAusencia",
+   "nivel": "gestor",
+   "grava": true,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 3710,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "ListarRCsTravadas",
+   "nivel": "superaprovador",
+   "grava": false,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 6788,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "DestravarRC",
+   "nivel": "superaprovador",
+   "grava": true,
+   "email": true,
+   "usa_ctx": true,
+   "bytes": 8972,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "SalvarAlcadaCompra",
+   "nivel": "master",
+   "grava": true,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 8072,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "ListarAlcadaCompra",
+   "nivel": "qualquer",
+   "grava": true,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 6774,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "SugerirAprovadorSelecao",
+   "nivel": "qualquer",
+   "grava": true,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 8306,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "SolicitarAprovacaoSelecao",
+   "nivel": "qualquer",
+   "grava": true,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 9180,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "DecidirAprovacaoSelecao",
+   "nivel": "qualquer",
+   "grava": true,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 9374,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "ListarSelecoesParaAprovar",
+   "nivel": "qualquer",
+   "grava": true,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 8034,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "HomePerfil",
+   "nivel": "qualquer",
+   "grava": false,
+   "email": false,
+   "usa_ctx": true,
+   "bytes": 15625,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "MiaComando",
+   "nivel": "qualquer",
+   "grava": true,
+   "email": true,
+   "usa_ctx": true,
+   "bytes": 30699,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8784",
+   "acao": "MiaAgente",
+   "nivel": "qualquer",
+   "grava": true,
+   "email": true,
+   "usa_ctx": true,
+   "bytes": 46677,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8451",
+   "acao": "Sugerir_Fornecedores",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 4568,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8451",
+   "acao": "Convidar_Fornecedor",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 0,
+   "tem_parse": false
+  },
+  {
+   "maestro": "8451",
+   "acao": "Buscar_Fornecedor_IA",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 6164,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8451",
+   "acao": "Buscar_Fornecedor_Cadastro",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 3459,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8451",
+   "acao": "Consultar_CNPJ_Cadastro",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 1447,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8474",
+   "acao": "Carregar",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 4931,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8474",
+   "acao": "Enviar",
+   "nivel": "-",
+   "grava": true,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 10954,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8474",
+   "acao": "Portal_Proposta",
+   "nivel": "hmac(outro)",
+   "grava": true,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 5155,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8495",
+   "acao": "FUP",
+   "nivel": "-",
+   "grava": true,
+   "email": true,
+   "usa_ctx": false,
+   "bytes": 6528,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8495",
+   "acao": "FUPAuto",
+   "nivel": "-",
+   "grava": true,
+   "email": true,
+   "usa_ctx": false,
+   "bytes": 4645,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8495",
+   "acao": "Mapa",
+   "nivel": "-",
+   "grava": true,
+   "email": true,
+   "usa_ctx": false,
+   "bytes": 12352,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8495",
+   "acao": "AprovarCotacao",
+   "nivel": "-",
+   "grava": true,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 8549,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8495",
+   "acao": "EmpacotarOC",
+   "nivel": "-",
+   "grava": true,
+   "email": true,
+   "usa_ctx": false,
+   "bytes": 12270,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8495",
+   "acao": "EnviarERP",
+   "nivel": "-",
+   "grava": true,
+   "email": true,
+   "usa_ctx": false,
+   "bytes": 4943,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8495",
+   "acao": "SalvarTemplate",
+   "nivel": "-",
+   "grava": true,
+   "email": true,
+   "usa_ctx": false,
+   "bytes": 3924,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8495",
+   "acao": "EnviarNegociacao",
+   "nivel": "-",
+   "grava": true,
+   "email": true,
+   "usa_ctx": false,
+   "bytes": 6904,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8495",
+   "acao": "SalvarRegrasNegociacao",
+   "nivel": "-",
+   "grava": true,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 2525,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8495",
+   "acao": "PararAutoNegociacao",
+   "nivel": "-",
+   "grava": true,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 1481,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8495",
+   "acao": "AvancarRodadaNegociacao",
+   "nivel": "-",
+   "grava": true,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 3676,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8495",
+   "acao": "InsightsNegociacao",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 4590,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8495",
+   "acao": "AcompanharOC",
+   "nivel": "-",
+   "grava": true,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 5078,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8495",
+   "acao": "EnviarPdfOC",
+   "nivel": "-",
+   "grava": false,
+   "email": true,
+   "usa_ctx": false,
+   "bytes": 6240,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8495",
+   "acao": "ConfirmarAceite",
+   "nivel": "-",
+   "grava": true,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 1896,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8495",
+   "acao": "HistoricoContrato",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 2496,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8495",
+   "acao": "SalvarConfigRFQ",
+   "nivel": "-",
+   "grava": true,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 2100,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8495",
+   "acao": "MapaMatriz",
+   "nivel": "-",
+   "grava": true,
+   "email": true,
+   "usa_ctx": false,
+   "bytes": 13269,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8495",
+   "acao": "GetSelecao",
+   "nivel": "-",
+   "grava": true,
+   "email": true,
+   "usa_ctx": false,
+   "bytes": 4160,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8495",
+   "acao": "SalvarSelecao",
+   "nivel": "-",
+   "grava": true,
+   "email": true,
+   "usa_ctx": false,
+   "bytes": 8413,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8495",
+   "acao": "SolicitarAjustePreco",
+   "nivel": "-",
+   "grava": true,
+   "email": true,
+   "usa_ctx": false,
+   "bytes": 8326,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8495",
+   "acao": "NotificarResultado",
+   "nivel": "-",
+   "grava": true,
+   "email": true,
+   "usa_ctx": false,
+   "bytes": 10761,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8495",
+   "acao": "GerarTemplateEmail",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 3868,
+   "tem_parse": true
+  },
+  {
+   "maestro": "8495",
+   "acao": "ValidarTemplateEmail",
+   "nivel": "-",
+   "grava": false,
+   "email": false,
+   "usa_ctx": false,
+   "bytes": 876,
+   "tem_parse": true
+  }
+ ]
+}

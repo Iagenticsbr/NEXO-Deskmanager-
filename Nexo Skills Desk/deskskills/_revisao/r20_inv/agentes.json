@@ -1,0 +1,12 @@
+{
+ "iagenticshmg": {
+  "segredo": "fba3b8fc767559ad597e24ea651db20a2c683478eba3788c82a9c9e5515af3a7",
+  "chave": "8571",
+  "url": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagenticshmg.8571.3tCoWr9JiOiBA1Wlk02ZxXSOLPXGS81JFTG5qQ4voM8cdRNkaEy7dsyDVD7wYapm"
+ },
+ "iagentics": {
+  "segredo": "3533355996db440eb012121d9269ae3ad1c6085e8a0ce79e35146d3ef3ad2148",
+  "chave": "8936",
+  "url": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8936.q5L1lS8KKdvRo3X2u49sDHJJiFyZfZjA6BUNPzc0OiugmxTy7S8hgYe0kCkBbRze"
+ }
+}

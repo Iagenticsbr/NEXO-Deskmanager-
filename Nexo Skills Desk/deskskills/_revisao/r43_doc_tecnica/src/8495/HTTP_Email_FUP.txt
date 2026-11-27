@@ -1,0 +1,24 @@
+{
+ "name": "HTTP_Email_FUP",
+ "request": {
+  "method": "SMTP",
+  "user": "{{PARSE_FUP.smtpUser}}",
+  "pwd": "{{PARSE_FUP.smtpSenha}}",
+  "server": "{{PARSE_FUP.smtpHost}}",
+  "port": "{{PARSE_FUP.smtpPorta}}",
+  "tls": "1",
+  "from": {
+   "email": "{{PARSE_FUP.smtpFrom}}"
+  },
+  "to": [
+   {
+    "email": "{{PARSE_FUP.destino}}"
+   }
+  ],
+  "subject": "{{PARSE_FUP.assunto}}",
+  "body": "{{PARSE_FUP.corpo}}"
+ },
+ "response_model": {
+  "key": ""
+ }
+}

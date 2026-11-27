@@ -1,0 +1,5 @@
+n itens pacote: 3
+n RFQs total: 12
+Chave=853 RC=RC-4B92BC3119774040-03 Item=Periférico de TI - teclado Status=Aberto -> RFQ esperada=RFQ-4B92BC3119774040-03 existe=False
+Chave=852 RC=RC-4B92BC3119774040-02 Item=Periférico de TI - mouse Status=Aberto -> RFQ esperada=RFQ-4B92BC3119774040-02 existe=False
+Chave=851 RC=RC-4B92BC3119774040-01 Item=Notebook corporativo - HP EliteBook i7 32GB Status=Aprovado -> RFQ esperada=RFQ-4B92BC3119774040-01 existe=True

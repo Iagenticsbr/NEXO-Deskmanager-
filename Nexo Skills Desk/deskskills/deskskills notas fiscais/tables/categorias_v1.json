@@ -1,0 +1,65 @@
+{
+ "_fonte": "Arvore de categorias v1 (regras-de-negocio 2.1). ncm = prefixos NCM; serv = item LC116 (4 digitos, ex 1701 = 17.01) ou inicio do cTribNac; cnae = prefixos CNAE do fornecedor.",
+ "categorias": [
+  {"categoria": "Consultoria", "natureza": "servico", "subs": [
+   {"sub": "Consultoria de gestao", "desc": "Estrategia, processos, organizacao", "ex": "projeto de reestruturacao, PMO, diagnostico", "ncm": "", "serv": "1701,1720", "cnae": "7020", "pal": "consultoria,assessoria,diagnostico,pmo,projeto,estrategia,horas consultor"},
+   {"sub": "Consultoria em TI", "desc": "Projetos e assessoria de tecnologia", "ex": "implantacao de ERP, arquitetura de sistemas", "ncm": "", "serv": "0106", "cnae": "6204", "pal": "consultoria ti,implantacao,erp,sap,arquitetura"},
+   {"sub": "Juridico", "desc": "Advocacia e pareceres", "ex": "honorarios advocaticios, parecer", "ncm": "", "serv": "1714", "cnae": "6911", "pal": "honorarios,advocacia,juridico,parecer"},
+   {"sub": "Auditoria e contabilidade", "desc": "Auditoria, contabilidade, fiscal", "ex": "auditoria independente, BPO contabil", "ncm": "", "serv": "1719,1718", "cnae": "6920", "pal": "auditoria,contabil,contabilidade,fiscal,bpo"}
+  ]},
+  {"categoria": "Producao e embalagem", "natureza": "mercadoria", "subs": [
+   {"sub": "Embalagens", "desc": "Caixas, filmes, paletes, rotulos", "ex": "caixa de papelao, filme stretch, palete", "ncm": "4819,3923,3920,4415,4821,3919,7310,4808", "serv": "", "cnae": "1731,1732,2222", "pal": "caixa,papelao,filme,stretch,palete,pallet,embalagem,rotulo,etiqueta,fita adesiva"},
+   {"sub": "Materia-prima", "desc": "Insumos que viram produto", "ex": "resina, chapa de aco, papel kraft", "ncm": "3901,3902,3903,3904,3907,7208,7209,7210,4804,4805,2836,2905", "serv": "", "cnae": "2031,2421", "pal": "resina,granulado,chapa,bobina,kraft,polietileno,polipropileno"},
+   {"sub": "Industrializacao por encomenda", "desc": "Producao feita por terceiro", "ex": "envase, montagem por encomenda", "ncm": "", "serv": "1405", "cnae": "8292", "pal": "industrializacao,envase,montagem,beneficiamento,contract packaging"},
+   {"sub": "Insumos de producao", "desc": "Colas, tintas, lubrificantes, ferramentas", "ex": "adesivo industrial, oleo lubrificante", "ncm": "3506,3208,3209,2710,3403,8207,8208", "serv": "", "cnae": "", "pal": "cola,adesivo,tinta,lubrificante,oleo,ferramenta,broca"}
+  ]},
+  {"categoria": "Eventos e viagens", "natureza": "servico", "subs": [
+   {"sub": "Passagens e transporte", "desc": "Aereo, rodoviario, taxi e aplicativo", "ex": "passagem aerea, transfer", "ncm": "", "serv": "0902,1601", "cnae": "7911,5111,5112,4922,4923", "pal": "passagem,aerea,voo,transfer,taxi,uber,translado"},
+   {"sub": "Hospedagem", "desc": "Hoteis e diarias", "ex": "diaria de hotel", "ncm": "", "serv": "0901", "cnae": "5510", "pal": "hotel,hospedagem,diaria,pousada"},
+   {"sub": "Eventos", "desc": "Organizacao, espaco e producao de eventos", "ex": "convencao de vendas, feira", "ncm": "", "serv": "1710,1711,1209", "cnae": "8230,7739", "pal": "evento,convencao,feira,congresso,locacao de espaco,stand"},
+   {"sub": "Alimentacao", "desc": "Buffet, coffee break, refeicoes", "ex": "coffee break, catering", "ncm": "", "serv": "1711", "cnae": "5620,5611", "pal": "buffet,coffee,catering,refeicao,almoco"}
+  ]},
+  {"categoria": "Recrutamento", "natureza": "servico", "subs": [
+   {"sub": "Recrutamento e selecao", "desc": "Hunting e selecao de pessoas", "ex": "fee de contratacao, hunting", "ncm": "", "serv": "1704", "cnae": "7810", "pal": "recrutamento,selecao,hunting,headhunter,fee de contratacao"},
+   {"sub": "Mao de obra temporaria", "desc": "Temporarios e terceirizados", "ex": "temporarios de fim de ano", "ncm": "", "serv": "1705", "cnae": "7820,7830", "pal": "temporario,mao de obra,terceirizado"},
+   {"sub": "Treinamento", "desc": "Cursos e capacitacao", "ex": "treinamento de lideranca", "ncm": "", "serv": "0802", "cnae": "8599", "pal": "treinamento,curso,capacitacao,workshop"}
+  ]},
+  {"categoria": "Servicos tecnicos", "natureza": "servico", "subs": [
+   {"sub": "Manutencao de maquinas", "desc": "Manutencao industrial e de equipamentos", "ex": "manutencao preventiva de prensa", "ncm": "", "serv": "1401,1406", "cnae": "3314,3312", "pal": "manutencao,preventiva,corretiva,reparo,conserto"},
+   {"sub": "Engenharia e laudos", "desc": "Projetos, laudos, ART", "ex": "laudo tecnico, projeto eletrico", "ncm": "", "serv": "0701,0703", "cnae": "7112,7119", "pal": "engenharia,laudo,art,projeto eletrico,vistoria"},
+   {"sub": "Calibracao e ensaios", "desc": "Metrologia e analises", "ex": "calibracao de balancas", "ncm": "", "serv": "1406", "cnae": "7120", "pal": "calibracao,ensaio,metrologia,analise laboratorial"},
+   {"sub": "Instalacoes", "desc": "Instalacao e montagem", "ex": "instalacao eletrica", "ncm": "", "serv": "0702,0705", "cnae": "4321,4322,4329", "pal": "instalacao,montagem,obra,eletrica,hidraulica"}
+  ]},
+  {"categoria": "Material de escritorio", "natureza": "mercadoria", "subs": [
+   {"sub": "Papelaria", "desc": "Papel, canetas, cadernos", "ex": "papel A4, caneta, grampeador", "ncm": "4802,4820,9608,9609,4817,8305,9610,3926", "serv": "", "cnae": "4761", "pal": "papel a4,sulfite,caneta,caderno,grampeador,post-it,pasta,envelope,lapis,clips"},
+   {"sub": "Suprimentos de impressao", "desc": "Toner e cartuchos", "ex": "toner, cartucho", "ncm": "8443,3215", "serv": "", "cnae": "", "pal": "toner,cartucho,tinta impressora,refil"},
+   {"sub": "Mobiliario", "desc": "Cadeiras, mesas, armarios", "ex": "cadeira ergonomica", "ncm": "9401,9403", "serv": "", "cnae": "3101,4754", "pal": "cadeira,mesa,armario,gaveteiro,estacao de trabalho"},
+   {"sub": "Copa e cozinha", "desc": "Cafe, agua, descartaveis", "ex": "cafe em graos, copo descartavel", "ncm": "0901,2201,1701,3924,0902", "serv": "", "cnae": "4639", "pal": "cafe,acucar,agua mineral,copo descartavel,cha,adocante"}
+  ]},
+  {"categoria": "TI e software", "natureza": "misto", "subs": [
+   {"sub": "Hardware", "desc": "Computadores, monitores, perifericos", "ex": "notebook, monitor, teclado", "ncm": "8471,8473,8528,8517,8504,8523", "serv": "", "cnae": "4751,4651", "pal": "notebook,computador,monitor,teclado,mouse,servidor,roteador,switch,ssd"},
+   {"sub": "Software e licencas", "desc": "Licencas e assinaturas de software", "ex": "licenca anual, assinatura", "ncm": "", "serv": "0105,0104", "cnae": "6202,6203", "pal": "licenca,software,assinatura,subscription"},
+   {"sub": "Cloud e SaaS", "desc": "Hospedagem e plataformas em nuvem", "ex": "AWS, Azure, SaaS", "ncm": "", "serv": "0103,0109", "cnae": "6311,6319", "pal": "cloud,nuvem,hospedagem,saas,aws,azure,datacenter"},
+   {"sub": "Telecom", "desc": "Internet, telefonia, links", "ex": "link dedicado, telefonia movel", "ncm": "", "serv": "", "cnae": "6110,6120,6130,6190", "pal": "internet,link,telefonia,celular,dados moveis"},
+   {"sub": "Suporte de TI", "desc": "Suporte tecnico e service desk", "ex": "service desk mensal", "ncm": "", "serv": "0107,0108", "cnae": "6209", "pal": "suporte,service desk,help desk,manutencao de sistemas"}
+  ]},
+  {"categoria": "Logistica e frete", "natureza": "servico", "subs": [
+   {"sub": "Frete", "desc": "Transporte de cargas", "ex": "frete rodoviario", "ncm": "", "serv": "1602,1601", "cnae": "4930,4911,5011", "pal": "frete,transporte de carga,coleta,entrega"},
+   {"sub": "Armazenagem", "desc": "Armazem e operador logistico", "ex": "armazenagem mensal", "ncm": "", "serv": "1104", "cnae": "5211,5212", "pal": "armazenagem,armazem,estocagem,operador logistico"},
+   {"sub": "Courier e correios", "desc": "Encomendas e malotes", "ex": "sedex, motoboy", "ncm": "", "serv": "2601", "cnae": "5310,5320", "pal": "correios,sedex,courier,motoboy,malote"},
+   {"sub": "Despacho aduaneiro", "desc": "Importacao e comercio exterior", "ex": "despachante aduaneiro", "ncm": "", "serv": "3301", "cnae": "5250", "pal": "despacho,aduaneiro,despachante,importacao"}
+  ]},
+  {"categoria": "Facilities e manutencao", "natureza": "misto", "subs": [
+   {"sub": "Limpeza e conservacao", "desc": "Servicos de limpeza", "ex": "limpeza mensal do escritorio", "ncm": "", "serv": "0710", "cnae": "8121,8129", "pal": "limpeza,conservacao,higienizacao,zeladoria"},
+   {"sub": "Seguranca patrimonial", "desc": "Vigilancia e portaria", "ex": "vigilancia 24h", "ncm": "", "serv": "1102,1103", "cnae": "8011,8012", "pal": "vigilancia,seguranca,portaria,monitoramento"},
+   {"sub": "Manutencao predial", "desc": "Reparos e manutencao do predio", "ex": "manutencao de ar-condicionado", "ncm": "", "serv": "0705,1401", "cnae": "4399,8111,4322", "pal": "predial,ar-condicionado,pintura,reforma,elevador"},
+   {"sub": "Materiais de limpeza e EPI", "desc": "Produtos de limpeza e protecao", "ex": "papel toalha, luva, detergente", "ncm": "3402,3401,4818,6116,6506,9004,6403,3808", "serv": "", "cnae": "4649", "pal": "detergente,sabonete,papel toalha,papel higienico,luva,epi,capacete,oculos de protecao,alcool"}
+  ]},
+  {"categoria": "Marketing", "natureza": "servico", "subs": [
+   {"sub": "Agencia e publicidade", "desc": "Campanhas e criacao", "ex": "fee mensal de agencia", "ncm": "", "serv": "1706", "cnae": "7311", "pal": "agencia,publicidade,propaganda,campanha,criacao"},
+   {"sub": "Grafica e impressos", "desc": "Impressos e material grafico", "ex": "folder, banner, cartao de visita", "ncm": "4911,4909,4910", "serv": "1305,2401", "cnae": "1813,1821", "pal": "grafica,impressao,folder,banner,cartao de visita,flyer"},
+   {"sub": "Midia digital", "desc": "Anuncios e midia online", "ex": "anuncios online", "ncm": "", "serv": "1725", "cnae": "7319,7312", "pal": "midia,anuncio,google ads,impulsionamento,redes sociais"},
+   {"sub": "Brindes", "desc": "Brindes personalizados", "ex": "caneca personalizada", "ncm": "6109,4202,6912", "serv": "", "cnae": "", "pal": "brinde,personalizado,caneca,camiseta,squeeze"}
+  ]}
+ ]
+}

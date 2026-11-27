@@ -1,0 +1,25 @@
+#python,resultado!
+def logica(memoria):
+ import json
+ b = memoria.get("BEGIN_init", {})
+ out = {"ok": "N", "erro": "", "valido": "N", "faltando_json": "[]"}
+ REPLY = "Para falar com o comprador, basta responder a este e-mail."
+ try:
+  corpo = str(b.get("corpo", "") or "")
+  assunto = str(b.get("assunto", "") or "")
+  tudo = (assunto + "\n" + corpo)
+  faltando = []
+  if "{link}" not in corpo:
+   faltando.append("link da proposta ({link})")
+  for v in ("{fornecedor}", "{rfq}"):
+   if v not in tudo:
+    faltando.append("variavel " + v)
+  if REPLY.lower() not in corpo.lower():
+   faltando.append("bloco de resposta direta (responder a este e-mail)")
+  out["valido"] = "S" if not faltando else "N"
+  out["faltando_json"] = json.dumps(faltando, ensure_ascii=False)
+  out["ok"] = "S"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

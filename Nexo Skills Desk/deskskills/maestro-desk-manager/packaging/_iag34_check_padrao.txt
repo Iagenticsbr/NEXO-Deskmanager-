@@ -1,0 +1,3 @@
+PARSE_ListarCompradoresConfig -> tem padrao exato: True
+PARSE_SalvarComprador -> tem padrao exato: True
+PARSE_RemoverComprador -> tem padrao exato: True

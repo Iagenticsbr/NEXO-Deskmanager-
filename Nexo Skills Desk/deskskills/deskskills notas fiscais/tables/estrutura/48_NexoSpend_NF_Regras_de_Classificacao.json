@@ -1,0 +1,52 @@
+{
+ "tid": 48,
+ "titulo": "NexoSpend NF - Regras de Classificacao",
+ "colunas": [
+  {
+   "campo": "Campo26",
+   "rotulo": "fornecedor_doc",
+   "descricao": "documento do fornecedor (vazio = qualquer)"
+  },
+  {
+   "campo": "Campo27",
+   "rotulo": "item_norm",
+   "descricao": "descricao padronizada do item (* = todos do fornecedor)"
+  },
+  {
+   "campo": "Campo28",
+   "rotulo": "categoria",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo29",
+   "rotulo": "subcategoria",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo30",
+   "rotulo": "criada_por",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo31",
+   "rotulo": "criada_em",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo32",
+   "rotulo": "ativa",
+   "descricao": "S/N"
+  },
+  {
+   "campo": "Campo33",
+   "rotulo": "origem",
+   "descricao": "correcao | manual"
+  },
+  {
+   "campo": "Campo34",
+   "rotulo": "aplicacoes",
+   "descricao": "quantas vezes aplicada"
+  }
+ ],
+ "registros": 1
+}

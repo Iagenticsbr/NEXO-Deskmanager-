@@ -1,0 +1,55 @@
+#python,resultado!
+def logica(memoria):
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid, q=""):
+  import requests
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def _put(H, tid, row):
+  import requests
+  return requests.put("https://api.desk.ms/TablesMaestro%d" % tid, headers=H, json={"TTableMaestro": row}, timeout=30)
+
+ import json as _j
+ b = memoria.get("BEGIN_init", {})
+ H = _api(memoria)
+ out = {"ok": "N", "erro": ""}
+ try:
+  rfq = str(b.get("chaveRFQ", "")).strip()
+  setup_json = str(b.get("setup", "")).strip()
+  if not rfq:
+   out["erro"] = "chaveRFQ obrigatoria"
+   return out
+  if not setup_json:
+   out["erro"] = "setup obrigatorio (JSON)"
+   return out
+  try:
+   setup_obj = _j.loads(setup_json)
+  except Exception:
+   out["erro"] = "setup nao e um JSON valido"
+   return out
+  existentes = [x for x in _rows(H, 25, rfq) if str(x.get("Campo26")) == rfq]
+  if existentes:
+   row = existentes[0]
+   try:
+    snap = _j.loads(row.get("Campo27") or "{}")
+   except Exception:
+    snap = {}
+   snap["setup"] = setup_obj
+   novo = {"Chave": row.get("Chave", ""), "Campo26": rfq, "Campo27": _j.dumps(snap, ensure_ascii=False),
+    "Campo28": row.get("Campo28", "")}
+  else:
+   snap = {"setup": setup_obj}
+   novo = {"Chave": "", "Campo26": rfq, "Campo27": _j.dumps(snap, ensure_ascii=False), "Campo28": ""}
+  r = _put(H, 25, novo)
+  out["ok"] = "S" if r.status_code == 200 else "N"
+  if r.status_code != 200:
+   out["erro"] = "Falha ao gravar setup (%d)" % r.status_code
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

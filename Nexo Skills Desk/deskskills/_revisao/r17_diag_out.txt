@@ -1,0 +1,23 @@
+﻿PARSE_Config_Sourcing: {
+  "clientes_url": {{CST_CLIENTES_URL}},
+  "usuarios_url": {{CST_USUARIOS_URL}},
+  "ai_url": {{CST_AI_URL}}
+}
+
+lista com Cnpj+Observacoes: 1.3s, 1011 linhas, chaves da 1a linha: ['Chave', 'Cnpj', 'Email', 'Fantasia', 'Fornecedor', 'Observacoes', 'RazaoSocial']
+   Observacoes presente na lista? True | Cnpj presente? True
+Pesquisa='TI e Tecnologia' -> 0 resultado(s) em 1.0s
+Pesquisa='Cloud' -> 18 resultado(s) em 1.1s
+Pesquisa='Sistemas Prime' -> 1 resultado(s) em 1.1s
+
+-- amostra de Observacoes (detalhe) --
+1029 | Embalagens Premium EIRELI | Fornecedor: S | Obs: 'Categoria: LOG-EMBALAGEM'
+1020 | Caixas Industrial Ltda | Fornecedor: S | Obs: 'Categoria: LOG-EMBALAGEM'
+1015 | Personalizados Lima Premium S.A. | Fornecedor: S | Obs: 'Categoria: Compras - Material - Brinde/Doa├º├úo'
+40 | Digital Pereira Prime Ltda | Fornecedor: S | Obs: 'Categoria: TI e Tecnologia'
+30 | Pereira Conserva├º├úo EPP | Fornecedor: S | Obs: 'Categoria: Facilities e Infraestrutura'
+19 | XPTO | Fornecedor: N | Obs: ''
+
+amostra aleatoria de 60 fornecedores: sem observacoes=0 | so 'Categoria:'=60 | com texto descritivo=0
+
+IA: HTTP 200 em 5.3s; corpo: null

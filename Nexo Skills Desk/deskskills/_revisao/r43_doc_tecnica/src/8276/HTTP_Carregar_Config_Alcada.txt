@@ -1,0 +1,21 @@
+{
+ "name": "HTTP_Carregar_Config_Alcada",
+ "request": {
+  "method": "POST",
+  "header": [
+   {
+    "key": "Authorization",
+    "value": "{{PARSE_Authorization.Authorization}}"
+   }
+  ],
+  "body": {
+   "Pesquisa": "",
+   "Ativo": "1"
+  },
+  "url": "https://api.desk.ms/TablesMaestro5/lista"
+ },
+ "response_model": {
+  "root": [],
+  "total": ""
+ }
+}

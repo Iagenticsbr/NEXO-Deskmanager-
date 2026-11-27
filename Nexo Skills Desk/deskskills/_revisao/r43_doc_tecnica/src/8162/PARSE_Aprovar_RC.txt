@@ -1,0 +1,154 @@
+#python,resultado!
+def logica(memoria):
+ import requests, json, datetime, re
+ b = memoria.get("BEGIN_init", {})
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ out = {"ok": "N", "erro": "", "rc_code": "", "rfq_code": "", "rfq_criada": "N", "smtpServer": "", "smtpPorta": "", "smtpUser": "", "smtpSenha": "", "smtpFrom": "", "solEmail": "", "solNome": "", "item": "", "qtd": "", "valor": "", "cc": "", "urg": "", "aprovador": "", "motivo": "", "itens_aprovados": "1", "pacote": ""}
+ try:
+  chave = str(b.get("chave", "")).strip()
+  aprovador = str(b.get("aprovador", "")).strip()
+  motivo = str(b.get("motivo", "")).strip()
+  out["aprovador"] = aprovador
+  out["motivo"] = motivo or "Nao informado"
+  r = requests.post("https://api.desk.ms/TablesMaestro1/lista", headers=H, json={"Pesquisa": chave, "Ativo": "1"}, timeout=30)
+  rows_all = (r.json() or {}).get("root") or []
+  row = None
+  for x in rows_all:
+   if str(x.get("Campo26")) == chave or str(x.get("Chave")) == chave:
+    row = x; break
+  if row is None:
+   out["erro"] = "RC nao encontrada: " + chave
+   return out
+
+  # BUGN: agrupar por pacote (Campo52). RC sem pacote = pacote de 1 item (ela mesma).
+  pacote = str(row.get("Campo52") or "").strip() or str(row.get("Campo26") or "").strip()
+  out["pacote"] = pacote
+  if str(row.get("Campo52") or "").strip():
+   r0 = requests.post("https://api.desk.ms/TablesMaestro1/lista", headers=H, json={"Pesquisa": pacote, "Ativo": "1"}, timeout=30)
+   rows_pac = [x for x in ((r0.json() or {}).get("root") or []) if str(x.get("Campo52") or "").strip() == pacote]
+  else:
+   rows_pac = [row]
+  if not rows_pac:
+   rows_pac = [row]
+
+  rc_code = str(row.get("Campo26") or "")
+  out["rc_code"] = rc_code
+  out["item"] = row.get("Campo27", ""); out["qtd"] = row.get("Campo28", ""); out["valor"] = row.get("Campo30", "")
+  out["cc"] = row.get("Campo31", ""); out["urg"] = row.get("Campo29", "")
+  out["solEmail"] = row.get("Campo51", ""); out["solNome"] = row.get("Campo32", "")
+
+  rfqs_geradas = []
+  itens_ok = 0
+  for item_row in rows_pac:
+   rc_i = {("Campo%d" % i): (item_row.get("Campo%d" % i) if item_row.get("Campo%d" % i) is not None else "") for i in range(26, 52)}
+   upd = dict(rc_i)
+   upd["Chave"] = item_row.get("Chave", "")
+   upd["Campo33"] = "Aprovado"
+   upd["Campo42"] = aprovador
+   upd["Campo50"] = aprovador
+   r2 = requests.put("https://api.desk.ms/TablesMaestro1", headers=H, json={"TTableMaestro": upd}, timeout=30)
+   if r2.status_code != 200:
+    continue
+   itens_ok += 1
+   rc_code_i = rc_i["Campo26"]
+   rfq_code_i = rc_code_i.replace("RC-", "RFQ-", 1) if rc_code_i.startswith("RC-") else "RFQ-" + rc_code_i
+   r3 = requests.post("https://api.desk.ms/TablesMaestro26/lista", headers=H, json={"Pesquisa": rc_code_i, "Ativo": "1"}, timeout=30)
+   ja = [x for x in ((r3.json() or {}).get("root") or []) if str(x.get("Campo26")) == rc_code_i]
+   if not ja:
+    rfq = {"Chave": "", "Campo26": rc_code_i, "Campo27": rfq_code_i, "Campo33": "Aprovado", "Campo34": rc_i["Campo32"], "Campo51": aprovador, "Campo52": rc_i["Campo51"]}
+    for n in range(28, 33):
+     rfq["Campo%d" % n] = rc_i["Campo%d" % (n - 1)]
+    for n in range(35, 51):
+     rfq["Campo%d" % n] = rc_i["Campo%d" % (n - 1)]
+    r4 = requests.put("https://api.desk.ms/TablesMaestro26", headers=H, json={"TTableMaestro": rfq}, timeout=30)
+    if r4.status_code == 200:
+     rfqs_geradas.append(rfq_code_i)
+     # IAG-42/IAG-172: snapshot por item do pacote
+     try:
+      cfgrows8 = requests.post("https://api.desk.ms/TablesMaestro8/lista", headers=H, json={"Pesquisa": "", "Ativo": "1"}, timeout=20)
+      cfg8 = ((cfgrows8.json() or {}).get("root") or [{}])[0]
+      snap = {
+       "email_envio": cfg8.get("Campo26", ""), "prazo_resposta": str(cfg8.get("Campo1", "") or ""),
+       "min_cotacoes": str(cfg8.get("Campo2", "") or ""), "peso_preco": str(cfg8.get("Campo3", "") or ""),
+       "peso_prazo": str(cfg8.get("Campo4", "") or ""), "peso_condicoes": str(cfg8.get("Campo5", "") or ""),
+       "fup_intervalo": str(cfg8.get("Campo6", "") or ""), "fup_max": str(cfg8.get("Campo7", "") or ""),
+       "peso_historico": str(cfg8.get("Campo8", "") or ""), "prazo_max_entrega": str(cfg8.get("Campo9", "") or ""),
+       "peso_qualidade": str(cfg8.get("Campo10", "") or ""), "erp_endpoint": cfg8.get("Campo27", ""),
+       "erp_auth": cfg8.get("Campo28", ""), "instrucoes_mapa": cfg8.get("Campo29", ""),
+       "prazos_pagamento_aceitos": cfg8.get("Campo30", ""), "regras_aceite": cfg8.get("Campo31", "")}
+      setup_default = {"modelo_base": "", "cabecalho": [], "colunas": [], "variar_por_fornecedor": False}
+      try:
+       extras_globais = json.loads(cfg8.get("Campo33") or "[]")
+       if isinstance(extras_globais, list) and extras_globais:
+        setup_default["colunas"] = [
+         {"campo": ("extra_%d" % ii), "label": str(xx.get("label", "")), "tipo": str(xx.get("tipo", "texto")),
+          "obrigatorio": bool(xx.get("obrigatorio", False))}
+         for ii, xx in enumerate(extras_globais) if isinstance(xx, dict)]
+      except Exception:
+       pass
+      snap["setup"] = setup_default
+      requests.put("https://api.desk.ms/TablesMaestro25", headers=H, json={"TTableMaestro": {"Chave": "",
+       "Campo26": rfq_code_i, "Campo27": json.dumps(snap, ensure_ascii=False),
+       "Campo28": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")}}, timeout=30)
+     except Exception:
+      pass
+   else:
+    rfqs_geradas.append(rfq_code_i)
+
+  out["itens_aprovados"] = str(itens_ok)
+  rfq_code = rc_code.replace("RC-", "RFQ-", 1) if rc_code.startswith("RC-") else "RFQ-" + rc_code
+  out["rfq_code"] = rfq_code
+  out["rfq_criada"] = "S" if rfq_code in rfqs_geradas else ("J" if rfqs_geradas else "N")
+  if itens_ok == 0:
+   out["erro"] = "Falha ao atualizar RC"
+   return out
+  if len(rows_pac) > 1:
+   out["rfqs_pacote"] = ",".join(rfqs_geradas)
+
+  r5 = requests.post("https://api.desk.ms/TablesMaestro4/lista", headers=H, json={"Pesquisa": "", "Ativo": "1"}, timeout=30)
+  rows4 = (r5.json() or {}).get("root") or []
+  em = None
+  for x in rows4:
+   if str(x.get("Campo26") or "").strip() == "RC_SMTP":
+    em = x; break
+  if em is None and rows4:
+   em = rows4[0]
+  em = em or {}
+  out["smtpServer"] = em.get("Campo27", "")
+  out["smtpSenha"] = em.get("Campo28", "")
+  out["smtpUser"] = em.get("Campo29", "")
+  out["smtpFrom"] = em.get("Campo30", "")
+  out["smtpPorta"] = str(em.get("Campo1", "") or "587")
+  out["usarNotificacaoInterna"] = "N" if (out["smtpServer"] and out["smtpUser"] and out["smtpSenha"] and out["smtpFrom"]) else "S"
+  out["ok"] = "S"
+  try:
+   aud = {"Chave": "", "Campo26": pacote, "Campo27": "Aprovacao", "Campo28": aprovador or "sistema",
+          "Campo29": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "Campo30": motivo,
+          "Campo31": json.dumps({"valor": row.get("Campo30", ""), "rfq_code": out["rfq_code"], "rfq_criada": out["rfq_criada"], "itens_aprovados": out["itens_aprovados"]}, ensure_ascii=False)}
+   requests.put("https://api.desk.ms/TablesMaestro21", headers=H, json={"TTableMaestro": aud}, timeout=15)
+  except Exception:
+   pass
+  try:
+   r5n = requests.post("https://api.desk.ms/TablesMaestro5/lista", headers=H, json={"Pesquisa": "", "Ativo": "1"}, timeout=20)
+   cfg5 = ((r5n.json() or {}).get("root") or [{}])[0]
+   evento = "aprovacao"
+   sufixo_itens = (" (" + out["itens_aprovados"] + " itens do pacote)") if len(rows_pac) > 1 else ""
+   titulo = "RC " + rc_code + " aprovada" + sufixo_itens
+   msg = "RC *" + rc_code + "* aprovada por *" + (aprovador or "sistema") + "*" + sufixo_itens + ".\nItem: " + str(row.get("Campo27", "")) + "\nValor: R$ " + str(row.get("Campo30", ""))
+   slack_url = str(cfg5.get("Campo52", "") or "").strip()
+   try: slack_eventos = json.loads(cfg5.get("Campo53") or "[]")
+   except Exception: slack_eventos = []
+   if slack_url and evento in slack_eventos:
+    requests.post(slack_url, json={"text": msg}, timeout=10)
+   teams_url = str(cfg5.get("Campo54", "") or "").strip()
+   try: teams_eventos = json.loads(cfg5.get("Campo55") or "[]")
+   except Exception: teams_eventos = []
+   if teams_url and evento in teams_eventos:
+    requests.post(teams_url, json={"@type": "MessageCard", "@context": "http://schema.org/extensions", "summary": titulo, "themeColor": "0A7A2F", "title": titulo, "text": msg}, timeout=10)
+  except Exception:
+   pass
+ except Exception as e:
+  out["erro"] = str(e)[:300]
+ return out
+resultado = logica(memoria)

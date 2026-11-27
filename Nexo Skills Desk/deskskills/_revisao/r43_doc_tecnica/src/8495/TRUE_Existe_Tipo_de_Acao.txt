@@ -1,0 +1,7 @@
+{
+ "name": "TRUE_Existe_Tipo_de_Acao",
+ "return": {
+  "msg": "",
+  "pass": true
+ }
+}

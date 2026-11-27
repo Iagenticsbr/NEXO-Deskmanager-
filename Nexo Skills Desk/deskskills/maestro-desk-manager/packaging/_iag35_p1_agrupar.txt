@@ -1,0 +1,6 @@
+BACKUP salvo em backups\IAG-35-P1-8162-20261002T103703
+PASSO 1 OK: cabecalho estatico ajustado
+PASSO 1b OK: CABECALHO JS ajustado
+PASSO 2 OK: agruparPorPacote()/pacotesFiltradosOrdenados() adicionadas
+Tamanho PARSE_Page_Html (ate aqui): antes=34728 depois=35698
+Estado salvo para o proximo script (renderTabela/CSS/acoes) -- grava real so acontece la

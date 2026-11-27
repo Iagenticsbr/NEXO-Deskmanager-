@@ -1,0 +1,111 @@
+#python,resultado!
+def logica(memoria):
+ def _nx_guard(memoria, nivel):
+  import base64, hmac, hashlib, json, time, requests
+  b = memoria.get("BEGIN_init", {}) or {}
+  cfg = memoria.get("PARSE_Config28", {}) or {}
+  sec = str(cfg.get("nx_secret") or "")
+  def negar(m):
+   return {"ok": "N", "erro": m}
+  ctx = str(b.get("ctx") or "")
+  if not sec or "." not in ctx:
+   return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+  part, sig = ctx.rsplit(".", 1)
+  esp = base64.urlsafe_b64encode(hmac.new(sec.encode(), ("nx1." + part).encode(), hashlib.sha256).digest()).decode().rstrip("=")
+  if not hmac.compare_digest(esp, sig):
+   return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+  try:
+   d = json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)).decode())
+  except Exception:
+   return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+  if int(d.get("x", 0)) < time.time():
+   return negar("Sessao expirada. Recarregue o Nexo (F5).")
+  email = str(d.get("e", "")).strip().lower()
+  perfis = set()
+  alias = ""
+  if email in [x.strip().lower() for x in str(cfg.get("nx_masters") or "").split(",") if x.strip()]:
+   perfis.add("master")
+  H = {"Authorization": memoria.get("PARSE_Authorization", {}).get("Authorization", ""), "Content-Type": "application/json"}
+  try:
+   r = requests.post("https://api.desk.ms/TablesMaestro21/lista", headers=H, json={"Pesquisa": "PERFIL:" + email, "Ativo": "1"}, timeout=30)
+   linhas = [x for x in ((r.json() or {}).get("root") or []) if x.get("Campo27") == "PerfilAcesso" and str(x.get("Campo26", "")) == "PERFIL:" + email]
+   linhas.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+   if linhas:
+    dd = json.loads(linhas[-1].get("Campo31") or "{}")
+    if str(dd.get("ativo", "S")).upper() != "N":
+     perfis.update([p for p in (dd.get("perfis") or []) if p in ("master", "comprador", "gestor")])
+    alias = str(dd.get("alias") or "").strip()
+  except Exception:
+   pass
+  if nivel != "qualquer" and nivel not in perfis:
+   return negar("Voce nao tem permissao para esta acao.")
+  b["por"] = str(d.get("n", "")).strip()[:80]
+  b["_email"] = email
+  b["_nome"] = str(d.get("n", "")).strip()
+  b["_alias"] = alias
+  b["_perfis"] = sorted(perfis)
+  if nivel == "gestor":
+   nome = alias or str(d.get("n", "")).strip()
+   for k in ("nome_aprovador", "aprovador", "aprovador_original"):
+    if k in b:
+     b[k] = nome
+  return True
+
+ r = _nx_guard(memoria, 'qualquer')
+ if r is not True:
+  return r
+ import requests, json as _j
+ b = memoria.get("BEGIN_init", {})
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ out = {"ok": "N", "erro": "", "requisicoes_json": "[]"}
+ try:
+  email = str(b.get("_email", "")).strip().lower()
+  nome = str(b.get("_nome", "")).strip().lower()
+  if not email:
+   out["erro"] = "Sessao sem e-mail; recarregue o Nexo."
+   return out
+  r1 = requests.post("https://api.desk.ms/TablesMaestro1/lista", headers=H, json={"Pesquisa": "", "Ativo": "1"}, timeout=40)
+  rcs = (r1.json() or {}).get("root") or []
+  r2 = requests.post("https://api.desk.ms/TablesMaestro21/lista", headers=H, json={"Pesquisa": "", "Ativo": "1"}, timeout=40)
+  eventos = (r2.json() or {}).get("root") or []
+  minhas = [r for r in rcs if str(r.get("Campo51", "")).strip().lower() == email or (nome and str(r.get("Campo32", "")).strip().lower() == nome)]
+  trilha_por_pac = {}
+  for a in eventos:
+   pac = str(a.get("Campo26", ""))
+   acao = str(a.get("Campo27", ""))
+   if acao in ("AprovadorIndicadoPendente", "AprovadoPeloAprovadorIndicado", "ReprovadoPeloAprovadorIndicado", "Delegacao", "RCEditada", "AvisoAprovadorEdicao"):
+    trilha_por_pac.setdefault(pac, []).append({"acao": acao, "por": a.get("Campo28", ""), "quando": a.get("Campo29", ""), "motivo": a.get("Campo30", "")})
+  por_pac = {}
+  for r in minhas:
+   pac = str(r.get("Campo52") or r.get("Campo26") or "")
+   g = por_pac.setdefault(pac, {"pacote": pac, "rc": r.get("Campo26", ""), "status": r.get("Campo33", ""), "data": r.get("Campo34", ""), "centro_custo": r.get("Campo31", ""), "urgencia": r.get("Campo29", ""), "need": r.get("Campo35", ""), "itens": [], "valor_total": 0.0})
+   try:
+    g["valor_total"] += float(str(r.get("Campo30", "0")).replace(",", "."))
+   except Exception:
+    pass
+   g["itens"].append({"chave": str(r.get("Chave", "")), "rc": r.get("Campo26", ""), "item": r.get("Campo27", ""), "qtd": r.get("Campo28", ""), "unidade": r.get("Campo38", ""), "valor": r.get("Campo30", ""), "urgencia": r.get("Campo29", ""), "need": r.get("Campo35", ""), "centro_custo": r.get("Campo31", ""), "justificativa": r.get("Campo48", ""), "observacoes": r.get("Campo49", ""), "aprovador_indicado": r.get("Campo42", "")})
+  saida = []
+  for pac, g in por_pac.items():
+   st = str(g["status"])
+   g["pode_editar"] = st in ("Aberto", "Aguardando Aprovador Indicado")
+   trilha = sorted(trilha_por_pac.get(pac, []), key=lambda x: str(x.get("quando", "")))
+   et = []
+   indic = next((t for t in trilha if t["acao"] == "AprovadorIndicadoPendente"), None)
+   aprovado = next((t for t in trilha if t["acao"] == "AprovadoPeloAprovadorIndicado"), None)
+   reprovado = next((t for t in trilha if t["acao"] == "ReprovadoPeloAprovadorIndicado"), None)
+   if indic or st == "Aguardando Aprovador Indicado":
+    sstat = "aprovado" if aprovado else ("reprovado" if reprovado else "pendente")
+    et.append({"etapa": "Aprovador indicado", "quem": (indic or {}).get("por", g["itens"][0].get("aprovador_indicado", "")), "status": sstat, "quando": (aprovado or reprovado or indic or {}).get("quando", ""), "motivo": (reprovado or {}).get("motivo", "")})
+   if st == "Aberto" and not indic:
+    et.append({"etapa": "Em compras", "quem": "", "status": "pendente", "quando": "", "motivo": ""})
+   g["trilha"] = et
+   g["valor_total"] = "%.2f" % g["valor_total"]
+   saida.append(g)
+  saida.sort(key=lambda x: str(x.get("data", "")), reverse=True)
+  out["requisicoes_json"] = _j.dumps(saida, ensure_ascii=False)
+  out["ok"] = "S"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

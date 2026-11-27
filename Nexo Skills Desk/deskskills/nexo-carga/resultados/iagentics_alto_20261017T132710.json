@@ -1,0 +1,62 @@
+{
+  "cenario": "alto",
+  "titulo": "Alto - carga acima do normal (concorrencia alta sustentada)",
+  "config": {
+    "workers": 30,
+    "duracao_alvo_s": 25,
+    "operacoes": [
+      "rfq_listar",
+      "rfq_dossie",
+      "table26_lista"
+    ]
+  },
+  "resumo": {
+    "requisicoes": 111,
+    "sucesso": 110,
+    "falhas": 1,
+    "taxa_erro_pct": 0.9,
+    "throughput_rps": 2.1,
+    "latencia_ms": {
+      "min": 880.2,
+      "media": 8819.2,
+      "p50": 3932.8,
+      "p90": 23453.4,
+      "p95": 25104.1,
+      "p99": 26492.4,
+      "max": 46304.5
+    },
+    "erros": {
+      "URL_TimeoutError": 1
+    }
+  },
+  "por_operacao": {
+    "rfq_listar": {
+      "requisicoes": 37,
+      "sucesso": 37,
+      "p95_ms": 25625.6,
+      "media_ms": 12015.1
+    },
+    "rfq_dossie": {
+      "requisicoes": 37,
+      "sucesso": 37,
+      "p95_ms": 23666.5,
+      "media_ms": 8391.9
+    },
+    "table26_lista": {
+      "requisicoes": 37,
+      "sucesso": 36,
+      "p95_ms": 22085.4,
+      "media_ms": 5973.5
+    }
+  },
+  "duracao_s": 54.13,
+  "ambiente": "iagentics",
+  "prefixo": "iagentics",
+  "timestamp": "2026-10-17T13:27:10",
+  "env_file": ".env",
+  "operacoes_disponiveis": [
+    "rfq_dossie",
+    "rfq_listar",
+    "table26_lista"
+  ]
+}

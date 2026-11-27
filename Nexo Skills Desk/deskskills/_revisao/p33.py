@@ -1,0 +1,6 @@
+s = open("live/8197__PARSE_Page_Html.txt", encoding="utf-8").read()
+i = s.find("async function gerarSpend")
+if i < 0: i = s.find("function gerarSpend")
+j = s.find("function renderKpis")
+k = s.find("function totalGasto")
+open("p33_out.txt", "w", encoding="utf-8").write("###GERAR\n" + s[i:i+2600] + "\n###KPIS\n" + s[j:j+1800] + "\n###TOTAL\n" + s[k:k+500] + "\n###HTML AVISO\n" + s[s.find('id="aviso"')-200: s.find('id="aviso"')+300])

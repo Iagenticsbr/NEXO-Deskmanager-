@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galeria de e-mails · Nexo v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css"><link rel="stylesheet" href="../shared/components.css">
+<style>
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(640px,100%),1fr));gap:var(--s-6)}
+.g iframe{width:100%;height:880px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface-2)}
+.g h2{font-size:var(--fs-md);margin-bottom:var(--s-2)}
+</style>
+</head>
+<body>
+<header class="nx-topbar"><span class="nx-brand">IAgentics<span class="sep"></span><span class="prod">E-mails</span></span><span class="title">Pré-visualização dos 6 templates</span><span class="spacer"></span><button class="nx-btn ghost sm" onclick="NX.toggleTheme()">Alternar tema do fundo</button></header>
+<main class="nx-page"><div class="g" id="g"></div></main>
+<script src="../shared/core.js"></script>
+<script>
+var L=[['convite','Convite de cotação',{}],['lembrete','Lembrete (FUP)',{}],['negociacao','Negociação',{}],['oc','Ordem de Compra',{}],['rc-status','RC aprovada',{v:'ok'}],['rc-status','RC reprovada',{v:'no'}],['sla','Escalonamento por SLA',{}]];
+var D={FORNECEDOR:'Dell Brasil',RFQ:'RFQ-2026-0408',ITEM:'Monitor Dell 27&quot; UltraSharp',QTD:'12',PRAZO:'07/10/2026',LINK:'https://nexo.example.com/portal?t=3f9a7c1e0b',TENTATIVA:'2',MAX:'3',
+ MENSAGEM:'Recebemos sua proposta de R$ 27.100,00. Existe margem para chegar a R$ 25.800,00 com pagamento em 28 dias?<br>Conseguimos fechar ainda esta semana.',ANEXO_LINK:'https://nexo.example.com/anexo.pdf',
+ OC:'OC-2026-0408',VALOR:'25.800,00',CONDICAO:'28 dias',PRAZO_ENTREGA:'14',SOLICITANTE:'Ana Ribeiro',APROVADOR:'Marina Duarte',RC:'RC-2026-0408',CC:'TI - Infraestrutura',URGENCIA:'Média',
+ MOTIVO:'Orçamento do trimestre esgotado; reenviar em novembro.',DIAS:'3',TOTAL:'2',DIAS_PARADA:'5'};
+function fill(h,d){return h.replace(/__([A-Z_]+)__/g,function(m,k){return d[k]!=null?d[k]:m})}
+function blocks(h,keep){['ANEXO','PORTAL','APROVADA','REPROVADA','SEM_SMTP'].forEach(function(b){var re=new RegExp('<!--'+b+'-->([\\s\\S]*?)<!--/'+b+'-->','g');h=h.replace(re,keep.indexOf(b)>-1?'$1':'')});return h}
+async function go(){
+ var g=document.getElementById('g'),row=await fetch('../emails/sla-linha.html').then(function(r){return r.text()});
+ for(var i=0;i<L.length;i++){
+  var it=L[i],h=await fetch('../emails/'+it[0]+'.html').then(function(r){return r.text()}),d=Object.assign({},D),keep=['ANEXO','PORTAL'];
+  if(it[2].v==='ok'){Object.assign(d,{STATUS_TITULO:'Requisição aprovada',STATUS:'aprovada',STATUS_COR:'#2A6B3B'});keep=['APROVADA']}
+  if(it[2].v==='no'){Object.assign(d,{STATUS_TITULO:'Requisição reprovada',STATUS:'reprovada',STATUS_COR:'#B42318'});keep=['REPROVADA','SEM_SMTP']}
+  if(it[0]==='sla'){var rows=fill(row,d)+fill(row,Object.assign({},d,{RC:'RC-2026-0411',ITEM:'Licença Adobe Creative Cloud',VALOR:'14.200,00',APROVADOR:'Fábio Nogueira',DIAS_PARADA:'4'}));h=h.replace('__LINHAS__',rows)}
+  h=fill(blocks(h,keep),d);
+  var w=document.createElement('section');w.innerHTML='<h2>'+it[1]+'</h2><iframe title="'+it[1]+'"></iframe>';g.appendChild(w);w.querySelector('iframe').srcdoc=h;
+ }
+}
+go();
+</script>
+</body>
+</html>

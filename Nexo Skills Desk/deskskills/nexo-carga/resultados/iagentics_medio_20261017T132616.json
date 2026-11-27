@@ -1,0 +1,60 @@
+{
+  "cenario": "medio",
+  "titulo": "Medio - uso normal e corrido (concorrencia moderada)",
+  "config": {
+    "workers": 6,
+    "duracao_alvo_s": 20,
+    "operacoes": [
+      "rfq_listar",
+      "rfq_dossie",
+      "table26_lista"
+    ]
+  },
+  "resumo": {
+    "requisicoes": 19,
+    "sucesso": 19,
+    "falhas": 0,
+    "taxa_erro_pct": 0.0,
+    "throughput_rps": 0.5,
+    "latencia_ms": {
+      "min": 883.5,
+      "media": 7898.2,
+      "p50": 4620.2,
+      "p90": 23002.9,
+      "p95": 23897.5,
+      "p99": 25465.6,
+      "max": 25465.6
+    },
+    "erros": {}
+  },
+  "por_operacao": {
+    "rfq_listar": {
+      "requisicoes": 7,
+      "sucesso": 7,
+      "p95_ms": 25465.6,
+      "media_ms": 8027.4
+    },
+    "rfq_dossie": {
+      "requisicoes": 6,
+      "sucesso": 6,
+      "p95_ms": 23897.5,
+      "media_ms": 7418.6
+    },
+    "table26_lista": {
+      "requisicoes": 6,
+      "sucesso": 6,
+      "p95_ms": 23002.9,
+      "media_ms": 8227.2
+    }
+  },
+  "duracao_s": 35.79,
+  "ambiente": "iagentics",
+  "prefixo": "iagentics",
+  "timestamp": "2026-10-17T13:26:16",
+  "env_file": ".env",
+  "operacoes_disponiveis": [
+    "rfq_dossie",
+    "rfq_listar",
+    "table26_lista"
+  ]
+}

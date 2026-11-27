@@ -1,0 +1,8 @@
+1 token invalido -> {"ok": false, "error": "Assinatura de contexto inválida"}
+
+2 data 25/12/2026 -> {"ok": true, "tipo": "pergunta", "mensagem": "Qual é a categoria correta para essa compra? Por favor, escolha uma das opções abaixo:\n1. Compras - Material - Ativo\n2. Compras - Material - Brinde/Doação\n3. Compras - Material - Obra\n4. Compras - Material - Uso e Consumo\n5. Compras - Serviço - Consultoria e Treinamento\n6. Compras - Serviço - Feira & Evento\n7. Compras - Serviço - Frete\n8. Compras - Serviço - Hospedagem\n9. Compras - Serviço - Licença - Aquisição\n10. Compras - Serviço - Licença - Renovação\n11. Compras - Serviço - Locação\n12. Compras - Serviço - Manutenção\n13. Compras - Serviço - Obra\n14. Compras - Serviço - Publicidade e Propaganda"}
+
+3 data ambigua 05/06 -> {"ok": true, "tipo": "pergunta", "mensagem": "Para confirmar: você precisa para 05 de junho (de qual ano?) ou 06 de maio?"}
+
+4 relativa 'daqui a 10 dias' -> {"ok": true, "tipo": "pergunta", "mensagem": "Você precisa adquirir ou renovar a licença? (Responda: aquisição ou renovação)"}
+

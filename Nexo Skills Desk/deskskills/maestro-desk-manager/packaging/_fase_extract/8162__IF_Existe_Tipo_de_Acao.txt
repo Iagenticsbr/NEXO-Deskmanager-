@@ -1,0 +1,3 @@
+{
+  "statement": "$exists({{BEGIN_init.acao}})"
+}

@@ -1,0 +1,4 @@
+{
+ "name": "CASE_ListarRCsTravadas",
+ "statement": "{{BEGIN_init.acao}}=\"ListarRCsTravadas\""
+}

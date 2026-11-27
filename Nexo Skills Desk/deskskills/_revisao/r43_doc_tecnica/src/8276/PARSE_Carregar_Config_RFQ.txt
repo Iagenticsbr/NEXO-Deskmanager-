@@ -1,0 +1,28 @@
+#python,resultado!
+def logica(memoria):
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid, q=""):
+  import requests
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+
+ import json
+ H = _api(memoria)
+ out = {"ok": "S", "erro": "", "cfg_json": "{}", "contas_email": []}
+ try:
+  rows8 = _rows(H, 8)
+  cfg = dict(rows8[0]) if rows8 else {}
+  rows4 = _rows(H, 4)
+  contas = sorted({str(x.get("Campo26") or "").strip() for x in rows4 if str(x.get("Campo26") or "").strip()})
+  out["contas_email"] = contas
+  out["cfg_json"] = json.dumps(cfg, ensure_ascii=False)
+ except Exception as e:
+  out["ok"] = "N"
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

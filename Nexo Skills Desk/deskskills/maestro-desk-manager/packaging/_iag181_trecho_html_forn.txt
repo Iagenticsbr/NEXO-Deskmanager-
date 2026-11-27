@@ -1,0 +1,23 @@
+>'+fmoney(q.valor)+'</dd></div>'+
+ '<div><dt>Moeda</dt><dd>'+esc(q.moeda||'BRL')+'</dd></div>'+
+ '<div><dt>Categoria</dt><dd>'+esc(q.categoria||'—')+'</dd></div>'+
+ '<div><dt>Centro de custo</dt><dd>'+esc(q.centro_custo||'—')+'</dd></div>'+
+ '<div><dt>Data da solicitação</dt><dd>'+fdate(q.data_solicitacao)+'</dd></div>'+
+ '<div><dt>Necessário até</dt><dd>'+fdate(q.data_necessidade)+'</dd></div>'+
+ '<div><dt>Condição de pagamento</dt><dd>'+esc(q.condicao_pagamento||'—')+'</dd></div>'+
+ '<div><dt>Prazo de entrega</dt><dd>'+esc(q.prazo_entrega||'—')+'</dd></div>'+
+ '<div><dt>Requisitante</dt><dd>'+esc(q.requisitante||q.solicitante||'—')+'</dd></div>'+
+ '<div><dt>Aprovador gestor</dt><dd>'+esc(q.aprovador_gestor||'—')+'</dd></div>'+
+ '</dl>'+
+ (q.justificativa?'<div style="margin-top:14px"><b style="font-size:12px;color:var(--mut)">Justificativa</b><p style="margin-top:4px;font-size:13.5px">'+esc(q.justificativa)+'</p></div>':'')+
+ (q.observacoes?'<div style="margin-top:12px"><b style="font-size:12px;color:var(--mut)">Observações</b><p style="margin-top:4px;font-size:13.5px">'+esc(q.observacoes)+'</p></div>':'');
+el('tb_rfq').innerHTML='<dl class="kv">'+
+ '<div><dt>RFQ</dt><dd>'+esc(q.rfq)+'</dd></div>'+
+ '<div><dt>Status</dt><dd>'+esc(q.status||'—')+'</dd></div>'+
+ '<div><dt>Nº de cotações mínimo</dt><dd>'+esc(q.num_cotacoes||'—')+'</dd></div>'+
+ '<div><dt>Fornecedores convidados</dt><dd>'+DOS.fornecedores.length+'</dd></div>'+
+ '<div><dt>Propostas recebidas</dt><dd>'+DOS.propostas.length+'</dd></div>'+
+ '</dl>'+
+ '<div class="callout">Fluxo: convide fornecedores, acompanhe as propostas, gere o mapa comparativo, aprove a cotação vencedora e envie a OC ao ERP.</div>';
+renderForn();renderProp();renderOC();renderHist();renderInsights();renderMapaTab();}
+function renderMapaTab(){var box=el('tb_mapa');if(!box)return;box.innerHTML='<div id="mapa_tab_inner"></div><h2 style="font-size:14px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)">Insights de negociação (IA)</h2><div id="tb_insights_embed"></div>';var origem=el('tb_prop');var mapaBoxOrig=document.getElementById('mapa_box');if(mapaBoxOrig){el('mapa_tab_inner').appendChild(mapaBoxOrig)}var insightsOrig=el('tb_insights');if(insightsOrig){el('tb_insights_embed').innerHTML=insightsOrig.innerHTML}}function renderForn(){var h='<div class="busca-forn"><label style="font-size:11px;font-weight:700;color:var(--mut)">Buscar fornecedor com IA</label><div class="acao-bar" style="margin-top:4px"><input id="busca_ia_termo" type="text" placeholder="Palavras simples: ex. \'papelaria com entrega rápida\'" style="flex:1;min-width:180px" onkeydown="if(event.key===\'Enter\'){event.preventDefault();buscarFornecedorIA(this.nextElementSibling)}"><button class="btn mini" onclick="buscarFornecedorIA(this)">Buscar</button><button class="btn ghost mini" onclick="sugerir(this)">Sugestão automática</button></div></div><div id="sug_box"></div><div style="display:flex;align-items:center;justify-content:space-betwee

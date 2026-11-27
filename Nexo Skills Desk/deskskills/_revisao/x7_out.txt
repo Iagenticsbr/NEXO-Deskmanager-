@@ -1,0 +1,36 @@
+@3371: se
+if not chave_cliente_final and not hard_fail:
+    try:
+        # OBS: Pesquisa em /Clientes/lista busca so por nome fantasia (nao por e-mail, diferente de /Usuarios/lista) -
+        # por isso listamos tudo (Ativo=1) e filtramos por e-mail no codigo, nao dá pra confiar em Pesquisa=email aqui.
+        rdc = requests.post(clientes_url + "/lista", headers=headers_json, json={"Pesquisa": "", "Ativo": "1"})
+        existentes_cli = (rdc.json() or {}).get("root") or []
+        achou_cli = None
+        for c in existentes_cli:
+            if str(c.get("Email", "")).strip().lower() == str(email).strip().lower():
+                achou_cli = c
+                break
+        if achou_cli:
+            chave_cliente_final = str(achou_cli.get("Chave") or "")
+            cliente_reaproveitado = True
+    except Exception:
+        pass
+if not chave_cliente_final and not hard_fail:
+    try:
+        r = requests.put(clientes_url, headers=headers_json, json={
+            "TCliente": {"Chave": "", "Juridico": "S", "Fornecedor": "on", "Fantasia": nome, "RazaoSocial": nome, "Email": email}
+        })
+        chave_cliente_final = _chave_de(r)
+        if not chave_cliente_final:
+            erro = "erro_criar_cliente: resposta invalida (HTTP " + str(r.status_code) + ")"
+            hard_fail = True
+    except Exception as e:
+        erro = "erro_criar_cliente: " + str(e)
+
+chave_solicitante = None
+try:
+    if hard_fail:
+        raise RuntimeError("pulado por email invalido")
+    r = requests.post(usuarios_url + "/lista", headers=headers_json, json={"Pesquisa": email, "Ativo": "S"})
+    existentes
+-----

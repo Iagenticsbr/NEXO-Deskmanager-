@@ -1,0 +1,4 @@
+{
+ "name": "CASE_SalvarRegrasNegociacao",
+ "statement": "{{BEGIN_init.acao}}=\"SalvarRegrasNegociacao\""
+}

@@ -1,0 +1,56 @@
+{
+ "config": [
+  {
+   "name": "BEGIN_init",
+   "response_model": []
+  },
+  {
+   "name": "PARSE_Authorization",
+   "jsonata": "{\n  \"Authorization\":{{CRON_comprai_auth.access_token}}\n}",
+   "response_model": {
+    "Authorization": ""
+   }
+  },
+  {
+   "name": "IF_Existe_Tipo_de_Acao",
+   "statement": "$exists({{BEGIN_init.acao}})"
+  },
+  {
+   "name": "TRUE_Existe_Tipo_de_Acao",
+   "return": {
+    "msg": "",
+    "pass": true
+   }
+  },
+  {
+   "name": "FALSE_Existe_Tipo_de_Acao",
+   "return": {
+    "msg": "",
+    "pass": true
+   }
+  },
+  {
+   "name": "PARSE_Resumo",
+   "jsonata": "#python,resultado!\ndef logica(memoria):\n def _api(memoria):\n  t = memoria.get(\"PARSE_Authorization\", {}).get(\"Authorization\", \"\")\n  return {\"Authorization\": t, \"Content-Type\": \"application/json\"}\n def _rows(H, tid):\n  import requests\n  r = requests.post(\"https://api.desk.ms/TablesMaestro%d/lista\" % tid, headers=H, json={\"Pesquisa\": \"\", \"Ativo\": \"1\"}, timeout=30)\n  try:\n   return (r.json() or {}).get(\"root\") or []\n  except Exception:\n   return []\n\n import datetime\n b = memoria.get(\"BEGIN_init\", {})\n H = _api(memoria)\n out = {\"ok\": \"N\", \"erro\": \"\", \"rc\": {}, \"rfq\": {}, \"oc\": {}, \"criticos\": []}\n try:\n  rcs = _rows(H, 1)\n  rfqs = _rows(H, 3)\n  ocs = _rows(H, 11)\n\n  def contagem(rows, campo):\n   c = {}\n   for r in rows:\n    v = str(r.get(campo, \"\") or \"(vazio)\")\n    c[v] = c.get(v, 0) + 1\n   return c\n\n  out[\"rc\"] = {\"total\": len(rcs), \"por_status\": contagem(rcs, \"Campo33\")}\n  out[\"rfq\"] = {\"total\": len(rfqs), \"por_status\": contagem(rfqs, \"Campo33\")}\n  out[\"oc\"] = {\"total\": len(ocs), \"por_status\": contagem(ocs, \"Campo35\")}\n\n  criticos = []\n  agora = datetime.datetime.now()\n  for r in rcs:\n   status = str(r.get(\"Campo33\", \"\")).strip().lower()\n   if status == \"aberto\":\n    dt_txt = str(r.get(\"Campo34\", \"\"))\n    dias = None\n    try:\n     dt = datetime.datetime.strptime(dt_txt, \"%Y-%m-%d %H:%M:%S\")\n     dias = (agora - dt).days\n    except Exception:\n     pass\n    if dias is not None and dias >= 5:\n     criticos.append({\"tipo\": \"RC parada\", \"chave\": r.get(\"Campo26\", \"\"), \"dias\": dias, \"detalhe\": (r.get(\"Campo32\", \"\") or \"\") + \" - \" + str(dias) + \" dias\"})\n  for o in ocs:\n   status = str(o.get(\"Campo35\", \"\")).strip()\n   if status == \"Erro ERP\":\n    criticos.append({\"tipo\": \"OC com erro no ERP\", \"chave\": o.get(\"Campo26\", \"\"), \"dias\": 0, \"detalhe\": str(o.get(\"Campo40\", \"\"))[:200]})\n\n  criticos.sort(key=lambda x: -(x.get(\"dias\") or 0))\n  out[\"criticos\"] = criticos[:20]\n  out[\"ok\"] = \"S\"\n  out[\"gerado_em\"] = agora.strftime(\"%Y-%m-%d %H:%M:%S\")\n except Exception as e:\n  out[\"erro\"] = str(e)[:200]\n return out\nresultado = logica(memoria)\n",
+   "response_model": {
+    "ok": "",
+    "erro": "",
+    "rc": {},
+    "rfq": {},
+    "oc": {},
+    "criticos": [],
+    "gerado_em": ""
+   }
+  },
+  {
+   "name": "PARSE_Page_Html",
+   "jsonata": "<!DOCTYPE htm>\n<html lang=\"pt-BR\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Torre de Controle - Nexo</title>\n<style>\nbody{font-family:Arial,sans-serif;background:#F4F6FB;margin:0;padding:24px;color:#222}\nh1{font-size:20px;margin:0 0 16px}\n.cards{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:24px}\n.card{background:#fff;border-radius:10px;padding:16px 20px;min-width:150px;box-shadow:0 1px 3px rgba(0,0,0,.08)}\n.card span{display:block;font-size:12px;color:#888;margin-bottom:4px}\n.card b{display:block;font-size:26px;color:#0062FF}\ntable{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}\nth,td{padding:8px 12px;text-align:left;border-bottom:1px solid #eee;font-size:13px}\nth{background:#EEF1F8}\n</style>\n</head>\n<body>\n<h1>Torre de Controle - Nexo (RC &rarr; Alcada &rarr; RFQ &rarr; OC)</h1>\n<div id=\"cards\" class=\"cards\">Carregando...</div>\n<h2 style=\"font-size:15px;\">Casos criticos</h2>\n<table id=\"tabela\"><thead><tr><th>Tipo</th><th>Chave</th><th>Detalhe</th></tr></thead><tbody></tbody></table>\n<script>\nfetch(\"https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8704.KYorlNXSRz9PTKmj2ZcdiL4veOXCJcIys3xWJZYVh966nCFTsGnUdpWENUMlASVQ\", {method:\"POST\", headers:{\"Content-Type\":\"application/json\"}, body: JSON.stringify({acao: \"Resumo\"})})\n .then(function(r){return r.json();})\n .then(function(d){\n   document.getElementById(\"cards\").innerHTML =\n     \"<div class='card'><span>RCs</span><b>\"+d.rc.total+\"</b></div>\"+\n     \"<div class='card'><span>RFQs</span><b>\"+d.rfq.total+\"</b></div>\"+\n     \"<div class='card'><span>OCs</span><b>\"+d.oc.total+\"</b></div>\"+\n     \"<div class='card'><span>Casos criticos</span><b>\"+d.criticos.length+\"</b></div>\";\n   var tb = document.querySelector(\"#tabela tbody\");\n   (d.criticos||[]).forEach(function(c){\n     var tr = document.createElement(\"tr\");\n     tr.innerHTML = \"<td>\"+(c.tipo||\"\")+\"</td><td>\"+(c.chave||\"\")+\"</td><td>\"+(c.detalhe||\"\")+\"</td>\";\n     tb.appendChild(tr);\n   });\n })\n .catch(function(e){ document.getElementById(\"cards\").innerHTML = \"Erro ao carregar dados.\"; });\n</script>\n</body>\n</html>",
+   "response_model": {}
+  }
+ ],
+ "tree": "BEGIN_init;BEGIN_init.PARSE_Authorization;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.PARSE_Resumo;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.FALSE_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.FALSE_Existe_Tipo_de_Acao.PARSE_Page_Html;",
+ "constants": [],
+ "cron": [
+  "CRON_comprai_auth"
+ ]
+}

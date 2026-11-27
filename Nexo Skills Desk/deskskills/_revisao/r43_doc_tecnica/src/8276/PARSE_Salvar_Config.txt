@@ -1,0 +1,68 @@
+#python,resultado!
+def logica(memoria):
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid):
+  import requests
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": "", "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def _put(H, tid, row):
+  import requests
+  return requests.put("https://api.desk.ms/TablesMaestro%d" % tid, headers=H, json={"TTableMaestro": row}, timeout=30)
+
+ b = memoria.get("BEGIN_init", {})
+ H = _api(memoria)
+ out = {"ok": "N", "erro": "", "chave": ""}
+ try:
+  rows5 = _rows(H, 5)
+  atual5 = rows5[0] if rows5 else {}
+  ch = str(atual5.get("Chave") or "")
+  def g(k, d=""):
+   v = b.get(k)
+   return d if v is None else str(v)
+  def dec(k):
+   v = g(k).replace(".", "").replace(",", ".") if ("," in g(k)) else g(k)
+   try:
+    return ("%.2f" % float(v)) if v not in ("", "None") else ""
+   except Exception:
+    return ""
+  row5 = {"Chave": ch,
+   "Campo26": g("alcada_categoria_ativo", "N"), "Campo27": g("alcada_categoria_regras", "[]"),
+   "Campo28": g("alcada_equipe_ativo", "N"), "Campo29": g("alcada_equipe_regras", "[]"),
+   "Campo30": g("auto_aprovacao_ativo", "N"), "Campo31": g("auto_aprovacao_categorias", "[]"),
+   "Campo32": g("aprovadores", "[]"), "Campo33": g("escalonamento_valor_ativo", "N"),
+   "Campo42": dec("auto_valor_limite"), "Campo43": dec("escalonamento_valor_minimo"),
+   "Campo44": dec("escalonamento_valor_maximo")}
+  r5 = _put(H, 5, row5)
+  if r5.status_code != 200:
+   out["erro"] = "Falha ao salvar regras de alcada (HTTP %d)" % r5.status_code
+   return out
+
+  rows4 = _rows(H, 4)
+  atual4 = None
+  for x in rows4:
+   if str(x.get("Campo26") or "").strip() == "RC_SMTP":
+    atual4 = x
+    break
+  ch4 = str((atual4 or {}).get("Chave") or "")
+  senha = g("smtp_senha")
+  if not senha:
+   senha = str((atual4 or {}).get("Campo28") or "")
+  row4 = {"Chave": ch4, "Campo26": "RC_SMTP", "Campo27": g("smtp_host"),
+   "Campo28": senha, "Campo29": g("smtp_usuario"), "Campo30": g("smtp_remetente"),
+   "Campo1": g("smtp_porta", "587")}
+  r4 = _put(H, 4, row4)
+  if r4.status_code != 200:
+   out["erro"] = "Regras de alcada salvas, mas falha ao salvar conta de e-mail (HTTP %d)" % r4.status_code
+   return out
+
+  out["ok"] = "S"
+  out["chave"] = ch or r5.text.strip().strip(chr(34))[:12]
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

@@ -1,0 +1,16 @@
+t Exception as exc:
+            return {"ok": False, "error": str(exc)}
+        novo = sign_context(payload_ctx.get("u"), payload_ctx.get("c"))
+        return {"ok": True, "context_token": novo}
+
+    caso = clean(begin.get("case"), 50)
+    if caso == "submit_rc": return process_submit()
+    if caso == "consultar_cnpj": return consultar_cnpj()
+    if caso == "mia_chat": return mia_chat()
+    if caso == "renovar_sessao": return renovar_sessao()
+    if caso == "buscar_catalogo": return buscar_catalogo()
+    if caso == "historico_item": return historico_item()
+    if caso == "salvar_rascunho": return salvar_rascunho()
+    if caso == "listar_rascunhos": return listar_rascunhos()
+    if caso == "retomar_rascunho": return retomar_rascunho()
+    if caso == "excluir_rascunho": return excluir_rascun

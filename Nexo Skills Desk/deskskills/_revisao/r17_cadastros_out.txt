@@ -1,0 +1,98 @@
+﻿===== Provisionar: criacao de cliente/fornecedor =====
+   9 hard_fail = False
+  11 nome = begin.get("nome", "Fornecedor")
+  23 clientes_url = cfg.get("clientes_url", "https://api.desk.ms/Clientes")
+  28 def _chave_de(resp):
+  49     hard_fail = True
+  58             hard_fail = True
+  67         rdc = requests.post(clientes_url + "/lista", headers=headers_json, json={"Pesquisa": "", "Ativo": "1"})
+  69         achou_cli = None
+  72                 achou_cli = c
+  74         if achou_cli:
+  75             chave_cliente_final = str(achou_cli.get("Chave") or "")
+  81         r = requests.put(clientes_url, headers=headers_json, json={
+  82             "TCliente": {"Chave": "", "Juridico": "S", "Fornecedor": "on", "Fantasia": nome, "RazaoSocial": nome, "Email": email}
+  87             hard_fail = True
+ 128         sobrenome = partes_nome[1] if len(partes_nome) > 1 else "Fornecedor"
+ 257     hard_fail = True
+
+===== 8238 process_supplier =====
+def process_supplier(payload, user, correlation):
+        sn = clean(payload.get("razao_social"), 250)
+        cnpj = clean(payload.get("cnpj_cadastro"), 20)
+        ct = clean(payload.get("contato"), 200)
+        just = clean(payload.get("justificativa"), 3000)
+        obs = clean(payload.get("observacoes"), 3000)
+        if not sn or not cnpj or not ct or not just: raise ValueError("Raz├úo social, CNPJ, contato e justificativa s├úo obrigat├│rios")
+        if not valid_cnpj(cnpj): raise ValueError("CNPJ inv├ílido")
+        digits = re.sub(r"\D", "", cnpj)
+        lb = {"Pesquisa": cnpj, "Colunas": {"Chave": "on", "Fornecedor": "on", "Fantasia": "on", "RazaoSocial": "on", "Cnpj": "on"}, "Ordem": [{"Coluna": "Chave", "Direcao": "false"}]}
+        listed = api_request("POST", api_base + "/Clientes/lista", lb)
+        for c in (listed.get("root", []) if isinstance(listed, dict) else []):
+            if re.sub(r"\D", "", str(c.get("Cnpj", ""))) != digits: continue
+            key = str(c.get("Chave", ""))
+            if str(c.get("Fornecedor", "")).upper() in ("S", "ON", "1"):
+                return {"ok": True, "tipo": "fornecedor", "fornecedor_cadastrado": True, "cliente_key": key, "duplicado": True, "sem_table": True, "sem_chamado": True, "correlation_id": correlation}
+            raise ValueError("Este CNPJ j├í est├í cadastrado como Cliente, mas n├úo est├í marcado como Fornecedor; nenhum cadastro antigo foi alterado")
+        notes = "Justificativa: " + just + "\n\nObserva├º├Áes: " + obs
+        cli = dict(client_defaults)
+        cli.update({"Chave": "", "Juridico": "S", "Fornecedor": "on", "Fantasia": sn, "RazaoSocial": sn, "Cnpj": cnpj, "Contato": ct, "Observacoes": notes})
+        rawk = api_request("PUT", api_base + "/Clientes", {"TCliente": cli, "MarcarTodosDefault": "off"})
+        ck = unwrap_key(rawk)
+        if not ck: raise RuntimeError("API n├úo retornou a chave do Cliente/Fornecedor")
+        rb = api_request("POST", api_base + "/Clientes", {"Chave": ck})
+        saved = rb.get("TCliente", {}) if isinstance(rb, dict) else {}
+        fails = []
+        if str(saved.get("Fantasia", "")) != sn: fails.append("Fantasia")
+        if str(saved.get("RazaoSocial", "")) != sn: fails.append("RazaoSocial")
+        if re.sub(r"\D", "", str(saved.get("Cnpj", ""))) != digits: fails.append("Cnpj")
+        if str(saved.get("Contato", "")) != ct: fails.append("Contato")
+        if str(saved.get("Observacoes", "")) != notes: fails.append("Observacoes")
+        if str(saved.get("Fornecedor", "")).upper() not in ("S", "ON", "1"): fails.append("Fornecedor")
+        if fails:
+            return {"ok": False, "partial": True, "tipo": "fornecedor", "cliente_key": ck, "error": "Cliente criado, mas o readback divergiu em: " + ", ".join(fails), "correlation_id": correlation}
+        return {"ok": True, "tipo": "fornecedor", "fornecedor_cadastrado": True, "cliente_key": ck, "duplicado": False, "sem_table": True, "sem_chamado": True, "correlation_id": correlation}
+    def load_alcada_config():
+        try:
+            data = api_request("POST", "https://api.desk.ms/TablesMaestro5", {"Chave": 70})
+            row = data.get("TTableMaestro", {}) if isinstance(data, dict) else {}
+        except Exception:
+            row = {}
+        try:
+            r21 = api_request("POST", "https://api.desk.ms/TablesMaestro21/lista", {"Pesquisa": "CFG:aprovacao_gestor", "Ativo": "1"})
+            ev21 = [x for x in ((r21 or {}).get("root") or []) if x.get("Campo27") == "ConfigNexo" and str(x.get("Campo26", "")) == "CFG:aprovacao_gestor"]
+            ev21.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+            row = dict(row)
+            row["Campo58"] = str(json.loads(ev21[-1].get("Campo31") or "{}").get("ativo", "N")).upper() if ev21 else "N"
+        except Exception:
+            pass
+        return row
+    def aprovadores_nexo(cfg):
+        nomes = []
+        try:
+            r = api_request("POST", "https://api.desk.ms/TablesMaestro21/lista", {"Pesquisa": "PERFIL:", "Ativo": "1"})
+            linhas = [x for x in ((r or {}).get("root") or []) if x.get("Campo27") == "PerfilAcesso" and str(x.get("Campo26", "")).startswith("PERFIL:")]
+            linhas.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+            por = {}
+            for x in linhas:
+                try:
+                    por[str(x.get("Campo26", ""))] = json.loads(x.get("Campo31") or "{}")
+                except Exception:
+                    por[str(x.get("Campo26", ""))] = {}
+            for k, dd in por.items():
+                if str(dd.get("ativo", "S")).upper() != "N" and "gestor" in (dd.get("perfis") or []):
+                    n = str(dd.get("alias") or dd.get("nome") or k[7:]).strip()
+                    if n and n not in nomes:
+                        nomes.append(n)
+        except Exception:
+            pass
+        return nomes
+    def _money(value):
+        raw = str(value or "").strip().replace("R$", "").replace(" ", "")
+        if not raw: return Decimal("0")
+        if "," in raw and "." in raw: raw = raw.replace(".", "").replace(",", ".")
+        elif "," in raw: raw = raw.replace(",", ".")
+        try: ret
+
+===== 8195 front: convite manual (trecho) =====
+0px" onkeydown="if(event.key===\'Enter\'){event.preventDefault();buscarFornecedorIA(this.nextElementSibling)}"><button class="btn mini" onclick="buscarFornecedorIA(this)">Buscar</button><button class="btn ghost mini" onclick="sugerir(this)">Sugest├úo autom├ítica</button></div></div><div id="sug_box"></div><div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:8px"><h2 style="font-size:14px;margin:0">Convidados</h2><button type="button" class="btn ghost mini" onclick="abrirTemplates()">Gerenciar templates de e-mail</button></div>';if(!DOS.fornecedores.length)h+='<div class="empty">Nenhum fornecedor convidado ainda.</div>';h+=DOS.fornecedores.map(function(f){var pend=(f.status||'').toLowerCase()!=='respondido';return '<div class="linha-f"><div class="info"><div class="nome">'+esc(f.nome)+' <span class="badge-n">'+esc(f.tipo||'')+'</span></div><div class="mail">'+esc(f.email)+'</div><div class="meta"><span>Convite: '+fdate(f.data_convite)+'</span>'+(f.data_resposta?'<span>Resposta: '+fdate(f.data_resposta)+'</span>':'')+(f.lembretes?'<span>Lembretes: '+f.lembretes+'</span>':'')+'</div></div>'+chipStatus(f.status)+(pend?'<button class="btn ghost mini" onclick="fup(\''+f.chave+'\',this)">Enviar lembrete</button>':'')+'</div>';}).join('');h+='<h2 style="font-size:14px;margin-top:18px">Convidar manualmente</h2><div class="frm2"><div><label for="m_nome">Nome do fornecedor</label><input id="m_nome" type="text" maxlength="80"></div><div><label for="m_email">E-mail</label><input id="m_email" type="email" maxlength="120"></div></div><label for="m_motivo">Motivo (opcional)</label><input id="m_motivo" type="text" maxlength="200"><div class="acao-bar"><label style="margin:0" for="m_tpl">Template:</label><select id="m_tpl" style="max-width:240px">'+tplOptions()+'</select><button class="btn mini" onclick="convidarManual(this)">Convidar</button></div>';el('tb_forn').innerHTML=h;}function tplOptions(){var ativos=D.templates.filter(function(t){return t.ativo!=='N'});return '<option value="">Padr├úo do sistema</option>'+ativos.map(function(t){return '<option value="'+esc(t.chave)+'">'+esc(t.nome)+'</option>'}).join('');}function renderSugestoes(lst,titulo,avisoGeral){if(!lst.length){el('sug_box').innerHTML=avisoGeral?('<div class="callout" style="margin-top:12px">&#9888; '+esc(avisoGeral)+'</div>'):'<div class="empty">Nenhum fornecedor encontrado.</div>';return}SUGS=lst;var aviso=avisoGeral?'<div class="callout" style="margin:10px 0 0">&#9888; '+esc(avisoGeral)+'</div>':'';el('sug_box').innerHTML='<h2 style="font-size:14px;margin-top:14px">'+esc(titulo)+'</h2>'+lst.map(function(s,i){var alerta=(s.compativel_rc===false)?'<span class="chip warn mini" title="'+esc(s.alerta||'Pode n├úo atender aos requisitos da RC')+'">&#9888; Verificar RC<

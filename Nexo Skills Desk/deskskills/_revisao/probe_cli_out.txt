@@ -1,0 +1,7 @@
+total 7
+{"Chave": 22, "Fornecedor": "S", "Fantasia": "Fornecedor Teste E2E PosMigracao", "RazaoSocial": "Fornecedor Teste E2E PosMigracao", "Email": "ronaldo.bueno@iagentics.com.br", "Cnpj": ""}
+{"Chave": 21, "Fornecedor": "S", "Fantasia": "Rodrigo Alves da Costa", "RazaoSocial": "Rodrigo Alves da Costa", "Email": "rodrigo@proaicircle.com"}
+{"Chave": 20, "Fornecedor": "S", "Fantasia": "Pro IA", "RazaoSocial": "Pro IA", "Email": "", "Cnpj": "62.805.016/0001-29", "Observacoes": "Justificativa: Empresa de fornecimento de tecnologia com inteligencia artifical para corporações\n\nObservações: Empresa fornece agentes de IA"}
+{"Chave": 19, "Fornecedor": "N", "Fantasia": "XPTO", "RazaoSocial": "", "Email": "jesse.guimaraes@iagentics.com.br", "Cnpj": "", "Observacoes": ""}
+{"Chave": 18, "Fornecedor": "S", "Fantasia": "Acessorios Prime Ltda", "RazaoSocial": "Acessorios Prime Ltda", "Email": "fornecedor.novo.e2e@example.com"}
+{"Chave": 2, "Fornecedor": "N", "Fantasia": "Digite o nome do seu cliente aqui", "RazaoSocial": "Digite a Razão Social do Seu cliente aqui", "Email": "email@dominiocliente.com.br", "Cnpj": "", "Observacoes": "Digite Observações importantes do seu cliente Aqui."}

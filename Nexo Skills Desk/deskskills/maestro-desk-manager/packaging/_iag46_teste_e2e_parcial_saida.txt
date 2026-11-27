@@ -1,0 +1,24 @@
+== 1. Criando RC com 25 itens no pacote PAC-TESTEIAG46PARCIAL1790796777 (via 8238-like direto na tabela 1) ==
+Criadas 25 RCs no mesmo pacote.
+
+== 2. Aprovando (via 8162, so a chave -01) ==
+Resp: {"success": "true"}
+
+== 3. Configurando Setup da RFQ (colunas: preco_unitario, prazo_entrega) via SalvarSetupRFQ ==
+Resp: {"ok": "S", "erro": ""}
+
+== 4. Convidando fornecedor ==
+Resp: {"success": "true"}
+
+== 5. Simulando o fornecedor carregando o portal (confirma itens_pacote + setup_rfq) ==
+itens_pacote retornados: 25 | colunas do setup: []
+
+== 6. Fornecedor cola 5 linhas, deixa 20 em branco (envio PARCIAL) ==
+Resposta do envio: {"ok": "S", "erro": "", "chave_proposta": "1314", "atualizada": "N", "anexo": "N", "anexo_tipo": "", "anexo_analisado": "N"}
+
+== 7. Confirmando gravacao (tabela 7) ==
+Status gravado (Campo33): Parcial (esperado: Parcial)
+itens_cotados: 5 (esperado 5)
+itens_nao_cotados: 20 (esperado 20)
+
+=== RESULTADO: True ===

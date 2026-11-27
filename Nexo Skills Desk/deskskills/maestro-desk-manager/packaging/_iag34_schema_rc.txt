@@ -1,0 +1,32 @@
+total colunas RC_Compras: 31
+Campo26: Chaverc
+Campo27: Item
+Campo28: Qtd
+Campo29: Urgencia
+Campo30: Valor estimado
+Campo31: Centro de custo
+Campo33: Status
+Campo32: Solicitante
+Campo34: Data Solicitação
+Campo35: Data Necessidade
+Campo36: Código Item
+Campo37: Categoria
+Campo38: Unidade
+Campo39: Valor Unit. (R$) — calculado (Valor Estimado ÷ Qtd)
+Campo40: Moeda
+Campo41: Conta Contábil
+Campo42: Aprovador
+Campo43: Fornecedor Sugerido
+Campo44: CNPJ Fornecedor
+Campo45: Cond. Pagamento
+Campo46: Prazo Entrega (dias)
+Campo47: Nº Cotações
+Campo48: Justificativa
+Campo49: Observações
+Campo50: Aprovadorrc
+Campo51: Email
+Campo52: Nº do Pacote
+Campo53: Especificação Técnica/Escopo
+Campo54: Ultima Classificacao IA (JSON)
+Campo55: Data da Ultima Classificacao IA
+Campo56: Compra Sem Cadastro (S/N)

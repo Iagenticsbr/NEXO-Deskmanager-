@@ -1,0 +1,3 @@
+PUT status=200 resp=1352
+
+LISTA: [{"Chave": 1352, "Campo26": "999", "Campo27": "Teste Schema", "Campo28": "teste@example.com", "Campo29": "[{\"categoria\": \"TI\", \"padrao\": true}]", "Campo30": "[\"Compras TI\"]", "Campo31": "S", "Campo32": "2026-10-02"}]

@@ -1,0 +1,12 @@
+import json, re
+f = json.load(open("live/8197.json", encoding="utf-8"))
+paths = f["tree"].split(";")
+print("\n".join(p for p in paths if "CASE_" in p or "PARSE_Page" in p or "PARSE_Tipo" in p))
+print(json.dumps(next(b for b in f["config"] if b["name"] == "CASE_Classificar"))[:300])
+print(json.dumps(next(b for b in f["config"] if b["name"] == "BEGIN_init")))
+print(json.dumps(next(b for b in f["config"] if b["name"] == "PARSE_Tipo_da_acao"))[:500])
+s = open("live/8197__PARSE_Page_Html.txt", encoding="utf-8").read()
+i = s.find("function normalizarPedido")
+print(s[i:i+900])
+j = s.find("var MODO_DEMO")
+print(s[j-300:j+300])

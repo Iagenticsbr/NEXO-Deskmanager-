@@ -1,0 +1,3 @@
+Chave=851 RC=RC-4B92BC3119774040-01 Item=Notebook corporativo - HP EliteBook i7 32GB Status=Aprovado
+Chave=852 RC=RC-4B92BC3119774040-02 Item=Periférico de TI - mouse Status=Aberto
+Chave=853 RC=RC-4B92BC3119774040-03 Item=Periférico de TI - teclado Status=Aberto

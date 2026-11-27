@@ -1,0 +1,58 @@
+#python,resultado!
+def logica(memoria):
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid, q=""):
+  import requests
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+
+ import datetime
+ b = memoria.get("BEGIN_init", {})
+ H = _api(memoria)
+ out = {"ok": "N", "erro": "", "encontrou": "N", "qtd": 0, "mais_recente": {}, "recomendacao": ""}
+ try:
+  item = str(b.get("item", "")).strip()
+  if not item:
+   out["erro"] = "item obrigatorio"
+   return out
+  termo = item.lower()
+  ocs = [x for x in _rows(H, 11) if termo in str(x.get("Campo29", "")).lower()]
+
+  def parse_data(x):
+   try:
+    return datetime.datetime.strptime(str(x.get("Campo37", "")), "%Y-%m-%d %H:%M:%S")
+   except Exception:
+    return datetime.datetime.min
+  ocs.sort(key=parse_data, reverse=True)
+  encontrados = ocs[:5]
+  out["qtd"] = len(ocs)
+  out["encontrou"] = "S" if ocs else "N"
+  if ocs:
+   mr = ocs[0]
+   dias = None
+   dt = parse_data(mr)
+   if dt != datetime.datetime.min:
+    dias = (datetime.datetime.now() - dt).days
+   out["mais_recente"] = {
+    "oc": mr.get("Campo26", ""), "item": mr.get("Campo29", ""), "fornecedor": mr.get("Campo31", ""),
+    "valor_total": mr.get("Campo41", ""), "data": mr.get("Campo37", ""), "status": mr.get("Campo35", ""),
+    "dias_desde_compra": dias if dias is not None else "",
+   }
+   out["historico"] = [{"oc": x.get("Campo26", ""), "fornecedor": x.get("Campo31", ""), "valor_total": x.get("Campo41", ""), "data": x.get("Campo37", "")} for x in encontrados]
+   if dias is not None and dias <= 180:
+    out["recomendacao"] = "Ja existe compra recente (ha %d dias) para item semelhante, com %s. Avalie reaproveitar o mesmo fornecedor/condicoes antes de abrir nova concorrencia." % (dias, mr.get("Campo31", "fornecedor nao identificado"))
+   else:
+    out["recomendacao"] = "Existe historico de compra para item semelhante, mas ha mais de 180 dias (ou data indisponivel). Recomenda-se nova concorrencia para atualizar precos e condicoes."
+  else:
+   out["historico"] = []
+   out["recomendacao"] = "Nenhuma compra anterior encontrada para este item. Seguir com nova concorrencia (RFQ)."
+  out["ok"] = "S"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

@@ -1,0 +1,159 @@
+#python,resultado!
+def logica(memoria):
+ def _nx_guard(memoria, nivel):
+  import base64, hmac, hashlib, json, time, requests
+  b = memoria.get("BEGIN_init", {}) or {}
+  cfg = memoria.get("PARSE_Config28", {}) or {}
+  sec = str(cfg.get("nx_secret") or "")
+  def negar(m):
+   return {"ok": "N", "erro": m}
+  ctx = str(b.get("ctx") or "")
+  if not sec or "." not in ctx:
+   return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+  part, sig = ctx.rsplit(".", 1)
+  esp = base64.urlsafe_b64encode(hmac.new(sec.encode(), ("nx1." + part).encode(), hashlib.sha256).digest()).decode().rstrip("=")
+  if not hmac.compare_digest(esp, sig):
+   return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+  try:
+   d = json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)).decode())
+  except Exception:
+   return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+  if int(d.get("x", 0)) < time.time():
+   return negar("Sessao expirada. Recarregue o Nexo (F5).")
+  email = str(d.get("e", "")).strip().lower()
+  perfis = set()
+  alias = ""
+  if email in [x.strip().lower() for x in str(cfg.get("nx_masters") or "").split(",") if x.strip()]:
+   perfis.add("master")
+  H = {"Authorization": memoria.get("PARSE_Authorization", {}).get("Authorization", ""), "Content-Type": "application/json"}
+  try:
+   r = requests.post("https://api.desk.ms/TablesMaestro21/lista", headers=H, json={"Pesquisa": "PERFIL:" + email, "Ativo": "1"}, timeout=30)
+   linhas = [x for x in ((r.json() or {}).get("root") or []) if x.get("Campo27") == "PerfilAcesso" and str(x.get("Campo26", "")) == "PERFIL:" + email]
+   linhas.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+   if linhas:
+    dd = json.loads(linhas[-1].get("Campo31") or "{}")
+    if str(dd.get("ativo", "S")).upper() != "N":
+     perfis.update([p for p in (dd.get("perfis") or []) if p in ("master", "comprador", "gestor")])
+    alias = str(dd.get("alias") or "").strip()
+  except Exception:
+   pass
+  if nivel not in perfis:
+   return negar("Voce nao tem permissao para esta acao.")
+  b["por"] = str(d.get("n", "")).strip()[:80]
+  if nivel == "gestor":
+   nome = alias or str(d.get("n", "")).strip()
+   for k in ("nome_aprovador", "aprovador", "aprovador_original"):
+    if k in b:
+     b[k] = nome
+  return True
+
+ r = _nx_guard(memoria, 'master')
+ if r is not True:
+  return r
+ import requests, json as _j, datetime, re
+ b = memoria.get("BEGIN_init", {})
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ T = "https://api.desk.ms/TablesMaestro21"
+ CLI = "https://api.desk.ms/Clientes"
+ PERMITIDAS = ("aprovacao_gestor",)
+ def cat_de(obs):
+  m = re.search(r"Categoria:\s*([^\n\r]+)", str(obs or ""), re.IGNORECASE)
+  return m.group(1).strip() if m else ""
+ def desc_de(obs):
+  m = re.search(r"(?is)descri[cç][aã]o(?:\s+do\s+que\s+(?:faz|fornece))?\s*:\s*(.+?)(?:\n\s*\n|\n\s*(?:categoria|justificativa|observa[cç][oõ]es)\s*:|\Z)", str(obs or ""))
+  return " ".join(m.group(1).split()) if m else ""
+ def desc_ok(d):
+  d = " ".join(str(d or "").split())
+  return len(d) >= 15 and len(d.split()) >= 3
+ def ler_cfg():
+  r = requests.post(T + "/lista", headers=H, json={"Pesquisa": "CFG:", "Ativo": "1"}, timeout=40)
+  ev = [x for x in ((r.json() or {}).get("root") or []) if x.get("Campo27") == "ConfigNexo" and str(x.get("Campo26", "")).startswith("CFG:")]
+  ev.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+  cfg = {}
+  for x in ev:
+   try:
+    cfg[str(x.get("Campo26", ""))[4:]] = _j.loads(x.get("Campo31") or "{}")
+   except Exception:
+    pass
+  return cfg
+ def fornecedores():
+  r = requests.post(CLI + "/lista", headers=H, json={"Pesquisa": "", "Ativo": "1", "Colunas": {"Chave": "on", "Fornecedor": "on", "Fantasia": "on", "RazaoSocial": "on", "Email": "on", "Cnpj": "on", "Observacoes": "on"}}, timeout=60)
+  res = []
+  for c in ((r.json() or {}).get("root") or []):
+   if str(c.get("Fornecedor", "")).upper() != "S":
+    continue
+   res.append({"chave": str(c.get("Chave")), "nome": c.get("Fantasia", ""), "razao": c.get("RazaoSocial", ""), "email": c.get("Email", ""),
+    "cnpj": c.get("Cnpj", ""), "categoria": cat_de(c.get("Observacoes")), "descricao": desc_de(c.get("Observacoes")), "obs": c.get("Observacoes", "")})
+  return res
+
+ out = {"ok": "N", "erro": "", "criados": 0, "existentes": 0, "atualizados": 0, "invalidos_json": "[]"}
+ try:
+  rows = b.get("linhas") or []
+  if not isinstance(rows, list) or not rows:
+   out["erro"] = "Nenhuma linha para importar."
+   return out
+  rows = rows[:40]
+  ex = fornecedores()
+  dig = lambda s: re.sub(r"\D", "", str(s or ""))
+  por_cnpj = dict((dig(x["cnpj"]), x) for x in ex if dig(x["cnpj"]))
+  por_mail = dict((str(x["email"]).strip().lower(), x) for x in ex if x["email"])
+  por_nome = dict((str(x["nome"]).strip().lower(), x) for x in ex)
+  inval = []
+  for i, ln in enumerate(rows):
+   if not isinstance(ln, dict):
+    continue
+   nome = str(ln.get("nome", "")).strip()[:120]
+   email = str(ln.get("email", "")).strip()[:120]
+   cnpj = dig(ln.get("cnpj"))
+   cat = str(ln.get("categoria", "")).strip()[:80]
+   if not nome:
+    inval.append({"linha": ln.get("n", i + 1), "motivo": "Nome vazio"})
+    continue
+   if cnpj and len(cnpj) != 14:
+    inval.append({"linha": ln.get("n", i + 1), "motivo": "CNPJ invalido: " + str(ln.get("cnpj"))[:20]})
+    continue
+   if email and "@" not in email:
+    inval.append({"linha": ln.get("n", i + 1), "motivo": "E-mail invalido"})
+    continue
+   desc = " ".join(str(ln.get("descricao", "")).split())[:600]
+   if not desc_ok(desc):
+    inval.append({"linha": ln.get("n", i + 1), "motivo": "Descricao obrigatoria: informe o que o fornecedor faz e fornece (minimo 15 caracteres e 3 palavras)"})
+    continue
+   ex_f = (por_cnpj.get(cnpj) if cnpj else None) or (por_mail.get(email.lower()) if email else None) or por_nome.get(nome.lower())
+   if ex_f is not None:
+    if not ex_f.get("descricao") and ex_f.get("chave"):
+     base_obs = str(ex_f.get("obs") or "").strip()
+     novo_obs = (base_obs + "\n" if base_obs else "") + "Descricao: " + desc
+     if cat and not re.search(r"(?im)^\s*categoria\s*:", novo_obs):
+      novo_obs = "Categoria: " + cat + "\n" + novo_obs
+     rr2 = requests.put(CLI, headers=H, json={"TCliente": {"Chave": ex_f["chave"], "Observacoes": novo_obs}}, timeout=30)
+     if rr2.status_code == 200 and "erro" not in rr2.text[:40].lower():
+      out["atualizados"] += 1
+      ex_f["descricao"] = desc
+      ex_f["obs"] = novo_obs
+     else:
+      inval.append({"linha": ln.get("n", i + 1), "motivo": "Falha ao atualizar a descricao: " + rr2.text[:60]})
+    else:
+     out["existentes"] += 1
+    continue
+   mask = ("%s.%s.%s/%s-%s" % (cnpj[0:2], cnpj[2:5], cnpj[5:8], cnpj[8:12], cnpj[12:14])) if cnpj else ""
+   tc = {"Chave": "", "Juridico": "S", "Fornecedor": "on", "Fantasia": nome, "RazaoSocial": nome, "Email": email, "Cnpj": mask}
+   tc["Observacoes"] = ("Categoria: " + cat + "\n" if cat else "") + "Descricao: " + desc
+   rr = requests.put(CLI, headers=H, json={"TCliente": tc}, timeout=30)
+   if rr.status_code == 200 and "erro" not in rr.text[:40].lower():
+    out["criados"] += 1
+    novo_e = {"chave": "", "nome": nome, "email": email, "cnpj": mask, "categoria": cat, "descricao": desc, "obs": tc["Observacoes"]}
+    if cnpj:
+     por_cnpj[cnpj] = novo_e
+    if email:
+     por_mail[email.lower()] = novo_e
+    por_nome[nome.lower()] = novo_e
+   else:
+    inval.append({"linha": ln.get("n", i + 1), "motivo": "Falha ao gravar: " + rr.text[:60]})
+  out["invalidos_json"] = _j.dumps(inval, ensure_ascii=False)
+  out["ok"] = "S"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

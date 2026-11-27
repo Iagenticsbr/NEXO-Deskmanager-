@@ -1,0 +1,952 @@
+#python,resultado!
+def logica(memoria):
+ def _nx_guard(memoria, nivel):
+   import base64, hmac, hashlib, json, time, requests
+   b = memoria.get("BEGIN_init", {}) or {}
+   cfg = memoria.get("PARSE_Config28", {}) or {}
+   sec = str(cfg.get("nx_secret") or "")
+   def negar(m):
+    return {"ok": "N", "erro": m}
+   ctx = str(b.get("ctx") or "")
+   if not sec or "." not in ctx:
+    return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+   part, sig = ctx.rsplit(".", 1)
+   esp = base64.urlsafe_b64encode(hmac.new(sec.encode(), ("nx1." + part).encode(), hashlib.sha256).digest()).decode().rstrip("=")
+   if not hmac.compare_digest(esp, sig):
+    return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+   try:
+    d = json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)).decode())
+   except Exception:
+    return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+   if int(d.get("x", 0)) < time.time():
+    return negar("Sessao expirada. Recarregue o Nexo (F5).")
+   email = str(d.get("e", "")).strip().lower()
+   perfis = set()
+   alias = ""
+   if email in [x.strip().lower() for x in str(cfg.get("nx_masters") or "").split(",") if x.strip()]:
+    perfis.add("master")
+   H = {"Authorization": memoria.get("PARSE_Authorization", {}).get("Authorization", ""), "Content-Type": "application/json"}
+   try:
+    r = requests.post("https://api.desk.ms/TablesMaestro21/lista", headers=H, json={"Pesquisa": "PERFIL:" + email, "Ativo": "1"}, timeout=30)
+    linhas = [x for x in ((r.json() or {}).get("root") or []) if x.get("Campo27") == "PerfilAcesso" and str(x.get("Campo26", "")) == "PERFIL:" + email]
+    linhas.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+    if linhas:
+     dd = json.loads(linhas[-1].get("Campo31") or "{}")
+     if str(dd.get("ativo", "S")).upper() != "N":
+      perfis.update([p for p in (dd.get("perfis") or []) if p in ("master", "comprador", "gestor", "superaprovador")])
+     alias = str(dd.get("alias") or "").strip()
+   except Exception:
+    pass
+   if nivel != "qualquer" and nivel not in perfis:
+    return negar("Voce nao tem permissao para esta acao.")
+   b["por"] = str(d.get("n", "")).strip()[:80]
+   b["_email"] = email
+   b["_nome"] = str(d.get("n", "")).strip()
+   b["_alias"] = alias
+   b["_perfis"] = sorted(perfis)
+   return True
+ r = _nx_guard(memoria, 'qualquer')
+ if r is not True:
+  return r
+
+ import requests, json as _j, datetime, re as _re
+ b = memoria.get("BEGIN_init", {})
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ agora = datetime.datetime.now()
+ def _rows(tid, q=""):
+  try:
+   r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=45)
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def _norm(s):
+  return str(s or "").strip().lower()
+ def _num(v):
+  try:
+   return float(str(v or "0").replace("R$", "").replace(" ", "").replace(".", "").replace(",", ".")) if ("," in str(v)) else float(str(v or "0").replace("R$", "").replace(" ", ""))
+  except Exception:
+   return 0.0
+ def _brl(v):
+  return "R$ " + ("{:,.2f}".format(v).replace(",", "X").replace(".", ",").replace("X", "."))
+ def _dt(s):
+  s = str(s or "").strip()
+  for f in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d", "%d/%m/%Y %H:%M:%S", "%d/%m/%Y"):
+   try:
+    return datetime.datetime.strptime(s[:19] if "%H" in f else s[:10], f)
+   except Exception:
+    pass
+  return None
+ def _dias(s):
+  d = _dt(s)
+  return (agora - d).days if d else 0
+ def _pacote(rfq):
+  m = _re.match(r"^(RFQ-.+)-(\d{2})$", str(rfq or ""))
+  return m.group(1) if m else str(rfq or "")
+ def _comp_cfg():
+  ev = [x for x in _rows(21, "COMP:") if x.get("Campo27") == "CompradorConfig" and str(x.get("Campo26", "")).startswith("COMP:")]
+  ev.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+  por = {}
+  for x in ev:
+   try:
+    d = _j.loads(x.get("Campo31") or "{}")
+   except Exception:
+    d = {}
+   op = str(x.get("Campo26", ""))[5:]
+   por[op] = {"op": op, "nome": d.get("nome", ""), "email": _norm(d.get("email")),
+    "categorias": [str((c.get("categoria") if isinstance(c, dict) else c)).strip() for c in (d.get("categorias") or [])],
+    "ativo": str(d.get("ativo", "S")).upper() != "N"}
+  return [v for v in por.values() if v["op"]]
+ def _minhas_cats(email, op):
+  # categorias vinculadas ao comprador logado (por e-mail ou chave operador)
+  cats = set()
+  for c in _comp_cfg():
+   if not c["ativo"]:
+    continue
+   if (email and c["email"] == email) or (op and str(c["op"]) == str(op)):
+    for k in c["categorias"]:
+     if k:
+      cats.add(_norm(k))
+  return cats
+
+ out = {"ok": "N", "erro": "", "agente_json": "{}"}
+ try:
+  email = _norm(b.get("_email"))
+  nome = str(b.get("_nome") or "").strip()
+  alias = str(b.get("_alias") or "").strip()
+  op = str(b.get("op") or "").strip()
+  perfis = set(b.get("_perfis") or [])
+  eh_master = "master" in perfis
+  eh_comp = eh_master or "comprador" in perfis
+  eh_gestor = eh_master or "gestor" in perfis
+  nl = _norm(nome)
+  al = _norm(alias)
+  _C = {}
+  def _tab(n):
+   if n not in _C:
+    _C[n] = _rows(n)
+   return _C[n]
+  def _dbr(s):
+   d = _dt(s)
+   return d.strftime("%d/%m/%Y") if d else ""
+  def _periodo(txt):
+   import calendar, unicodedata
+   t = unicodedata.normalize("NFKD", str(txt or "").lower())
+   t = " ".join("".join(c for c in t if not unicodedata.combining(c)).split())
+   hoje = agora.replace(hour=0, minute=0, second=0, microsecond=0)
+   fimdia = hoje.replace(hour=23, minute=59, second=59)
+   F = "%d/%m/%Y"
+   MESES = {"jan": 1, "janeiro": 1, "fev": 2, "fevereiro": 2, "mar": 3, "marco": 3, "abr": 4, "abril": 4, "mai": 5, "maio": 5, "jun": 6, "junho": 6, "jul": 7, "julho": 7, "ago": 8, "agosto": 8, "set": 9, "setembro": 9, "out": 10, "outubro": 10, "nov": 11, "novembro": 11, "dez": 12, "dezembro": 12}
+   NOMES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
+   def mes_r(y, m):
+    return (datetime.datetime(y, m, 1), datetime.datetime(y, m, calendar.monthrange(y, m)[1], 23, 59, 59), "%s de %d" % (NOMES[m - 1], y))
+   def soma_m(d, n):
+    mm = d.month - 1 + n
+    y = d.year + mm // 12
+    m = mm % 12 + 1
+    return d.replace(year=y, month=m, day=min(d.day, calendar.monthrange(y, m)[1]))
+   def ult_dias(n):
+    return (hoje - datetime.timedelta(days=max(n, 1) - 1), fimdia, "últimos %d dia(s)" % max(n, 1))
+   if t in ("", "tudo", "todo", "todos", "total", "all", "geral", "sempre", "todo periodo"):
+    return (None, None, "todo o período")
+   if t == "hoje":
+    return (hoje, fimdia, "hoje")
+   if t in ("semana", "esta semana", "ultima semana"):
+    return ult_dias(7)
+   if t in ("mes", "este mes", "mes atual", "mes corrente", "mensal"):
+    return mes_r(hoje.year, hoje.month)
+   if t in ("mes passado", "mes anterior", "ultimo mes fechado"):
+    d0 = soma_m(hoje.replace(day=1), -1)
+    return mes_r(d0.year, d0.month)
+   if t in ("ano", "este ano", "ano atual", "ano corrente", "anual"):
+    return (datetime.datetime(hoje.year, 1, 1), datetime.datetime(hoje.year, 12, 31, 23, 59, 59), "ano de %d" % hoje.year)
+   if t in ("ano passado", "ano anterior"):
+    return (datetime.datetime(hoje.year - 1, 1, 1), datetime.datetime(hoje.year - 1, 12, 31, 23, 59, 59), "ano de %d" % (hoje.year - 1))
+   if t in ("trimestre", "este trimestre", "trimestre atual"):
+    q0 = (hoje.month - 1) // 3 * 3 + 1
+    return (datetime.datetime(hoje.year, q0, 1), mes_r(hoje.year, q0 + 2)[1], "trimestre atual")
+   m = _re.match(r"^(20\d{2})$", t)
+   if m:
+    y = int(m.group(1))
+    return (datetime.datetime(y, 1, 1), datetime.datetime(y, 12, 31, 23, 59, 59), "ano de %d" % y)
+   m = _re.match(r"^(?:ultimos?\s+)?(\d{1,4})\s*(?:d|dia|dias)?$", t)
+   if m and (_re.search(r"[a-z]", t) or t.isdigit()):
+    return ult_dias(int(m.group(1)))
+   m = _re.match(r"^(?:ultimos?\s+)?(\d{1,3})\s*(?:m|mes|meses)$", t)
+   if m:
+    n = int(m.group(1))
+    return (soma_m(hoje, -n) + datetime.timedelta(days=1), fimdia, "últimos %d mês(es)" % n)
+   m = _re.match(r"^(?:ultimos?\s+)?(\d{1,2})\s*(?:a|ano|anos)$", t)
+   if m:
+    n = int(m.group(1))
+    return (soma_m(hoje, -12 * n) + datetime.timedelta(days=1), fimdia, "últimos %d ano(s)" % n)
+   m = _re.match(r"^(20\d{2})$", t)
+   if m:
+    y = int(m.group(1))
+    return (datetime.datetime(y, 1, 1), datetime.datetime(y, 12, 31, 23, 59, 59), "ano de %d" % y)
+   m = _re.match(r"^(20\d{2})-(\d{1,2})$", t) or _re.match(r"^(\d{1,2})/(20\d{2})$", t)
+   if m:
+    a_, b_ = int(m.group(1)), int(m.group(2))
+    y, mo = (a_, b_) if a_ > 99 else (b_, a_)
+    if 1 <= mo <= 12:
+     return mes_r(y, mo)
+   m = _re.match(r"^([a-z]+)\s*[/\-]?\s*(\d{2,4})?$", t)
+   if m and m.group(1) in MESES:
+    mo = MESES[m.group(1)]
+    if m.group(2):
+     y = int(m.group(2))
+     y = y + 2000 if y < 100 else y
+    else:
+     y = hoje.year if mo <= hoje.month else hoje.year - 1
+    return mes_r(y, mo)
+   m = _re.match(r"^(?:de\s+)?(\d{1,2})/(\d{1,2})/(\d{4})\s*(?:a|ate|-)\s*(\d{1,2})/(\d{1,2})/(\d{4})$", t)
+   if m:
+    try:
+     a0 = datetime.datetime(int(m.group(3)), int(m.group(2)), int(m.group(1)))
+     b0 = datetime.datetime(int(m.group(6)), int(m.group(5)), int(m.group(4)), 23, 59, 59)
+     if a0 <= b0:
+      return (a0, b0, "%s a %s" % (a0.strftime(F), b0.strftime(F)))
+    except Exception:
+     pass
+   m = _re.match(r"^(?:de\s+)?(\d{4})-(\d{2})-(\d{2})\s*(?:a|ate)\s*(\d{4})-(\d{2})-(\d{2})$", t)
+   if m:
+    try:
+     a0 = datetime.datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+     b0 = datetime.datetime(int(m.group(4)), int(m.group(5)), int(m.group(6)), 23, 59, 59)
+     if a0 <= b0:
+      return (a0, b0, "%s a %s" % (a0.strftime(F), b0.strftime(F)))
+    except Exception:
+     pass
+   return None
+  def _escopo_rcs():
+   cats = _minhas_cats(email, op) if (eh_comp and not eh_gestor) else set()
+   rcs = [r for r in _tab(1) if str(r.get("Campo26", "")).startswith("RC-") and _norm(r.get("Campo33")) != "sistema"]
+   if eh_comp or eh_gestor:
+    if cats:
+     rcs = [r for r in rcs if (not _norm(r.get("Campo37"))) or _norm(r.get("Campo37")) in cats]
+    return rcs
+   return [r for r in rcs if (email and _norm(r.get("Campo51")) == email) or (nl and _norm(r.get("Campo32")) == nl)]
+  def _rel():
+   if "rel" not in _C:
+    conv = {}
+    for c in _tab(6):
+     conv.setdefault(str(c.get("Campo26")), []).append(c)
+    rfq_rc = {}
+    for q in _tab(26):
+     rfq_rc.setdefault(str(q.get("Campo26")), []).append(q)
+    oc_rfq = {}
+    for o in _tab(11):
+     oc_rfq.setdefault(str(o.get("Campo27")), []).append(o)
+    _C["rel"] = (conv, rfq_rc, oc_rfq)
+   return _C["rel"]
+  def _convs(q):
+   conv = _rel()[0]
+   cod = str(q.get("Campo27", ""))
+   return conv.get(_pacote(cod)) or conv.get(cod) or []
+  def _resp(cs):
+   return len([c for c in cs if _norm(c.get("Campo34")) == "respondido"])
+  def _etapa(r):
+   conv, rfq_rc, oc_rfq = _rel()
+   sl = _norm(r.get("Campo33"))
+   cod = str(r.get("Campo26"))
+   if "reprov" in sl:
+    return ("Reprovada", "err")
+   if sl.startswith("aguardando aprovador"):
+    return ("Aguardando aprovador indicado", "warn")
+   if sl.startswith("aprovado"):
+    qs = rfq_rc.get(cod, [])
+    if not qs:
+     return ("Aprovada, aguardando abertura da cotação", "warn")
+    q = qs[0]
+    if oc_rfq.get(str(q.get("Campo27"))):
+     return ("OC emitida", "ok")
+    if "cota" in _norm(q.get("Campo33")) and "aprovada" in _norm(q.get("Campo33")):
+     return ("Cotação aprovada, aguardando OC", "ok")
+    cs = _convs(q)
+    return ("Em cotação: %d de %d fornecedores responderam" % (_resp(cs), len(cs)), "info")
+   return ("Em aprovação (%s)" % str(r.get("Campo33", "")).strip(), "warn")
+  def _pacotes(rcs):
+   pp = {}
+   for r in rcs:
+    pp.setdefault(str(r.get("Campo52") or r.get("Campo26")), []).append(r)
+   res = []
+   for k, v in pp.items():
+    v.sort(key=lambda x: str(x.get("Campo26")))
+    e = _etapa(v[0])
+    tot = sum(_num(x.get("Campo30")) for x in v)
+    res.append({"pacote": k, "rc": str(v[0].get("Campo26")), "itens": len(v),
+     "item": str(v[0].get("Campo27", ""))[:50] + ((" +%d" % (len(v) - 1)) if len(v) > 1 else ""),
+     "valor": tot, "valor_fmt": _brl(tot), "etapa": e[0], "tom": e[1],
+     "data": str(v[0].get("Campo34", ""))[:10], "data_fmt": _dbr(v[0].get("Campo34")), "dias": max(0, _dias(v[0].get("Campo34"))),
+     "solicitante": str(v[0].get("Campo32", "")), "categoria": str(v[0].get("Campo37", "")),
+     "status": str(v[0].get("Campo33", "")), "_rows": v})
+   res.sort(key=lambda x: x["data"], reverse=True)
+   return res
+  def _pub(p):
+   return dict((k, v) for k, v in p.items() if not k.startswith("_"))
+  _COD = r"^(rc|pac|rfq)-[a-z0-9\-]{4,}$"
+  def _sel_status(pac):
+   ROT = {"SelecaoSalva": "Seleção em andamento", "SelecaoConcluida": "Seleção concluída, em aprovação", "SelecaoAprovada": "Seleção aprovada", "SelecaoReprovada": "Seleção reprovada"}
+   ult = None
+   for a in sorted([x for x in _tab(21) if str(x.get("Campo26")) in ("SELECAO:" + pac, "APROVSEL:" + pac)], key=lambda z: (str(z.get("Campo29", "")), int(z.get("Chave") or 0))):
+    if str(a.get("Campo27")) in ROT:
+     ult = ROT[str(a.get("Campo27"))]
+   return ult or ""
+  def _cmd(texto):
+   m = _re.match(r"^/(\w+)\s*(.*)$", texto, _re.S)
+   if not m:
+    return None
+   cmd = m.group(1).lower()
+   arg = (m.group(2) or "").strip()
+   AJUDA = ("**Comandos da MIA**\n"
+    "- **/rc** — lista todas as suas requisições (RCs) com a situação de cada uma.\n"
+    "- **/rc** _codigo_ — status atual da RC (etapa, itens, aprovador, cotação e OC).\n"
+    "- **/rfq** — lista as cotações (RFQs) do seu escopo.\n"
+    "- **/rfq** _codigo da RC_ — status atual da cotação daquela RC (convites, propostas, seleção e OC).\n"
+    "- **/mia spend** _período_ — resumo e gráficos de spend do sistema (ex.: 30d, 3 meses, mes, ano, setembro, 01/09/2026 a 30/09/2026).\n"
+    "- **/mia** _pergunta_ — pergunta livre à MIA (gráficos, listas, análises).\n"
+    "- **/nova** _descricao_ — abre uma nova requisição já com o seu texto.\n"
+    "- **/lembrete fornecedor|aprovador** _codigo_ — cobra o fornecedor (FUP) ou o aprovador da RC/RFQ.\n"
+    "- **/aprovar** _codigo_ — mostra o resumo da RC e os botões para aprovar ou reprovar.\n"
+    "- **/ajuda** — mostra esta lista.")
+   def nega(msg):
+    return {"tipo": "erro", "resposta": msg}
+   res = None
+   if cmd in ("ajuda", "help", "comandos"):
+    res = {"tipo": "ajuda", "resposta": AJUDA}
+   elif cmd in ("nova", "abrir", "novarc"):
+    res = {"tipo": "abrir_rc", "texto_rc": arg, "resposta": ("Vou abrir a requisição com: _%s_" % arg) if arg else "Vou abrir uma nova requisição com a MIA."}
+   elif cmd == "rc":
+    pk = _pacotes(_escopo_rcs())
+    termo = arg.strip()
+    if termo and _re.match(_COD, termo, _re.I):
+     tl = termo.lower()
+     ach = [p for p in pk if tl in (p["rc"].lower(), p["pacote"].lower()) or any(str(x.get("Campo26")).lower() == tl for x in p["_rows"])]
+     if not ach:
+      ach = [p for p in pk if tl in p["rc"].lower() or tl in p["pacote"].lower()]
+     if not ach:
+      res = {"tipo": "info", "resposta": "Não encontrei a RC **%s** na sua visão. Confira o código ou use **/rc** para ver a lista." % termo}
+     else:
+      p = ach[0]
+      rws = p["_rows"]
+      conv, rfq_rc, oc_rfq = _rel()
+      ROT = {"AprovadorIndicadoPendente": "Enviada ao aprovador indicado", "Delegacao": "Aprovação delegada", "AprovadoPeloAprovadorIndicado": "Aprovada pelo aprovador indicado",
+       "ReprovadoPeloAprovadorIndicado": "Reprovada pelo aprovador indicado", "RCDestravada": "Destravada pelo superaprovador", "RCEditada": "Editada pelo solicitante", "AvisoLembrete": "Lembrete enviado ao aprovador"}
+      trilha = []
+      apr = str(rws[0].get("Campo42", ""))
+      for a in sorted([x for x in _tab(21) if str(x.get("Campo26")) in (p["pacote"], p["rc"])], key=lambda z: (str(z.get("Campo29", "")), int(z.get("Chave") or 0))):
+       ac = str(a.get("Campo27"))
+       if ac == "AprovadorIndicadoPendente":
+        apr = str(a.get("Campo28", "")) or apr
+       if ac in ROT:
+        trilha.append({"quando": _dbr(a.get("Campo29")), "evento": ROT[ac], "por": str(a.get("Campo28", ""))})
+      rfqs = []
+      vistos = set()
+      for x in rws:
+       for q in rfq_rc.get(str(x.get("Campo26")), []):
+        pac = _pacote(str(q.get("Campo27")))
+        if pac in vistos:
+         continue
+        vistos.add(pac)
+        cs = _convs(q)
+        ocs = oc_rfq.get(str(q.get("Campo27")), [])
+        rfqs.append({"rfq": str(q.get("Campo27")), "status": str(q.get("Campo33", "")), "convites": len(cs), "respondidos": _resp(cs),
+         "ocs": [{"oc": str(o.get("Campo26")), "fornecedor": str(o.get("Campo31", "")), "status": str(o.get("Campo35", "")), "valor_fmt": _brl(_num(o.get("Campo41")))} for o in ocs[:5]]})
+      res = {"tipo": "status_rc", "resposta": "**%s** — %s" % (p["rc"], p["etapa"]), "rc": p["rc"], "pacote": p["pacote"], "solicitante": p["solicitante"],
+       "data_fmt": p["data_fmt"], "dias": p["dias"], "categoria": p["categoria"], "status": p["status"], "etapa": p["etapa"], "tom": p["tom"],
+       "total_fmt": p["valor_fmt"], "centro_custo": str(rws[0].get("Campo31", "")), "urgencia": str(rws[0].get("Campo29", "")), "necessidade": _dbr(rws[0].get("Campo35")),
+       "aprovador": apr, "itens": [{"item": str(x.get("Campo27", ""))[:60], "qtd": str(x.get("Campo28", "")), "un": str(x.get("Campo38", "")), "valor_fmt": _brl(_num(x.get("Campo30")))} for x in rws[:15]],
+       "rfqs": rfqs[:5], "trilha": trilha[-8:]}
+    else:
+     f = termo.lower()
+     if f:
+      pk = [p for p in pk if f in " ".join([p["rc"], p["item"], p["solicitante"], p["categoria"], p["etapa"], p["status"]]).lower()]
+     tot = len(pk)
+     if not pk:
+      res = {"tipo": "info", "resposta": ("Não encontrei requisições para _%s_ na sua visão." % termo) if termo else "Você ainda não tem requisições na sua visão."}
+     else:
+      res = {"tipo": "lista_rc", "resposta": "Encontrei **%d** requisição(ões)%s%s:" % (tot, (" para _%s_" % termo) if termo else "", (" (mostrando as 40 mais recentes)" if tot > 40 else "")),
+       "total": tot, "itens": [_pub(p) for p in pk[:40]]}
+   elif cmd == "rfq" and _re.match(_COD, arg.strip(), _re.I):
+    cl = arg.strip().lower()
+    conv, rfq_rc, oc_rfq = _rel()
+    rc_esc = _escopo_rcs()
+    cods_rc = set(str(r.get("Campo26")) for r in rc_esc)
+    alvo_rc = set(str(r.get("Campo26")) for r in rc_esc if cl in (str(r.get("Campo26")).lower(), str(r.get("Campo52") or "").lower()))
+    grupos = {}
+    for q in _tab(26):
+     c27 = str(q.get("Campo27", ""))
+     c26 = str(q.get("Campo26", ""))
+     if not (cl in (c27.lower(), c26.lower(), _pacote(c27).lower()) or c26 in alvo_rc):
+      continue
+     if not (c26 in cods_rc or eh_master or eh_gestor):
+      continue
+     grupos.setdefault(_pacote(c27), []).append(q)
+    if not grupos:
+     rc_existe = [r for r in rc_esc if cl in (str(r.get("Campo26")).lower(), str(r.get("Campo52") or "").lower())]
+     if rc_existe:
+      res = {"tipo": "info", "resposta": "A RC **%s** existe (situação: **%s**), mas ainda não tem cotação aberta." % (rc_existe[0].get("Campo26"), _etapa(rc_existe[0])[0])}
+     else:
+      res = {"tipo": "info", "resposta": "Não encontrei cotação para **%s** na sua visão. Confira o código ou use **/rfq** para ver a lista." % arg.strip()}
+    else:
+     props_all = _tab(7)
+     itens = []
+     for pac, qs in list(grupos.items())[:5]:
+      q0 = qs[0]
+      cs = conv.get(pac) or conv.get(str(q0.get("Campo27"))) or []
+      codes = set([pac] + [str(x.get("Campo27")) for x in qs])
+      props = []
+      for p in props_all:
+       if str(p.get("Campo26")) in codes:
+        props.append({"fornecedor": str(p.get("Campo28", "")), "status": str(p.get("Campo33", "")), "preco_fmt": _brl(_num(p.get("Campo34"))), "prazo": str(p.get("Campo29", ""))})
+      ocs = []
+      for x in qs:
+       ocs += oc_rfq.get(str(x.get("Campo27")), [])
+      st_raw = str(q0.get("Campo33", ""))
+      if ocs:
+       sit = "OC emitida"
+      elif "cota" in _norm(st_raw) and "aprovada" in _norm(st_raw):
+       sit = "Cotação aprovada, aguardando OC"
+      elif props:
+       sit = "Propostas recebidas (%d)" % len(props)
+      elif cs:
+       sit = "Aguardando propostas (%d de %d responderam)" % (_resp(cs), len(cs))
+      else:
+       sit = "Cotação criada, sem convites enviados"
+      itens.append({"rfq": str(q0.get("Campo27")), "pacote": pac, "rc": str(q0.get("Campo26")), "item": str(q0.get("Campo28", ""))[:60] + ((" +%d" % (len(qs) - 1)) if len(qs) > 1 else ""),
+       "categoria": str(q0.get("Campo38", "")), "situacao": sit, "status": st_raw, "criada": _dbr(q0.get("Campo35")), "dias": max(0, _dias(q0.get("Campo35"))),
+       "linhas": len(qs), "convites": len(cs), "respondidos": _resp(cs), "propostas": props[:8], "selecao": _sel_status(pac),
+       "ocs": [{"oc": str(o.get("Campo26")), "fornecedor": str(o.get("Campo31", "")), "status": str(o.get("Campo35", "")), "valor_fmt": _brl(_num(o.get("Campo41")))} for o in ocs[:6]]})
+     res = {"tipo": "status_rfq", "resposta": "Status atual da cotação de **%s**:" % arg.strip(), "itens": itens}
+   elif cmd in ("mia", "spend"):
+    _pt = arg.split(None, 1)
+    sub = "spend" if cmd == "spend" else _norm(arg)
+    resto_per = arg if cmd == "spend" else (_pt[1] if len(_pt) > 1 else "")
+    if not sub:
+     res = {"tipo": "ajuda", "resposta": "**/mia** — o que posso fazer:\n- **/mia spend** _período_ — resumo e gráficos de spend (ex.: **30d**, **3 meses**, **mes**, **ano**, **setembro**).\n- **/mia** _sua pergunta_ — pergunte qualquer coisa sobre RCs, cotações e OCs (posso montar gráficos e listas).\n- **/ajuda** — todos os comandos."}
+    elif sub.split()[0] in ("spend", "gasto", "gastos", "spending") and _periodo(resto_per) is None:
+     res = {"tipo": "info", "resposta": "Não entendi o período **%s**. Exemplos: **/mia spend 30d**, **90 dias**, **3 meses**, **mes**, **mes passado**, **ano**, **setembro**, **2026-09** ou **01/09/2026 a 30/09/2026**." % resto_per}
+    elif sub.split()[0] in ("spend", "gasto", "gastos", "spending"):
+     MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+     per = _periodo(resto_per)
+     ini_s = per[0].strftime("%Y-%m-%d") if per[0] else ""
+     fim_s = per[1].strftime("%Y-%m-%d") if per[1] else ""
+     def _na(ds):
+      d10 = str(ds or "")[:10]
+      return (not ini_s) or (bool(d10) and ini_s <= d10 <= fim_s)
+     todos = _pacotes(_escopo_rcs())
+     pk = [p for p in todos if _na(p["data"])]
+     val = [p for p in pk if not p["etapa"].startswith("Reprovada")]
+     tot_sol = sum(p["valor"] for p in val)
+     conv, rfq_rc, oc_rfq = _rel()
+     rfq_cods = set()
+     for p in todos:
+      for x in p["_rows"]:
+       for q in rfq_rc.get(str(x.get("Campo26")), []):
+        rfq_cods.add(str(q.get("Campo27")))
+     ocs = [o for o in _tab(11) if str(o.get("Campo27")) in rfq_cods and _na(o.get("Campo37"))]
+     tot_oc = sum(_num(o.get("Campo41")) for o in ocs)
+     por_cat = {}
+     for p in val:
+      k = p["categoria"] or "(sem categoria)"
+      por_cat[k] = por_cat.get(k, 0) + p["valor"]
+     cats = sorted(por_cat.items(), key=lambda z: -z[1])
+     top_c = cats[:7]
+     if len(cats) > 7:
+      top_c.append(("Outras", sum(v for k, v in cats[7:])))
+     por_mes = {}
+     for p in val:
+      m = p["data"][:7]
+      if m:
+       por_mes[m] = por_mes.get(m, 0) + p["valor"]
+     oc_mes = {}
+     for o in ocs:
+      m = str(o.get("Campo37", ""))[:7]
+      if m:
+       oc_mes[m] = oc_mes.get(m, 0) + _num(o.get("Campo41"))
+     meses = sorted(set(list(por_mes.keys()) + list(oc_mes.keys())))[-12:]
+     def _mlbl(m):
+      try:
+       return MES[int(m[5:7]) - 1] + "/" + m[2:4]
+      except Exception:
+       return m
+     por_et = {}
+     for p in pk:
+      k = p["etapa"].split(":")[0].split(" (")[0]
+      por_et[k] = por_et.get(k, 0) + 1
+     ets = sorted(por_et.items(), key=lambda z: -z[1])
+     por_forn = {}
+     for o in ocs:
+      k = str(o.get("Campo31", "")).strip() or "(sem fornecedor)"
+      por_forn[k] = por_forn.get(k, 0) + _num(o.get("Campo41"))
+     forns = sorted(por_forn.items(), key=lambda z: -z[1])[:6]
+     por_sol = {}
+     for p in val:
+      k = p["solicitante"] or "(sem nome)"
+      por_sol[k] = por_sol.get(k, 0) + p["valor"]
+     sols = sorted(por_sol.items(), key=lambda z: -z[1])[:6]
+     graficos = []
+     if top_c and tot_sol > 0:
+      graficos.append({"id": "cat", "tipo": "donut", "titulo": "Solicitado por categoria", "formato": "brl", "labels": [k for k, v in top_c], "series": [{"nome": "Solicitado", "valores": [round(v, 2) for k, v in top_c]}]})
+     if meses:
+      graficos.append({"id": "mes", "tipo": "bar", "titulo": "Evolução mensal: solicitado x OCs emitidas", "formato": "brl", "labels": [_mlbl(m) for m in meses],
+       "series": [{"nome": "Solicitado", "valores": [round(por_mes.get(m, 0), 2) for m in meses]}, {"nome": "OCs emitidas", "valores": [round(oc_mes.get(m, 0), 2) for m in meses]}]})
+     if ets:
+      graficos.append({"id": "etapa", "tipo": "bar", "orient": "h", "titulo": "Requisições por etapa", "formato": "num", "labels": [k for k, v in ets], "series": [{"nome": "Requisições", "valores": [v for k, v in ets]}]})
+     if forns:
+      graficos.append({"id": "forn", "tipo": "bar", "orient": "h", "titulo": "Top fornecedores (valor das OCs)", "formato": "brl", "labels": [k for k, v in forns], "series": [{"nome": "OCs", "valores": [round(v, 2) for k, v in forns]}]})
+     if (eh_comp or eh_gestor) and len(sols) > 1:
+      graficos.append({"id": "sol", "tipo": "bar", "orient": "h", "titulo": "Top solicitantes (valor solicitado)", "formato": "brl", "labels": [k for k, v in sols], "series": [{"nome": "Solicitado", "valores": [round(v, 2) for k, v in sols]}]})
+     kpis = [{"l": "Total solicitado", "v": _brl(tot_sol)}, {"l": "Requisições", "v": len(pk)}, {"l": "Ticket médio", "v": _brl(tot_sol / len(val)) if val else _brl(0)},
+      {"l": "OCs emitidas", "v": _brl(tot_oc)}, {"l": "Comprado / solicitado", "v": ("%.0f%%" % (tot_oc / tot_sol * 100)) if tot_sol else "0%"}]
+     linhas = ["**Spend no seu escopo** (RCs não reprovadas) · período: **%s**" % per[2], "- Total solicitado: **%s** em **%d** requisição(ões)" % (_brl(tot_sol), len(val))]
+     if tot_oc:
+      linhas.append("- OCs emitidas: **%s** (%s do solicitado)" % (_brl(tot_oc), ("%.0f%%" % (tot_oc / tot_sol * 100)) if tot_sol else "0%"))
+     if top_c and tot_sol:
+      linhas.append("- Maior categoria: **%s** (%s, %.0f%%)" % (top_c[0][0], _brl(top_c[0][1]), top_c[0][1] / tot_sol * 100))
+     if forns:
+      linhas.append("- Maior fornecedor: **%s** (%s)" % (forns[0][0], _brl(forns[0][1])))
+     em_aprov = len([p for p in pk if p["etapa"].startswith(("Em aprova", "Aguardando aprovador"))])
+     if em_aprov:
+      linhas.append("- **%d** requisição(ões) ainda em aprovação." % em_aprov)
+     if not val:
+      linhas = ["Não há requisições com valor no seu escopo no período **%s**." % per[2]]
+     res = {"tipo": "spend", "periodo": per[2], "resposta": "\n".join(linhas), "kpis": kpis, "graficos": graficos}
+    else:
+     res = {"tipo": "perguntar", "texto_pergunta": arg, "resposta": ""}
+   elif cmd == "rfq":
+    T26 = _rows(26)
+    T1 = _rows(1)
+    def meu_rc(cod):
+     for r in T1:
+      if str(r.get("Campo26")) == cod:
+       return (email and _norm(r.get("Campo51")) == email) or (nl and _norm(r.get("Campo32")) == nl)
+     return False
+    cats = _minhas_cats(email, op) if eh_comp else set()
+    restrito_comp = bool(cats) and not eh_master
+    termo = _norm(arg)
+    achados = []
+    vistos = set()
+    for q in T26:
+     cod_rfq = str(q.get("Campo27", ""))
+     cod_rc = str(q.get("Campo26", ""))
+     cat = _norm(q.get("Campo38"))
+     # escopo: comprador/gestor/master (respeitando categoria); senao, so RFQ de RC propria
+     if eh_comp or eh_gestor:
+      if restrito_comp and cat and cat not in cats and not eh_gestor:
+       continue
+     else:
+      if not meu_rc(cod_rc):
+       continue
+     alvo = " ".join([cod_rfq, cod_rc, str(q.get("Campo28", "")), str(q.get("Campo38", ""))]).lower()
+     if termo and termo not in alvo:
+      continue
+     pac = _pacote(cod_rfq)
+     if pac in vistos:
+      continue
+     vistos.add(pac)
+     achados.append({"rfq": cod_rfq, "pacote": pac, "rc": cod_rc, "item": str(q.get("Campo28", ""))[:50], "categoria": q.get("Campo38", ""), "status": q.get("Campo33", "")})
+     if len(achados) >= 50:
+      break
+    if not achados:
+     res = {"tipo": "info", "resposta": ("Nao encontrei cotacoes para _%s_ no seu escopo." % arg) if arg else "Nenhuma cotacao encontrada no seu escopo."}
+    elif len(achados) == 1 and arg:
+     a = achados[0]
+     res = {"tipo": "abrir_rfq", "rfq": a["rfq"], "pacote": a["pacote"], "resposta": "Abrindo a cotacao **%s** (%s)." % (a["rfq"], a["item"]), "navegar": {"frame": "rfq", "view": "rfq:" + a["rfq"]}}
+    else:
+     res = {"tipo": "lista_rfq", "resposta": "Encontrei **%d** cotação(ões). Toque em uma para abrir, ou use **/rfq** _codigo da RC_ para ver o status:" % len(achados), "itens": achados}
+   elif cmd == "lembrete":
+    partes = arg.split()
+    alvo = (partes[0].lower() if partes else "")
+    cod = (partes[1] if len(partes) > 1 else (partes[0] if partes and partes[0].lower() not in ("fornecedor", "aprovador") else "")).strip()
+    if alvo not in ("fornecedor", "aprovador"):
+     res = nega("Use **/lembrete fornecedor** _codigo_ ou **/lembrete aprovador** _codigo_.")
+    elif not cod:
+     res = nega("Informe o codigo da RFQ (fornecedor) ou da RC (aprovador). Ex.: /lembrete %s RFQ-ab12-01" % alvo)
+    else:
+     T1 = _rows(1)
+     T26 = _rows(26)
+     if alvo == "fornecedor":
+      # permissao: comprador/gestor/master com acesso a categoria da RFQ; registra pedido de FUP p/ o 8495
+      pac = _pacote(cod)
+      linhas_rfq = [q for q in T26 if _pacote(str(q.get("Campo27", ""))) == pac or str(q.get("Campo27", "")) == cod or str(q.get("Campo26", "")) == cod]
+      if not linhas_rfq:
+       res = {"tipo": "info", "resposta": "Nao encontrei a cotacao **%s**." % cod}
+      else:
+       cat = _norm(linhas_rfq[0].get("Campo38"))
+       cats = _minhas_cats(email, op) if eh_comp else set()
+       pode = eh_master or eh_gestor or (eh_comp and (not cats or (cat and cat in cats) or not cat))
+       if not pode:
+        res = nega("Voce nao tem permissao para cobrar fornecedores desta cotacao.")
+       else:
+        quando = agora.strftime("%Y-%m-%d %H:%M:%S")
+        codrfq = str(linhas_rfq[0].get("Campo27") or cod)
+        requests.put("https://api.desk.ms/TablesMaestro21", headers=H, json={"TTableMaestro": {"Chave": "",
+         "Campo26": "FUP:" + pac, "Campo27": "LembreteFornecedorSolicitado", "Campo28": nome or email,
+         "Campo29": quando, "Campo30": "", "Campo31": _j.dumps({"rfq": codrfq, "pacote": pac, "por": nome or email}, ensure_ascii=False)}}, timeout=30)
+        # trilha na timeline da RFQ (Table 10)
+        requests.put("https://api.desk.ms/TablesMaestro10", headers=H, json={"TTableMaestro": {"Chave": "",
+         "Campo26": codrfq, "Campo27": "", "Campo28": nome or email, "Campo29": "lembrete", "Campo30": quando,
+         "Campo31": "Lembrete/FUP ao fornecedor solicitado via MIA"}}, timeout=30)
+        res = {"tipo": "lembrete_ok", "resposta": "Lembrete de cobranca registrado para a cotacao **%s**. O follow-up aos fornecedores sem resposta sera disparado pela cotacao." % codrfq}
+     else:
+      # aprovador: registra AvisoLembrete na Table 21 + e-mail se houver SMTP; so quem tem acesso a RC
+      pac = str(cod)
+      rows = [r for r in T1 if str(r.get("Campo52") or r.get("Campo26")) == pac or str(r.get("Campo26")) == pac]
+      if not rows:
+       res = {"tipo": "info", "resposta": "Nao encontrei a RC **%s**." % cod}
+      else:
+       r0 = rows[0]
+       pacote = str(r0.get("Campo52") or r0.get("Campo26"))
+       sol_e = _norm(r0.get("Campo51"))
+       sol_n = _norm(r0.get("Campo32"))
+       # permissao: solicitante da RC, comprador, gestor ou master
+       pode = eh_master or eh_comp or eh_gestor or (email and email == sol_e) or (nl and nl == sol_n)
+       if not pode:
+        res = nega("Voce nao tem permissao para cobrar o aprovador desta RC.")
+       else:
+        # aprovador efetivo
+        aud = sorted([x for x in _rows(21) if str(x.get("Campo26")) in (pacote, str(r0.get("Campo26")))], key=lambda z: str(z.get("Campo29", "")))
+        apr = ""
+        for a in aud:
+         if str(a.get("Campo27")) == "AprovadorIndicadoPendente":
+          apr = a.get("Campo28", "")
+         elif str(a.get("Campo27")) == "Delegacao":
+          try:
+           apr = _j.loads(a.get("Campo31") or "{}").get("delegado_para", apr)
+          except Exception:
+           pass
+        quando = agora.strftime("%Y-%m-%d %H:%M:%S")
+        requests.put("https://api.desk.ms/TablesMaestro21", headers=H, json={"TTableMaestro": {"Chave": "",
+         "Campo26": pacote, "Campo27": "AvisoLembrete", "Campo28": nome or email, "Campo29": quando,
+         "Campo30": "", "Campo31": _j.dumps({"aprovador": apr, "rc": r0.get("Campo26"), "por": nome or email}, ensure_ascii=False)}}, timeout=30)
+        # e-mail se houver SMTP (Table 4) e e-mail do aprovador conhecido (via perfil)
+        email_enviado = "SEM_SMTP"
+        try:
+         smtp = _rows(4)
+         apr_email = ""
+         for x in _rows(21):
+          if x.get("Campo27") == "PerfilAcesso" and _norm((_j.loads(x.get("Campo31") or "{}").get("alias") or _j.loads(x.get("Campo31") or "{}").get("nome"))) == _norm(apr):
+           apr_email = str(x.get("Campo26", ""))[7:]
+           break
+         if smtp and apr_email:
+          email_enviado = "SIMULADO"
+        except Exception:
+         pass
+        res = {"tipo": "lembrete_ok", "resposta": "Lembrete registrado para o aprovador **%s** da RC **%s**.%s" % (apr or "indicado", r0.get("Campo26"), ("" if email_enviado == "SIMULADO" else " (Sem SMTP configurado: ficou registrado na trilha.)")), "email": email_enviado}
+   elif cmd == "aprovar":
+    if not eh_gestor:
+     res = nega("Apenas aprovadores podem usar **/aprovar**.")
+    else:
+     cod = arg.strip()
+     if not cod:
+      res = nega("Informe a RC ou o pacote. Ex.: /aprovar PAC-ab12")
+     else:
+      T1 = _rows(1)
+      rows = [r for r in T1 if str(r.get("Campo52") or r.get("Campo26")) == cod or str(r.get("Campo26")) == cod]
+      if not rows:
+       res = {"tipo": "info", "resposta": "Nao encontrei a RC **%s**." % cod}
+      else:
+       pacote = str(rows[0].get("Campo52") or rows[0].get("Campo26"))
+       # aprovador efetivo da RC
+       aud = sorted([x for x in _rows(21) if str(x.get("Campo26")) in (pacote, str(rows[0].get("Campo26")))], key=lambda z: str(z.get("Campo29", "")))
+       apr = ""
+       for a in aud:
+        if str(a.get("Campo27")) == "AprovadorIndicadoPendente":
+         apr = _norm(a.get("Campo28"))
+        elif str(a.get("Campo27")) == "Delegacao":
+         try:
+          apr = _norm(_j.loads(a.get("Campo31") or "{}").get("delegado_para", apr))
+         except Exception:
+          pass
+       st0 = _norm(rows[0].get("Campo33"))
+       if not st0.startswith("aguardando aprovador"):
+        res = {"tipo": "info", "resposta": "A RC **%s** nao esta aguardando aprovacao (situacao: %s)." % (rows[0].get("Campo26"), rows[0].get("Campo33"))}
+       elif not (eh_master or (apr and apr in (nl, al))):
+        res = nega("Voce nao e o aprovador designado da RC **%s**." % rows[0].get("Campo26"))
+       else:
+        total = sum(_num(x.get("Campo30")) for x in rows)
+        itens = [{"item": str(x.get("Campo27", ""))[:50], "qtd": x.get("Campo28", ""), "valor_fmt": _brl(_num(x.get("Campo30")))} for x in rows[:8]]
+        res = {"tipo": "aprovar", "resposta": "Resumo da RC **%s** para sua decisao:" % rows[0].get("Campo26"),
+         "pacote": pacote, "rc": rows[0].get("Campo26"), "solicitante": rows[0].get("Campo32", ""),
+         "centro_custo": rows[0].get("Campo31", ""), "total_fmt": _brl(total), "itens": itens,
+         "aprovador": apr}
+   else:
+    res = nega("O comando **/%s** nao existe. Digite **/ajuda** para ver os comandos disponiveis." % cmd)
+   return res
+
+  PERMIT = ("rc", "rfq", "mia", "spend", "nova", "ajuda")
+  def _s(v, n=200):
+   return str(v if v is not None else "").replace("\x00", "").strip()[:n]
+  def _ocs_escopo():
+   conv, rfq_rc, oc_rfq = _rel()
+   cods = set()
+   for r in _escopo_rcs():
+    for q in rfq_rc.get(str(r.get("Campo26")), []):
+     cods.add(str(q.get("Campo27")))
+   return [o for o in _tab(11) if str(o.get("Campo27")) in cods]
+  def _rfqs_escopo():
+   conv, rfq_rc, oc_rfq = _rel()
+   vis = {}
+   for r in _escopo_rcs():
+    for q in rfq_rc.get(str(r.get("Campo26")), []):
+     vis.setdefault(_pacote(str(q.get("Campo27"))), q)
+   return list(vis.values())
+  def _dias_ok(data, dias):
+   if not dias:
+    return True
+   x = _dt(data)
+   return bool(x) and (agora - x).days <= dias
+  def t_cmd(a):
+   texto = _s(a.get("c"), 160)
+   mm = _re.match(r"^/(\w+)", texto)
+   if not mm or mm.group(1).lower() not in PERMIT:
+    return {"tipo": "erro", "resposta": "Esse comando não pode ser usado pelo agente."}
+   r = _cmd(texto)
+   return r or {"tipo": "info", "resposta": "Sem resultado."}
+  def t_listar(a):
+   ent = _s(a.get("entidade"), 8).lower() or "rc"
+   termo = _norm(a.get("texto"))
+   try:
+    lim = max(1, min(int(a.get("limite") or 20), 40))
+   except Exception:
+    lim = 20
+   try:
+    dias = int(a.get("dias") or 0)
+   except Exception:
+    dias = 0
+   if ent == "oc":
+    its = []
+    for o in _ocs_escopo():
+     if not _dias_ok(o.get("Campo37"), dias):
+      continue
+     alvo = " ".join([str(o.get("Campo26")), str(o.get("Campo28")), str(o.get("Campo29")), str(o.get("Campo31")), str(o.get("Campo35"))]).lower()
+     if termo and termo not in alvo:
+      continue
+     its.append({"oc": str(o.get("Campo26")), "rfq": _pacote(str(o.get("Campo27"))), "rc": str(o.get("Campo28")), "item": _s(o.get("Campo29"), 60), "fornecedor": _s(o.get("Campo31"), 60),
+      "status": _s(o.get("Campo35"), 40), "valor": _num(o.get("Campo41")), "valor_fmt": _brl(_num(o.get("Campo41"))), "data": _dbr(o.get("Campo37")), "_ord": _s(o.get("Campo37"), 19)})
+    its.sort(key=lambda z: z["_ord"], reverse=True)
+    for z in its:
+     z.pop("_ord", None)
+    return {"tipo": "lista_oc", "resposta": "Encontrei **%d** OC(s)." % len(its), "total": len(its), "itens": its[:lim]}
+   if ent == "rfq":
+    return t_cmd({"c": "/rfq " + _s(a.get("texto"), 80)})
+   pk = _pacotes(_escopo_rcs())
+   st = _norm(a.get("status"))
+   cat = _norm(a.get("categoria"))
+   sol = _norm(a.get("solicitante"))
+   out_ = []
+   for p in pk:
+    if dias and not _dias_ok(p["data"], dias):
+     continue
+    e = _norm(p["etapa"])
+    if st:
+     g = ("reprovada" if e.startswith("reprov") else "concluida" if e.startswith("oc emitida") else "aprovacao" if ("aprova" in e and "aguardando abertura" not in e and "cotação aprovada" not in e and not e.startswith("aprovada")) else "cotacao" if "cota" in e else "outro")
+     if st not in (g, e) and st not in e:
+      continue
+    if cat and cat not in _norm(p["categoria"]):
+     continue
+    if sol and sol not in _norm(p["solicitante"]):
+     continue
+    if termo and termo not in " ".join([p["rc"], p["item"], p["solicitante"], p["categoria"], p["etapa"]]).lower():
+     continue
+    out_.append(p)
+   if _norm(a.get("ordenar")) == "valor":
+    out_.sort(key=lambda z: -z["valor"])
+   tot = len(out_)
+   return {"tipo": "lista_rc", "resposta": "Encontrei **%d** requisição(ões)." % tot, "total": tot, "itens": [_pub(p) for p in out_[:lim]]}
+  def t_grafico(a):
+   ent = (_s(a.get("entidade"), 8).lower() or "rc")
+   ag = (_s(a.get("agrupar"), 16).lower() or "categoria")
+   met = (_s(a.get("metrica"), 8).lower() or "valor")
+   tp = (_s(a.get("tipo"), 8).lower() or "bar")
+   try:
+    top = max(3, min(int(a.get("top") or 8), 15))
+   except Exception:
+    top = 8
+   try:
+    dias = int(a.get("dias") or 0)
+   except Exception:
+    dias = 0
+   cat_f = _norm(a.get("categoria"))
+   MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+   rows = []
+   if ent == "oc":
+    rfq_cat = {}
+    for q in _tab(26):
+     rfq_cat[str(q.get("Campo27"))] = _s(q.get("Campo38"), 60)
+    for o in _ocs_escopo():
+     if _dias_ok(o.get("Campo37"), dias):
+      rows.append({"fornecedor": _s(o.get("Campo31"), 50) or "(sem fornecedor)", "mes": _s(o.get("Campo37"), 7), "categoria": rfq_cat.get(str(o.get("Campo27"))) or "(sem categoria)",
+       "status": _s(o.get("Campo35"), 40) or "(sem status)", "valor": _num(o.get("Campo41"))})
+   elif ent == "rfq":
+    for q in _rfqs_escopo():
+     if _dias_ok(q.get("Campo35"), dias):
+      cs = _convs(q)
+      rows.append({"situacao": _s(q.get("Campo33"), 40) or "(sem status)", "status": _s(q.get("Campo33"), 40) or "(sem status)", "mes": _s(q.get("Campo35"), 7), "categoria": _s(q.get("Campo38"), 60) or "(sem categoria)",
+       "solicitante": _s(q.get("Campo34"), 50) or "(sem nome)", "valor": _num(q.get("Campo31"))})
+   else:
+    ent = "rc"
+    for p in _pacotes(_escopo_rcs()):
+     if _dias_ok(p["data"], dias) and not p["etapa"].startswith("Reprovada"):
+      rows.append({"categoria": p["categoria"] or "(sem categoria)", "mes": p["data"][:7], "status": p["etapa"].split(":")[0].split(" (")[0], "solicitante": p["solicitante"] or "(sem nome)",
+       "cc": _s(p["_rows"][0].get("Campo31"), 40) or "(sem centro de custo)", "urgencia": _s(p["_rows"][0].get("Campo29"), 12) or "(sem urgência)", "valor": p["valor"]})
+   if cat_f:
+    rows = [r for r in rows if cat_f in _norm(r.get("categoria"))]
+   if ag not in (rows[0].keys() if rows else []):
+    ag = "mes" if (rows and ag == "mes") else ("categoria" if rows and "categoria" in rows[0] else ag)
+   if not rows or ag not in rows[0]:
+    return {"tipo": "info", "resposta": "Não encontrei dados para montar esse gráfico no seu escopo."}
+   soma = {}
+   for r in rows:
+    k = r.get(ag) or "(sem info)"
+    soma[k] = soma.get(k, 0) + (1 if met == "qtd" else r.get("valor", 0))
+   if ag == "mes":
+    ks = sorted(soma.keys())[-12:]
+    labels = [(MES[int(k[5:7]) - 1] + "/" + k[2:4]) if len(k) >= 7 and k[5:7].isdigit() and 1 <= int(k[5:7]) <= 12 else k for k in ks]
+    vals = [round(soma[k], 2) for k in ks]
+    if tp not in ("line", "bar"):
+     tp = "bar"
+   else:
+    itens = sorted(soma.items(), key=lambda z: -z[1])
+    ls = itens[:top]
+    if len(itens) > top:
+     ls.append(("Outras", sum(v for k, v in itens[top:])))
+    labels = [k for k, v in ls]
+    vals = [round(v, 2) for k, v in ls]
+    if tp not in ("bar", "donut", "pie"):
+     tp = "bar"
+   if tp == "pie":
+    tp = "donut"
+   NOMES = {"categoria": "categoria", "mes": "mês", "status": "etapa", "solicitante": "solicitante", "cc": "centro de custo", "urgencia": "urgência", "fornecedor": "fornecedor", "situacao": "situação"}
+   ENT = {"rc": "requisições", "oc": "OCs", "rfq": "cotações"}
+   tit = _s(a.get("titulo"), 90) or ("%s %s por %s" % ("Quantidade de" if met == "qtd" else "Valor de", ENT[ent], NOMES.get(ag, ag)))
+   g = {"id": "g1", "tipo": tp, "titulo": tit, "formato": "num" if met == "qtd" else "brl", "labels": labels, "series": [{"nome": "Quantidade" if met == "qtd" else "Valor", "valores": vals}]}
+   if tp == "bar" and ag != "mes":
+    g["orient"] = "h"
+   return {"tipo": "grafico", "resposta": "", "grafico": g, "graficos": [g]}
+  CAMPOS_OK = ("item", "quantidade", "unidade", "valor_estimado", "urgencia", "data_necessidade", "centro_custo", "justificativa", "observacoes", "categoria_nome", "local", "fornecedor_sugerido", "condicao_pagamento", "prazo_entrega", "moeda", "escopo_tecnico")
+  def _campos(c):
+   if not isinstance(c, dict):
+    return {}
+   r = {}
+   for k in CAMPOS_OK:
+    v = c.get(k)
+    if v not in (None, "", 0, "0", 0.0):
+     r[k] = _s(v, 600)
+   its = []
+   if isinstance(c.get("itens"), list):
+    for it in c.get("itens")[:20]:
+     if isinstance(it, dict) and _s(it.get("item")):
+      its.append(dict((k, _s(it.get(k), 200)) for k in ("item", "quantidade", "unidade", "valor_estimado") if it.get(k) not in (None, "", 0, "0", 0.0)))
+   if its:
+    r["itens"] = its
+   if c.get("limpar"):
+    r["limpar"] = True
+   return r
+  def t_abrir_rc(a):
+   c = _campos(a.get("campos"))
+   return {"tipo": "abrir_rc", "texto_rc": _s(a.get("texto"), 400), "campos": c, "resposta": ""}
+  def t_preencher(a):
+   return {"tipo": "preencher_rc", "campos": _campos(a.get("campos")), "resposta": ""}
+  def t_tela(a):
+   return {"tipo": "abrir_tela", "tela": _s(a.get("tela"), 20), "rotulo": _s(a.get("rotulo"), 60), "resposta": ""}
+  TOOLS = {"cmd": t_cmd, "listar": t_listar, "grafico": t_grafico, "abrir_rc": t_abrir_rc, "preencher_rc": t_preencher, "abrir_tela": t_tela}
+
+  pergunta = _s(b.get("pergunta"), 600)
+  hist = b.get("historico") if isinstance(b.get("historico"), list) else []
+  tela = b.get("tela") if isinstance(b.get("tela"), dict) else {}
+  form = b.get("form") if isinstance(b.get("form"), dict) else {}
+  telas = b.get("telas") if isinstance(b.get("telas"), list) else []
+  if not pergunta:
+   out["erro"] = "Pergunta vazia."
+   return out
+  H_ai = {"Authorization": token, "Content-Type": "application/json"}
+  def ia(system, user, t=50):
+   try:
+    r = requests.post("https://integrations.desk.ms/v1/deskmanager.ai.prompt", headers=H_ai, json={"system": system, "user": user}, timeout=t)
+    tx = (r.json() or {}).get("response", "") if r.status_code == 200 else ""
+    i0, i1 = tx.find("{"), tx.rfind("}")
+    return _j.loads(tx[i0:i1 + 1]) if (i0 > -1 and i1 > i0) else None
+   except Exception:
+    return None
+  papel = "master" if eh_master else ("comprador" if eh_comp else ("gestor" if eh_gestor else "solicitante"))
+  SYS_PLAN = ("Voce e a MIA, agente de compras do Nexo (pt-BR). Voce NAO altera nada no sistema: so le dados, monta graficos/listas e prepara formularios para o usuario revisar. "
+   "Decida quais ferramentas chamar para responder. Ferramentas (args em JSON): "
+   '1) cmd {"c":"/rc"} lista as RCs | {"c":"/rc RC-XXXX"} status de uma RC | {"c":"/rfq"} lista cotacoes | {"c":"/rfq RC-XXXX"} status da cotacao da RC | {"c":"/mia spend"} resumo+graficos de spend | {"c":"/mia spend 30d"} spend de um periodo (30d, 3 meses, mes, mes passado, ano, setembro, 2026-09, 01/09/2026 a 30/09/2026). '
+   '2) listar {"entidade":"rc|rfq|oc","status":"aprovacao|cotacao|concluida|reprovada","categoria":"","solicitante":"","texto":"","dias":0,"ordenar":"valor|data","limite":20}. '
+   '3) grafico {"entidade":"rc|oc|rfq","agrupar":"categoria|mes|status|solicitante|cc|urgencia|fornecedor","metrica":"valor|qtd","tipo":"bar|line|donut","top":8,"dias":0,"categoria":"","titulo":""} (fornecedor so para oc). '
+   '4) abrir_rc {"texto":"pedido do usuario","campos":{"item":"","quantidade":1,"unidade":"UN|Servico|Licenca|Mensalidade|Diaria|Hora|Kg|Caixa|Outro","valor_estimado":0,"urgencia":"baixa|media|alta|critica","data_necessidade":"AAAA-MM-DD","centro_custo":"","justificativa":"","itens":[{"item":"","quantidade":1,"unidade":"UN","valor_estimado":0}]}} abre o formulario de nova RC ja preenchido (use quando o usuario quer comprar/solicitar algo; NUNCA invente valores nem datas que ele nao disse). '
+   '5) preencher_rc {"campos":{...}} altera so os campos pedidos do formulario que ja esta aberto (use "form" para saber o estado atual). '
+   '6) abrir_tela {"tela":"id","rotulo":"nome"} navega para uma das telas disponiveis. '
+   "Regras: cite apenas dados vindos das ferramentas; nunca invente codigos; se a pergunta nao precisar de dados, responda direto em 'resposta' (ate 4 linhas) e deixe ferramentas vazio; ate 3 ferramentas. Hoje: " + agora.strftime("%Y-%m-%d") + ". "
+   'Responda SOMENTE JSON: {"resposta":"","ferramentas":[{"nome":"","args":{}}],"sugestoes":["..",".."]}')
+  usr = _j.dumps({"pergunta": pergunta, "historico": [{"r": _s(h.get("r"), 6), "t": _s(h.get("t"), 400)} for h in hist[-8:] if isinstance(h, dict)], "perfil": papel,
+   "tela_atual": {"id": _s(tela.get("id"), 20), "titulo": _s(tela.get("titulo"), 60)}, "form_rc_aberto": form, "telas_disponiveis": [{"id": _s(t.get("id"), 20), "titulo": _s(t.get("t"), 60)} for t in telas[:25] if isinstance(t, dict)]}, ensure_ascii=False)
+  plano = ia(SYS_PLAN, usr, 50)
+  usou_ia = isinstance(plano, dict)
+  ferr = []
+  if usou_ia:
+   for f in (plano.get("ferramentas") or [])[:3]:
+    if isinstance(f, dict) and f.get("nome") in TOOLS:
+     ferr.append((f.get("nome"), f.get("args") if isinstance(f.get("args"), dict) else {}))
+  resposta = _s((plano or {}).get("resposta"), 1500) if usou_ia else ""
+  sugest = [_s(x, 80) for x in ((plano or {}).get("sugestoes") or [])[:4] if _s(x)] if usou_ia else []
+  if not usou_ia:
+   pl = pergunta.lower()
+   mcod = _re.search(r"\b((?:rc|pac|rfq)-[a-z0-9\-]{4,})\b", pl)
+   if _re.search(r"(gr[aá]fico|spend|gasto|gastos)", pl):
+    ferr = [("cmd", {"c": "/mia spend"})]
+   elif mcod and "rfq" in pl.replace(mcod.group(1), ""):
+    ferr = [("cmd", {"c": "/rfq " + mcod.group(1).upper()})]
+   elif mcod:
+    ferr = [("cmd", {"c": "/rc " + mcod.group(1).upper()})]
+   elif _re.search(r"\b(preciso|quero) (comprar|contratar|solicitar|abrir)|abrir (uma )?(rc|requisi)|nova (rc|requisi)", pl):
+    ferr = [("abrir_rc", {"texto": pergunta})]
+   elif _re.search(r"(rfq|cota[cç])", pl):
+    ferr = [("cmd", {"c": "/rfq"})]
+   elif _re.search(r"(rc|requisi)", pl):
+    ferr = [("cmd", {"c": "/rc"})]
+   else:
+    out["erro"] = "ia_indisponivel"
+    return out
+  blocos = []
+  resumo = []
+  nomes = []
+  for nome, args in ferr:
+   try:
+    r = TOOLS[nome](args)
+   except Exception as e:
+    r = {"tipo": "erro", "resposta": "Falha ao executar %s: %s" % (nome, str(e)[:80])}
+   if not isinstance(r, dict):
+    continue
+   nomes.append(nome)
+   t = r.get("tipo")
+   if t == "ajuda":
+    continue
+   blocos.append(dict((k, v) for k, v in r.items() if k != "resposta" or t not in ("lista_rc", "lista_oc", "lista_rfq", "grafico", "abrir_rc", "preencher_rc", "abrir_tela")))
+   if t in ("lista_rc", "lista_oc", "lista_rfq", "status_rfq", "status_rc", "spend", "grafico", "info", "erro"):
+    resumo.append({"ferramenta": nome, "tipo": t, "texto": _s(r.get("resposta"), 300), "total": r.get("total"), "kpis": r.get("kpis"),
+     "amostra": [dict((k, it.get(k)) for k in ("rc", "rfq", "oc", "item", "etapa", "situacao", "status", "valor_fmt", "solicitante", "fornecedor") if it.get(k) not in (None, "")) for it in (r.get("itens") or [])[:6]],
+     "grafico": ({"titulo": r["grafico"]["titulo"], "labels": r["grafico"]["labels"][:8], "valores": r["grafico"]["series"][0]["valores"][:8]} if r.get("grafico") else None),
+     "status": ({k: r.get(k) for k in ("rc", "etapa", "total_fmt", "aprovador", "solicitante")} if t == "status_rc" else None)})
+  if resumo:
+   SYS_RESP = ("Voce e a MIA. Escreva em pt-BR, direto, ate 5 linhas, uma resposta curta e util sobre os resultados abaixo (as tabelas e graficos ja aparecem para o usuario, nao repita todos os itens). "
+    "Use SOMENTE os dados fornecidos; destaque 1-3 numeros ou pontos de atencao; use **negrito** para codigos e valores. Se nao houver dados, diga isso. "
+    'Responda SOMENTE JSON: {"resposta":"..."}')
+   rr = ia(SYS_RESP, _j.dumps({"pergunta": pergunta, "resultados": resumo}, ensure_ascii=False), 45)
+   if isinstance(rr, dict) and _s(rr.get("resposta")):
+    resposta = _s(rr.get("resposta"), 1500)
+  if not resposta:
+   partes = [x["texto"] for x in resumo if x.get("texto")]
+   resposta = "\n".join(partes[:2]) if partes else ("Pronto." if blocos else "Não encontrei nada para isso no seu escopo.")
+  if any(bl.get("tipo") == "abrir_rc" for bl in blocos) and not resposta:
+   resposta = "Abri o formulário de nova requisição com o que entendi. Revise e envie."
+  if not sugest:
+   sugest = ["Gráfico de gasto por categoria", "Quais RCs estão em aprovação?", "Status das cotações abertas"]
+  out["agente_json"] = _j.dumps({"resposta": resposta, "blocos": blocos, "sugestoes": sugest[:4], "ferramentas": nomes, "ia": bool(usou_ia)}, ensure_ascii=False)
+  out["ok"] = "S"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

@@ -1,0 +1,9 @@
+{
+  "html_sem_campo_cotacoes": true,
+  "html_justificativa_opcional": true,
+  "validacao_backend_sem_justificativa": true,
+  "cadastro_fornecedor_intacto": true,
+  "rc_grava_sem_quebrar": true,
+  "residuos": 0,
+  "resultado_geral": true
+}

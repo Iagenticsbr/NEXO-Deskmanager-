@@ -1,0 +1,462 @@
+{
+ "maestros": [
+  {
+   "Chave": 8936,
+   "Nome": "Nexo - Agente de Gestao",
+   "Descricao": "Agente do Nexo Manager: responde so a pedidos assinados do Manager (leitura de inventario, fluxograma e saude).",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S"
+  },
+  {
+   "Chave": 8923,
+   "Nome": "Nexo Manager",
+   "Descricao": "Painel: Nexo Manager (ambientes, testes com fluxograma e migracao). Migrar clona este ambiente (Tables sem registros, Maestros, Crons, Embeds/mini apps do Space) em outro ambiente Desk Manager. O ambiente atual so e lido.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S"
+  },
+  {
+   "Chave": 8784,
+   "Nome": "Nexo - Central de Compradores",
+   "Descricao": "Central de controle: vincula compradores a categorias e times, para roteamento de RCs/RFQs (IAG-38).",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 3, \"Falhas\": 0}"
+  },
+  {
+   "Chave": 8731,
+   "Nome": "Nexo_RFQ_Agent_UI",
+   "Descricao": "UI do RFQ Agent (8195), separada para reduzir payload de gravacao do 8195. Servida via proxy pelo 8195.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 7, \"Falhas\": 0}"
+  },
+  {
+   "Chave": 8704,
+   "Nome": "Nexo - Spend - Torre de Controle Geral",
+   "Descricao": "Visao geral do funil RC -> Alcada -> RFQ -> OC: pendencias, casos criticos e status agregados.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 4, \"Falhas\": 0}"
+  },
+  {
+   "Chave": 8684,
+   "Nome": "Nexo - MasterData - Conector ERP",
+   "Descricao": "Camada de conectores desacoplada para sincronizar Materiais, Fornecedores e Masterdata Financeiro (centro de custo/unidade de negocio/conta contabil) de um ERP externo. Aceita JSON ou CSV, mapeamento de campos configuravel por conector, log de sincronizacao com reprocessamento. Fase 5 do projeto Nexo.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 1, \"Falhas\": 0}"
+  },
+  {
+   "Chave": 8657,
+   "Nome": "Nexo - RC - Validacao de Requisicoes (IA)",
+   "Descricao": "Valida se uma RC esta pronta para o comprador (1 chamada de IA por RC). Rubrica configuravel em Configuracoes RC. Chamado pelo formulario de abertura de RC.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 1, \"Falhas\": 0}"
+  },
+  {
+   "Chave": 8653,
+   "Nome": "Nexo - RC - Catalogo de Materiais e Servicos",
+   "Descricao": "Catalogo de materiais/produtos (master data) - busca e importacao em lote. Alimenta o formulario de abertura de RC.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 2, \"Falhas\": 0}"
+  },
+  {
+   "Chave": 8557,
+   "Nome": "RFQ - Negociacao Automatica (IA)",
+   "Descricao": "Motor de negociacao automatica assistida por IA para RFQs: registra propostas recebidas manualmente (ex: por e-mail) e executa rodadas de negociacao por e-mail com fornecedores conforme regras definidas pelo comprador.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S"
+  },
+  {
+   "Chave": 8495,
+   "Nome": "RFQ - Operacoes de Cotacao",
+   "Descricao": "Backend do fluxo RFQ: FUP, mapa comparativo (IA), aprovacao de cotacao, empacotamento de OC e envio ao ERP.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 1, \"Falhas\": 0}"
+  },
+  {
+   "Chave": 8474,
+   "Nome": "RFQ - Portal do Fornecedor",
+   "Descricao": "Pagina publica onde o fornecedor convidado registra sua proposta de cotacao para uma RFQ.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 1, \"Falhas\": 0}"
+  },
+  {
+   "Chave": 8451,
+   "Nome": "RFQ - Sourcing de Fornecedores (IA)",
+   "Descricao": "Backend: sugestao de fornecedores por IA, criacao de Cliente/Solicitante e envio de convite de cotacao. Chamado pelo RFQ Agent.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 1, \"Falhas\": 0}"
+  },
+  {
+   "Chave": 8286,
+   "Nome": "Formulario_Compras_Abertura_RC",
+   "Descricao": "",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S"
+  },
+  {
+   "Chave": 8276,
+   "Nome": "Configurações RC",
+   "Descricao": "",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 2, \"Falhas\": 0}"
+  },
+  {
+   "Chave": 8238,
+   "Nome": "NEXO",
+   "Descricao": "",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 5, \"Falhas\": 0}"
+  },
+  {
+   "Chave": 8162,
+   "Nome": "Alçada de Requisições Agent",
+   "Descricao": "",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 1, \"Falhas\": 0}"
+  },
+  {
+   "Chave": 8195,
+   "Nome": "RFQ Agent",
+   "Descricao": "",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 5, \"Falhas\": 0}"
+  },
+  {
+   "Chave": 8197,
+   "Nome": "Spend Analysis Agent",
+   "Descricao": "",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 2, \"Falhas\": 0}"
+  }
+ ],
+ "tables": [
+  {
+   "Chave": "000043",
+   "Titulo": "Nexo_Manager_Ambientes",
+   "TRegs": "2"
+  },
+  {
+   "Chave": "000042",
+   "Titulo": "Nexo_Perfis",
+   "TRegs": "0"
+  },
+  {
+   "Chave": "000041",
+   "Titulo": "Teste_Recuperacao_IAG34_1790944481",
+   "TRegs": "0"
+  },
+  {
+   "Chave": "000040",
+   "Titulo": "Nexo_Compradores_Config_v2",
+   "TRegs": "0"
+  },
+  {
+   "Chave": "000039",
+   "Titulo": "Teste_Recuperacao_IAG34",
+   "TRegs": "0"
+  },
+  {
+   "Chave": "000038",
+   "Titulo": "Nexo_Config_AprovadorObrigatorio",
+   "TRegs": "0"
+  },
+  {
+   "Chave": "000037",
+   "Titulo": "Teste_Limiar_Fino_9",
+   "TRegs": "0"
+  },
+  {
+   "Chave": "000036",
+   "Titulo": "Teste_Limiar_Fino_8",
+   "TRegs": "0"
+  },
+  {
+   "Chave": "000035",
+   "Titulo": "Teste_Limiar_Fino_7",
+   "TRegs": "0"
+  },
+  {
+   "Chave": "000034",
+   "Titulo": "Teste_Limiar_30",
+   "TRegs": "0"
+  },
+  {
+   "Chave": "000033",
+   "Titulo": "Teste_Limiar_20",
+   "TRegs": "0"
+  },
+  {
+   "Chave": "000032",
+   "Titulo": "Teste_Limiar_10",
+   "TRegs": "0"
+  },
+  {
+   "Chave": "000031",
+   "Titulo": "Nexo_Alcada_Config_v3",
+   "TRegs": "0"
+  },
+  {
+   "Chave": "000030",
+   "Titulo": "Teste_Isolamento_IAG31",
+   "TRegs": "0"
+  },
+  {
+   "Chave": "000029",
+   "Titulo": "Nexo_Alcada_Config_v2",
+   "TRegs": "0"
+  },
+  {
+   "Chave": "000028",
+   "Titulo": "Nexo_Compradores_Config",
+   "TRegs": "1"
+  },
+  {
+   "Chave": "000027",
+   "Titulo": "Nexo_RFQ_SetupTemplates",
+   "TRegs": "0"
+  },
+  {
+   "Chave": "000026",
+   "Titulo": "Nexo_RFQ_Compras_v2",
+   "TRegs": "21"
+  },
+  {
+   "Chave": "000025",
+   "Titulo": "Nexo_RFQ_ConfigSnapshot",
+   "TRegs": "12"
+  },
+  {
+   "Chave": "000023",
+   "Titulo": "Nexo_MasterData_Financeiro",
+   "TRegs": "0"
+  },
+  {
+   "Chave": "000022",
+   "Titulo": "Nexo_MasterData_LogSync",
+   "TRegs": "26"
+  },
+  {
+   "Chave": "000021",
+   "Titulo": "Nexo_Alcada_Auditoria",
+   "TRegs": "550"
+  },
+  {
+   "Chave": "000020",
+   "Titulo": "Nexo_RC_Rascunhos",
+   "TRegs": "1"
+  },
+  {
+   "Chave": "000019",
+   "Titulo": "Nexo_Assets",
+   "TRegs": "1"
+  },
+  {
+   "Chave": "000018",
+   "Titulo": "Nexo_Config_Validacao",
+   "TRegs": "1"
+  },
+  {
+   "Chave": "000017",
+   "Titulo": "Nexo_Catalogo",
+   "TRegs": "505"
+  },
+  {
+   "Chave": "000012",
+   "Titulo": "Nexo_RFQ_NegociacaoAuto",
+   "TRegs": "0"
+  },
+  {
+   "Chave": "000011",
+   "Titulo": "Nexo_OC_Compras",
+   "TRegs": "3"
+  },
+  {
+   "Chave": "000010",
+   "Titulo": "Nexo_RFQ_Timeline",
+   "TRegs": "59"
+  },
+  {
+   "Chave": "000009",
+   "Titulo": "Nexo_RFQ_Templates",
+   "TRegs": "5"
+  },
+  {
+   "Chave": "000008",
+   "Titulo": "Nexo_RFQ_Config",
+   "TRegs": "1"
+  },
+  {
+   "Chave": "000007",
+   "Titulo": "Nexo_RFQ_Propostas",
+   "TRegs": "7"
+  },
+  {
+   "Chave": "000006",
+   "Titulo": "Nexo_RFQ_Fornecedores",
+   "TRegs": "27"
+  },
+  {
+   "Chave": "000005",
+   "Titulo": "Nexo_Alcada_Config",
+   "TRegs": "1"
+  },
+  {
+   "Chave": "000004",
+   "Titulo": "Nexo_Config_EmailSMTP",
+   "TRegs": "1"
+  },
+  {
+   "Chave": "000003",
+   "Titulo": "Nexo_RFQ_Compras",
+   "TRegs": "12"
+  },
+  {
+   "Chave": "000002",
+   "Titulo": "Nexo_MasterData_FornecedoresERP",
+   "TRegs": "0"
+  },
+  {
+   "Chave": "000001",
+   "Titulo": "Nexo_RC_Compras",
+   "TRegs": "22"
+  }
+ ],
+ "embeds": [
+  {
+   "Chave": "000014",
+   "Titulo": "Nexo Manager",
+   "NomeMenuPortal": "",
+   "NomeMenuOper": "Nexo Manager",
+   "NomeAbaOper": "",
+   "Maestro": "Nexo Manager"
+  },
+  {
+   "Chave": "000013",
+   "Titulo": "Nexo - Torre de Controle Geral",
+   "NomeMenuPortal": "",
+   "NomeMenuOper": "Torre de Controle",
+   "NomeAbaOper": "",
+   "Maestro": "Nexo - Spend - Torre de Controle Geral"
+  },
+  {
+   "Chave": "000012",
+   "Titulo": "Nexo - Catalogo de Materiais",
+   "NomeMenuPortal": "",
+   "NomeMenuOper": "Catalogo de Materiais",
+   "NomeAbaOper": "",
+   "Maestro": "Nexo - RC - Catalogo de Materiais e Servicos"
+  },
+  {
+   "Chave": "000006",
+   "Titulo": "Minhas Cotacoes - Portal",
+   "NomeMenuPortal": "Minhas Cotações",
+   "NomeMenuOper": "",
+   "NomeAbaOper": "",
+   "Maestro": "RFQ - Portal do Fornecedor"
+  },
+  {
+   "Chave": "000005",
+   "Titulo": "Solicitação de Compras - Portal",
+   "NomeMenuPortal": "Solicitação de Compras",
+   "NomeMenuOper": "",
+   "NomeAbaOper": "",
+   "Maestro": "NEXO"
+  },
+  {
+   "Chave": "000004",
+   "Titulo": "Nexo",
+   "NomeMenuPortal": "",
+   "NomeMenuOper": "",
+   "NomeAbaOper": "Nexo",
+   "Maestro": "NEXO"
+  }
+ ],
+ "crons": [
+  {
+   "Chave": "000004",
+   "Nome": "CRON_SLA_Alcada",
+   "Tipo": 1,
+   "ProximoEnvio": "2026-10-16 09:00:00"
+  },
+  {
+   "Chave": "000003",
+   "Nome": "CRON_comprai_auth",
+   "Tipo": 2,
+   "ProximoEnvio": "2026-10-15 19:02:29"
+  },
+  {
+   "Chave": "000002",
+   "Nome": "CRON_FUP_RFQ",
+   "Tipo": 1,
+   "ProximoEnvio": "2026-10-16 08:00:00"
+  },
+  {
+   "Chave": "000001",
+   "Nome": "CRON_access_token_Ronaldo",
+   "Tipo": 2,
+   "ProximoEnvio": "2026-10-15 19:02:28"
+  }
+ ],
+ "perfis": [
+  {
+   "id": 6,
+   "text": "Operador - Basico"
+  },
+  {
+   "id": 5,
+   "text": "Gerente"
+  },
+  {
+   "id": 4,
+   "text": "Administradores"
+  }
+ ]
+}

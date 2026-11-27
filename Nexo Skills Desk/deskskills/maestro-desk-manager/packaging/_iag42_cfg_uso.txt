@@ -1,0 +1,68 @@
+################ MAESTRO 8195 ################
+---- PARSE_Listar (8195) ----
+   ("Campo30", "S")} for t in tpls]   config = {"email_envio": cfg.get("Campo26", ""), "prazo_resposta": str(cfg.get("Campo1", "") or ""),    "
+   email_envio": cfg.get("Campo26", ""), "prazo_resposta": str(cfg.get("Campo1", "") or ""),    "min_cotacoes": str(cfg.get("Campo2", "") or ""
+   ": str(cfg.get("Campo1", "") or ""),    "min_cotacoes": str(cfg.get("Campo2", "") or ""), "peso_preco": str(cfg.get("Campo3", "") or ""),   
+   acoes": str(cfg.get("Campo2", "") or ""), "peso_preco": str(cfg.get("Campo3", "") or ""),    "peso_prazo": str(cfg.get("Campo4", "") or ""),
+   co": str(cfg.get("Campo3", "") or ""),    "peso_prazo": str(cfg.get("Campo4", "") or ""), "peso_condicoes": str(cfg.get("Campo5", "") or "")
+   o": str(cfg.get("Campo4", "") or ""), "peso_condicoes": str(cfg.get("Campo5", "") or ""),    "fup_intervalo": str(cfg.get("Campo6", "") or "
+   : str(cfg.get("Campo5", "") or ""),    "fup_intervalo": str(cfg.get("Campo6", "") or ""), "fup_max": str(cfg.get("Campo7", "") or ""),    "e
+   ntervalo": str(cfg.get("Campo6", "") or ""), "fup_max": str(cfg.get("Campo7", "") or ""),    "erp_endpoint": cfg.get("Campo27", ""), "erp_au
+   _max": str(cfg.get("Campo7", "") or ""),    "erp_endpoint": cfg.get("Campo27", ""), "erp_auth": cfg.get("Campo28", ""), "instrucoes_mapa": c
+   ""),    "erp_endpoint": cfg.get("Campo27", ""), "erp_auth": cfg.get("Campo28", ""), "instrucoes_mapa": cfg.get("Campo29", ""),    "prazo_max
+   ""), "erp_auth": cfg.get("Campo28", ""), "instrucoes_mapa": cfg.get("Campo29", ""),    "prazo_max_entrega": str(cfg.get("Campo9", "") or "")
+   _mapa": cfg.get("Campo29", ""),    "prazo_max_entrega": str(cfg.get("Campo9", "") or ""), "prazos_pagamento_aceitos": cfg.get("Campo30", "")
+   r(cfg.get("Campo9", "") or ""), "prazos_pagamento_aceitos": cfg.get("Campo30", ""),    "regras_aceite": cfg.get("Campo31", "")}   contas = [
+   mento_aceitos": cfg.get("Campo30", ""),    "regras_aceite": cfg.get("Campo31", "")}   contas = [str(e.get("Campo26", "")) for e in emails if
+
+################ MAESTRO 8495 ################
+---- PARSE_FUP (8495) ----
+    = _rows(H, 4)   alvo = rows[0] if rows else {}   idu = str(cfg.get("Campo26") or "").strip()   for x in rows:    if idu and str(x.get("Camp
+   ecessario"    return out   cfg = _cfg(H)   maxt = int(float(cfg.get("Campo7") or 3))   feitos = [x for x in _rows(H, 10, str(c.get("Campo26"
+   qs[0].get("Campo29", "") if rfqs else ""   dias = int(float(cfg.get("Campo1") or 7))   prazo = (datetime.datetime.now() + datetime.timedelta
+
+---- PARSE_FUPAuto (8495) ----
+    = _rows(H, 4)   alvo = rows[0] if rows else {}   idu = str(cfg.get("Campo26") or "").strip()   for x in rows:    if idu and str(x.get("Camp
+   detalhe": ""}  try:   cfg = _cfg(H)   intervalo = int(float(cfg.get("Campo6") or 2))   maxt = int(float(cfg.get("Campo7") or 3))   agora = d
+   alo = int(float(cfg.get("Campo6") or 2))   maxt = int(float(cfg.get("Campo7") or 3))   agora = datetime.datetime.now()   fups = _rows(H, 10)
+
+---- PARSE_Mapa (8495) ----
+    = _rows(H, 4)   alvo = rows[0] if rows else {}   idu = str(cfg.get("Campo26") or "").strip()   for x in rows:    if idu and str(x.get("Camp
+   e as respostas."    return out   cfg = _cfg(H)   pp = float(cfg.get("Campo3") or 50)   pz = float(cfg.get("Campo4") or 30)   pc = float(cfg.
+    _cfg(H)   pp = float(cfg.get("Campo3") or 50)   pz = float(cfg.get("Campo4") or 30)   pc = float(cfg.get("Campo5") or 20)   # Fase 4 (2026-
+   ) or 50)   pz = float(cfg.get("Campo4") or 30)   pc = float(cfg.get("Campo5") or 20)   # Fase 4 (2026-09-10): 2 criterios novos, configurave
+   ninguem que ja usava so preco/prazo/condicoes.   ph = float(cfg.get("Campo8") or 0)   pq = float(cfg.get("Campo10") or 0)   soma = (pp + pz 
+   ondicoes.   ph = float(cfg.get("Campo8") or 0)   pq = float(cfg.get("Campo10") or 0)   soma = (pp + pz + pc + ph + pq) or 100   pp, pz, pc, 
+   e 50.0   except Exception:    hist_scores = {}   minc_raw = cfg.get("Campo2")   try:    minc = int(float(minc_raw or 1))   except Exception:
+   aw or 1))   except Exception:    minc = 1   prazo_max_raw = cfg.get("Campo9")   try:    prazo_max = float(prazo_max_raw) if prazo_max_raw no
+   prazo_max = None   pagtos_aceitos = [x.strip() for x in str(cfg.get("Campo30") or "").split(",") if x.strip()]   regras_extra = str(cfg.get(
+   po30") or "").split(",") if x.strip()]   regras_extra = str(cfg.get("Campo31") or "").strip()   dados = []   for p in props:    try:     pre
+   ct"] = 0.0     d["outlier_preco_net"] = False   instr = str(cfg.get("Campo29") or "")   cond_scores = {}   cond_conforme = {}   just_ia = ""
+
+---- PARSE_AprovarCotacao (8495) ----
+   Q"    return out   cfg = _cfg(H)   try:    minc = int(float(cfg.get("Campo2") or 1))   except Exception:    minc = 1   if len(props) < minc 
+
+---- PARSE_EmpacotarOC (8495) ----
+    = _rows(H, 4)   alvo = rows[0] if rows else {}   idu = str(cfg.get("Campo26") or "").strip()   for x in rows:    if idu and str(x.get("Camp
+
+---- PARSE_EnviarERP (8495) ----
+    = _rows(H, 4)   alvo = rows[0] if rows else {}   idu = str(cfg.get("Campo26") or "").strip()   for x in rows:    if idu and str(x.get("Camp
+   loqueado."})    return out   cfg = _cfg(H)   endpoint = str(cfg.get("Campo27") or "").strip()   agora = datetime.datetime.now().strftime("%Y
+   ut   hh = {"Content-Type": "application/json"}   autz = str(cfg.get("Campo28") or "").strip()   if autz:    hh["Authorization"] = autz   try
+
+---- PARSE_SalvarTemplate (8495) ----
+    = _rows(H, 4)   alvo = rows[0] if rows else {}   idu = str(cfg.get("Campo26") or "").strip()   for x in rows:    if idu and str(x.get("Camp
+
+---- PARSE_EnviarNegociacao (8495) ----
+    = _rows(H, 4)   alvo = rows[0] if rows else {}   idu = str(cfg.get("Campo26") or "").strip()   for x in rows:    if idu and str(x.get("Camp
+
+---- PARSE_AcompanharOC (8495) ----
+   _atual})    return out   cfg = _cfg(H)   endpoint_tpl = str(cfg.get("Campo37") or "").strip()   if not endpoint_tpl:    out.update({"ok": "S
+   pl.replace("{oc}", str(oc.get("Campo26", "")))   auth = str(cfg.get("Campo28") or "").strip()   hh = {}   if auth:    hh["Authorization"] = 
+   h["Authorization"] = auth   try:    mapeamento = json.loads(cfg.get("Campo38") or "{}")   except Exception:    mapeamento = {}   campo_resp 
+
+---- PARSE_EnviarPdfOC (8495) ----
+    = _rows(H, 4)   alvo = rows[0] if rows else {}   idu = str(cfg.get("Campo26") or "").strip()   for x in rows:    if idu and str(x.get("Camp
+
+################ MAESTRO 8451 ################
+---- PARSE_Provisionar_Fornecedor (8451) ----

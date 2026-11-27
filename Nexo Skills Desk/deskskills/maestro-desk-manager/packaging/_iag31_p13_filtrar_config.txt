@@ -1,0 +1,9 @@
+BACKUP salvo em backups\IAG-31-P13-008784-20261002T082620
+PASSO OK: linhas de config (__CONFIG_*) excluidas da lista de compradores
+Tamanho: antes=2418 depois=2488
+TRAVA_OK: nenhum bloco adicionado/removido
+TRAVA_OK: unico bloco alterado foi PARSE_ListarCompradoresConfig
+TRAVA_OK: sintaxe Python valida
+TRAVA_OK: round-trip confere. len_b64=57032
+TENTATIVA 1 -> 200
+VERIFICACAO: filtro_ok=True

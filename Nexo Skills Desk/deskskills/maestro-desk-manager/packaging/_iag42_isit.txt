@@ -1,0 +1,9 @@
+Maestro chave 0003 -> Nome=None (se None/vazio, nao e' maestro)
+
+Tabela 000003 na lista de definicoes? SIM
+  registro def: {"Chave": "000003", "Titulo": "Nexo_RFQ_Compras", "TRegs": "12"}
+
+=== campos da LISTA def: T1(visivel) vs T3(sumida) ===
+  Chave            T1='000001' | T3='000003'  <<<
+  TRegs            T1='19' | T3='12'  <<<
+  Titulo           T1='Nexo_RC_Compras' | T3='Nexo_RFQ_Compras'  <<<

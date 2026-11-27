@@ -1,0 +1,7 @@
+﻿node --check OK | PARSE_Page_Html 37189 -> 43787 bytes | blocos alterados: ['PARSE_Page_Html']
+  tentativa 1 -> HTTP 413
+  tentativa 2 -> HTTP 413
+  tentativa 3 -> HTTP 413
+  tentativa 4 -> HTTP 413
+  tentativa 5 -> HTTP 413
+DEPLOY OK b64=358544 backup=C:\Users\Bueno\Documents\deskskills\_revisao\backups\IAG-40-8784-FRONT-8784-20261007T043242

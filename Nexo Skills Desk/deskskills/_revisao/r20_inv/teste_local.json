@@ -1,0 +1,842 @@
+{
+ "inventario": {
+  "ok": "S",
+  "maestros": [
+   {
+    "chave": "8162",
+    "nome": "Alçada de Requisições Agent",
+    "descricao": ""
+   },
+   {
+    "chave": "8195",
+    "nome": "RFQ Agent",
+    "descricao": ""
+   },
+   {
+    "chave": "8197",
+    "nome": "Spend Analysis Agent",
+    "descricao": ""
+   },
+   {
+    "chave": "8238",
+    "nome": "NEXO",
+    "descricao": ""
+   },
+   {
+    "chave": "8276",
+    "nome": "Configurações RC",
+    "descricao": ""
+   },
+   {
+    "chave": "8286",
+    "nome": "Formulario_Compras_Abertura_RC",
+    "descricao": ""
+   },
+   {
+    "chave": "8451",
+    "nome": "RFQ - Sourcing de Fornecedores (IA)",
+    "descricao": "Backend: sugestao de fornecedores por IA, criacao de Cliente/Solicitante e envio de convite de cotacao. Chamado pelo RFQ Agent."
+   },
+   {
+    "chave": "8474",
+    "nome": "RFQ - Portal do Fornecedor",
+    "descricao": "Pagina publica onde o fornecedor convidado registra sua proposta de cotacao para uma RFQ."
+   },
+   {
+    "chave": "8495",
+    "nome": "RFQ - Operacoes de Cotacao",
+    "descricao": "Backend do fluxo RFQ: FUP, mapa comparativo (IA), aprovacao de cotacao, empacotamento de OC e envio ao ERP."
+   },
+   {
+    "chave": "8557",
+    "nome": "RFQ - Negociacao Automatica (IA)",
+    "descricao": "Motor de negociacao automatica assistida por IA para RFQs: registra propostas recebidas manualmente (ex: por e-mail) e executa rodadas de negociacao por e-mail com fornecedores conforme regras definidas pelo comprador."
+   },
+   {
+    "chave": "8653",
+    "nome": "Nexo - RC - Catalogo de Materiais e Servicos",
+    "descricao": "Catalogo de materiais/produtos (master data) - busca e importacao em lote. Alimenta o formulario de abertura de RC."
+   },
+   {
+    "chave": "8657",
+    "nome": "Nexo - RC - Validacao de Requisicoes (IA)",
+    "descricao": "Valida se uma RC esta pronta para o comprador (1 chamada de IA por RC). Rubrica configuravel em Configuracoes RC. Chamado pelo formulario de abertura de RC."
+   },
+   {
+    "chave": "8684",
+    "nome": "Nexo - MasterData - Conector ERP",
+    "descricao": "Camada de conectores desacoplada para sincronizar Materiais, Fornecedores e Masterdata Financeiro (centro de custo/unidade de negocio/conta contabil) de um ERP externo. Aceita JSON ou CSV, mapeamento de campos configuravel por conector, log de sincronizacao com reprocessamento. Fase 5 do projeto Nexo."
+   },
+   {
+    "chave": "8704",
+    "nome": "Nexo - Spend - Torre de Controle Geral",
+    "descricao": "Visao geral do funil RC -> Alcada -> RFQ -> OC: pendencias, casos criticos e status agregados."
+   },
+   {
+    "chave": "8731",
+    "nome": "Nexo_RFQ_Agent_UI",
+    "descricao": "UI do RFQ Agent (8195), separada para reduzir payload de gravacao do 8195. Servida via proxy pelo 8195."
+   },
+   {
+    "chave": "8784",
+    "nome": "Nexo - Central de Compradores",
+    "descricao": "Central de controle: vincula compradores a categorias e times, para roteamento de RCs/RFQs (IAG-38)."
+   }
+  ],
+  "tables": [
+   {
+    "chave": "000001",
+    "numero": 1,
+    "titulo": "Nexo_RC_Compras"
+   },
+   {
+    "chave": "000002",
+    "numero": 2,
+    "titulo": "Nexo_MasterData_FornecedoresERP"
+   },
+   {
+    "chave": "000003",
+    "numero": 3,
+    "titulo": "Nexo_RFQ_Compras"
+   },
+   {
+    "chave": "000004",
+    "numero": 4,
+    "titulo": "Nexo_Config_EmailSMTP"
+   },
+   {
+    "chave": "000005",
+    "numero": 5,
+    "titulo": "Nexo_Alcada_Config"
+   },
+   {
+    "chave": "000006",
+    "numero": 6,
+    "titulo": "Nexo_RFQ_Fornecedores"
+   },
+   {
+    "chave": "000007",
+    "numero": 7,
+    "titulo": "Nexo_RFQ_Propostas"
+   },
+   {
+    "chave": "000008",
+    "numero": 8,
+    "titulo": "Nexo_RFQ_Config"
+   },
+   {
+    "chave": "000009",
+    "numero": 9,
+    "titulo": "Nexo_RFQ_Templates"
+   },
+   {
+    "chave": "000010",
+    "numero": 10,
+    "titulo": "Nexo_RFQ_Timeline"
+   },
+   {
+    "chave": "000011",
+    "numero": 11,
+    "titulo": "Nexo_OC_Compras"
+   },
+   {
+    "chave": "000012",
+    "numero": 12,
+    "titulo": "Nexo_RFQ_NegociacaoAuto"
+   },
+   {
+    "chave": "000017",
+    "numero": 17,
+    "titulo": "Nexo_Catalogo"
+   },
+   {
+    "chave": "000018",
+    "numero": 18,
+    "titulo": "Nexo_Config_Validacao"
+   },
+   {
+    "chave": "000019",
+    "numero": 19,
+    "titulo": "Nexo_Assets"
+   },
+   {
+    "chave": "000020",
+    "numero": 20,
+    "titulo": "Nexo_RC_Rascunhos"
+   },
+   {
+    "chave": "000021",
+    "numero": 21,
+    "titulo": "Nexo_Alcada_Auditoria"
+   },
+   {
+    "chave": "000022",
+    "numero": 22,
+    "titulo": "Nexo_MasterData_LogSync"
+   },
+   {
+    "chave": "000023",
+    "numero": 23,
+    "titulo": "Nexo_MasterData_Financeiro"
+   },
+   {
+    "chave": "000025",
+    "numero": 25,
+    "titulo": "Nexo_RFQ_ConfigSnapshot"
+   },
+   {
+    "chave": "000026",
+    "numero": 26,
+    "titulo": "Nexo_RFQ_Compras_v2"
+   },
+   {
+    "chave": "000027",
+    "numero": 27,
+    "titulo": "Nexo_RFQ_SetupTemplates"
+   },
+   {
+    "chave": "000028",
+    "numero": 28,
+    "titulo": "Nexo_Compradores_Config"
+   },
+   {
+    "chave": "000029",
+    "numero": 29,
+    "titulo": "Nexo_Alcada_Config_v2"
+   },
+   {
+    "chave": "000030",
+    "numero": 30,
+    "titulo": "Teste_Isolamento_IAG31"
+   },
+   {
+    "chave": "000031",
+    "numero": 31,
+    "titulo": "Nexo_Alcada_Config_v3"
+   },
+   {
+    "chave": "000032",
+    "numero": 32,
+    "titulo": "Teste_Limiar_10"
+   },
+   {
+    "chave": "000033",
+    "numero": 33,
+    "titulo": "Teste_Limiar_20"
+   },
+   {
+    "chave": "000034",
+    "numero": 34,
+    "titulo": "Teste_Limiar_30"
+   },
+   {
+    "chave": "000035",
+    "numero": 35,
+    "titulo": "Teste_Limiar_Fino_7"
+   },
+   {
+    "chave": "000036",
+    "numero": 36,
+    "titulo": "Teste_Limiar_Fino_8"
+   },
+   {
+    "chave": "000037",
+    "numero": 37,
+    "titulo": "Teste_Limiar_Fino_9"
+   },
+   {
+    "chave": "000038",
+    "numero": 38,
+    "titulo": "Nexo_Config_AprovadorObrigatorio"
+   },
+   {
+    "chave": "000039",
+    "numero": 39,
+    "titulo": "Teste_Recuperacao_IAG34"
+   },
+   {
+    "chave": "000040",
+    "numero": 40,
+    "titulo": "Nexo_Compradores_Config_v2"
+   },
+   {
+    "chave": "000041",
+    "numero": 41,
+    "titulo": "Teste_Recuperacao_IAG34_1790944481"
+   },
+   {
+    "chave": "000042",
+    "numero": 42,
+    "titulo": "Nexo_Perfis"
+   }
+  ],
+  "embeds": [
+   {
+    "chave": "000014",
+    "titulo": "Nexo - Migrador de Ambiente",
+    "maestro": "8923",
+    "menu": "Migrador de Ambiente"
+   },
+   {
+    "chave": "000013",
+    "titulo": "Nexo - Torre de Controle Geral",
+    "maestro": "8704",
+    "menu": "Torre de Controle"
+   },
+   {
+    "chave": "000012",
+    "titulo": "Nexo - Catalogo de Materiais",
+    "maestro": "8653",
+    "menu": "Catalogo de Materiais"
+   },
+   {
+    "chave": "000006",
+    "titulo": "Minhas Cotacoes - Portal",
+    "maestro": "8474",
+    "menu": "Minhas Cotações"
+   },
+   {
+    "chave": "000005",
+    "titulo": "Solicitação de Compras - Portal",
+    "maestro": "8238",
+    "menu": "Solicitação de Compras"
+   },
+   {
+    "chave": "000004",
+    "titulo": "Nexo",
+    "maestro": "8238",
+    "menu": "Nexo"
+   }
+  ],
+  "crons": [
+   {
+    "chave": "000004",
+    "nome": "CRON_SLA_Alcada",
+    "tipo": "1",
+    "requisicao": "webhook",
+    "maestro_alvo": "8162",
+    "timer": "0 9 * * ? ?",
+    "ativo": "S"
+   },
+   {
+    "chave": "000003",
+    "nome": "CRON_comprai_auth",
+    "tipo": "2",
+    "requisicao": "autenticacao",
+    "maestro_alvo": "",
+    "timer": "? * ? ? ? ?",
+    "ativo": "S"
+   },
+   {
+    "chave": "000002",
+    "nome": "CRON_FUP_RFQ",
+    "tipo": "1",
+    "requisicao": "webhook",
+    "maestro_alvo": "8495",
+    "timer": "0 8 * * ? ?",
+    "ativo": "S"
+   },
+   {
+    "chave": "000001",
+    "nome": "CRON_access_token_Ronaldo",
+    "tipo": "2",
+    "requisicao": "autenticacao",
+    "maestro_alvo": "",
+    "timer": "? * ? ? ? ?",
+    "ativo": "S"
+   }
+  ]
+ },
+ "analise": {
+  "8162": {
+   "ok": "S",
+   "chave": "8162",
+   "nome": "Alçada de Requisições Agent",
+   "tables": [
+    1,
+    4,
+    5,
+    8,
+    21,
+    25,
+    26
+   ],
+   "maestros_ref": [
+    "8784"
+   ],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "blocos": 42,
+   "constantes": [],
+   "tamanho": 106492
+  },
+  "8195": {
+   "ok": "S",
+   "chave": "8195",
+   "nome": "RFQ Agent",
+   "tables": [
+    1,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    21,
+    25,
+    26,
+    27,
+    28
+   ],
+   "maestros_ref": [
+    "8451",
+    "8495",
+    "8784"
+   ],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "blocos": 19,
+   "constantes": [
+    {
+     "key": "CST_NX_SECRET",
+     "tipo": "segredo",
+     "valor": ""
+    },
+    {
+     "key": "CST_NX_MASTERS",
+     "tipo": "revisar",
+     "valor": "ronaldo.bueno@iagentics.com.br"
+    }
+   ],
+   "tamanho": 167483
+  },
+  "8197": {
+   "ok": "S",
+   "chave": "8197",
+   "nome": "Spend Analysis Agent",
+   "tables": [
+    1,
+    11,
+    26
+   ],
+   "maestros_ref": [],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "blocos": 13,
+   "constantes": [],
+   "tamanho": 47868
+  },
+  "8238": {
+   "ok": "S",
+   "chave": "8238",
+   "nome": "NEXO",
+   "tables": [
+    1,
+    5,
+    17,
+    20,
+    21
+   ],
+   "maestros_ref": [
+    "8162",
+    "8195",
+    "8197",
+    "8276",
+    "8657",
+    "8704",
+    "8784"
+   ],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "blocos": 8,
+   "constantes": [
+    {
+     "key": "CST_API_BASE",
+     "tipo": "normal",
+     "valor": "https://api.desk.ms"
+    },
+    {
+     "key": "CST_TABLE_RC_URL",
+     "tipo": "normal",
+     "valor": "https://api.desk.ms/TablesMaestro1"
+    },
+    {
+     "key": "CST_MAESTRO_URL",
+     "tipo": "normal",
+     "valor": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8238.jb2RqbN5fk0DkzDFU9GoQmvCRcn43"
+    },
+    {
+     "key": "CST_SESSION_SECRET",
+     "tipo": "segredo",
+     "valor": ""
+    },
+    {
+     "key": "CST_AUTOCAT_MAP_B64",
+     "tipo": "base64",
+     "valor": "(1564 caracteres codificados)"
+    },
+    {
+     "key": "CST_AUTOCAT_CAD_FORNECEDOR",
+     "tipo": "revisar",
+     "valor": "7983"
+    },
+    {
+     "key": "CST_STATUS_PENDENTE",
+     "tipo": "normal",
+     "valor": "Pendente abertura de chamado"
+    },
+    {
+     "key": "CST_STATUS_ABERTO",
+     "tipo": "normal",
+     "valor": "Aberto"
+    },
+    {
+     "key": "CST_STATUS_SEM_CHAMADO",
+     "tipo": "normal",
+     "valor": "Registrado sem chamado"
+    },
+    {
+     "key": "CST_STATUS_ERRO_CHAMADO",
+     "tipo": "normal",
+     "valor": "Erro ao abrir chamado"
+    },
+    {
+     "key": "CST_ENVIA_EMAIL",
+     "tipo": "revisar",
+     "valor": "S"
+    },
+    {
+     "key": "CST_SESSION_TTL",
+     "tipo": "normal",
+     "valor": "7200"
+    },
+    {
+     "key": "CST_PREFIXO_AMBIENTE",
+     "tipo": "normal",
+     "valor": "iagentics"
+    },
+    {
+     "key": "CST_SOLICITACAO_PORTAL",
+     "tipo": "revisar",
+     "valor": "000001"
+    },
+    {
+     "key": "CST_IMPACTO_PADRAO",
+     "tipo": "revisar",
+     "valor": "000002"
+    },
+    {
+     "key": "CST_URGENCIA_BAIXA",
+     "tipo": "revisar",
+     "valor": "000003"
+    },
+    {
+     "key": "CST_URGENCIA_MEDIA",
+     "tipo": "revisar",
+     "valor": "000002"
+    },
+    {
+     "key": "CST_URGENCIA_ALTA",
+     "tipo": "revisar",
+     "valor": "000001"
+    },
+    {
+     "key": "CST_URGENCIA_CRITICA",
+     "tipo": "revisar",
+     "valor": "000001"
+    },
+    {
+     "key": "CST_CLIENTE_FORNECEDOR_DEFAULTS_B64",
+     "tipo": "base64",
+     "valor": "(1892 caracteres codificados)"
+    },
+    {
+     "key": "CST_FORM_TEMPLATE_LZSS",
+     "tipo": "comprimida",
+     "valor": "(34332 caracteres codificados)"
+    },
+    {
+     "key": "CST_VALIDADOR_URL",
+     "tipo": "normal",
+     "valor": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8657.4o5Wf83lRzhPQ7W1rbeZUXKo2jpcg"
+    },
+    {
+     "key": "CST_NX_SECRET",
+     "tipo": "segredo",
+     "valor": ""
+    },
+    {
+     "key": "CST_NX_MASTERS",
+     "tipo": "revisar",
+     "valor": "ronaldo.bueno@iagentics.com.br"
+    },
+    {
+     "key": "CST_NX_FRAMES_B64",
+     "tipo": "base64",
+     "valor": "(2564 caracteres codificados)"
+    }
+   ],
+   "tamanho": 204688
+  },
+  "8276": {
+   "ok": "S",
+   "chave": "8276",
+   "nome": "Configurações RC",
+   "tables": [
+    1,
+    4,
+    5,
+    8,
+    17,
+    22
+   ],
+   "maestros_ref": [
+    "8684"
+   ],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "blocos": 28,
+   "constantes": [],
+   "tamanho": 90940
+  },
+  "8286": {
+   "ok": "S",
+   "chave": "8286",
+   "nome": "Formulario_Compras_Abertura_RC",
+   "tables": [],
+   "maestros_ref": [],
+   "crons": [],
+   "blocos": 2,
+   "constantes": [],
+   "tamanho": 19258
+  },
+  "8451": {
+   "ok": "S",
+   "chave": "8451",
+   "nome": "RFQ - Sourcing de Fornecedores (IA)",
+   "tables": [
+    4,
+    6,
+    8,
+    9,
+    10,
+    25,
+    26
+   ],
+   "maestros_ref": [
+    "8474"
+   ],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "blocos": 18,
+   "constantes": [],
+   "tamanho": 68680
+  },
+  "8474": {
+   "ok": "S",
+   "chave": "8474",
+   "nome": "RFQ - Portal do Fornecedor",
+   "tables": [
+    3,
+    6,
+    7,
+    8,
+    10,
+    25,
+    26
+   ],
+   "maestros_ref": [],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "blocos": 16,
+   "constantes": [
+    {
+     "key": "CST_PORTAL_SECRET",
+     "tipo": "segredo",
+     "valor": ""
+    }
+   ],
+   "tamanho": 54165
+  },
+  "8495": {
+   "ok": "S",
+   "chave": "8495",
+   "nome": "RFQ - Operacoes de Cotacao",
+   "tables": [
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    21,
+    25,
+    26
+   ],
+   "maestros_ref": [
+    "8474"
+   ],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "blocos": 69,
+   "constantes": [],
+   "tamanho": 174019
+  },
+  "8557": {
+   "ok": "S",
+   "chave": "8557",
+   "nome": "RFQ - Negociacao Automatica (IA)",
+   "tables": [],
+   "maestros_ref": [],
+   "crons": [],
+   "blocos": 1,
+   "constantes": [],
+   "tamanho": 90
+  },
+  "8653": {
+   "ok": "S",
+   "chave": "8653",
+   "nome": "Nexo - RC - Catalogo de Materiais e Servicos",
+   "tables": [
+    17
+   ],
+   "maestros_ref": [],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "blocos": 2,
+   "constantes": [],
+   "tamanho": 13355
+  },
+  "8657": {
+   "ok": "S",
+   "chave": "8657",
+   "nome": "Nexo - RC - Validacao de Requisicoes (IA)",
+   "tables": [
+    18
+   ],
+   "maestros_ref": [],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "blocos": 2,
+   "constantes": [],
+   "tamanho": 13082
+  },
+  "8684": {
+   "ok": "S",
+   "chave": "8684",
+   "nome": "Nexo - MasterData - Conector ERP",
+   "tables": [
+    2,
+    8,
+    17,
+    22,
+    23
+   ],
+   "maestros_ref": [],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "blocos": 2,
+   "constantes": [],
+   "tamanho": 17505
+  },
+  "8704": {
+   "ok": "S",
+   "chave": "8704",
+   "nome": "Nexo - Spend - Torre de Controle Geral",
+   "tables": [
+    1,
+    6,
+    7,
+    11,
+    21,
+    26
+   ],
+   "maestros_ref": [],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "blocos": 13,
+   "constantes": [
+    {
+     "key": "CST_NX_SECRET",
+     "tipo": "segredo",
+     "valor": ""
+    },
+    {
+     "key": "CST_NX_MASTERS",
+     "tipo": "revisar",
+     "valor": "ronaldo.bueno@iagentics.com.br"
+    }
+   ],
+   "tamanho": 80233
+  },
+  "8731": {
+   "ok": "S",
+   "chave": "8731",
+   "nome": "Nexo_RFQ_Agent_UI",
+   "tables": [],
+   "maestros_ref": [
+    "8195",
+    "8451",
+    "8495"
+   ],
+   "crons": [],
+   "blocos": 2,
+   "constantes": [],
+   "tamanho": 62664
+  },
+  "8784": {
+   "ok": "S",
+   "chave": "8784",
+   "nome": "Nexo - Central de Compradores",
+   "tables": [
+    1,
+    4,
+    5,
+    6,
+    10,
+    11,
+    20,
+    21,
+    26
+   ],
+   "maestros_ref": [],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "blocos": 77,
+   "constantes": [
+    {
+     "key": "CST_INDICE_CHAVES_28",
+     "tipo": "revisar",
+     "valor": "[1365]"
+    },
+    {
+     "key": "CST_NX_SECRET",
+     "tipo": "segredo",
+     "valor": ""
+    },
+    {
+     "key": "CST_NX_MASTERS",
+     "tipo": "revisar",
+     "valor": "ronaldo.bueno@iagentics.com.br"
+    }
+   ],
+   "tamanho": 429401
+  }
+ }
+}

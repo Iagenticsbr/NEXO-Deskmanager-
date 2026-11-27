@@ -1,0 +1,10 @@
+﻿blocos alterados: ['PARSE_External_MiniApp'] | consts: ['CST_NX_FRAMES_B64'] | frames: ['adm', 'alc', 'apr', 'cfg', 'mia', 'minhas', 'rfq', 'spend', 'torre']
+  tentativa 1 -> conexao
+  tentativa 2 -> HTTP 413
+  tentativa 3 -> HTTP 413
+  tentativa 4 -> HTTP 413
+  tentativa 5 -> HTTP 413
+  tentativa 6 -> HTTP 413
+  tentativa 7 -> HTTP 413
+  tentativa 8 -> HTTP 413
+DEPLOY OK b64=334292 backup=C:\Users\Bueno\Documents\deskskills\_revisao\backups\IAG-40-8238-SHELL-8238-20261007T043355

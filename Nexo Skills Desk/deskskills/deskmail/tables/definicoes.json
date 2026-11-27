@@ -1,0 +1,23 @@
+{
+ "_padrao": "Titulo = 'DeskMail - <o que guarda>'. Colunas text. HTML e listas vao comprimidos (prefixo 'z:' + zlib/base64url) porque a Table remove o que parece tag.",
+ "tables": [
+  {"id": "config", "titulo": "DeskMail - Configuracoes", "anexo": "N", "colunas": [
+   ["chave", "smtp | imap | envio | estado"], ["valor_json", "valor (JSON comprimido; senhas cifradas)"], ["alterado_por", "operador"], ["alterado_em", "AAAA-MM-DD HH:MM:SS"]]},
+  {"id": "templates", "titulo": "DeskMail - Templates", "anexo": "N", "colunas": [
+   ["nome", "nome do template"], ["assunto", "assunto padrao"], ["html_z", "HTML do corpo (comprimido)"], ["texto_z", "versao texto (comprimida)"],
+   ["atualizado_em", "data/hora"], ["atualizado_por", "operador"], ["ativo", "S/N"]]},
+  {"id": "campanhas", "titulo": "DeskMail - Campanhas", "anexo": "N", "colunas": [
+   ["nome", "nome da campanha"], ["template_k", "template de origem"], ["assunto", "assunto"], ["html_z", "HTML congelado da campanha"],
+   ["destinatarios_z", "lista de destinatarios (comprimida)"], ["links_json", "links rastreados (comprimido)"], ["status", "rascunho|agendada|enviando|pausada|concluida|cancelada"],
+   ["agendada_para", "AAAA-MM-DD HH:MM"], ["criada_por", "operador"], ["criada_em", "data/hora"], ["iniciada_em", "data/hora"], ["concluida_em", "data/hora"],
+   ["cursor", "proximo indice da lista"], ["totais_json", "contadores"], ["trava", "trava de envio (ts|dono)"], ["opcoes_json", "rastreio, remetente, resposta"],
+   ["arquivada", "S quando os envios foram compactados"]]},
+  {"id": "envios", "titulo": "DeskMail - Envios", "anexo": "N", "colunas": [
+   ["uid", "id de rastreio"], ["campanha_k", "campanha"], ["email", "destinatario"], ["nome", "nome"], ["status", "enviado|erro|bounce|pulado"],
+   ["msg_id", "Message-ID"], ["enviado_em", "data/hora"], ["erro", "erro do SMTP"], ["aberto_em", "1a abertura"], ["aberturas", "n"],
+   ["clicado_em", "1o clique"], ["cliques", "n"], ["respondido_em", "1a resposta"], ["resposta", "trecho da resposta"], ["bounce_em", "data/hora"],
+   ["bounce_motivo", "motivo"], ["descadastro_em", "data/hora"], ["eventos_z", "linha do tempo (comprimida)"], ["atualizado_em", "data/hora"]]},
+  {"id": "supressao", "titulo": "DeskMail - Lista de Supressao", "anexo": "N", "colunas": [
+   ["email", "e-mail que nao recebe mais"], ["motivo", "descadastro|bounce|manual"], ["data_hora", "data/hora"], ["campanha_k", "campanha de origem"], ["detalhe", "detalhe"]]}
+ ]
+}

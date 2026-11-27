@@ -1,0 +1,18 @@
+salvar -> {"ok": true, "chave_rascunho": "1476"}
+
+listar -> {"ok": true, "rascunhos": [{"chave": "1476", "label": "[TESTE REG] rascunho", "atualizado_em": "2026-10-07 08:14:47"}], "prazo_dias": 15}
+
+retomar -> {"ok": true, "payload": {"itens": [{"item": "[TESTE REG] Cadeira ergonomica", "quantidade": "1", "unidade": "UN"}], "urgencia": "media", "centro_custo": "ADM-200"}, "label": "[TESTE REG] rascunho"}
+
+retomar outro uid -> {"ok": false, "error": "Rascunho não pertence a este solicitante"}
+
+excluir -> {"ok": true}
+
+== RESULTADO ==
+  salvou: True
+  listou: True
+  retomou: True
+  isolamento: True
+  excluiu: True
+  sumiu_apos_excluir: True
+TODOS: True

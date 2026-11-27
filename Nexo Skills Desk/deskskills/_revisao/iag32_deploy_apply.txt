@@ -1,0 +1,12 @@
+﻿compile() OK | PARSE_App 69772 -> 77587 bytes (+7815)
+blocos alterados: ['PARSE_App']
+  tentativa 1 -> HTTP 413
+  tentativa 2 -> HTTP 413
+  tentativa 3 -> HTTP 413
+  tentativa 4 -> HTTP 413
+  tentativa 5 -> conexao
+  tentativa 6 -> HTTP 413
+  tentativa 7 -> HTTP 413
+  tentativa 8 -> HTTP 413
+  tentativa 9 -> HTTP 413
+DEPLOY OK b64=333660 backup=C:\Users\Bueno\Documents\deskskills\_revisao\backups\IAG-32-8238-8238-20261007T040719

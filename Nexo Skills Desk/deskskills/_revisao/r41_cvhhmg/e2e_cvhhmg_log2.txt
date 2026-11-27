@@ -1,0 +1,33 @@
+﻿Ambiente: cvhhmg | inicio 24/11/2026 02:31:03
+
+========== E2E-01: fluxo ponta a ponta (issue-mae IAG-45) ==========
+pacote RFQ=RFQ-E2E6B052117 | RC=PAC-E2E6B052117
+backup: aprovacao_gestor=N | faixas_alcada=0 regra(s)
+  [FALHA] 1a. Flag aprovacao_gestor LIGADA + form reflete (obrigatorio) -> ativo=True obrigatorio=False
+  [FALHA] 1b. RC criada com aprovador indicado; aparece na fila do gestor indicado (8784, ctx gestor) -> pendencias=0 achou=False
+  [OK] 2a. Auto-aprovacao do solicitante BLOQUEADA (sem perfil de gestor; guard nega) -> Voce nao tem permissao para esta acao.
+  [FALHA] 2b. Gestor indicado (8784) aprova -> RC liberada p/ alcada (status 'Aberto') -> status=Aguardando Aprovador Indicado
+  [OK] 3. Alcada aprovada + RFQ gerada (8195 GerarRFQ) -> 2 linhas na Table 26 + snapshot Table 25 -> rfqs=2 ja_existia=N
+  [OK] 4. Setup salvo (8195 SalvarSetupRFQ) -> colunas no snapshot da RFQ -> ok=S setup=True
+  [FALHA] 5. Convite a 3 fornecedores (8451 Convidar_Fornecedor) -> convites + tokens na Table 6 -> convites=0
+  [FALHA] 6. Propostas pelo portal (8474, token): A PARCIAL, B COMPLETA -> A.ok=N(parcial=None) B.ok=N(completa=None)
+  [FALHA] 7. MapaMatriz (8495) le propostas do PORTAL e destaca melhores valores por linha -> itens=2 L1_cotados=0 melhor_L1=False
+  [FALHA] 8. Selecao DIVIDIDA 60/40 (IAG-175) + total fecha + ajuste de preco s/ mudar status + desconto %% (IAG-178) -> soma!=qtd rejeitada=True | 5%de1000=950.00 | status_prop=None | total=0.0(fecha=False)
+  [FALHA] 9. Aprovacao por alcada de VALOR (IAG-176): nivel correto, bloqueio ANTES, anti auto-aprovacao -> nivel=False bloqueio=False autoind=True autoapr=True fila=False decide=N
+  [FALHA] 10. Notificacao (IAG-177): cada fornecedor EXATAMENTE 1 e-mail (2 venc + 1 perdedor s/ preco), idempotente -> emails=0/0 tipos=False perdedor_sem_preco=True idemp=False
+  [FALHA] 11. OC gerada por vencedor (EmpacotarOC apos aprovacao) -> ok=N ocs=0
+  [OK] 12. Trilha/cadeia (IAG-36) coerente (etapa do indicado aprovada; selecao aprovada quando ha RFQ vinculada) -> etapas=['Aprovador indicado']
+---- fim do fluxo principal ----
+
+========== Onda 2 (IAG-31/34/36/40/32) ==========
+  [OK] O2-IAG31. Flag liga/desliga reflete no formulario (obrigatorio on/off) -> off(ativo=False,obrig=False) on(ativo=True)
+  [FALHA] O2-IAG34. Tela do aprovador: reprova exige motivo; RC reprovada volta ao solicitante com o motivo -> sem_motivo_bloq=True status=Aguardando Aprovador Indicado
+  [FALHA] O2-IAG36. Cadeia mostra o status real do banco (etapa reprovada) -> status_etapas=['pendente']
+  [OK] O2-IAG40. Editar RC pendente OK; API recusa edicao apos aprovada (congelada) -> edita_pendente=True recusa_pos=True(Esta RC ja foi aprovada e nao pode mais )
+  [OK] O2-IAG32. MIA interpreta data BR (05/06 ambigua => confirma por extenso) -> tipo=pergunta confirma_extenso=True
+
+---- limpeza (dados [TESTE REG]) ----
+removidos 13 registros das Tables; flag restaurada=N; faixas restauradas=0
+
+RESIDUO [TESTE REG] apos limpeza: 0 {}
+RESULTADO: FALHOU (7/19 etapas OK) | fim 02:33:44

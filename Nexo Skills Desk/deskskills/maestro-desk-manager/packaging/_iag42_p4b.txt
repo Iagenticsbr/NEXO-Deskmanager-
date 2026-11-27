@@ -1,0 +1,5 @@
+BACKUP backups\IAG-42-P4b-8451-20260928T180406\maestro-8451.json
+TRAVAS_OK: so PARSE_Provisionar_Fornecedor mudou
+FLUXO_B64 68220 ROUNDTRIP_OK
+TENTATIVA 1 -> 200 (resp=8451)
+VERIFICACAO snapshot_presente=True

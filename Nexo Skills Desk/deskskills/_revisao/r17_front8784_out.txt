@@ -1,0 +1,61 @@
+﻿===== 8784 front: aba Fornecedores (trecho)
+var FORN=[],FO_LINHAS=[];
+async function carregarFornecedores(){el('lista_fornecedores').innerHTML='<div class="spin">CarregandoÔÇª</div>';var r=await api({acao:'ListarFornecedores'});
+if(r.ok!=='S'){el('lista_fornecedores').innerHTML='<div class="empty">Erro: '+esc(r.erro||'')+'</div>';return}
+try{FORN=JSON.parse(r.fornecedores_json||'[]')}catch(e){FORN=[]}renderFornecedores()}
+function renderFornecedores(){var q=((el('fo_busca')||{}).value||'').toLowerCase();var l=FORN.filter(function(f){return !q||(f.nome+' '+f.cnpj+' '+f.categoria+' '+f.email).toLowerCase().indexOf(q)>-1});
+el('lista_fornecedores').innerHTML=l.length?'<table class="fo-tb"><thead><tr><th>Fornecedor</th><th>CNPJ</th><th>E-mail</th><th>Categoria</th></tr></thead><tbody>'+l.map(function(f){return '<tr><td><b>'+esc(f.nome)+'</b></td><td>'+esc(f.cnpj||'ÔÇö')+'</td><td>'+esc(f.email||'ÔÇö')+'</td><td>'+(f.categoria?'<span class="chip blue">'+esc(f.categoria)+'</span>':'ÔÇö')+'</td></tr>'}).join('')+'</tbody></table><p class="sub" style="margin-top:8px">'+l.length+' fornecedor(es)</p>':'<div class="empty">Nenhum fornecedor encontrado.</div>'}
+function parseCSV(txt){txt=txt.replace(/^\uFEFF/,'');var first=txt.split(/\r?\n/)[0]||'';var sep=(first.split(';').length>=first.split(',').length)?';':',';var rows=[],row=[],cur='',q=false;
+for(var i=0;i<txt.length;i++){var ch=txt[i];if(q){if(ch==='"'){if(txt[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}else if(ch==='"')q=true;else if(ch===sep){row.push(cur);cur=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&txt[i+1]==='\n')i++;row.push(cur);cur='';if(row.join('').trim())rows.push(row);row=[]}else cur+=ch}
+row.push(cur);if(row.join('').trim())rows.push(row);return rows}
+function lerCSV(inp){var f=inp.files&&inp.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var rows=parseCSV(String(rd.result||''));inp.value='';if(!rows.length){toast('Arquivo vazio.',true);return}
+var h=rows[0].map(function(x){return x.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')});var tem=h.indexOf('nome')>-1||h.indexOf('fornecedor')>-1;var ix={nome:0,cnpj:1,email:2,categoria:3};
+if(tem){['nome','cnpj','email','categoria'].forEach(function(k){var j=h.indexOf(k);if(k==='nome'&&j<0)j=h.indexOf('fornecedor');if(j>-1)ix[k]=j});rows=rows.slice(1)}
+FO_LINHAS=rows.map(function(r,i){return {n:i+(tem?2:1),nome:(r[ix.nome]||'').trim(),cnpj:(r[ix.cnpj]||'').trim(),email:(r[ix.email]||'').trim(),categoria:(r[ix.categoria]||'').trim()}}).filter(function(x){return x.nome||x.cnpj||x.email});
+el('fo_preview').innerHTML=FO_LINHAS.length?'<div class="box-ok">'+FO_LINHAS.length+' linha(s) lidas de <b>'+esc(f.name)+'</b>. <button class="btn mini" type="button" onclick="importarFornecedores()" style="margin-left:8px">Confirmar importa├º├úo</button> <button class="btn ghost mini" type="button" onclick="FO_LINHAS=[];el(\'fo_preview\').innerHTML=\'\'">Cancelar</button></div>':'<div class="box-err">Nenhuma linha v├ílida encontrada. Use as colunas nome; cnpj; email; categoria.</div>'};rd.readAsText(f,'utf-8')}
+async function importarFornecedores(){var lote=FO_LINHAS.slice(),tot={c:0,e:0,inv:[]};var box=el('fo_preview');
+for(var i=0;i<lote.length;i+=40){box.innerHTML='<div class="box-ok">Importando '+Math.min(i+40,lote.length)+' de '+lote.length+'ÔÇª</div>';var r=await api({acao:'ImportarFornecedores',linhas:lote.slice(i,i+40)});
+if(r.ok!=='S'){box.innerHTML='<div class="box-err">Falha: '+esc(r.erro||'')+'</div>';return}tot.c+=Number(r.criados||0);tot.e+=Number(r.existentes||0);try{tot.inv=tot.inv.concat(JSON.parse(r.invalidos_json||'[]'))}catch(e){}}
+FO_LINHAS=[];box.innerHTML='<div class="box-ok"><b>'+tot.c+'</b> criado(s), <b>'+tot.e+'</b> j├í existia(m), <b>'+tot.inv.length+'</b> com problema.'+(tot.inv.length?'<ul style="margin:8px 0 0 18px">'+tot.inv.slice(0,10).map(function(x){return '<li>Linha '+esc(x.linha)+': '+esc(x.motivo)+'</li>'}).join('')+'</ul>':'')+'</div>';carregarFornecedores()}
+function modeloCSV(){var blob=new Blob(['\uFEFFnome;cnpj;email;categoria\nExemplo Ltda;12.345.678/0001-90;contato@exemplo.com.br;TI e Tecnologia\n'],{type:'text/csv;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='modelo-fornecedores.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+
+var MQ=[];
+async function carregarMinhas(){
+var box=el('mq_lista');box.innerHTML='<div class="spin">CarregandoÔÇª</div>';
+var r=await api({acao:'ListarMinhasRequisicoes'});
+if(r.ok!=='S'){box.innerHTML='<div class="empty">'+esc(r.erro||'N├úo foi poss├¡vel carregar.')+'</div>';return}
+try{MQ=JSON.parse(r.requisicoes_json||'[]')}catch(e){MQ=[]}
+var t=el('mq_ts');if(t)t.textContent='Atualizado ├ás '+new Date().toLocaleTimeString('pt-BR')+' ┬À '+MQ.length+' requisi├º├úo(├Áes).';
+renderMinhas();}
+function chipStatus(s){var l=String(s||'').toLowerCase();var c='neu';if(l.indexOf('aprovad')>-1&&l.indexOf('repr')<0)c='ok';else if(l.indexOf('repr')>-1)c='err';else if(l.indexOf('aberto')>-1||l.indexOf('aguardando')>-1)c='pend';return '<span class="mq-chip '+c+'">'+esc(s||'ÔÇö')+'</span>'}
+function stepChip(e){var c=e.status==='aprovado'?'ok':(e.status==='reprovado'?'err':'neu');return '<span class="mq-step">'+esc(e.etapa)+(e.quem?': '+esc(e.quem):'')+' <b class="mq-chip '+c+'" style="padding:1px 6px">'+esc(e.status)+'</b>'+(e.quando?' ┬À '+esc(e.quando):'')+(e.motivo?' ┬À '+esc(e.motivo):'')+'</span>'}
+function renderMinhas(){var box=el('mq_lista');
+if(!MQ.length){box.innerHTML='<div class="empty">Voc├¬ ainda n├úo tem requisi├º├Áes.</div>';return}
+box.innerHTML=MQ.m
+
+--- importarFornecedores ---
+async function importarFornecedores(){var lote=FO_LINHAS.slice(),tot={c:0,e:0,inv:[]};var box=el('fo_preview');
+for(var i=0;i<lote.length;i+=40){box.innerHTML='<div class="box-ok">Importando '+Math.min(i+40,lote.length)+' de '+lote.length+'ÔÇª</div>';var r=await api({acao:'ImportarFornecedores',linhas:lote.slice(i,i+40)});
+if(r.ok!=='S'){box.innerHTML='<div class="box-err">Falha: '+esc(r.erro||'')+'</div>';return}tot.c+=Number(r.criados||0);tot.e+=Number(r.existentes||0);try{tot.inv=tot.inv.concat(JSON.parse(r.invalidos_json||'[]'))}catch(e){}}
+FO_LINHAS=[];box.innerHTML='<div class="box-ok"><b>'+tot.c+'</b> criado(s), <b>'+tot.e+'</b> j├í existia(m), <b>'+tot.inv.length+'</b> com problema.'+(tot.inv.length?'<ul style="margin:8px 0 0 18px">'+tot.inv.slice(0,10).map(function(x){return '<li>Linha '+esc(x.linha)+': '+esc(x.motivo)+'</li>'}).join('')+'</ul>':'')+'</div>';carregarFornecedores()}
+function modeloCSV(){var blob=new Blob(['\uFEFFnome;cnpj;email;categoria\nExemplo Ltda;12.345.678/0001-90;contato@exemplo.com.br;TI e Tecnologia\n'],{type:'text/csv;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='modelo-fornecedores.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+
+var MQ=[];
+async function carregarMinhas(){
+var box=el('mq_lista');box.innerHTML='<div class="spin">CarregandoÔÇª</div>';
+var r=await api({acao:'ListarMinhasRequisicoes'});
+if(r.ok!=='S'){box.innerHTML='<div
+
+--- HTML da aba (primeiros ids fo_) ---
+splay:none">
+<h2>Base de fornecedores</h2>
+<p class="sub">Fornecedores cadastrados que podem ser convidados nas cota├º├Áes. Suba uma planilha CSV com as colunas <b>nome; cnpj; email; categoria</b> ÔÇö duplicados (CNPJ, e-mail ou nome) s├úo ignorados.</p>
+<div class="acao-bar" style="margin-top:0"><input id="fo_busca" type="text" placeholder="Buscar por nome, CNPJ ou categoria" aria-label="Buscar fornecedor" oninput="renderFornecedores()" style="max-width:320px"><button class="btn sec mini" type="button" onclick="el('fo_arquivo').click()">Importar planilha (CSV)</button><input id="fo_arquivo" type="file" accept=".csv,text/csv,text/plain" style="display:none" onchange="lerCSV(this)"><button class="btn ghost mini" type="button" onclick="modeloCSV()">Baixar modelo</button></div>
+<div id="fo_preview"></div>
+<div id="lista_fornecedores" class="tw"></div>
+</div>
+<div id="tb_minhas" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Minhas requisi├º├Áes</h2><button class="btn sec mini" type="button" onclick="carregarMinhas()">Atualizar</button></div><p class="sub" id="mq_ts">Suas requisi├º├Áes, com a trilha de aprova├º├úo. Enquanto pendentes, voc├¬ pode edit├í-las.</p><div id="mq_lista"><div class="spin">CarregandoÔÇª</div></div></div><div id="tb_destravar" style="display:none">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Destravar RCs</h2><button class="btn sec mini" type="button" onclick="carregarTravadas()">Atualizar</button></div>
+<p class="sub">RCs paradas al├®m do prazo (SLA) ou com aprovador inativo/ausente. Aprove, reprove ou reatribua ÔÇö a justificativa ├® obrigat├│ria e fica registrada na trilha.</p>
+<div id="dz_cfg" style="display:none" class="frm2"><div><label for="dz_dias">Prazo (dias) para considerar travada</label><input id="dz_dias" type="number" min="1" value="3"><button class="btn ghost mini" type="button" style="margin-top:6px" onclick="salvarDzDias()">Salvar prazo</button></div></div>
+<div id="dz_lista"><div class="spin"

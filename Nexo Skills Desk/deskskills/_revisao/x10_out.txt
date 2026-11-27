@@ -1,0 +1,93 @@
+Page| dden;clip:rect(0 0 0 0)} @media(max-width:720px){.top
+Page| role="group" aria-label="Periodo"> <button type="butto
+Page| ssed="false" onclick="setPeriodo(30,this)">30d</button
+Page| essed="true" onclick="setPeriodo(90,this)">90d</button
+Page| ssed="false" onclick="setPeriodo(365,this)">12m</butto
+Page| ssed="false" onclick="setPeriodo(0,this)">Tudo</button
+Page| ole="tablist" aria-label="Secoes" onkeydown="tabKey(ev
+Page| " onclick="selTab('geral')">Visao geral</button> <butto
+Page| -1" onclick="selTab('neg')">Negociacoes e SLA</button> <b
+Page| lick="selTab('neg')">Negociacoes e SLA</button> <butto
+Page| click="selTab('est')">Estrategico</button> </div> <div 
+Page|  regra sobre os dados do periodo</div><ul class="ins" 
+Page| s</h2><div class="sub">Via acao Resumo (RCs paradas, 
+Page|  class="num">Valor</th><th>Ultima atividade</th></tr></
+Page| m">Valor</th><th>Ultima atividade</th></tr></thead><tbo
+Page| rd full"><h2>Saving por cotacao</h2><div class="sub">
+Page|  <div class="card full"><h2>Negociacoes em andamento</h2>
+Page| lass="card full"><h2>Negociacoes em andamento</h2><div
+Page|  <div class="card full"><h2>Negociacoes finalizadas</h2><
+Page| lass="card full"><h2>Negociacoes finalizadas</h2><div 
+Page| tById(id);}  function setPeriodo(d,btn){PERIODO=d;var 
+Page| ass="empty">Sem dados no periodo.</div>';  var mx=1;ar
+Page| >Sem gasto registrado no periodo.</div>';  var r=52,c=
+Page|  var k=d.kpis||{};  // ---- Visao geral ----  el('kp').
+Page| ),''],   ['Aguardando aprovacao',num(k.rcs_aguardando
+Page| ,num(k.rcs_aguardando_aprovacao),(k.rcs_aguardando_ap
+Page| ao),(k.rcs_aguardando_aprovacao>0?'alerta':'')],   ['
+Page| ao>0?'alerta':'')],   ['Cotacoes em andamento',num(k.c
+Page| oes em andamento',num(k.cotacoes_em_andamento),''],   
+Page| _em_andamento),''],   ['Cotacoes finalizadas',num(k.co
+Page| coes finalizadas',num(k.cotacoes_finalizadas),''],   [
+Page|    ['Fora do SLA',num(k.cotacoes_fora_do_sla),(k.cotac
+Page| otacoes_fora_do_sla),(k.cotacoes_fora_do_sla>0?'alerta
+Page| .join('');  var est=d.estrategico||{};  el('funilvg').i
+Page| ="empty">Sem insights no periodo.</div>';  // casos cr
+Page| moeda);  var uu=d.uso_por_usuario||[];  el('uso_user').
+Page| x.valor)+'</td><td>'+esc(x.ultima_atividade||'-')+'</td
+Page| </td><td>'+esc(x.ultima_atividade||'-')+'</td></tr>';})
+Page| pty">Sem solicitantes no periodo.</div></td></tr>';   
+Page| ving||{};  var sc=s.por_cotacao||[];  el('sav_cot').i
+Page| ><div class="empty">Sem cotacoes fechadas no periodo.<
+Page| Sem cotacoes fechadas no periodo.</div></td></tr>';  e
+Page| ,'saving',moeda);   // ---- Negociacoes ----  var ng=d.ne
+Page| g',moeda);   // ---- Negociacoes ----  var ng=d.negoci
+Page| acoes ----  var ng=d.negociacoes||{};  function linhas
+Page| '],['Fora do SLA',num(k.cotacoes_fora_do_sla),(k.cotac
+Page| ).join('');   // ---- Estrategico ----  el('spend_donut
+Page| ').innerHTML=[   ['Concentracao top 3',(est.concentra
+Page| tracao top 3',(est.concentracao_top3_pct||0)+'%',''],
+Page| ' dias',''],   ['Taxa aprovacao RC',(est.taxa_aprovac
+Page| rovacao RC',(est.taxa_aprovacao_rc_pct||0)+'%','good'
+Page|  class="errbox">Nao foi possivel carregar a Sala de Co
+Page| son'},body:JSON.stringify({acao:'Resumo',ctx:ctx()})}
+Page| enhum caso critico. Tudo em dia.</div></td></tr>';  }
+Page| v class="empty">Nao foi possivel carregar os casos cri
+Page| son'},body:JSON.stringify({acao:'Dashboards',dias:PER
+Dash| ao tem permissao para esta acao."}  def _rows(tid):  
+Dash| o de janela por data de criacao (RC Campo34 / RFQ Cam
+Dash| 33")) in ("aguardando aprovacao", "aguardando aprovac
+Dash| rovacao", "aguardando aprovacao", "aberto", "em aprov
+Dash| vacao", "aberto", "em aprovacao", "pendente", "aguard
+Dash| te", "aguardando"))   # cotacoes finalizadas = RFQ com
+Dash| 2)    # ---- saving por cotacao (proposta vencedora: 
+Dash| a: Campo34/35 sao preco unitario -> totaliza por qtd q
+Dash| ving aparece quando uma cotacao e fechada."    # ----
+Dash| criada")    # fim da negociacao: data da OC quando ho
+Dash|  custo) e categoria + por usuario ----   def _agg(rows,
+Dash| _cat = _topn(area_cat)    usuarios = {}   for r in rcs_
+Dash| (sem solicitante)"    e = usuarios.setdefault(u, {"nome
+Dash| , "rcs": 0, "valor": 0.0, "ultima_atividade": ""})    e
+Dash| , "valor": 0.0, "ultima_atividade": ""})    e["rcs"] +=
+Dash| "))    if dt:     cur = e["ultima_atividade"]     nova 
+Dash| dt:     cur = e["ultima_atividade"]     nova = dt.strft
+Dash| cur or nova > cur:      e["ultima_atividade"] = nova   
+Dash| a > cur:      e["ultima_atividade"] = nova   uso_user =
+Dash|  nova   uso_user = sorted(usuarios.values(), key=lambda
+Dash| or"], 2)    # ---- 5. estrategico ----   # spend por ca
+Dash| s else 0    # taxa de aprovacao de RCs   rc_aprov = s
+Dash|     insights.append("%d cotacao(oes) finalizada(s) es
+Dash| o de R$ %s (%.1f%%) nas cotacoes fechadas." % ("{:,.2f
+Dash| ("%d RC(s) aguardando aprovacao no momento." % rcs_ag
+Dash| nsights    dados = {    "periodo_dias": dias,    "gera
+Dash| ,     "rcs_aguardando_aprovacao": rcs_aguard,     "co
+Dash| acao": rcs_aguard,     "cotacoes_em_andamento": cot_an
+Dash| damento": cot_and,     "cotacoes_finalizadas": cot_fim
+Dash| _dias": sla_medio,     "cotacoes_fora_do_sla": cot_for
+Dash| a": uso_cat},    "uso_por_usuario": uso_user,    "savin
+Dash| ser,    "saving": {"por_cotacao": saving_por_cot[:50]
+Dash| ": saving_nota},    "negociacoes": {"em_andamento": ne
+Dash| a": "7 dias corridos da criacao da RFQ ate a OC (ou a
+Dash| se em aberto)."},    "estrategico": {     "spend_por_ca
+Dash| ": top5_forn,     "concentracao_top3_pct": conc_top3,
+Dash| iclo_medio,     "taxa_aprovacao_rc_pct": taxa_aprov, 

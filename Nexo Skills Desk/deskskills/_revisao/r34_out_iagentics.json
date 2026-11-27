@@ -1,0 +1,1062 @@
+{
+ "ambiente": "iagentics",
+ "maestro_campos_lista": [
+  "Analytics",
+  "Chave",
+  "CodDir",
+  "Descricao",
+  "Nome",
+  "Pasta",
+  "Publicado",
+  "StatusRun",
+  "UrlIcone",
+  "Valor",
+  "_ativo"
+ ],
+ "maestros": [
+  {
+   "Chave": 8162,
+   "Nome": "Alçada de Requisições Agent",
+   "Descricao": "",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 2, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 8195,
+   "Nome": "RFQ Agent",
+   "Descricao": "",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 6, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 8197,
+   "Nome": "Spend Analysis Agent",
+   "Descricao": "",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 4, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 8238,
+   "Nome": "NEXO",
+   "Descricao": "",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 2, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 8276,
+   "Nome": "Configurações RC",
+   "Descricao": "",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 16, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 8286,
+   "Nome": "Formulario_Compras_Abertura_RC",
+   "Descricao": "",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 8451,
+   "Nome": "RFQ - Sourcing de Fornecedores (IA)",
+   "Descricao": "Backend: sugestao de fornecedores por IA, criacao de Cliente/Solicitante e envio de convite de cotacao. Chamado pelo RFQ Agent.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 9, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 8474,
+   "Nome": "RFQ - Portal do Fornecedor",
+   "Descricao": "Pagina publica onde o fornecedor convidado registra sua proposta de cotacao para uma RFQ.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 4, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 8495,
+   "Nome": "RFQ - Operacoes de Cotacao",
+   "Descricao": "Backend do fluxo RFQ: FUP, mapa comparativo (IA), aprovacao de cotacao, empacotamento de OC e envio ao ERP.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 3, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 8557,
+   "Nome": "RFQ - Negociacao Automatica (IA)",
+   "Descricao": "Motor de negociacao automatica assistida por IA para RFQs: registra propostas recebidas manualmente (ex: por e-mail) e executa rodadas de negociacao por e-mail com fornecedores conforme regras definidas pelo comprador.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 8653,
+   "Nome": "Nexo - RC - Catalogo de Materiais e Servicos",
+   "Descricao": "Catalogo de materiais/produtos (master data) - busca e importacao em lote. Alimenta o formulario de abertura de RC.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 1, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 8657,
+   "Nome": "Nexo - RC - Validacao de Requisicoes (IA)",
+   "Descricao": "Valida se uma RC esta pronta para o comprador (1 chamada de IA por RC). Rubrica configuravel em Configuracoes RC. Chamado pelo formulario de abertura de RC.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 1, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 8684,
+   "Nome": "Nexo - MasterData - Conector ERP",
+   "Descricao": "Camada de conectores desacoplada para sincronizar Materiais, Fornecedores e Masterdata Financeiro (centro de custo/unidade de negocio/conta contabil) de um ERP externo. Aceita JSON ou CSV, mapeamento de campos configuravel por conector, log de sincronizacao com reprocessamento. Fase 5 do projeto Nexo.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 1, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 8704,
+   "Nome": "Nexo - Spend - Torre de Controle Geral",
+   "Descricao": "Visao geral do funil RC -> Alcada -> RFQ -> OC: pendencias, casos criticos e status agregados.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 8, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 8784,
+   "Nome": "Nexo - Central de Compradores",
+   "Descricao": "Central de controle: vincula compradores a categorias e times, para roteamento de RCs/RFQs (IAG-38).",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 50, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 8969,
+   "Nome": "Calculadora Maestro e IA",
+   "Descricao": "Painel: Calculadora de consumo (execucoes de Maestro por Maestro/acao e chamadas de IA), com tempo real e simulacao. So le o ambiente; grava so na Table Calculadora_Maestro_IA.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 3, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 9058,
+   "Nome": "GA Diagnóstico Python",
+   "Descricao": "Teste temporário do GA: versão do Python, teto do fluxo e chaves do BEGIN_init",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 31, \"Falhas\": 2}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 9070,
+   "Nome": "GA Gateway",
+   "Descricao": "API Gateway do GA (Gestão de Ativos)",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 9, \"Falhas\": 5}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 9072,
+   "Nome": "GA Gateway ITAM",
+   "Descricao": "API Gateway do GA (Gestão de Ativos): licenças, contratos, alertas e jobs",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 6, \"Falhas\": 6}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 9106,
+   "Nome": "GA UI Ativos",
+   "Descricao": "Tela ativos do GA (Gestão de Ativos)",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 1, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 9108,
+   "Nome": "GA UI Custódia",
+   "Descricao": "Tela custodia do GA (Gestão de Ativos)",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 1, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 9110,
+   "Nome": "GA UI Ciclo de vida",
+   "Descricao": "Tela ciclo do GA (Gestão de Ativos)",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 1, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 9114,
+   "Nome": "GA UI Contratos",
+   "Descricao": "Tela contratos do GA (Gestão de Ativos)",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 1, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 9116,
+   "Nome": "GA UI Licenças",
+   "Descricao": "Tela licencas do GA (Gestão de Ativos)",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 1, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 9118,
+   "Nome": "GA UI Avisos",
+   "Descricao": "Tela avisos do GA (Gestão de Ativos)",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 1, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 9145,
+   "Nome": "DeskMail - Interface do App",
+   "Descricao": "Serve a pagina do DeskMail (embed do Painel) e entrega o ticket de acesso do operador.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 6, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 9146,
+   "Nome": "DeskMail - API do App",
+   "Descricao": "Config SMTP/IMAP, templates, campanhas, envio em massa, monitor e varredura IMAP (respostas e bounces).",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 18, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 9147,
+   "Nome": "DeskMail - Rastreio",
+   "Descricao": "Endpoint publico de rastreio: abertura (pixel), clique (redirect) e descadastro.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 14, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 9166,
+   "Nome": "VOT - API Estrutura",
+   "Descricao": "Nexo Gestao de Ativos - Vot (Wave 1). Parte do app VOT. Nao editar manualmente: publicado por nexo-ativos-vot/deploy.py.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 165, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 9167,
+   "Nome": "VOT - API Ativos e Contratos",
+   "Descricao": "Nexo Gestao de Ativos - Vot (Wave 1). Parte do app VOT. Nao editar manualmente: publicado por nexo-ativos-vot/deploy.py.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 118, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 9168,
+   "Nome": "VOT - API Visao 360",
+   "Descricao": "Nexo Gestao de Ativos - Vot (Wave 1). Parte do app VOT. Nao editar manualmente: publicado por nexo-ativos-vot/deploy.py.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 229, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 9169,
+   "Nome": "VOT - API Integracoes",
+   "Descricao": "Nexo Gestao de Ativos - Vot (Wave 1). Parte do app VOT. Nao editar manualmente: publicado por nexo-ativos-vot/deploy.py.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 25, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 9170,
+   "Nome": "VOT - Fonte Demo (FIM, Laptop-Desktop, ADOTI, Assinatura)",
+   "Descricao": "Nexo Gestao de Ativos - Vot (Wave 1). Parte do app VOT. Nao editar manualmente: publicado por nexo-ativos-vot/deploy.py.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 2, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 9171,
+   "Nome": "VOT - Telas Visao 360",
+   "Descricao": "Nexo Gestao de Ativos - Vot (Wave 1). Parte do app VOT. Nao editar manualmente: publicado por nexo-ativos-vot/deploy.py.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 6, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 9172,
+   "Nome": "VOT - Telas Estrutura e Pessoas",
+   "Descricao": "Nexo Gestao de Ativos - Vot (Wave 1). Parte do app VOT. Nao editar manualmente: publicado por nexo-ativos-vot/deploy.py.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 5, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 9173,
+   "Nome": "VOT - Telas Ativos e Contratos",
+   "Descricao": "Nexo Gestao de Ativos - Vot (Wave 1). Parte do app VOT. Nao editar manualmente: publicado por nexo-ativos-vot/deploy.py.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 5, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 9174,
+   "Nome": "VOT - Telas Integracoes",
+   "Descricao": "Nexo Gestao de Ativos - Vot (Wave 1). Parte do app VOT. Nao editar manualmente: publicado por nexo-ativos-vot/deploy.py.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 5, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  },
+  {
+   "Chave": 9175,
+   "Nome": "VOT - App Nexo Gestao de Ativos",
+   "Descricao": "Nexo Gestao de Ativos - Vot (Wave 1). Parte do app VOT. Nao editar manualmente: publicado por nexo-ativos-vot/deploy.py.",
+   "UrlIcone": "sistema/layout/images/icone/no_image_128x128.png",
+   "Publicado": "N",
+   "Valor": 0,
+   "StatusRun": "S",
+   "Analytics": "{\"Sucessos\": 2, \"Falhas\": 0}",
+   "CodDir": 0,
+   "Pasta": "",
+   "_ativo": [
+    "1",
+    "todos"
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "Chave": "000001",
+   "Titulo": "Nexo_RC_Compras"
+  },
+  {
+   "Chave": "000002",
+   "Titulo": "Nexo_MasterData_FornecedoresERP"
+  },
+  {
+   "Chave": "000003",
+   "Titulo": "Nexo_RFQ_Compras"
+  },
+  {
+   "Chave": "000004",
+   "Titulo": "Nexo_Config_EmailSMTP"
+  },
+  {
+   "Chave": "000005",
+   "Titulo": "Nexo_Alcada_Config"
+  },
+  {
+   "Chave": "000006",
+   "Titulo": "Nexo_RFQ_Fornecedores"
+  },
+  {
+   "Chave": "000007",
+   "Titulo": "Nexo_RFQ_Propostas"
+  },
+  {
+   "Chave": "000008",
+   "Titulo": "Nexo_RFQ_Config"
+  },
+  {
+   "Chave": "000009",
+   "Titulo": "Nexo_RFQ_Templates"
+  },
+  {
+   "Chave": "000010",
+   "Titulo": "Nexo_RFQ_Timeline"
+  },
+  {
+   "Chave": "000011",
+   "Titulo": "Nexo_OC_Compras"
+  },
+  {
+   "Chave": "000012",
+   "Titulo": "Nexo_RFQ_NegociacaoAuto"
+  },
+  {
+   "Chave": "000017",
+   "Titulo": "Nexo_Catalogo"
+  },
+  {
+   "Chave": "000018",
+   "Titulo": "Nexo_Config_Validacao"
+  },
+  {
+   "Chave": "000019",
+   "Titulo": "Nexo_Assets"
+  },
+  {
+   "Chave": "000020",
+   "Titulo": "Nexo_RC_Rascunhos"
+  },
+  {
+   "Chave": "000021",
+   "Titulo": "Nexo_Alcada_Auditoria"
+  },
+  {
+   "Chave": "000022",
+   "Titulo": "Nexo_MasterData_LogSync"
+  },
+  {
+   "Chave": "000023",
+   "Titulo": "Nexo_MasterData_Financeiro"
+  },
+  {
+   "Chave": "000025",
+   "Titulo": "Nexo_RFQ_ConfigSnapshot"
+  },
+  {
+   "Chave": "000026",
+   "Titulo": "Nexo_RFQ_Compras_v2"
+  },
+  {
+   "Chave": "000027",
+   "Titulo": "Nexo_RFQ_SetupTemplates"
+  },
+  {
+   "Chave": "000028",
+   "Titulo": "Nexo_Compradores_Config"
+  },
+  {
+   "Chave": "000029",
+   "Titulo": "Nexo_Alcada_Config_v2"
+  },
+  {
+   "Chave": "000030",
+   "Titulo": "Teste_Isolamento_IAG31"
+  },
+  {
+   "Chave": "000031",
+   "Titulo": "Nexo_Alcada_Config_v3"
+  },
+  {
+   "Chave": "000032",
+   "Titulo": "Teste_Limiar_10"
+  },
+  {
+   "Chave": "000033",
+   "Titulo": "Teste_Limiar_20"
+  },
+  {
+   "Chave": "000034",
+   "Titulo": "Teste_Limiar_30"
+  },
+  {
+   "Chave": "000035",
+   "Titulo": "Teste_Limiar_Fino_7"
+  },
+  {
+   "Chave": "000036",
+   "Titulo": "Teste_Limiar_Fino_8"
+  },
+  {
+   "Chave": "000037",
+   "Titulo": "Teste_Limiar_Fino_9"
+  },
+  {
+   "Chave": "000038",
+   "Titulo": "Nexo_Config_AprovadorObrigatorio"
+  },
+  {
+   "Chave": "000039",
+   "Titulo": "Teste_Recuperacao_IAG34"
+  },
+  {
+   "Chave": "000040",
+   "Titulo": "Nexo_Compradores_Config_v2"
+  },
+  {
+   "Chave": "000041",
+   "Titulo": "Teste_Recuperacao_IAG34_1790944481"
+  },
+  {
+   "Chave": "000042",
+   "Titulo": "Nexo_Perfis"
+  },
+  {
+   "Chave": "000043",
+   "Titulo": "Nexo_Manager_Ambientes"
+  },
+  {
+   "Chave": "000044",
+   "Titulo": "NexoSpend NF - Configuracoes"
+  },
+  {
+   "Chave": "000045",
+   "Titulo": "NexoSpend NF - Notas"
+  },
+  {
+   "Chave": "000046",
+   "Titulo": "NexoSpend NF - Fornecedores"
+  },
+  {
+   "Chave": "000047",
+   "Titulo": "NexoSpend NF - Categorias"
+  },
+  {
+   "Chave": "000048",
+   "Titulo": "NexoSpend NF - Regras de Classificacao"
+  },
+  {
+   "Chave": "000049",
+   "Titulo": "NexoSpend NF - Recomendacoes"
+  },
+  {
+   "Chave": "000050",
+   "Titulo": "NexoSpend NF - Usuarios e Perfis"
+  },
+  {
+   "Chave": "000051",
+   "Titulo": "NexoSpend NF - Auditoria"
+  },
+  {
+   "Chave": "000052",
+   "Titulo": "NexoSpend NF - Cambio PTAX"
+  },
+  {
+   "Chave": "000053",
+   "Titulo": "NexoSpend NF - Avisos"
+  },
+  {
+   "Chave": "000054",
+   "Titulo": "NexoSpend NF - Arquivos das Notas"
+  },
+  {
+   "Chave": "000055",
+   "Titulo": "Calculadora_Maestro_IA"
+  },
+  {
+   "Chave": "000056",
+   "Titulo": "Nexo_Manager_Suporte"
+  },
+  {
+   "Chave": "000057",
+   "Titulo": "GA_Estado"
+  },
+  {
+   "Chave": "000058",
+   "Titulo": "GA_ITAM_Atribuicoes"
+  },
+  {
+   "Chave": "000059",
+   "Titulo": "DeskMail - Configuracoes"
+  },
+  {
+   "Chave": "000060",
+   "Titulo": "DeskMail - Templates"
+  },
+  {
+   "Chave": "000061",
+   "Titulo": "DeskMail - Campanhas"
+  },
+  {
+   "Chave": "000062",
+   "Titulo": "DeskMail - Envios"
+  },
+  {
+   "Chave": "000063",
+   "Titulo": "DeskMail - Lista de Supressao"
+  },
+  {
+   "Chave": "000064",
+   "Titulo": "VOT - Config"
+  },
+  {
+   "Chave": "000065",
+   "Titulo": "VOT - Usuarios e Acessos"
+  },
+  {
+   "Chave": "000066",
+   "Titulo": "VOT - Centros de Custo"
+  },
+  {
+   "Chave": "000067",
+   "Titulo": "VOT - Equipes"
+  },
+  {
+   "Chave": "000068",
+   "Titulo": "VOT - Colaboradores"
+  },
+  {
+   "Chave": "000069",
+   "Titulo": "VOT - Locais"
+  },
+  {
+   "Chave": "000070",
+   "Titulo": "VOT - Ativos"
+  },
+  {
+   "Chave": "000071",
+   "Titulo": "VOT - Contratos"
+  },
+  {
+   "Chave": "000072",
+   "Titulo": "VOT - Movimentacoes"
+  },
+  {
+   "Chave": "000073",
+   "Titulo": "VOT - Integracoes"
+  },
+  {
+   "Chave": "000074",
+   "Titulo": "VOT - Sync Execucoes"
+  },
+  {
+   "Chave": "000075",
+   "Titulo": "VOT - Demo Assinaturas"
+  },
+  {
+   "Chave": "000076",
+   "Titulo": "VOT - Auditoria"
+  }
+ ],
+ "embeds": [
+  {
+   "Chave": "000004",
+   "Nome": "Nexo"
+  },
+  {
+   "Chave": "000005",
+   "Nome": "Solicitação de Compras - Portal"
+  },
+  {
+   "Chave": "000006",
+   "Nome": "Minhas Cotacoes - Portal"
+  },
+  {
+   "Chave": "000012",
+   "Nome": "Nexo - Catalogo de Materiais"
+  },
+  {
+   "Chave": "000013",
+   "Nome": "Nexo - Torre de Controle Geral"
+  },
+  {
+   "Chave": "000014",
+   "Nome": "Nexo Manager"
+  },
+  {
+   "Chave": "000015",
+   "Nome": "Calculadora Maestro e IA"
+  },
+  {
+   "Chave": "000016",
+   "Nome": "NexoSpend NF"
+  },
+  {
+   "Chave": "000017",
+   "Nome": "Nexo Spend NF"
+  },
+  {
+   "Chave": "000018",
+   "Nome": "GA – Diagnóstico"
+  },
+  {
+   "Chave": "000019",
+   "Nome": "DeskMail"
+  },
+  {
+   "Chave": "000020",
+   "Nome": "VOT - Nexo Gestão de Ativos"
+  },
+  {
+   "Chave": "000021",
+   "Nome": "VOT - Nexo Gestão de Ativos (Portal do gestor)"
+  }
+ ],
+ "crons": [
+  {
+   "Chave": "000001",
+   "Nome": "CRON_access_token_Ronaldo"
+  },
+  {
+   "Chave": "000002",
+   "Nome": "CRON_FUP_RFQ"
+  },
+  {
+   "Chave": "000003",
+   "Nome": "CRON_comprai_auth"
+  },
+  {
+   "Chave": "000004",
+   "Nome": "CRON_SLA_Alcada"
+  },
+  {
+   "Chave": "000005",
+   "Nome": "CRON_nexospend_auth"
+  },
+  {
+   "Chave": "000006",
+   "Nome": "CRON_nexospend_motor"
+  },
+  {
+   "Chave": "000007",
+   "Nome": "CRON_nexospend_sefaz"
+  },
+  {
+   "Chave": "000008",
+   "Nome": "CRON_GA_CRON_auth"
+  },
+  {
+   "Chave": "000009",
+   "Nome": "CRON_deskmail_auth"
+  },
+  {
+   "Chave": "000010",
+   "Nome": "CRON_deskmail_envio"
+  }
+ ],
+ "maestro_campos_detalhe": [
+  "Ativo",
+  "Chave",
+  "Converter",
+  "Criado",
+  "Descricao",
+  "Fluxo",
+  "Nome",
+  "Privado",
+  "Publicado",
+  "Token",
+  "TokenEmail",
+  "TokenEmailFUrl",
+  "TokenGet",
+  "Valor",
+  "Versao",
+  "VinculosAR",
+  "VinculosAssistentes",
+  "VinculosCrons",
+  "VinculosEmbed",
+  "VinculosForms",
+  "VinculosTablesC"
+ ],
+ "maestro_campos_detalhe_topo": [
+  "TFiles",
+  "TMaestro"
+ ],
+ "maestro_detalhe_valores_curtos": {
+  "Chave": 8162,
+  "Nome": "Alçada de Requisições Agent",
+  "Descricao": "",
+  "Publicado": "N",
+  "Valor": 0,
+  "Converter": "N",
+  "Versao": 169,
+  "Ativo": "S",
+  "Privado": "N",
+  "Criado": "2026-07-13",
+  "TokenEmail": "iagentics.8162.A7h0Y5TLseFdfD8@desk.ms",
+  "TokenEmailFUrl": "iagentics.8162.A7h0Y5TLseFdfD8.furl@desk.ms",
+  "VinculosTablesC": "[]",
+  "VinculosCrons": "[]",
+  "VinculosForms": "[]",
+  "VinculosEmbed": "[]",
+  "VinculosAR": "[]",
+  "VinculosAssistentes": "[]"
+ },
+ "8923_marcas_publicado": {
+  "SELF_NOMES = ": true,
+  "NAO_MIGRAR_MAESTROS = ": true,
+  "NAO_MIGRAR_TABLE = ": true,
+  "criar_seguro": true,
+  "incerto": true
+ },
+ "8923_nao_migrar_publicado": "NAO_MIGRAR_MAESTROS = {\\\"Nexo - Agente de Gestao\\\", \\\"Nexo - Agente de Correcao\\\", \\\"Nexo Manager - Suporte\\\"}  # o agente e instalado pelo Manager, com segredo",
+ "8923_tamanho_fluxo": 318460
+}

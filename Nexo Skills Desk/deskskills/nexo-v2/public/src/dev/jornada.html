@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jornada do cliente · Nexo v2 (protótipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css"><link rel="stylesheet" href="../shared/components.css">
+<style>
+html,body{height:100%}
+body{display:grid;grid-template-columns:340px 1fr;grid-template-rows:var(--topbar-h) 1fr;overflow:hidden}
+.nx-topbar{grid-column:1/-1;position:relative}
+aside{border-right:1px solid var(--line);background:var(--surface);overflow-y:auto;padding:var(--s-4) var(--s-3) var(--s-8)}
+.grp{font-size:var(--fs-2xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);padding:var(--s-4) var(--s-3) var(--s-2)}
+.step{display:flex;gap:var(--s-3);width:100%;text-align:left;background:none;border:0;border-radius:var(--r-md);padding:10px var(--s-3);color:var(--ink-2);transition:background var(--t-fast) var(--ease)}
+.step:hover{background:var(--surface-2)}
+.step[aria-current="true"]{background:var(--brand-soft);color:var(--ink)}
+.step .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--surface-3);display:grid;place-items:center;font-size:var(--fs-xs);font-weight:700;color:var(--ink-2)}
+.step[aria-current="true"] .n{background:var(--brand);color:#fff}
+.step b{display:block;font-size:var(--fs-md);color:var(--ink);font-weight:600;letter-spacing:-.005em}
+.step small{display:block;font-size:var(--fs-xs);color:var(--ink-3);margin-top:1px;line-height:1.4}
+.persona{display:inline-block;font-size:var(--fs-2xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:1px 7px;border-radius:var(--r-full);background:var(--surface-3);color:var(--ink-2);margin-left:6px;vertical-align:1px}
+.persona.op{background:var(--brand-soft);color:var(--brand)}.persona.fo{background:var(--info-soft);color:var(--info)}
+main{display:flex;flex-direction:column;min-width:0;background:var(--bg)}
+.bar{display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap;padding:var(--s-3) var(--s-5);border-bottom:1px solid var(--line);background:var(--surface)}
+.bar .ttl{font-weight:700;letter-spacing:-.02em}
+iframe{flex:1;width:100%;border:0;background:var(--bg)}
+.pills{display:flex;gap:var(--s-2);flex-wrap:wrap}
+.pill{font-size:var(--fs-xs);color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-full);padding:2px 10px;font-variant-numeric:tabular-nums}
+.pill b{color:var(--ink);font-weight:700}
+.dev{margin:var(--s-4) var(--s-3) 0;padding:var(--s-4);border:1px dashed var(--line-strong);border-radius:var(--r-md);font-size:var(--fs-sm);color:var(--ink-2)}
+.dev select{margin:6px 0}
+@media (max-width:900px){body{grid-template-columns:1fr;grid-template-rows:var(--topbar-h) auto 1fr;overflow:auto}aside{border-right:0;border-bottom:1px solid var(--line);max-height:38vh}}
+</style>
+</head>
+<body>
+<div id="sprite"></div>
+<header class="nx-topbar"><span class="nx-brand"><svg viewBox="0 0 330 243"><use href="#nx-mark"/></svg>IAgentics<span class="sep"></span><span class="prod">Nexo</span></span><span class="title">Jornada do cliente · protótipo navegável</span><span class="spacer"></span><button class="nx-btn ghost sm" id="theme">Tema</button></header>
+<aside id="rail"></aside>
+<main>
+  <div class="bar"><span class="ttl" id="ttl"></span><span class="pills" id="pills"></span><span class="nx-grow"></span><button class="nx-btn ghost sm" id="reload">Recarregar tela</button><a class="nx-btn secondary sm" id="open" target="_blank" rel="noopener">Abrir isolada</a></div>
+  <iframe id="fr" title="Tela do Nexo"></iframe>
+</main>
+<script src="../shared/core.js"></script>
+<script src="/src/dev/mock-store.js"></script>
+<script>
+fetch('../shared/icons.svg.html').then(function(r){return r.text()}).then(function(t){document.getElementById('sprite').innerHTML=t});
+var D='/dist-dev/';
+var STEPS=[
+ {g:'Visão geral',items:[{t:'Casca do operador',s:'Sidebar com todos os módulos, como no Portal do Operador.',u:'shell.html',p:'op'}]},
+ {g:'1 · Pedir a compra',items:[{t:'Abertura de RC',s:'Escolhe o tipo, preenche itens (catálogo) ou pede à MIA.',u:'form-rc.html',p:'so',n:1}]},
+ {g:'2 · Decidir',items:[{t:'Classificação e alçada',s:'Vê a análise da IA, aprova ou reprova. Aprovar gera a RFQ.',u:'alcada.html',p:'op',n:2}]},
+ {g:'3 · Cotar',items:[
+   {t:'Central de cotações — convidar',s:'Abra a RFQ, sugira fornecedores por IA e convide.',u:'rfq.html',p:'op',n:3},
+   {t:'Portal do fornecedor',s:'O convidado envia preço, prazo e condição. Escolha quem responde:',u:'fornecedor.html',p:'fo',n:4,forn:true},
+   {t:'Central — mapa e aprovação',s:'Gere o mapa comparativo (IA), negocie e aprove a cotação.',u:'rfq.html?tab=prop',p:'op',n:5},
+   {t:'Central — OC e ERP',s:'Empacote a ordem de compra e envie ao ERP.',u:'rfq.html?tab=oc',p:'op',n:6}]},
+ {g:'4 · Acompanhar',items:[
+   {t:'Torre de controle',s:'Totais e casos críticos da operação.',u:'torre.html',p:'op',n:7},
+   {t:'Spend analysis',s:'Gasto por categoria e fornecedor.',u:'spend.html',p:'op',n:8}]},
+ {g:'5 · Governar',items:[{t:'Configuração',s:'Alçada, auto-aprovação, SMTP, RFQ e catálogo.',u:'config.html',p:'op',n:9}]},
+ {g:'E-mails',items:[{t:'Galeria de e-mails',s:'Convite, lembrete, negociação, OC, RC e SLA.',u:'/src/dev/emails.html',p:'fo'}]}
+];
+var PN={so:'Solicitante',op:'Operador',fo:'Fornecedor'};
+var rail=document.getElementById('rail'),fr=document.getElementById('fr'),cur=null;
+function pills(){var s=NXM.state();document.getElementById('pills').innerHTML='<span class="pill"><b>'+s.rcs+'</b> RCs</span><span class="pill"><b>'+s.rfqs+'</b> RFQs</span><span class="pill"><b>'+s.forn+'</b> convites</span><span class="pill"><b>'+s.props+'</b> propostas</span><span class="pill"><b>'+s.oc+'</b> OCs</span>'}
+function url(it){var u=it.u;if(u.charAt(0)!=='/')u=D+u;if(it.forn){var t=document.getElementById('fsel')?document.getElementById('fsel').value:'tok-pichau';u+='?t='+encodeURIComponent(t)}return u}
+function go(it,btn){cur=it;NX.$$('.step',rail).forEach(function(b){b.removeAttribute('aria-current')});if(btn)btn.setAttribute('aria-current','true');document.getElementById('ttl').textContent=it.t;var u=url(it);fr.src=u;document.getElementById('open').href=u;pills()}
+function build(){
+  var h='';STEPS.forEach(function(g,gi){h+='<div class="grp">'+g.g+'</div>';g.items.forEach(function(it,ii){
+    h+='<button class="step" data-g="'+gi+'" data-i="'+ii+'"><span class="n">'+(it.n||'·')+'</span><span><b>'+NX.esc(it.t)+'<span class="persona '+it.p+'">'+PN[it.p]+'</span></b><small>'+NX.esc(it.s)+'</small>'+(it.forn?'<select class="nx-select" id="fsel"></select>':'')+'</span></button>'})});
+  h+='<div class="dev"><b>Estado do protótipo</b><br>Os dados ficam no navegador (localStorage). Toda a jornada usa o mesmo banco simulado.<div class="nx-row nx-mt-3"><button class="nx-btn danger-outline sm" id="rst">Restaurar dados de exemplo</button></div></div>';
+  rail.innerHTML=h;
+  fillForn();
+  rail.addEventListener('click',function(e){var b=e.target.closest('.step');if(!b||e.target.tagName==='SELECT')return;go(STEPS[b.dataset.g].items[b.dataset.i],b)});
+  rail.addEventListener('change',function(e){if(e.target.id==='fsel'){var b=e.target.closest('.step');go(STEPS[b.dataset.g].items[b.dataset.i],b)}});
+  document.getElementById('rst').onclick=function(){NX.confirm({title:'Restaurar dados de exemplo?',message:'As RCs, RFQs, convites e propostas criados neste protótipo serão apagados.',confirmText:'Restaurar',danger:true}).then(function(v){if(v){NXM.reset();fillForn();pills();fr.contentWindow.location.reload();NX.toast('Dados de exemplo restaurados.')}})};
+}
+function fillForn(){var s=document.getElementById('fsel');if(!s)return;var keep=s.value;s.innerHTML=NXM.tokens().map(function(t){return '<option value="'+NX.esc(t.token)+'">'+NX.esc(t.nome)+' — '+NX.esc(t.status)+'</option>'}).join('');if(keep)s.value=keep;else s.value='tok-pichau'}
+build();
+document.getElementById('reload').onclick=function(){fr.contentWindow.location.reload();pills()};
+document.getElementById('theme').onclick=function(){NX.toggleTheme();try{var t=document.documentElement.getAttribute('data-theme');fr.contentWindow.document.documentElement.setAttribute('data-theme',t)}catch(e){}};
+window.addEventListener('storage',function(){pills();fillForn()});
+setInterval(function(){pills();fillForn()},2500);
+var first=NX.$('.step',rail);go(STEPS[1].items[0],NX.$('.step[data-g="1"]',rail));
+</script>
+</body>
+</html>

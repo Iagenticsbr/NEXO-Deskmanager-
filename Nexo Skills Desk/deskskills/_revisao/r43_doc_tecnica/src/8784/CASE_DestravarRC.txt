@@ -1,0 +1,4 @@
+{
+ "name": "CASE_DestravarRC",
+ "statement": "{{BEGIN_init.acao}}=\"DestravarRC\""
+}

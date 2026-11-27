@@ -1,0 +1,21 @@
+totais informados pela API (Ativo, total): [('', '18'), ('1', '18')]
+Maestros distintos vistos: 18
+8162 | Alçada de Requisições Agent | ativo-filtro: 1 | migra
+8195 | RFQ Agent | ativo-filtro: 1 | migra
+8197 | Spend Analysis Agent | ativo-filtro: 1 | migra
+8238 | NEXO | ativo-filtro: 1 | migra
+8276 | Configurações RC | ativo-filtro: 1 | migra
+8286 | Formulario_Compras_Abertura_RC | ativo-filtro: 1 | migra
+8451 | RFQ - Sourcing de Fornecedores (IA) | ativo-filtro: 1 | migra
+8474 | RFQ - Portal do Fornecedor | ativo-filtro: 1 | migra
+8495 | RFQ - Operacoes de Cotacao | ativo-filtro: 1 | migra
+8557 | RFQ - Negociacao Automatica (IA) | ativo-filtro: 1 | migra
+8653 | Nexo - RC - Catalogo de Materiais e Servicos | ativo-filtro: 1 | migra
+8657 | Nexo - RC - Validacao de Requisicoes (IA) | ativo-filtro: 1 | migra
+8684 | Nexo - MasterData - Conector ERP | ativo-filtro: 1 | migra
+8704 | Nexo - Spend - Torre de Controle Geral | ativo-filtro: 1 | migra
+8731 | Nexo_RFQ_Agent_UI | ativo-filtro: 1 | migra
+8784 | Nexo - Central de Compradores | ativo-filtro: 1 | migra
+8923 | Nexo Manager | ativo-filtro: 1 | SELF (o proprio Manager)
+8936 | Nexo - Agente de Gestao | ativo-filtro: 1 | NAO_MIGRAR (agente)
+Migraveis: 16

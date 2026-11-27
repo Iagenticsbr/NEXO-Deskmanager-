@@ -1,0 +1,161 @@
+#python,resultado!
+def logica(memoria):
+ def _nx_guard(memoria, nivel):
+  import base64, hmac, hashlib, json, time, requests
+  b = memoria.get("BEGIN_init", {}) or {}
+  cfg = memoria.get("PARSE_Config28", {}) or {}
+  sec = str(cfg.get("nx_secret") or "")
+  def negar(m):
+   return {"ok": "N", "erro": m}
+  ctx = str(b.get("ctx") or "")
+  if not sec or "." not in ctx:
+   return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+  part, sig = ctx.rsplit(".", 1)
+  esp = base64.urlsafe_b64encode(hmac.new(sec.encode(), ("nx1." + part).encode(), hashlib.sha256).digest()).decode().rstrip("=")
+  if not hmac.compare_digest(esp, sig):
+   return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+  try:
+   d = json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)).decode())
+  except Exception:
+   return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+  if int(d.get("x", 0)) < time.time():
+   return negar("Sessao expirada. Recarregue o Nexo (F5).")
+  email = str(d.get("e", "")).strip().lower()
+  perfis = set()
+  alias = ""
+  if email in [x.strip().lower() for x in str(cfg.get("nx_masters") or "").split(",") if x.strip()]:
+   perfis.add("master")
+  H = {"Authorization": memoria.get("PARSE_Authorization", {}).get("Authorization", ""), "Content-Type": "application/json"}
+  try:
+   r = requests.post("https://api.desk.ms/TablesMaestro21/lista", headers=H, json={"Pesquisa": "PERFIL:" + email, "Ativo": "1"}, timeout=30)
+   linhas = [x for x in ((r.json() or {}).get("root") or []) if x.get("Campo27") == "PerfilAcesso" and str(x.get("Campo26", "")) == "PERFIL:" + email]
+   linhas.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+   if linhas:
+    dd = json.loads(linhas[-1].get("Campo31") or "{}")
+    if str(dd.get("ativo", "S")).upper() != "N":
+     perfis.update([p for p in (dd.get("perfis") or []) if p in ("master", "comprador", "gestor", "superaprovador")])
+    alias = str(dd.get("alias") or "").strip()
+  except Exception:
+   pass
+  ok = (nivel == "qualquer") or (nivel in perfis) or ("master" in perfis and nivel == "superaprovador")
+  if not ok:
+   return negar("Voce nao tem permissao para esta acao.")
+  b["por"] = str(d.get("n", "")).strip()[:80]
+  b["_email"] = email
+  b["_nome"] = str(d.get("n", "")).strip()
+  b["_alias"] = alias
+  b["_perfis"] = sorted(perfis)
+  return True
+
+ r = _nx_guard(memoria, 'superaprovador')
+ if r is not True:
+  return r
+ import requests, json as _j, datetime
+ b = memoria.get("BEGIN_init", {})
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+
+ def _carregar(H):
+  import requests, json as _j, datetime
+  hoje = datetime.date.today().strftime("%Y-%m-%d")
+  r1 = requests.post("https://api.desk.ms/TablesMaestro1/lista", headers=H, json={"Pesquisa": "Aguardando Aprovador Indicado", "Ativo": "1"}, timeout=40)
+  rcs = [x for x in ((r1.json() or {}).get("root") or []) if str(x.get("Campo33", "")) == "Aguardando Aprovador Indicado"]
+  r2 = requests.post("https://api.desk.ms/TablesMaestro21/lista", headers=H, json={"Pesquisa": "", "Ativo": "1"}, timeout=50)
+  aud = sorted(((r2.json() or {}).get("root") or []), key=lambda x: str(x.get("Campo29", "")))
+  efet = {}
+  dind = {}
+  for a in aud:
+   ac = str(a.get("Campo27"))
+   pac = str(a.get("Campo26", ""))
+   if ac == "AprovadorIndicadoPendente":
+    efet[pac] = a.get("Campo28", "")
+    dind[pac] = a.get("Campo29", "")
+   elif ac == "Delegacao":
+    try:
+     efet[pac] = _j.loads(a.get("Campo31") or "{}").get("delegado_para", efet.get(pac, ""))
+    except Exception:
+     pass
+  # perfis ativos (nome->ativo) + ausencias ativas
+  ativos = {}
+  ausentes = set()
+  for a in aud:
+   if str(a.get("Campo27")) == "PerfilAcesso":
+    try:
+     dd = _j.loads(a.get("Campo31") or "{}")
+    except Exception:
+     dd = {}
+    nm = str(dd.get("nome") or dd.get("alias") or "").strip().lower()
+    if nm:
+     ativos[nm] = str(dd.get("ativo", "S")).upper() != "N"
+   elif str(a.get("Campo27")) == "Ausencia":
+    try:
+     dd = _j.loads(a.get("Campo31") or "{}")
+    except Exception:
+     dd = {}
+    if str(dd.get("ativo", "S")).upper() != "N" and str(dd.get("inicio", "")) <= hoje <= str(dd.get("fim", "")):
+     tn = str(dd.get("titular_nome") or a.get("Campo28") or "").strip().lower()
+     if tn:
+      ausentes.add(tn)
+  return rcs, efet, dind, ativos, ausentes, hoje
+ def _dias(dt_ini, hoje):
+  import datetime
+  try:
+   a = datetime.datetime.strptime(str(dt_ini)[:10], "%Y-%m-%d").date()
+   b2 = datetime.datetime.strptime(hoje, "%Y-%m-%d").date()
+   return (b2 - a).days
+  except Exception:
+   return 0
+ def _destravar_dias(H):
+  import requests, json as _j
+  try:
+   r = requests.post("https://api.desk.ms/TablesMaestro21/lista", headers=H, json={"Pesquisa": "CFG:destravar_dias", "Ativo": "1"}, timeout=30)
+   ev = [x for x in ((r.json() or {}).get("root") or []) if x.get("Campo27") == "ConfigNexo" and str(x.get("Campo26", "")) == "CFG:destravar_dias"]
+   ev.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+   if ev:
+    return int(_j.loads(ev[-1].get("Campo31") or "{}").get("valor", 3) or 3)
+  except Exception:
+   pass
+  return 3
+ out = {"ok": "N", "erro": "", "travadas_json": "[]", "x_dias": 3}
+ try:
+  xdias = _destravar_dias(H)
+  out["x_dias"] = xdias
+  rcs, efet, dind, ativos, ausentes, hoje = _carregar(H)
+  por_pac = {}
+  for r in rcs:
+   pac = str(r.get("Campo52") or r.get("Campo26") or "")
+   g = por_pac.setdefault(pac, {"pacote": pac, "rc": r.get("Campo26", ""), "itens": 0, "valor": 0.0,
+    "solicitante": r.get("Campo32", ""), "solicitante_email": r.get("Campo51", ""), "centro_custo": r.get("Campo31", ""),
+    "data": r.get("Campo34", ""), "categoria": r.get("Campo37", "")})
+   g["itens"] += 1
+   try:
+    g["valor"] += float(str(r.get("Campo30") or "0").replace(",", "."))
+   except Exception:
+    pass
+  travadas = []
+  for pac, g in por_pac.items():
+   ap = str(efet.get(pac, "")).strip()
+   apl = ap.lower()
+   dias = _dias(dind.get(pac) or g["data"], hoje)
+   motivos = []
+   if dias >= xdias:
+    motivos.append("parada ha %d dia(s) (SLA %d)" % (dias, xdias))
+   if apl and apl in ativos and not ativos[apl]:
+    motivos.append("aprovador inativo")
+   if apl and apl in ausentes:
+    motivos.append("aprovador ausente")
+   if not ap:
+    motivos.append("sem aprovador definido")
+   if motivos:
+    g["valor"] = "%.2f" % g["valor"]
+    g["aprovador"] = ap
+    g["dias_parada"] = dias
+    g["motivos"] = motivos
+    travadas.append(g)
+  travadas.sort(key=lambda x: -int(x.get("dias_parada", 0)))
+  out["travadas_json"] = _j.dumps(travadas, ensure_ascii=False)
+  out["ok"] = "S"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

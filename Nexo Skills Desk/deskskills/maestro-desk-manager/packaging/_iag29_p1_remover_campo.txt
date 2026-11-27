@@ -1,0 +1,40 @@
+BACKUP salvo em backups\IAG-29-P1-8238-20261002T060122
+PASSO 1a OK: campo 'Numero de cotacoes' removido do HTML
+PASSO 1b OK: campo 'Justificativa' tornado opcional no HTML (sem required, label atualizado)
+TEMPLATE_NOVO_B64 len=22048 (era 0)
+PASSO 2 OK: validacao obrigatoria da abertura de RC nao exige mais justificativa (cadastro de fornecedor nao foi tocado)
+Tamanho do PARSE_App: antes=66001 depois=65974 (delta=-27)
+TRAVA_OK: nenhum bloco adicionado/removido
+TRAVA_OK: unico bloco de config alterado foi PARSE_App (constante do template tambem mudou, controlado separadamente)
+TRAVA_OK: unica constante alterada foi CST_FORM_TEMPLATE_LZSS
+TRAVA_OK: campo removido do HTML, required removido, validacao da RC trocada (cadastro de fornecedor intacto)
+TRAVA_OK: sintaxe Python de PARSE_App valida (ast.parse)
+TRAVA_OK: round-trip base64(urlencode(json)) confere. len_b64=254608
+TENTATIVA 1 -> HTTP-413
+TENTATIVA 2 -> HTTP-413
+TENTATIVA 3 -> HTTP-413
+TENTATIVA 4 -> HTTP-413
+TENTATIVA 5 -> HTTP-413
+TENTATIVA 6 -> HTTP-413
+TENTATIVA 7 -> HTTP-413
+TENTATIVA 8 -> HTTP-413
+TENTATIVA 9 -> HTTP-413
+TENTATIVA 10 -> HTTP-413
+TENTATIVA 11 -> HTTP-413
+TENTATIVA 12 -> HTTP-413
+TENTATIVA 13 -> HTTP-413
+TENTATIVA 14 -> HTTP-413
+TENTATIVA 15 -> HTTP-413
+TENTATIVA 16 -> HTTP-413
+TENTATIVA 17 -> HTTP-413
+TENTATIVA 18 -> ERRO CONEXAO Remote end closed connection without response
+TENTATIVA 19 -> HTTP-413
+TENTATIVA 20 -> HTTP-413
+TENTATIVA 21 -> HTTP-413
+TENTATIVA 22 -> HTTP-413
+TENTATIVA 23 -> HTTP-413
+TENTATIVA 24 -> HTTP-413
+TENTATIVA 25 -> HTTP-413
+TENTATIVA 26 -> ERRO CONEXAO Remote end closed connection without response
+TENTATIVA 27 -> 200 (resp=8238)
+VERIFICACAO: campo_removido_ok=True justificativa_opcional_ok=True backend_ok=True

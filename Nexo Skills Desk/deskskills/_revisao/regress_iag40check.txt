@@ -1,0 +1,19 @@
+﻿== Regressao Nexo | RFQs na Table 26: 17 | frames: adm,alc,apr,cfg,mia,minhas,rfq,spend,torre ==
+[PASS] RFQ-01 Listar sem identidade mostra todas as RFQs -> 17/17 (4.2s)
+[PASS] RFQ-02 Operador SEM vinculo de categoria (shell antigo mandava chaveOperador) continua vendo todas -> 3 operadores sem vinculo veem 17 (17.4s)
+[PASS] RFQ-03 Master (ctx assinado) ve todas, mesmo mandando chaveOperador -> 17/17 (3.1s)
+[PASS] RFQ-04 Usuario autenticado sem perfil/vinculo nao fica com tela vazia -> 17/17 (4.2s)
+[PASS] RFQ-05 Dossie abre para operador sem vinculo e para master -> RFQ-142105AD98A14883-01 (18.7s)
+[PASS] RFQ-06 Restricao configurada pelo master FUNCIONA (comprador so ve a categoria vinculada) e some ao remover -> filtra 0/17 com restricao; master 17; sem restricao 17 (21.1s)
+[PASS] ACL-01 ListarPerfis: master OK, sem ctx / forjado / expirado / secret errado NEGADOS -> 4 perfis cadastrados; 5 negativas OK (8.3s)
+[PASS] ACL-02 Ronaldo Bueno e master (constante) e enxerga todas as telas no mapa de frames -> masters=ronaldo.bueno@iagentics.com.br (0.0s)
+[PASS] CFG-01 Aprovacao do gestor: master liga/desliga, formulario RC reflete, nao-master e negado -> liga/desliga OK, gestores no dropdown=['ronaldo', 'Jesse Guimar├úes'], restaurado=N (23.3s)
+[PASS] CFG-02 Base de fornecedores: listar e importar (dedupe + validacao) so para master -> 5 fornecedores; dedupe/validacao OK (6.6s)
+[PASS] MIA-01 MiaHome: escopo por perfil, rastreio de RC, intencao de compra, sem ctx negado -> master kpis=16 RCs, insights=4; rastreio OK; escopo solicitante OK; intencao de compra OK (15.4s)
+[PASS] IAG-32 Datas BR: normalizador presente no PARSE_App; mia_chat confirma data ambigua (05/06) por extenso -> normalizador no backend; 05/06 confirmado por extenso (junho/maio) (5.8s)
+[PASS] IAG-40 Minhas requisicoes: listar/editar pendente (ctx), trilha + historico Table21, API recusa apos aprovada e de outro usuario -> listou+trilha; editou pendente+avisou aprovador; RCEditada na Table21; recusou outro usuario e apos aprovada (26.7s)
+[PASS] UI-01 Todas as telas (alcada, rfq, spend, cfg, adm, apr, torre) servem HTML valido -> adm=42KB, alc=82KB, apr=42KB, cfg=50KB, mia=42KB, minhas=42KB, rfq=82KB, spend=36KB, torre=21KB (12.4s)
+[PASS] API-01 Torre 8704: acao Resumo (compat) devolve rc/rfq/oc e serve HTML da Sala de Comando -> Resumo rc=20 rfq=17 oc=3; HTML Sala de Comando OK (2.4s)
+[PASS] DASH-01 Sala de Comando (8704): master recebe kpis e todas as secoes; sem ctx / forjado / nao-master NEGADOS -> kpis+6 secoes OK; funil RFQ=17; 5 negativas OK; 30d=6/tudo=20 RCs (9.7s)
+
+== RESUMO: 16/16 verificacoes OK ==

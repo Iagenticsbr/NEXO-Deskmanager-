@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "SMTP",
+    "user": "{{PARSE_SLA_Escalonar.smtpUser}}",
+    "pwd": "{{PARSE_SLA_Escalonar.smtpSenha}}",
+    "server": "{{PARSE_SLA_Escalonar.smtpServer}}",
+    "port": "{{PARSE_SLA_Escalonar.smtpPorta}}",
+    "tls": "1",
+    "from": {
+      "email": "{{PARSE_SLA_Escalonar.smtpFrom}}"
+    },
+    "to": [
+      {
+        "email": "{{PARSE_SLA_Escalonar.destino}}"
+      }
+    ],
+    "subject": "{{PARSE_SLA_Escalonar.assunto}}",
+    "body": "{{PARSE_SLA_Escalonar.corpo_html}}"
+  },
+  "response_model": {
+    "key": ""
+  }
+}

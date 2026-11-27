@@ -1,0 +1,6 @@
+BACKUP salvo em backups\BUGN-P5-8474-20260930T152759
+TRAVA_OK: sintaxe Python valida
+TRAVA_OK: apenas PARSE_Carregar mudou
+FLUXO_B64 104104 ROUNDTRIP_OK
+TENTATIVA 1 -> 200 (resp=8474)
+VERIFICACAO: marcador_presente=True

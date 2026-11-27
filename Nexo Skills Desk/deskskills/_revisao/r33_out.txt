@@ -1,0 +1,160 @@
+﻿{
+ "1366": {
+  "rfq": "RFQ-1785954378176534C695",
+  "vazio": {
+   "caixa": [],
+   "cnt": "0",
+   "resultados": 0,
+   "na_caixa_btn": 0,
+   "ja_conv": 0,
+   "seg_on": "fv_s_cad",
+   "convidados": 2,
+   "caixa_top": 485,
+   "rolagem_h": false
+  },
+  "apos_cadastro": {
+   "caixa": [
+    "Promocional Top Mendes Ltda",
+    "Personalizados Lima Premium S.A."
+   ],
+   "cnt": "2",
+   "resultados": 50,
+   "na_caixa_btn": 2,
+   "ja_conv": 0,
+   "seg_on": "fv_s_cad",
+   "convidados": 2,
+   "caixa_top": 32,
+   "rolagem_h": false
+  },
+  "manual_desc_curta_recusada": true,
+  "apos_manual": {
+   "caixa": [
+    "Promocional Top Mendes Ltda",
+    "Personalizados Lima Premium S.A.",
+    "[TESTE R33] Fornecedor Novo"
+   ],
+   "cnt": "3",
+   "resultados": 50,
+   "na_caixa_btn": 2,
+   "ja_conv": 0,
+   "seg_on": "fv_s_man",
+   "convidados": 2,
+   "caixa_top": 32,
+   "rolagem_h": false
+  },
+  "apos_remover": {
+   "caixa": [
+    "Personalizados Lima Premium S.A.",
+    "[TESTE R33] Fornecedor Novo"
+   ],
+   "cnt": "2",
+   "resultados": 50,
+   "na_caixa_btn": 1,
+   "ja_conv": 0,
+   "seg_on": "fv_s_man",
+   "convidados": 2,
+   "caixa_top": 32,
+   "rolagem_h": false
+  },
+  "caixa_top_rolado": 32,
+  "apos_convite_bloqueado": {
+   "caixa": [
+    "Personalizados Lima Premium S.A. [ERRO]",
+    "[TESTE R33] Fornecedor Novo [ERRO]"
+   ],
+   "cnt": "2",
+   "resultados": 50,
+   "na_caixa_btn": 1,
+   "ja_conv": 0,
+   "seg_on": "fv_s_cad",
+   "convidados": 2,
+   "caixa_top": 485,
+   "rolagem_h": false
+  },
+  "erros_js": []
+ },
+ "390": {
+  "rfq": "RFQ-1785954378176534C695",
+  "vazio": {
+   "caixa": [],
+   "cnt": "0",
+   "resultados": 0,
+   "na_caixa_btn": 0,
+   "ja_conv": 0,
+   "seg_on": "fv_s_cad",
+   "convidados": 2,
+   "caixa_top": 739,
+   "rolagem_h": false
+  },
+  "apos_cadastro": {
+   "caixa": [
+    "Promocional Top Mendes Ltda",
+    "Personalizados Lima Premium S.A."
+   ],
+   "cnt": "2",
+   "resultados": 50,
+   "na_caixa_btn": 2,
+   "ja_conv": 0,
+   "seg_on": "fv_s_cad",
+   "convidados": 2,
+   "caixa_top": 0,
+   "rolagem_h": false
+  },
+  "manual_desc_curta_recusada": true,
+  "apos_manual": {
+   "caixa": [
+    "Promocional Top Mendes Ltda",
+    "Personalizados Lima Premium S.A.",
+    "[TESTE R33] Fornecedor Novo"
+   ],
+   "cnt": "3",
+   "resultados": 50,
+   "na_caixa_btn": 2,
+   "ja_conv": 0,
+   "seg_on": "fv_s_man",
+   "convidados": 2,
+   "caixa_top": 0,
+   "rolagem_h": false
+  },
+  "apos_remover": {
+   "caixa": [
+    "Personalizados Lima Premium S.A.",
+    "[TESTE R33] Fornecedor Novo"
+   ],
+   "cnt": "2",
+   "resultados": 50,
+   "na_caixa_btn": 1,
+   "ja_conv": 0,
+   "seg_on": "fv_s_man",
+   "convidados": 2,
+   "caixa_top": 0,
+   "rolagem_h": false
+  },
+  "caixa_top_rolado": 0,
+  "apos_convite_bloqueado": {
+   "caixa": [
+    "Personalizados Lima Premium S.A. [ERRO]",
+    "[TESTE R33] Fornecedor Novo [ERRO]"
+   ],
+   "cnt": "2",
+   "resultados": 50,
+   "na_caixa_btn": 1,
+   "ja_conv": 0,
+   "seg_on": "fv_s_cad",
+   "convidados": 2,
+   "caixa_top": 739,
+   "rolagem_h": false
+  },
+  "erros_js": []
+ },
+ "acoes_reais_lidas": [
+  "Buscar Fornecedor Cadastro",
+  "Dossie",
+  "Listar",
+  "ListarOperadoresDisponiveis",
+  "MapaMatriz"
+ ],
+ "acoes_bloqueadas": [
+  "Convidar Fornecedor"
+ ]
+}

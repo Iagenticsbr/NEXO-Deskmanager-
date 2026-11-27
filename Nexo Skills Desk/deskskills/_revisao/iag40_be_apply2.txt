@@ -1,0 +1,16 @@
+﻿adicionado CASE_ListarMinhasRequisicoes + PARSE_ListarMinhasRequisicoes
+adicionado CASE_EditarRC + PARSE_EditarRC
+blocos: 37 -> 41
+  tentativa 1 -> HTTP 413
+  tentativa 2 -> HTTP 413
+  tentativa 3 -> HTTP 413
+  tentativa 4 -> HTTP 413
+  tentativa 5 -> HTTP 413
+  tentativa 6 -> HTTP 413
+  tentativa 7 -> HTTP 413
+  tentativa 8 -> HTTP 413
+  tentativa 9 -> HTTP 413
+  tentativa 10 -> HTTP 413
+  tentativa 11 -> HTTP 413
+  tentativa 12 -> HTTP 413
+DEPLOY OK b64=343900 backup=C:\Users\Bueno\Documents\deskskills\_revisao\backups\IAG-40-8784-BACK-8784-20261007T042715

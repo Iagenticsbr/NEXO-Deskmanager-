@@ -1,0 +1,36 @@
+#python,resultado!
+def logica(memoria):
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid, q=""):
+  import requests
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def _put(H, tid, row):
+  import requests
+  return requests.put("https://api.desk.ms/TablesMaestro%d" % tid, headers=H, json={"TTableMaestro": row}, timeout=30)
+
+ b = memoria.get("BEGIN_init", {})
+ H = _api(memoria)
+ out = {"ok": "N", "erro": "", "chave": ""}
+ try:
+  rows8 = _rows(H, 8)
+  ch = str(rows8[0].get("Chave")) if rows8 else ""
+  def g(k, d=""):
+   v = b.get(k)
+   return d if v is None else str(v)
+  r = _put(H, 8, {"Chave": ch, "Campo26": g("email_envio", "RC_SMTP"), "Campo1": g("prazo_resposta", "7"),
+   "Campo2": g("min_cotacoes", "1"), "Campo3": g("peso_preco", "50"), "Campo4": g("peso_prazo", "30"),
+   "Campo5": g("peso_condicoes", "20"), "Campo6": g("fup_intervalo", "2"), "Campo7": g("fup_max", "3"),
+   "Campo27": g("erp_endpoint"), "Campo28": g("erp_auth"), "Campo29": g("instrucoes_mapa"),
+   "Campo9": g("prazo_max_entrega", ""), "Campo30": g("prazos_pagamento_aceitos", ""), "Campo31": g("regras_aceite", "")})
+  out["ok"] = "S" if r.status_code == 200 else "N"
+  out["chave"] = r.text.strip().strip('"')[:12]
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

@@ -1,0 +1,17 @@
+BACKUP 008784 salvo em backups\IAG-34-P9-008784-20261002T093154
+PASSO OK: PARSE_ListarCompradoresConfig usa scan paralelo (threads, range 1-1600)
+PASSO OK: PARSE_SalvarComprador usa scan paralelo (threads, range 1-1600)
+PASSO OK: PARSE_RemoverComprador usa scan paralelo (threads, range 1-1600)
+Blocos alterados no 008784: ['PARSE_ListarCompradoresConfig', 'PARSE_RemoverComprador', 'PARSE_SalvarComprador']
+TRAVA_OK: sintaxe Python valida (008784)
+TRAVA_OK: round-trip 008784 confere. len_b64=59644
+BACKUP 8195 salvo em backups\IAG-34-P9-8195-20261002T093154
+PASSO OK: PARSE_Listar usa range(1,2000)
+PASSO OK: PARSE_Dossie usa range(1,2000)
+Blocos alterados no 8195: ['PARSE_Dossie', 'PARSE_Listar']
+TRAVA_OK: sintaxe Python valida (8195)
+TRAVA_OK: round-trip 8195 confere. len_b64=233272
+008784 TENTATIVA 1 -> 200
+8195 TENTATIVA 1 -> 200
+
+Ambos os Maestros atualizados com sucesso.

@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-08-13T00-28-22-240Z",
+  "motivo": "backup antes de migrar Cron dos 4 Maestros grandes via cookies de sessao",
+  "maestros": {
+    "8162": {
+      "nome": "Alcada_Requisicoes",
+      "versao": 150,
+      "bytesFluxo": 70165,
+      "temCronAntigo": true
+    },
+    "8195": {
+      "nome": "RFQ_Agent",
+      "versao": 79,
+      "bytesFluxo": 71028,
+      "temCronAntigo": true
+    },
+    "8238": {
+      "nome": "NEXO_Master",
+      "versao": 46,
+      "bytesFluxo": 71167,
+      "temCronAntigo": true
+    },
+    "8495": {
+      "nome": "RFQ_Operacoes",
+      "versao": 10,
+      "bytesFluxo": 61549,
+      "temCronAntigo": true
+    }
+  }
+}

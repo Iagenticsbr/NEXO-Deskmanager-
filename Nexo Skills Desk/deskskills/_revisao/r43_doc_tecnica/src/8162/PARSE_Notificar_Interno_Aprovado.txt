@@ -1,0 +1,58 @@
+#python,resultado!
+def logica(memoria):
+ import requests, datetime
+ d = memoria.get("PARSE_Aprovar_RC", {})
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ out = {"ok": "N", "erro": ""}
+ try:
+  email = str(d.get("solEmail", "")).strip()
+  if not email:
+   out["erro"] = "sem e-mail do solicitante"
+   return out
+  r = requests.post("https://api.desk.ms/Usuarios/lista", headers=H, json={"Pesquisa": email, "Ativo": "1"}, timeout=30)
+  rows = (r.json() or {}).get("root") or []
+  usuario = None
+  for x in rows:
+   if str(x.get("Email") or "").strip().lower() == email.lower():
+    usuario = x; break
+  if usuario is None and rows:
+   usuario = rows[0]
+  if usuario is None:
+   out["erro"] = "usuario nao encontrado para notificacao interna: " + email
+   return out
+  cod_usuario = str(usuario.get("Chave", ""))
+  hoje = datetime.datetime.now().strftime("%d-%m-%Y")
+  assunto = "Requisicao " + str(d.get("rc_code", "")) + " Aprovada | Central de Compras"
+  corpo = ("<!DOCTYPE html><html><body style='margin:0;background:#EEF2FB;font-family:Arial,sans-serif;padding:22px;'>"
+   "<div style='max-width:560px;margin:auto;background:#fff;border-radius:12px;overflow:hidden;'>"
+   "<div style='background:#060E28;padding:20px 28px;'><h2 style='color:#fff;margin:0;font-size:19px;'>Requisicao Aprovada</h2>"
+   "<p style='color:#0062FF;margin:4px 0 0;font-size:12px;'><b>Central de Compras - IAgentics</b></p></div>"
+   "<div style='padding:24px 28px;color:#333;font-size:14px;'>"
+   "<p>Ola, <b>" + str(d.get("solNome", "")) + "</b>!</p>"
+   "<p>Sua requisicao de compra foi <b style='color:#0A7A2F;'>aprovada</b> pelo aprovador <b>" + str(d.get("aprovador", "")) + "</b>.</p>"
+   "<table width='100%' cellpadding='7' style='border-collapse:collapse;font-size:13px;background:#F7F9FE;'>"
+   "<tr><td style='color:#555;width:40%;'>Codigo</td><td><b>" + str(d.get("rc_code", "")) + "</b></td></tr>"
+   "<tr><td style='color:#555;width:40%;'>Item</td><td><b>" + str(d.get("item", "")) + "</b></td></tr>"
+   "<tr><td style='color:#555;width:40%;'>Quantidade</td><td><b>" + str(d.get("qtd", "")) + "</b></td></tr>"
+   "<tr><td style='color:#555;width:40%;'>Valor estimado</td><td><b>R$ " + str(d.get("valor", "")) + "</b></td></tr>"
+   "<tr><td style='color:#555;width:40%;'>Centro de custo</td><td><b>" + str(d.get("cc", "")) + "</b></td></tr>"
+   "<tr><td style='color:#555;width:40%;'>Urgencia</td><td><b>" + str(d.get("urg", "")) + "</b></td></tr>"
+   "<tr><td style='color:#555;width:40%;'>RFQ gerada</td><td><b>" + str(d.get("rfq_code", "")) + "</b></td></tr>"
+   "</table><p>Esta notificacao foi enviada pelo canal interno do Desk Manager (sem SMTP configurado).</p>"
+   "</div></div></body></html>")
+  r2 = requests.put("https://api.desk.ms/Notificacoes", headers=H, json={"TNotificacao": {
+   "Chave": "", "CodUsuario": [cod_usuario], "Assunto": assunto, "Conteudo": corpo,
+   "DataInicial": hoje, "HoraInicial": "00:00", "EnviarEmail": "on", "DataFinal": hoje, "HoraFinal": "23:59"}}, timeout=30)
+  txt = (r2.text or "").strip().strip(chr(34))
+  if r2.status_code != 200 or not txt or "erro" in txt.lower():
+   out["erro"] = "falha ao criar notificacao: " + txt[:150]
+   return out
+  chave_notif = txt
+  requests.put("https://api.desk.ms/Notificacoes/enviaragora", headers={"Authorization": token, "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"}, data="Chave=" + chave_notif + "&App=Ticket", timeout=30)
+  requests.delete("https://api.desk.ms/Notificacoes", headers=H, json={"Chave": chave_notif}, timeout=30)
+  out["ok"] = "S"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

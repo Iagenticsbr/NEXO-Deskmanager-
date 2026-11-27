@@ -1,0 +1,4 @@
+Total snapshots: 3
+Chave=893 Campo26(rfq)=RFQ-7995F1FA62F64704-01
+Chave=880 Campo26(rfq)=RFQ-7995F1FA62F64704-01
+Chave=879 Campo26(rfq)=RFQ-7995F1FA62F64704-01

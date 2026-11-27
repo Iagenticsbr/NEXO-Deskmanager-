@@ -1,0 +1,15 @@
+chave | b64_len | seq(3x) | 200 | 413 | nome
+8557 |     240 | [200, 200, 200]    | 3 | 0 | RFQ - Negociacao Automatica (IA)
+8704 |   12876 | [200, 200, 200]    | 3 | 0 | Nexo - Spend - Torre de Controle Geral
+8657 |   30616 | [200, 200, 200]    | 3 | 0 | Nexo - RC - Validacao de Requisicoes (IA)
+8653 |   32308 | [200, 200, 200]    | 3 | 0 | Nexo - RC - Catalogo de Materiais e Servicos
+8286 |   42672 | [200, 200, 200]    | 3 | 0 | Formulario_Compras_Abertura_RC
+8684 |   43876 | [200, 200, 200]    | 3 | 0 | Nexo - MasterData - Conector ERP
+8451 |   65676 | [200, 200, 200]    | 3 | 0 | RFQ - Sourcing de Fornecedores (IA)
+8474 |  100612 | [200, 200, 200]    | 3 | 0 | RFQ - Portal do Fornecedor
+8197 |  100832 | [200, 200, 200]    | 3 | 0 | Spend Analysis Agent
+8195 |  161780 | [413, 413, 200]    | 1 | 2 | RFQ Agent
+8276 |  187924 | [200, 413, 413]    | 1 | 2 | Configurações RC
+8162 |  190744 | [200, 200, 200]    | 3 | 0 | Alçada de Requisições Agent
+8495 |  195320 | [413, 413, 413]    | 0 | 3 | RFQ - Operacoes de Cotacao
+8238 |  254424 | [200, 413, 413]    | 1 | 2 | NEXO

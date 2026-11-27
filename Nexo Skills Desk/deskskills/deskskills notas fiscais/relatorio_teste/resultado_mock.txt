@@ -1,0 +1,111 @@
+== Sandbox NexoSpend NF · IA simulada · 19/10/2026 15:19
+
+== 1) Subida da base ficticia: XML de NF-e/NFS-e, eventos e planilha
+OK    base XML/planilha: 74 de 74 casos com o resultado do gabarito
+OK    nota cancelada por evento posterior saiu do gasto
+
+== 2) Classificacao: itens sem sinal fiscal vao para 2 agentes independentes
+   ITEM MUITO DIFERENTE SEM PISTA XPTO                  A: Insumos de producao 45       B: Papelaria 40                 -> Insumos de producao (revisao)
+   Instalacao e manutencao de ar-condicionado split 240 A: Manutencao predial 78        B: Instalacoes 72               -> Manutencao predial (revisao)
+   KIT BOAS VINDAS PERSONALIZADO                        A: Brindes 79                   B: Brindes 76                   -> Brindes (automatico)
+   LICENCA ANUAL SOFTWARE CAD 3D                        A: Software e licencas 84       B: Software e licencas 80       -> Software e licencas (automatico)
+   LUVA NITRILICA DESCARTAVEL CX 100                    A: Materiais de limpeza e EPI 82 B: Materiais de limpeza e EPI 79 -> Materiais de limpeza e EPI (automatico)
+   CABO DE REDE CAT6 CAIXA 305M                         A: Embalagens 82                B: Hardware 80                  -> Embalagens (revisao)
+   Treinamento NR-35 trabalho em altura - turma de 20 p A: Treinamento 83               B: Treinamento 81               -> Treinamento (automatico)
+OK    7 itens sem sinal fiscal passaram pelos 2 agentes
+OK    fila de revisao com 2 agentes: 3 item(ns); com 1 agente seriam 3
+OK    divergencia entre agentes vai para revisao (com 1 agente entraria errado: CABO DE REDE CAT6 CAIXA 305M)
+
+== 3) PDF: regras + leitor A + leitor B + arbitro + checagens cruzadas
+   P1 DANFE limpo com frete e desconto (itens nao somam o total s -> nova         no_gasto     conf.100 duvidas=- (0.7s)
+OK    pdf_p1.pdf: status no_gasto (esperado no_gasto)
+   P2 leitor A leu o total errado (1 casa a menos)                -> nova         no_gasto     conf.94 duvidas=- (0.1s)
+OK    pdf_p2.pdf: status no_gasto (esperado no_gasto)
+OK    pdf_p2.pdf: camada de consenso corrigiu valor_total (confirmado por regras e leitor B e soma dos itens; descartado: leitor A leu 1244.5)
+   P3 leitor B trocou emitente e destinatario                     -> nova         no_gasto     conf.88 duvidas=- (0.1s)
+OK    pdf_p3.pdf: status no_gasto (esperado no_gasto)
+OK    pdf_p3.pdf: camada de consenso corrigiu emitente_doc (confirmado por chave de acesso e regras e leitor A; descartado: leitor B leu 73100001000181 (inválido))
+   P4 NFS-e de servico limpa                                      -> nova         no_gasto     conf.100 duvidas=- (0.1s)
+OK    pdf_p4.pdf: status no_gasto (esperado no_gasto)
+   P5 OCR trocou 1 digito do CNPJ do prestador (DV invalido)      -> conferencia  conferencia  conf.75 duvidas=emitente_doc (0.1s)
+OK    pdf_p5.pdf: status conferencia (esperado conferencia)
+OK    pdf_p5.pdf: conferencia pede SO ['emitente_doc'] (pediu ['emitente_doc'])
+   P6 total da nota ilegivel no PDF                               -> conferencia  conferencia  conf.80 duvidas=valor_total (0.1s)
+OK    pdf_p6.pdf: status conferencia (esperado conferencia)
+OK    pdf_p6.pdf: conferencia pede SO ['valor_total'] (pediu ['valor_total'])
+   P7 invoice estrangeira em US$                                  -> nova         no_gasto     conf.100 duvidas=- (0.1s)
+OK    pdf_p7.pdf: status no_gasto (esperado no_gasto)
+   P8 proposta comercial (nao e nota)                             -> nao_e_nota   None         conf.None duvidas=- (0.0s)
+OK    pdf_p8.pdf: resultado nao_e_nota
+   P9 PDF de nota que ja entrou por XML (nao pode duplicar)       -> ja_existia   no_gasto     conf.None duvidas=- (0.1s)
+OK    pdf_p9.pdf: resultado ja_existia
+   P10 leitor A leu o vencimento como emissao (arbitro decide)    -> nova         no_gasto     conf.96 duvidas=- (0.1s)
+OK    pdf_p10.pdf: status no_gasto (esperado no_gasto)
+OK    pdf_p10.pdf: data resolvido (decidido pelo árbitro: "0.001/0001-81
+DATA DA EMISSÃO
+08/06/2026")
+   P11 OCR trocou 0 por O na chave de acesso                      -> nova         no_gasto     conf.100 duvidas=- (0.1s)
+OK    pdf_p11.pdf: status no_gasto (esperado no_gasto)
+   P12 os dois leitores de IA falharam                            -> problema     problema     conf.None duvidas=- (0.1s)
+OK    pdf_p12.pdf: status problema (esperado conferencia/problema)
+   PDFs que entraram sozinhos: 8 · pedindo conferencia: 2 (antes, qualquer divergencia mandava a nota inteira para digitar)
+
+== 3b) Conferencia so dos campos em duvida
+OK    P5: pessoa corrigiu so o CNPJ -> nota no gasto (no_gasto)
+OK    P6: pessoa informou so o total -> nota no gasto (no_gasto)
+OK    P6: IPI rateado nos itens: soma dos itens 3.360,00 = total 3.360,00
+OK    P9: a NF-e continua 1 nota so (XML + PDF), sem gasto duplicado
+
+== 4) Motor de recomendacoes
+OK    recalculo: 13 oportunidades (13 novas)
+OK    tipos de oportunidade encontrados: consolidar, contrato, formalizar, preco, tail, volume
+OK    toda recomendacao tem evidencias (3+) e proximos passos (2+)
+   todas as 13 recomendacoes: gasto enderecavel = soma das notas que sustentam o numero
+   [ALTA] Contrato de fornecimento com a Contract Packaging Embalagens · score 86 · últimos 12 meses
+        - 15 notas entre 10/11/2025 e 08/10/2026, em 12 meses diferentes
+        - R$ 156.180 = 29,6% de todo o gasto do período (R$ 527.597)
+        - Maior nota: R$ 12.960 (número 1004 de 08/07/2026, Contract Packaging Embalagens)
+   [MEDIA] Formalizar consultoria de gestao com Project Sunrise Consult · score 64 · últimos 12 meses
+        - 11 notas entre 05/01/2026 e 05/10/2026, em 10 meses diferentes
+        - R$ 82.975 = 15,7% de todo o gasto do período (R$ 527.597)
+        - Maior nota: R$ 7.715 (número 1038 de 05/01/2026, Project Sunrise Consultoria)
+   [MEDIA] Negociar preço de filme stretch 500 mm 25 micras · score 60 · últimos 12 meses
+        - 13 notas entre 10/11/2025 e 08/10/2026, em 12 meses diferentes
+        - R$ 63.740 = 12,1% de todo o gasto do período (R$ 527.597)
+        - Maior nota: R$ 5.580 (número 1004 de 08/07/2026, Contract Packaging Embalagens)
+   [MEDIA] Consolidar fornecedores de frete · score 56 · últimos 12 meses
+        - 11 notas entre 20/11/2025 e 20/09/2026, em 11 meses diferentes
+        - R$ 48.000 = 9,1% de todo o gasto do período (R$ 527.597)
+        - Maior nota: R$ 4.500 (número 1044 de 20/08/2026, Via Norte Logistica)
+
+== 5) Painel e relatorio de insights
+OK    painel: soma das categorias (527.597,30) = gasto total (527.597,30)
+OK    relatorio de insights gerado (11 insights, 6 oportunidades)
+OK    insights e painel mostram o mesmo gasto (R$ 527.597)
+   camadas: Cálculo pelas notas: 109 itens de 79 notas no período; nenhum número vem da IA | Redator IA: rascunho escrito | Revisor IA: aprovou o rascunho sem ressalvas | Checagem dos números: todo número do texto confere com os cálculos
+OK    texto final escrito pela IA e aprovado nas checagens (fonte=ia)
+OK    insights cobrem 10 frentes: categorias, compras_pequenas, concentracao, contratos, fornecedores, oportunidades, panorama, precos, previsao, qualidade
+OK    cada oportunidade do relatorio traz evidencias das notas
+OK    redator inventou 'R$ 987.654': o numero NAO chegou ao relatorio (Cálculo pelas notas: 109 itens de 79 notas no período; nenhum número vem da IA | Redator IA: rascunho escrito; trouxe número que não existe nos fatos | Revisor IA: corrigiu 1 ponto(s) do rascunho | Checagem dos números: todo número do texto confere com os cálculos)
+
+   RESUMO EXECUTIVO: Nos últimos 12 meses, o gasto foi de R$ 527.597 em 79 notas de 23 fornecedores. Ha R$ 461.912 de gasto enderecavel em oportunidades de sourcing, com economia estimada de R$ 31.092 a R$ 67.178.
+   - 13 oportunidade(s) de sourcing mapeada(s): Somam R$ 461.912 de gasto endereçável; economia estimada de R$ 31.092 a R$ 67.178. A primeira da fila: Contrato de fornecimento com a Contract Packaging Embalagens (score 86/100)
+   - Serviços sem contrato registrado: R$ 248.714 em serviços de 11 fornecedor(es) sem contrato no cadastro (47,1% do gasto). Maior: Project Sunrise Consultoria com R$ 82.975
+   - 22 fornecedor(es) novo(s) no período: Somam R$ 458.602 (86,9% do gasto). Maiores: Contract Packaging Embalagens (R$ 156.180), Project Sunrise Consultoria (R$ 82.975), Global Molds (R$ 60.090). Confira homologação e se houve cotação
+   - 2 compra(s) recorrente(s) prevista(s) nos próximos 30 dias: Cerca de R$ 17.955. Antecipe a negociação: Contract Packaging Embalagens (embalagens) por volta de 07/11/2026, ~R$ 10.412; Project Sunrise Consultoria (consultoria de gestao) por volta de 04/11/2026, ~R$ 7.543
+   Prioridades:
+   1. Contrato de fornecimento com a Contract Packaging Embalagens: Volume anual com preço travado e cláusula de índice (R$ 156.180 endereçável, score 86/100)
+   2. Formalizar consultoria de gestao com Project Sunrise Consult: MSA e SOW com teto de horas e entregas definidas (R$ 82.975 endereçável, score 64/100)
+   3. Negociar preço de filme stretch 500 mm 25 micras: Negociar preço-alvo no menor patamar pago (R$ 63.740 endereçável, score 60/100)
+   4. Antecipar a negociação das 2 compra(s) recorrente(s) prevista(s) para os próximos 30 dias (~R$ 17.955)
+
+== 6) Leituras da tela
+OK    banco de notas: 89 notas
+OK    fila de revisao abre (ok)
+OK    detalhe da recomendacao traz evidencias, riscos e proximos passos
+OK    detalhe da nota de PDF mostra as camadas da leitura (5)
+
+Chamadas de IA: arbitro_pdf 3 (3 com resposta, 0s); classificador_a 7 (7 com resposta, 0s); classificador_b 7 (7 com resposta, 0s); leitor_a 11 (11 com resposta, 0s); leitor_b 11 (11 com resposta, 0s); outro 2 (0 com resposta, 0s); redator_relatorio 2 (2 com resposta, 0s); revisor_relatorio 2 (2 com resposta, 0s)
+Tempo total: 4s
+
+0 falha(s)

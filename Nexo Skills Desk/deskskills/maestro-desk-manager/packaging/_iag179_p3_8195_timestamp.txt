@@ -1,0 +1,41 @@
+BACKUP salvo em backups\IAG-179-P3-8195-20261002T061635
+PASSO 1 OK: span de timestamp inserido ao lado do botao Atualizar da topbar
+PASSO 2 OK: boot() marca o timestamp da topbar apos recarregar
+PASSO 2b OK: funcao marcarTopbarAtualizado() adicionada
+PASSO 3 OK: botao 'Atualizar' + timestamp inseridos no cabecalho do dossie
+PASSO 4 OK: funcoes marcarDossieAtualizado()/atualizarDossie() adicionadas (reaproveita abrirDossie)
+Tamanho do PARSE_Page_Html: antes=77182 depois=78264 (delta=1082)
+TRAVA_OK: nenhum bloco adicionado/removido
+TRAVA_OK: unico bloco alterado foi PARSE_Page_Html
+TRAVA_OK: node --check no JS final OK
+TRAVA_OK: round-trip base64(urlencode(json)) confere. len_b64=221120
+TENTATIVA 1 -> HTTP-413
+TENTATIVA 2 -> HTTP-413
+TENTATIVA 3 -> HTTP-413
+TENTATIVA 4 -> HTTP-413
+TENTATIVA 5 -> HTTP-413
+TENTATIVA 6 -> HTTP-413
+TENTATIVA 7 -> HTTP-413
+TENTATIVA 8 -> HTTP-413
+TENTATIVA 9 -> HTTP-413
+TENTATIVA 10 -> HTTP-413
+TENTATIVA 11 -> HTTP-413
+TENTATIVA 12 -> HTTP-413
+TENTATIVA 13 -> HTTP-413
+TENTATIVA 14 -> HTTP-413
+TENTATIVA 15 -> HTTP-413
+TENTATIVA 16 -> HTTP-413
+TENTATIVA 17 -> HTTP-413
+TENTATIVA 18 -> HTTP-413
+TENTATIVA 19 -> HTTP-413
+TENTATIVA 20 -> HTTP-413
+TENTATIVA 21 -> HTTP-413
+TENTATIVA 22 -> HTTP-413
+TENTATIVA 23 -> HTTP-413
+TENTATIVA 24 -> HTTP-413
+TENTATIVA 25 -> HTTP-413
+TENTATIVA 26 -> HTTP-413
+TENTATIVA 27 -> HTTP-413
+TENTATIVA 28 -> HTTP-413
+TENTATIVA 29 -> 200 (resp=8195)
+VERIFICACAO: topbar_fn_ok=True dossie_fn_ok=True dossie_span_ok=True

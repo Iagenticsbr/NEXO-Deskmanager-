@@ -1,0 +1,8 @@
+REQUEST is_str=False
+{"method": "SMTP", "user": "{{PARSE_EnviarNegociacao.smtpUser}}", "pwd": "{{PARSE_EnviarNegociacao.smtpSenha}}", "server": "{{PARSE_EnviarNegociacao.smtpHost}}", "port": "{{PARSE_EnviarNegociacao.smtpPorta}}", "tls": "1", "from": {"email": "{{PARSE_EnviarNegociacao.smtpFrom}}"}, "to": [{"email": "{{PARSE_EnviarNegociacao.destino}}"}], "subject": "{{PARSE_EnviarNegociacao.assunto}}", "body": "{{PARSE_EnviarNegociacao.corpo}}"}
+--- out assunto @ 4789 ---
+'500]\n  out.update({"ok": "S", "destino": destino, "assunto": assunto_in, "corpo": corpo, "rfq": rfq,'
+--- assunto_in def @ 1318 ---
+'assunto_in = str(b.get("assunto", "")).strip()\n  mensagem_in = str(b.g'
+--- rfq def @ 1832 ---
+'rfq = str(c.get("Campo26", ""))\n  nomef = c.get("C'

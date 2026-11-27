@@ -1,0 +1,117 @@
+#python,resultado!
+def logica(memoria):
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid, q=""):
+  import requests
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def _put(H, tid, row):
+  import requests
+  return requests.put("https://api.desk.ms/TablesMaestro%d" % tid, headers=H, json={"TTableMaestro": row}, timeout=30)
+ def _pacote(rfq):
+  import re as _re
+  m = _re.match(r"^(RFQ-.+)-(\d{2})$", str(rfq or ""))
+  return m.group(1) if m else str(rfq or "")
+ def _preco(p):
+  try:
+   v = str(p.get("Campo34") or "").replace(",", ".")
+   if v:
+    return float(v)
+   return float(p.get("Campo1") or 0) / 100.0
+  except Exception:
+   return 0.0
+ def _int(v, d=0):
+  try:
+   return int(float(str(v).replace(",", ".")))
+  except Exception:
+   return d
+ def _flt(v, d=0.0):
+  try:
+   return float(str(v).replace(",", "."))
+  except Exception:
+   return d
+ def _linhas_pacote(H, pacote):
+  rows = [x for x in _rows(H, 26, pacote) if str(x.get("Campo27", "")).startswith(pacote + "-") or str(x.get("Campo27", "")) == pacote]
+  rows.sort(key=lambda x: str(x.get("Campo27", "")))
+  return rows
+ def _props_pacote(H, pacote):
+  out = []
+  for x in _rows(H, 7, pacote):
+   c26 = str(x.get("Campo26", ""))
+   if c26 == pacote or c26.startswith(pacote + "-"):
+    out.append(x)
+  return out
+ def _convs_pacote(H, pacote):
+  out = []
+  for x in _rows(H, 6, pacote):
+   c26 = str(x.get("Campo26", ""))
+   if c26 == pacote or c26.startswith(pacote + "-"):
+    out.append(x)
+  return out
+ def _cfg(H, pacote):
+  import json as _j
+  def _snap(_sn):
+   return {"email_envio": _sn.get("email_envio", ""), "prazo_max_entrega": _sn.get("prazo_max_entrega", ""),
+    "prazos_pagamento_aceitos": _sn.get("prazos_pagamento_aceitos", ""), "instrucoes_mapa": _sn.get("instrucoes_mapa", ""),
+    "regras_aceite": _sn.get("regras_aceite", "")}
+  try:
+   for _s in _rows(H, 25):
+    c26 = str(_s.get("Campo26", ""))
+    if c26 == pacote or c26.startswith(pacote):
+     return _snap(_j.loads(_s.get("Campo27") or "{}"))
+  except Exception:
+   pass
+  rows = _rows(H, 8)
+  r0 = rows[0] if rows else {}
+  return {"email_envio": r0.get("Campo26", ""), "prazo_max_entrega": r0.get("Campo9", ""),
+   "prazos_pagamento_aceitos": r0.get("Campo30", ""), "instrucoes_mapa": r0.get("Campo29", ""),
+   "regras_aceite": r0.get("Campo31", "")}
+ def _smtp(H, email_envio):
+  rows = _rows(H, 4)
+  alvo = rows[0] if rows else {}
+  idu = str(email_envio or "").strip()
+  for x in rows:
+   if idu and str(x.get("Campo26") or "").strip() == idu:
+    alvo = x
+    break
+  return {"host": alvo.get("Campo27", ""), "senha": alvo.get("Campo28", ""), "user": alvo.get("Campo29", ""),
+   "from": alvo.get("Campo30", ""), "porta": str(alvo.get("Campo1", "") or "587")}
+ def _ev_sel(H, pacote):
+  """Ultimo evento de selecao (JSON) por pacote; None se nao houver."""
+  import json as _j
+  chave = "SELECAO:" + pacote
+  evs = [x for x in _rows(H, 21, chave) if str(x.get("Campo26")) == chave and str(x.get("Campo27")) in ("SelecaoSalva", "SelecaoConcluida")]
+  evs.sort(key=lambda x: (str(x.get("Campo29", "")), _int(x.get("Chave"), 0)))
+  if not evs:
+   return None, []
+  ult = evs[-1]
+  try:
+   return _j.loads(ult.get("Campo31") or "{}"), evs
+  except Exception:
+   return None, evs
+
+ import json
+ b = memoria.get("BEGIN_init", {})
+ H = _api(memoria)
+ out = {"ok": "N", "erro": "", "selecao_json": ""}
+ try:
+  rfq = str(b.get("chaveRFQ", "")).strip()
+  if not rfq:
+   out["erro"] = "chaveRFQ obrigatoria"
+   return out
+  pacote = _pacote(rfq)
+  sel, evs = _ev_sel(H, pacote)
+  estado = "nenhuma"
+  if evs:
+   estado = "em aprovacao" if str(evs[-1].get("Campo27")) == "SelecaoConcluida" else "rascunho"
+  out["selecao_json"] = json.dumps({"pacote": pacote, "selecao": sel, "estado": estado}, ensure_ascii=False)
+  out["ok"] = "S"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

@@ -1,0 +1,33 @@
+TITULO: Nexo_RFQ_Compras
+CHAVES TTableCMaestro: ['AIRetorno', 'AISearch', 'Anexo', 'AnexoTmp', 'App', 'CEJsonExemplo', 'CEJsonExemplo2', 'CEJsonLegenda', 'CamposExtras', 'Chave', 'DispBIs', 'ID', 'Kanban', 'KanbanJsonExemplo', 'Menu', 'Parquet', 'Titulo']
+N COLUNAS: 28
+  {"name": "Campo26", "type": "text", "label": "ChaveRC", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo27", "type": "text", "label": "ChaveRFQ", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo28", "type": "text", "label": "Item", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo29", "type": "text", "label": "Qtd", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo30", "type": "text", "label": "Urgencia", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo31", "type": "text", "label": "Valor estimado", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo32", "type": "text", "label": "Centro de custo", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo33", "type": "text", "label": "Status", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo34", "type": "text", "label": "Solicitante", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo35", "type": "text", "label": "Data Solicitação", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo36", "type": "text", "label": "Data Necessidade", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo37", "type": "text", "label": "Código Item", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo38", "type": "text", "label": "Categoria", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo39", "type": "text", "label": "Unidade", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo40", "type": "text", "label": "Valor Unit. (R$) — calculado (Valor Estimado ÷ Qtd)", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo41", "type": "text", "label": "Moeda", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo42", "type": "text", "label": "Conta Contábil", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo43", "type": "text", "label": "Aprovador", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo44", "type": "text", "label": "Fornecedor Sugerido", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo45", "type": "text", "label": "CNPJ Fornecedor", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo46", "type": "text", "label": "Cond. Pagamento", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo47", "type": "text", "label": "Prazo Entrega (dias)", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo48", "type": "text", "label": "Nº Cotações", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo49", "type": "text", "label": "Justificativa", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo50", "type": "text", "label": "Observações", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo51", "type": "text", "label": "Aprovadorrc", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo52", "type": "text", "label": "Email", "description": "", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+  {"name": "Campo53", "type": "text", "label": "Comprador Responsavel", "description": "Comprador atribuido para conduzir esta RFQ, definido por categoria em Nexo_RFQ_Config", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}
+
+TOP-LEVEL KEYS: ['TColunas', 'TPerms', 'TTableCMaestro']

@@ -1,0 +1,6 @@
+BACKUP salvo em backups\IAG-34-P5-008784-20261002T092441
+PASSO 0 OK: constante CST_INDICE_CHAVES_28 criada com [1365]
+PASSO 0b OK: bloco PARSE_Config28 adicionado
+Tree atualizada: PARSE_Config28 inserido entre BEGIN_init e PARSE_Authorization
+PASSO 1 OK: PARSE_ListarCompradoresConfig usa indice+rota singular
+Tamanho PARSE_ListarCompradoresConfig: antes=2488 depois=2679

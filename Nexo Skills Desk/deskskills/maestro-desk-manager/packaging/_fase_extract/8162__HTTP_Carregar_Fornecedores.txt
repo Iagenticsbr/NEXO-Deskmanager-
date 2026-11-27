@@ -1,0 +1,28 @@
+{
+  "request": {
+    "method": "POST",
+    "header": [
+      {
+        "key": "Authorization",
+        "value": "{{PARSE_Authorization.Authorization}}"
+      }
+    ],
+    "body": {
+      "Pesquisa": "",
+      "Ativo": "S",
+      "Colunas": {
+        "Chave": "on",
+        "Fornecedor": "on",
+        "Fantasia": "on",
+        "RazaoSocial": "on",
+        "Email": "on",
+        "Telefone": "on"
+      }
+    },
+    "url": "https://api.desk.ms/Clientes/lista"
+  },
+  "response_model": {
+    "root": [],
+    "total": ""
+  }
+}

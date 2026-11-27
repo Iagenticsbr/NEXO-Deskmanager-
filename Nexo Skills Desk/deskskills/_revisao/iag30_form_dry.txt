@@ -1,0 +1,2 @@
+﻿template 42665 chars | b64 22776 -> 24060 | consts alteradas: ['CST_FORM_TEMPLATE_LZSS']
+DRY-RUN

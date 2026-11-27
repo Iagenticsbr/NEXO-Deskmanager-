@@ -1,0 +1,19 @@
+{
+ "antes": {
+  "8969": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8969.gYaXoUwv50QsEwSHX6iWg82WmrGdBiRUaG3pMPl4PuMLjfEpkDTYv79qRIdZc8eD",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8969.gYaXoUwv50QsEwSHX6iWg82WmrGdBiRUaG3pMPl4PuMLjfEpkDTYv79qRIdZc8eD&get=true",
+   "Versao": 1,
+   "Ativo": "S",
+   "fluxo_len": 137693,
+   "CodDir": 0,
+   "Nome": "Calculadora Maestro e IA"
+  }
+ },
+ "pastas": [],
+ "plano": {
+  "Ferramentas": [
+   "8969"
+  ]
+ }
+}

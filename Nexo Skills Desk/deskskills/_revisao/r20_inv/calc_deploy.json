@@ -1,0 +1,11 @@
+{
+ "iagentics": {
+  "operadores": "4",
+  "cron": "CRON_comprai_auth",
+  "segredo": "6c4675b46fafb3a35a1ae2b232a85ef41124b48fa28981124e250bbec4ba5741",
+  "tid": 55,
+  "chave": "8969",
+  "url": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8969.gYaXoUwv50QsEwSHX6iWg82WmrGdBiRUaG3pMPl4PuMLjfEpkDTYv79qRIdZc8eD",
+  "embed": "000015"
+ }
+}

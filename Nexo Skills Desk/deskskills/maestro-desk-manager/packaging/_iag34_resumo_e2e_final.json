@@ -1,0 +1,12 @@
+{
+  "pendencia_aparece_para_aprovador_indicado": true,
+  "bloqueio_auto_aprovacao_ok": true,
+  "aprovar_funciona": true,
+  "aprovar_libera_para_alcada": true,
+  "motivo_obrigatorio_na_reprovacao": true,
+  "reprovar_funciona_com_motivo_visivel": true,
+  "delegacao_funciona": true,
+  "pendencia_aparece_para_delegado": true,
+  "pendencia_nao_aparece_mais_para_original": true,
+  "resultado_geral": true
+}

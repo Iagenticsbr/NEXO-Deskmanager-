@@ -1,0 +1,34 @@
+﻿compilacao OK
+
+== Importar: descricao obrigatoria ==
+ok=S criados=3 existentes=0 atualizados=1 invalidos=[(3, 'Descricao obrigatoria: informe o que o f'), (4, 'Descricao obrigatoria: informe o que o f')]
+legado apos importar: 'Categoria: TI e Tecnologia\nDescricao: Presta suporte tecnico e manutencao de computadores'
+
+== AtualizarDescricaoFornecedor ==
+curta -> N Descricao obrigatoria: informe o que o fornecedor faz e forn
+valida -> S Presta suporte tecnico, manutencao e venda de note
+obs final: 'Categoria: TI e Tecnologia\nDescricao: Presta suporte tecnico, manutencao e venda de notebooks usados'
+
+== Listar devolve descricao ==
+fornecedores: 1013 | de teste com descricao: [('Gama Cenografia', True), ('Beta Papelaria', True), ('Alfa Informatica', True), ('Legado Sem Descric', True)]
+
+== Buscas com fornecedores DESCRITOS (IA + regra) ==
+[Sugerir Notebook] 4.3s aviso=
+     homologado [TESTE REG] Alfa Informatica           fonte=ia    | Fornece: Revende notebooks, desktops e perifericos de informatica para
+     homologado [TESTE REG] Legado Sem Descricao       fonte=ia    | Fornece: Presta suporte tecnico, manutencao e venda de notebooks usado
+     mercado   Positivo Tecnologia                    fonte=ia    | Fabricante brasileira de notebooks corporativos com processadores Inte
+[Sugerir Cenografia p/ evento] 6.0s aviso=
+     homologado [TESTE REG] Gama Cenografia            fonte=ia    | Fornece: Monta cenografia, stands e estruturas para eventos corporativ
+     mercado   Montana Express                        fonte=ia    | Empresa brasileira conhecida por montagem de stands em feiras
+[Busca IA 'papelaria'] 3.6s aviso=
+     homologado [TESTE REG] Beta Papelaria             fonte=ia    | Fornece: Vende papelaria, cadeiras e materiais de escritorio | palavra
+[Busca IA 'eventos'] 3.8s aviso=Alguns cadastros nao tem descricao do que o fornecedor fornece.
+     homologado [TESTE REG] Gama Cenografia            fonte=ia    | Fornece: Monta cenografia, stands e estruturas para eventos corporativ
+     homologado Eventos 360 Ltda                       fonte=ia    | Categoria Marketing e Eventos (cadastro sem descricao do que fornece) 
+     homologado Eventos Barbosa Criativa EIRELI        fonte=ia    | Categoria Marketing e Eventos (cadastro sem descricao do que fornece) 
+     homologado Eventos Brasil Barbosa ME              fonte=ia    | Categoria Marketing e Eventos (cadastro sem descricao do que fornece) 
+     homologado Eventos Brasil EPP                     fonte=ia    | Categoria Marketing e Eventos (cadastro sem descricao do que fornece) 
+[Cadastro por descricao 'cenografia'] -> [('[TESTE REG] Gama Cenografia', 'Monta cenografia, stands e est')]
+[CNPJ do legado] -> S | descricao: Presta suporte tecnico, manutencao e ven
+
+residuo [TESTE REG] em Clientes: 4

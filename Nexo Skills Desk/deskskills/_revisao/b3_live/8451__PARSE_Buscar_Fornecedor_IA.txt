@@ -1,0 +1,111 @@
+#python,response!
+import requests, json
+
+auth = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+begin = memoria.get("BEGIN_init", {})
+cfg = memoria.get("PARSE_Config_Sourcing", {})
+headers_json = {"Authorization": auth, "Content-Type": "application/json"}
+
+termos = str(begin.get("termos", "")).strip()
+item = begin.get("item", "")
+qtd = begin.get("qtd", "")
+valor = begin.get("valor", "")
+
+clientes_url = cfg.get("clientes_url", "https://api.desk.ms/Clientes")
+ai_url = cfg.get("ai_url", "https://integrations.desk.ms/v1/deskmanager.ai.prompt")
+
+if not termos:
+    response = {"resultados_json": "[]", "aviso_geral": "Digite palavras para buscar."}
+else:
+    candidatos = []
+    candidatos_por_chave = {}
+    try:
+        resp = requests.post(
+            clientes_url + "/lista",
+            headers=headers_json,
+            json={"Pesquisa": "", "Ativo": "S", "Colunas": {"Chave": "on", "Fornecedor": "on", "Fantasia": "on", "RazaoSocial": "on", "Email": "on"}}
+        )
+        lista = resp.json().get("root", [])
+        homologados = [c for c in lista if str(c.get("Fornecedor", "")).upper() == "S"]
+        for c in homologados[:40]:
+            try:
+                det = requests.post(clientes_url, headers=headers_json, json={"Chave": c.get("Chave")})
+                tc = det.json().get("TCliente", {})
+                entry = {
+                    "chave": c.get("Chave"),
+                    "nome": tc.get("Fantasia") or c.get("Fantasia"),
+                    "email": tc.get("Email") or c.get("Email"),
+                    "observacoes": tc.get("Observacoes", "")
+                }
+                candidatos.append(entry)
+                candidatos_por_chave[str(entry["chave"])] = entry
+            except Exception:
+                pass
+    except Exception:
+        pass
+
+    prompt_system = (
+        "Voce e o Agente de Busca de Fornecedores da integracao IAgentics + Desk Manager. "
+        "O usuario descreve, em palavras livres e simples, o tipo de fornecedor que procura. "
+        "Sua tarefa: buscar na LISTA DE FORNECEDORES CADASTRADOS fornecida os que melhor combinam com a busca do usuario (ate 5), "
+        "ordenados do mais relevante para o menos relevante, considerando nome, ramo e as observacoes de cada um. "
+        "Se houver item, quantidade ou valor de uma requisicao de compra (RC) informados, avalie tambem se cada fornecedor sugerido "
+        "realmente atende a esses requisitos. Seja RIGOROSO nessa avaliacao: so marque compativel_rc=true se o nome, ramo ou as "
+        "observacoes cadastradas do fornecedor derem evidencia CONCRETA de que ele atua no ramo do item da RC. Se as observacoes "
+        "forem genericas, vazias, ou nao mencionarem nada relacionado ao item da RC, marque compativel_rc=false mesmo que o "
+        "fornecedor combine com as palavras da busca, e explique em 'alerta' que nao ha evidencia suficiente no cadastro para "
+        "confirmar que ele atende a esse item -- recomende validar diretamente com o fornecedor antes de convidar. Quando nao "
+        "houver RC informada (item vazio), marque compativel_rc=true e alerta=null. "
+        "Se nenhum fornecedor da lista combinar bem com a busca, pode sugerir no maximo 1 fornecedor de mercado (fora da lista, "
+        "do seu conhecimento geral), com chave_cliente=null e email=null, e preencha 'aviso_geral' explicando que nao ha um bom "
+        "fornecedor cadastrado para essa busca e recomendando cadastro manual. Se a lista cadastrada ja atende bem, aviso_geral=null. "
+        "Regra critica: chave_cliente DEVE ser exatamente uma chave presente na lista fornecida para tipo=homologado -- nunca invente "
+        "um fornecedor cadastrado que nao esteja na lista, mesmo que voce conheca empresas do ramo. "
+        "Responda EXCLUSIVAMENTE com um JSON valido, sem texto antes ou depois, no formato: "
+        "{\"resultados\": [{\"tipo\": \"homologado\" ou \"mercado\", \"chave_cliente\": numero-ou-null, \"nome\": string, "
+        "\"email\": string-ou-null, \"motivo\": string, \"compativel_rc\": true ou false, \"alerta\": string-ou-null}], "
+        "\"aviso_geral\": string-ou-null}"
+    )
+    prompt_user = json.dumps({
+        "busca": termos, "item_rc": item, "quantidade_rc": qtd, "valor_rc": valor,
+        "fornecedores_cadastrados": candidatos
+    }, ensure_ascii=False)
+
+    resultados_brutos = []
+    aviso_geral_ia = None
+    try:
+        ia = requests.post(ai_url, headers=headers_json, json={"system": prompt_system, "user": prompt_user})
+        body = ia.json()
+        texto = body.get("response", "") if isinstance(body, dict) else str(body)
+        inicio = texto.find("{")
+        fim = texto.rfind("}")
+        if inicio != -1 and fim != -1:
+            parsed = json.loads(texto[inicio:fim + 1])
+            resultados_brutos = parsed.get("resultados", [])
+            aviso_geral_ia = parsed.get("aviso_geral")
+    except Exception:
+        resultados_brutos = []
+
+    homologados_validos = []
+    mercado_valido = None
+    for s in resultados_brutos:
+        tipo = str(s.get("tipo", "")).strip().lower()
+        if tipo == "homologado":
+            chave = str(s.get("chave_cliente", ""))
+            real = candidatos_por_chave.get(chave)
+            if real and len(homologados_validos) < 5:
+                homologados_validos.append({
+                    "tipo": "homologado", "chave_cliente": real["chave"], "nome": real["nome"], "email": real["email"],
+                    "motivo": s.get("motivo", ""), "compativel_rc": bool(s.get("compativel_rc", True)), "alerta": s.get("alerta")
+                })
+        elif tipo == "mercado" and mercado_valido is None:
+            mercado_valido = {
+                "tipo": "mercado", "chave_cliente": None, "nome": s.get("nome", ""), "email": None,
+                "motivo": s.get("motivo", ""), "compativel_rc": bool(s.get("compativel_rc", True)), "alerta": s.get("alerta")
+            }
+
+    resultados_finais = list(homologados_validos)
+    if mercado_valido:
+        resultados_finais.append(mercado_valido)
+
+    response = {"resultados_json": json.dumps(resultados_finais, ensure_ascii=False), "aviso_geral": aviso_geral_ia}

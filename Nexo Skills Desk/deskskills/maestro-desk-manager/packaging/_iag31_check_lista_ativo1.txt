@@ -1,0 +1,4 @@
+status=200
+{
+  "erro": "Este método não pode ser acessado diretamente."
+}

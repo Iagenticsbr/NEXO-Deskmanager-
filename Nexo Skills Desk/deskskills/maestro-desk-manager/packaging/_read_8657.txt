@@ -1,0 +1,7 @@
+MAESTRO 8657 Nome='Nexo - RC - Validacao de Requisicoes (IA)' Versao=4 Ativo=S
+PLUS_COUNT 36
+BLOCOS 2
+  - BEGIN_init (26 chars)
+  - PARSE_Validador (12171 chars)
+CONSTS []
+BACKUP backups\fase-proxima-20260925T080722\maestro-8657.json

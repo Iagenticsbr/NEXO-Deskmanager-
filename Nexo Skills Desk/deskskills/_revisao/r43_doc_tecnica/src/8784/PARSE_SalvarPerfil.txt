@@ -1,0 +1,107 @@
+#python,resultado!
+def logica(memoria):
+ def _nx_guard(memoria, nivel):
+  import base64, hmac, hashlib, json, time, requests
+  b = memoria.get("BEGIN_init", {}) or {}
+  cfg = memoria.get("PARSE_Config28", {}) or {}
+  sec = str(cfg.get("nx_secret") or "")
+  def negar(m):
+   return {"ok": "N", "erro": m}
+  ctx = str(b.get("ctx") or "")
+  if not sec or "." not in ctx:
+   return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+  part, sig = ctx.rsplit(".", 1)
+  esp = base64.urlsafe_b64encode(hmac.new(sec.encode(), ("nx1." + part).encode(), hashlib.sha256).digest()).decode().rstrip("=")
+  if not hmac.compare_digest(esp, sig):
+   return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+  try:
+   d = json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)).decode())
+  except Exception:
+   return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+  if int(d.get("x", 0)) < time.time():
+   return negar("Sessao expirada. Recarregue o Nexo (F5).")
+  email = str(d.get("e", "")).strip().lower()
+  perfis = set()
+  alias = ""
+  if email in [x.strip().lower() for x in str(cfg.get("nx_masters") or "").split(",") if x.strip()]:
+   perfis.add("master")
+  H = {"Authorization": memoria.get("PARSE_Authorization", {}).get("Authorization", ""), "Content-Type": "application/json"}
+  try:
+   r = requests.post("https://api.desk.ms/TablesMaestro21/lista", headers=H, json={"Pesquisa": "PERFIL:" + email, "Ativo": "1"}, timeout=30)
+   linhas = [x for x in ((r.json() or {}).get("root") or []) if x.get("Campo27") == "PerfilAcesso" and str(x.get("Campo26", "")) == "PERFIL:" + email]
+   linhas.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+   if linhas:
+    dd = json.loads(linhas[-1].get("Campo31") or "{}")
+    if str(dd.get("ativo", "S")).upper() != "N":
+     perfis.update([p for p in (dd.get("perfis") or []) if p in ("master", "comprador", "gestor")])
+    alias = str(dd.get("alias") or "").strip()
+  except Exception:
+   pass
+  if nivel not in perfis:
+   return negar("Voce nao tem permissao para esta acao.")
+  b["por"] = str(d.get("n", "")).strip()[:80]
+  if nivel == "gestor":
+   nome = alias or str(d.get("n", "")).strip()
+   for k in ("nome_aprovador", "aprovador", "aprovador_original"):
+    if k in b:
+     b[k] = nome
+  return True
+
+ r = _nx_guard(memoria, 'master')
+ if r is not True:
+  return r
+ import requests, json as _j, datetime
+ b = memoria.get("BEGIN_init", {})
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ T = "https://api.desk.ms/TablesMaestro21"
+ VALIDOS = ("master", "comprador", "gestor", "superaprovador")
+ def ler():
+  r = requests.post(T + "/lista", headers=H, json={"Pesquisa": "", "Ativo": "1"}, timeout=40)
+  linhas = [x for x in ((r.json() or {}).get("root") or []) if str(x.get("Campo27", "")) == "PerfilAcesso" and str(x.get("Campo26", "")).startswith("PERFIL:")]
+  linhas.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+  por_email = {}
+  for x in linhas:
+   try:
+    d = _j.loads(x.get("Campo31") or "{}")
+   except Exception:
+    d = {}
+   em = str(x.get("Campo26", ""))[7:].strip().lower()
+   por_email[em] = {"email": em, "nome": d.get("nome", ""), "chave_operador": str(d.get("chave_operador", "")),
+    "perfis": [p for p in (d.get("perfis") or []) if p in VALIDOS], "ativo": d.get("ativo", "S") != "N", "alias": d.get("alias", ""),
+    "atualizado_em": x.get("Campo29", ""), "atualizado_por": x.get("Campo28", "")}
+  return list(por_email.values())
+
+ out = {"ok": "N", "erro": "", "chave": ""}
+ try:
+  email = str(b.get("email", "")).strip().lower()
+  nome = str(b.get("nome", "")).strip()
+  op = str(b.get("chave_operador", "")).strip()
+  perfis = [p for p in (b.get("perfis") or []) if p in VALIDOS]
+  por = str(b.get("por", "")).strip()[:80]
+  ativo = "N" if str(b.get("ativo", "S")).upper() == "N" else "S"
+  if "@" not in email:
+   out["erro"] = "Informe um e-mail valido."
+   return out
+  todos = ler()
+  atual = next((x for x in todos if x["email"] == email), None)
+  masters_depois = [x for x in todos if x["ativo"] and "master" in x["perfis"] and x["email"] != email]
+  if ativo == "S" and "master" in perfis:
+   masters_depois.append({"email": email})
+  if not masters_depois:
+   out["erro"] = "Precisa existir ao menos um responsavel com acesso a Torre de Controle (master)."
+   return out
+  agora = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+  det = {"nome": nome or (atual or {}).get("nome", ""), "chave_operador": op or (atual or {}).get("chave_operador", ""), "perfis": perfis, "ativo": ativo,
+   "alias": str(b.get("alias", (atual or {}).get("alias", ""))).strip()[:80]}
+  rr = requests.put(T, headers=H, json={"TTableMaestro": {"Chave": "", "Campo26": "PERFIL:" + email, "Campo27": "PerfilAcesso",
+   "Campo28": por, "Campo29": agora, "Campo30": "", "Campo31": _j.dumps(det, ensure_ascii=False)}}, timeout=30)
+  if rr.status_code != 200 or "erro" in rr.text[:40]:
+   out["erro"] = "Falha ao salvar: " + rr.text[:160]
+   return out
+  out["ok"] = "S"
+  out["chave"] = rr.text.strip().strip(chr(34))
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

@@ -1,0 +1,11 @@
+BACKUP salvo em backups\BUGN-P8-8495-20260930T153601
+Bloco 'PARSE_Mapa' corrigido
+Bloco 'PARSE_AprovarCotacao' corrigido
+Bloco 'PARSE_EmpacotarOC' corrigido
+Bloco 'PARSE_AvancarRodadaNegociacao' corrigido
+Bloco 'PARSE_InsightsNegociacao' corrigido
+TRAVA_OK: sintaxe Python valida em todos os blocos alterados
+TRAVA_OK: apenas os blocos esperados mudaram -> ['PARSE_AprovarCotacao', 'PARSE_AvancarRodadaNegociacao', 'PARSE_EmpacotarOC', 'PARSE_InsightsNegociacao', 'PARSE_Mapa']
+FLUXO_B64 254836 ROUNDTRIP_OK
+TENTATIVA 1 -> 200 (resp=8495)
+VERIFICACAO: todos_com_marcador=True

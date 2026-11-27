@@ -1,0 +1,5 @@
+{
+  "name": "PARSE_Page_Html",
+  "jsonata": "<!DOCTYPE html><html><head><meta charset=\"UTF-8\"><meta http-equiv=\"refresh\" content=\"0;url=https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8731.rp5hFPjTHzXayo0kAD7qGQx7vCcPLYWdHmg5vbOwTnseV2Oi34ttIcw4mRr8xGAS&get=true\"><script>window.location.replace(\"https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8731.rp5hFPjTHzXayo0kAD7qGQx7vCcPLYWdHmg5vbOwTnseV2Oi34ttIcw4mRr8xGAS&get=true\");</script></head><body>Carregando…</body></html>",
+  "response_model": []
+}

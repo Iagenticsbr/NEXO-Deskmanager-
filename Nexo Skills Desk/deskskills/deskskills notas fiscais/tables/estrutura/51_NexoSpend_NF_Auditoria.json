@@ -1,0 +1,37 @@
+{
+ "tid": 51,
+ "titulo": "NexoSpend NF - Auditoria",
+ "colunas": [
+  {
+   "campo": "Campo26",
+   "rotulo": "entidade",
+   "descricao": "nota | recomendacao | config | regra | usuario | entrada"
+  },
+  {
+   "campo": "Campo27",
+   "rotulo": "referencia",
+   "descricao": "chave do registro"
+  },
+  {
+   "campo": "Campo28",
+   "rotulo": "acao",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo29",
+   "rotulo": "ator",
+   "descricao": "operador ou sistema"
+  },
+  {
+   "campo": "Campo30",
+   "rotulo": "data_hora",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo31",
+   "rotulo": "detalhe",
+   "descricao": ""
+  }
+ ],
+ "registros": 253
+}

@@ -1,0 +1,22 @@
+== 1. Criando RC com 3 itens no pacote PAC-TESTEBUGN31790792913 ==
+ Criado: RC-TESTEBUGN31790792913-01 chave=981
+ Criado: RC-TESTEBUGN31790792913-02 chave=982
+ Criado: RC-TESTEBUGN31790792913-03 chave=983
+
+== 2. Aprovando (via 8162, so a chave -01) ==
+Resposta: {"success": "true"}
+
+== 3. Convidando fornecedor (usando a RFQ do item -01) ==
+Convidar Fornecedor: {"success": "true"}
+
+== 4. Pegando o token de acesso do convite ==
+TokenAcesso: 919cbae5118f4d7f8ca9...
+
+== 5. Chamando PARSE_Carregar (8474) com esse token ==
+ok: S | rfq: RFQ-TESTEBUGN31790792913 | item(primeiro): [TESTE BUGN3] Cadeira ergonomica
+itens_pacote retornados: 3
+  - [TESTE BUGN3] Cadeira ergonomica (Qtd 5) chaveRFQItem=RFQ-TESTEBUGN31790792913-01
+  - [TESTE BUGN3] Mesa ajustavel (Qtd 5) chaveRFQItem=RFQ-TESTEBUGN31790792913-02
+  - [TESTE BUGN3] Suporte de monitor duplo (Qtd 5) chaveRFQItem=RFQ-TESTEBUGN31790792913-03
+
+RESULTADO: True

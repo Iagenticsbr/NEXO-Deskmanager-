@@ -1,0 +1,712 @@
+<!DOCTYPE htm>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spend Analysis — Análise de Gastos | Desk Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Desk Manager — Brand System
+   Tema claro · Hanken Grotesk · Azul institucional
+   ============================================================ */
+:root{
+  --escuro:#060E28; --vibrante:#0237FF; --azul:#0062FF; --claro:#A9DBFF;
+  --cinza:#EEF2FB; --white:#FFFFFF; --ink:#060E28; --muted:#4A5565; --faint:#99A1AF;
+  --line:rgba(6,14,40,.10); --line-soft:rgba(6,14,40,.06);
+  --ok:#009B3A; --ok-soft:#E4F3EA; --warn:#C98A00; --warn-soft:#FAF0D6;
+  --open:#E5484D; --open-soft:#FBE6E7;
+  --font:'Hanken Grotesk',system-ui,'Segoe UI',Arial,sans-serif;
+  --r:16px; --r-sm:12px;
+  --shadow:0 1px 2px rgba(6,14,40,.04),0 14px 40px rgba(6,14,40,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cinza);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--claro);color:var(--escuro)}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* Topbar */
+.topbar{background:var(--white);border-bottom:1px solid var(--line);height:64px;
+  display:flex;align-items:center;gap:16px;padding:0 32px;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:11px}
+.brand .mark{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--vibrante),var(--azul))}
+.brand .brand-name{font-weight:700;font-size:15.5px;letter-spacing:-.01em;color:var(--escuro)}
+.topbar .divider{width:1px;height:22px;background:var(--line)}
+.topbar .app{font-size:13.5px;color:var(--muted);font-weight:500}
+.topbar .spacer{flex:1}
+.topbar .env{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--azul);background:var(--cinza);border:1px solid var(--line);padding:5px 12px;border-radius:100px}
+
+/* Página */
+.page{max-width:1080px;margin:0 auto;padding:34px 32px 84px}
+.page-head{margin-bottom:26px}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--vibrante);margin-bottom:11px}
+.page-head h1{font-size:clamp(24px,3vw,31px);font-weight:600;letter-spacing:-.02em;color:var(--escuro);margin-bottom:9px}
+.page-head p{color:var(--muted);font-size:15.5px;max-width:74ch}
+
+/* Card */
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:26px;margin-bottom:22px;box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:5px}
+.card-head h2{font-size:1.08rem;font-weight:600;color:var(--escuro)}
+.card-head .count{font-size:12.5px;color:var(--faint);font-weight:500}
+.fonte{font-size:12.5px;color:var(--faint);display:flex;align-items:center;gap:7px;margin:8px 0 18px}
+.fonte b{color:var(--azul);font-weight:600}
+.vivo{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft);animation:pulsar 1.8s ease-in-out infinite}
+@keyframes pulsar{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:22px}
+.kpi{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow)}
+.kpi .k{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);margin-bottom:8px}
+.kpi .v{font-size:27px;font-weight:600;color:var(--escuro);letter-spacing:-.02em;line-height:1.1}
+.kpi .v.destaque{color:var(--vibrante)}
+.kpi .sub{font-size:12.5px;color:var(--muted);margin-top:5px}
+
+/* Toolbar / filtros */
+.toolbar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.loading-linha{color:var(--warn);font-size:12.5px}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
+.filtros .campo{display:flex;flex-direction:column;gap:4px}
+.filtros label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--faint)}
+.filtros input,.filtros select{background:var(--white);border:1px solid var(--line);border-radius:9px;
+  color:var(--escuro);padding:9px 11px;font-size:13.5px;font-family:var(--font)}
+.filtros input:focus,.filtros select:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px rgba(0,98,255,.12)}
+.filtros .busca{min-width:230px}
+.filtros .limpar{background:transparent;color:var(--muted);border:1px solid var(--line);padding:9px 14px;font-size:13px}
+.filtros .limpar:hover:not(:disabled){background:var(--cinza);filter:none}
+.sem-resultado{padding:26px 14px;text-align:center;color:var(--faint);font-size:14px}
+
+/* Botões */
+button{font-family:var(--font);cursor:pointer;border:none;border-radius:10px;font-weight:600;font-size:.87rem;
+  padding:10px 18px;background:var(--vibrante);color:#fff;transition:filter .14s,box-shadow .14s,transform .1s,background .14s}
+button:hover:not(:disabled){filter:brightness(1.08);box-shadow:var(--shadow)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible{outline:2px solid var(--vibrante);outline-offset:2px}
+button.sec{background:var(--white);color:var(--azul);border:1px solid var(--line)}
+button.sec:hover:not(:disabled){background:var(--cinza);border-color:var(--claro);filter:none}
+button.linha{padding:7px 15px;font-size:.8rem;border-radius:8px}
+
+/* Tabela */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-sm)}
+.tbl{width:100%;border-collapse:collapse;font-size:.87rem}
+.tbl th{text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);
+  padding:13px 14px;border-bottom:1px solid var(--line);background:var(--cinza);white-space:nowrap}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line-soft);color:var(--muted);vertical-align:middle}
+.tbl td .chave{color:var(--escuro);font-weight:600;white-space:nowrap}
+.tbl th.num,.tbl td.num{text-align:right;font-variant-numeric:tabular-nums}
+.tbl td.num{color:var(--escuro);font-weight:500}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tbody tr.clicavel{cursor:pointer}
+.tbl tbody tr.clicavel:hover td{background:rgba(2,55,255,.04)}
+.tbl tbody tr.clicavel:focus-visible{outline:2px solid var(--vibrante);outline-offset:-2px}
+.tbl .chevron{color:var(--faint);font-size:15px;text-align:right}
+.tbl tfoot td{background:var(--cinza);font-weight:600;color:var(--escuro);border-top:1px solid var(--line)}
+
+/* Barra de participação */
+.share{display:flex;align-items:center;gap:10px;min-width:150px}
+.share .bar{flex:1;height:7px;border-radius:100px;background:var(--cinza);overflow:hidden;min-width:60px}
+.share .bar>i{display:block;height:100%;border-radius:100px;background:var(--vibrante)}
+.share b{color:var(--escuro);font-weight:600;font-size:13px;min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;line-height:1.4;padding:4px 11px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.info{background:rgba(0,98,255,.10);color:var(--azul)}
+.badge.urg{background:var(--warn-soft);color:var(--warn)}
+.badge.neutro{background:var(--cinza);color:var(--muted)}
+.badge.erro{background:var(--open-soft);color:var(--open)}
+
+/* Blocos de análise */
+.sec-block{margin-bottom:22px}
+.sec-block:last-child{margin-bottom:0}
+.sec-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--vibrante);
+  margin-bottom:11px;display:flex;align-items:center;gap:8px}
+.sec-title::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--vibrante)}
+.linhas{list-style:none;display:flex;flex-direction:column;gap:9px}
+.linhas li{position:relative;padding-left:18px;font-size:14px;color:var(--muted)}
+.linhas li::before{content:'';position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--claro)}
+.linhas.risco li{color:var(--open)}
+.linhas.risco li::before{background:var(--open)}
+.linhas.oport li{color:var(--ok)}
+.linhas.oport li::before{background:var(--ok)}
+.relatorio{background:var(--cinza);border:1px solid var(--line);border-radius:var(--r-sm);padding:16px 18px;
+  font-size:14px;color:var(--muted);white-space:pre-wrap;line-height:1.65}
+
+.grid-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 26px;border-top:1px solid var(--line-soft)}
+.info{padding:13px 2px;border-bottom:1px solid var(--line-soft)}
+.info-k{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);margin-bottom:6px}
+.info-v{font-size:14.5px;color:var(--escuro);font-weight:500}
+
+.banner-erro{background:var(--open-soft);border:1px solid rgba(229,72,77,.3);color:#8f2b2f;border-radius:var(--r-sm);
+  padding:12px 15px;font-size:14px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.banner-erro .fechar{background:none;border:none;color:#8f2b2f;font-size:16px;padding:0 4px;cursor:pointer}
+.aviso-demo{background:var(--warn-soft);border:1px solid rgba(201,138,0,.3);color:#7a5400;border-radius:var(--r-sm);
+  padding:11px 15px;font-size:13.5px;margin-bottom:18px}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(6,14,40,.45);backdrop-filter:saturate(140%) blur(3px);
+  display:none;align-items:flex-start;justify-content:center;padding:40px 20px;z-index:100;overflow-y:auto}
+.modal-overlay.aberto{display:flex}
+.modal{background:var(--white);border:1px solid var(--line);border-radius:var(--r);width:100%;max-width:720px;
+  box-shadow:0 24px 70px rgba(6,14,40,.28);animation:modalIn .18s ease-out}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;
+  border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--white);border-radius:var(--r) var(--r) 0 0}
+.modal-head .m-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--vibrante);margin-bottom:3px}
+.modal-head h3{font-size:1.1rem;font-weight:600;color:var(--escuro)}
+.modal-close{background:var(--cinza);border:1px solid var(--line);color:var(--muted);width:34px;height:34px;
+  border-radius:9px;font-size:18px;line-height:1;cursor:pointer;padding:0;flex:0 0 auto;display:grid;place-items:center;transition:.14s}
+.modal-close:hover{background:var(--open-soft);color:var(--open);border-color:transparent}
+.modal-body{padding:24px}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:640px){
+  .topbar{padding:0 16px}
+  .topbar .app{display:none}
+  .page{padding:24px 16px 60px}
+  .card{padding:20px}
+}
+@media print{
+  .topbar,.toolbar,.filtros,button{display:none!important}
+  body{background:#fff}
+  .card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span style="background:#060E28;display:inline-flex;align-items:center;padding:4px 10px;border-radius:8px"><img src="https://d26ms337shgvg4.cloudfront.net/2160fc84ee4e40fe089692f129e5717466bf1e7704826ebfacca9d15d2002bc6426f0650f03caa2d68b5fea944e35edcb88dc9988233de3c072aaf6b/logo-deskmanager-branca.png" alt="Desk Manager" style="height:20px;width:auto;display:block"></span></div>
+  <span class="divider"></span>
+  <span class="app">Central de Compras · Spend Analysis</span>
+  <span class="spacer"></span>
+  <span class="env"><span class="vivo"></span>PedidosCompra</span>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <div class="eyebrow">IAgentics · Desk Manager</div>
+    <h1>Spend Analysis</h1>
+    <p>Consolidação dos pedidos de compra da tabela PedidosCompra: gasto por categoria, concentração por fornecedor e leitura de oportunidades e riscos para a próxima negociação.</p>
+  </div>
+
+  <div id="aviso"></div>
+
+  <!-- KPIs -->
+  <div class="kpis" id="kpis"></div>
+
+  <!-- ANÁLISE -->
+  <div class="card">
+    <div class="card-head">
+      <h2>Análise de gastos</h2>
+      <span class="count" id="periodo_label"></span>
+    </div>
+    <div class="fonte"><span class="vivo"></span>Fonte: Tabela <b>PedidosCompra</b> — Tables Maestro (Desk Manager)</div>
+    <div class="toolbar">
+      <button id="btn_sp" onclick="gerarSpend()">Gerar Spend Analysis</button>
+      <div class="loading-linha" id="load_sp" style="display:none">analisando gastos, concentração e TCO…</div>
+    </div>
+    <div id="sp_out"></div>
+  </div>
+
+  <!-- PEDIDOS -->
+  <div class="card">
+    <div class="card-head">
+      <h2>Pedidos de compra</h2>
+      <span class="count" id="count_pedidos"></span>
+    </div>
+    <div class="fonte"><span class="vivo"></span>Clique em um pedido para abrir o detalhamento</div>
+    <div class="filtros">
+      <div class="campo">
+        <label for="f_busca">Buscar</label>
+        <input type="text" id="f_busca" class="busca" placeholder="Pedido, fornecedor, categoria…" oninput="renderPedidos()">
+      </div>
+      <div class="campo">
+        <label for="f_categoria">Categoria</label>
+        <select id="f_categoria" onchange="renderPedidos()"><option value="">Todas</option></select>
+      </div>
+      <div class="campo">
+        <label for="f_fornecedor">Fornecedor</label>
+        <select id="f_fornecedor" onchange="renderPedidos()"><option value="">Todos</option></select>
+      </div>
+      <button class="limpar" onclick="limparFiltros()">Limpar</button>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl" id="tbl_pedidos"></table>
+    </div>
+  </div>
+</main>
+
+<div class="modal-overlay" id="modal_overlay" onclick="if(event.target===this)fecharModal()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal_titulo">
+    <div class="modal-head">
+      <div>
+        <div class="m-eyebrow" id="modal_eyebrow">Detalhamento</div>
+        <h3 id="modal_titulo">Registro</h3>
+      </div>
+      <button class="modal-close" onclick="fecharModal()" aria-label="Fechar">&times;</button>
+    </div>
+    <div class="modal-body" id="modal_body"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// UTILITÁRIOS
+// ============================================================
+function esc(s){ var d=document.createElement('div'); d.textContent=(s===null||s===undefined)?'':s; return d.innerHTML; }
+function moeda(v){ return 'R$ ' + Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function moedaCurta(v){
+  var n=Number(v||0);
+  if(n>=1000000) return 'R$ ' + (n/1000000).toLocaleString('pt-BR',{maximumFractionDigits:1}) + ' mi';
+  if(n>=1000)    return 'R$ ' + (n/1000).toLocaleString('pt-BR',{maximumFractionDigits:0}) + ' mil';
+  return moeda(n);
+}
+function pct(v){ return Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1}) + '%'; }
+function mostrarErro(container, mensagem){
+  if(!container) return;
+  var id='erro_'+Math.random().toString(36).slice(2);
+  container.insertAdjacentHTML('beforeend',
+    '<div class="banner-erro" id="'+id+'"><span>'+esc(mensagem)+'</span>'+
+    '<button class="fechar" onclick="document.getElementById(\''+id+'\').remove()">&times;</button></div>');
+}
+// Converte "05/02/2026" ou "2026-02-05" em Date (para ordenar e achar o período)
+function paraData(s){
+  if(!s) return null;
+  var t=String(s).trim();
+  var br=t.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if(br) return new Date(+br[3], +br[2]-1, +br[1]);
+  var iso=t.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(iso) return new Date(+iso[1], +iso[2]-1, +iso[3]);
+  var d=new Date(t);
+  return isNaN(d.getTime())?null:d;
+}
+function dataBR(s){
+  var d=paraData(s);
+  if(!d) return esc(s);
+  return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+}
+
+// ============================================================
+// CAMADA DE DADOS — único ponto a ajustar quando plugar o banco
+// ============================================================
+// Se a tabela vier do Tables Maestro com nomes Campo##, mapeie aqui.
+// Ex.: { pedido:r.Campo40, data:r.Campo41, categoria:r.Campo42, fornecedor:r.Campo43, valor:r.Campo44 }
+function normalizarPedido(r){
+  return {
+    pedido:     r.pedido     || r.Pedido     || r.chave || '',
+    data:       r.data       || r.Data       || '',
+    categoria:  r.categoria  || r.Categoria  || 'Não classificado',
+    fornecedor: r.fornecedor || r.Fornecedor || 'Não informado',
+    valor:      Number(r.valor || r.Valor || 0)
+  };
+}
+
+var PEDIDOS=[];
+var MODO_DEMO=false;
+
+// Dados de demonstração — remover quando o endpoint estiver ativo
+var DEMO=[
+  {pedido:'PC-4101', data:'05/02/2026', categoria:'TI e Tecnologia',          fornecedor:'TechCorp Distribuidora', valor:187500.00},
+  {pedido:'PC-4102', data:'11/02/2026', categoria:'Materiais de Escritório',  fornecedor:'Papelaria Central',      valor:8420.50},
+  {pedido:'PC-4103', data:'18/02/2026', categoria:'Manutenção e Facilities',  fornecedor:'Prime Facilities',       valor:32900.00},
+  {pedido:'PC-4104', data:'24/02/2026', categoria:'TI e Tecnologia',          fornecedor:'InfoWare Brasil',        valor:64300.00},
+  {pedido:'PC-4105', data:'03/03/2026', categoria:'Logística e Frete',        fornecedor:'TransLog Cargas',        valor:21750.00},
+  {pedido:'PC-4106', data:'09/03/2026', categoria:'Serviços Profissionais',   fornecedor:'Consultoria Vértice',    valor:95000.00},
+  {pedido:'PC-4107', data:'16/03/2026', categoria:'TI e Tecnologia',          fornecedor:'TechCorp Distribuidora', valor:43800.00},
+  {pedido:'PC-4108', data:'23/03/2026', categoria:'Materiais de Escritório',  fornecedor:'Papelaria Central',      valor:6180.00},
+  {pedido:'PC-4109', data:'30/03/2026', categoria:'Manutenção e Facilities',  fornecedor:'Prime Facilities',       valor:28400.00},
+  {pedido:'PC-4110', data:'07/04/2026', categoria:'TI e Tecnologia',          fornecedor:'Compugraf Soluções',     valor:112600.00},
+  {pedido:'PC-4111', data:'14/04/2026', categoria:'Logística e Frete',        fornecedor:'TransLog Cargas',        valor:18900.00},
+  {pedido:'PC-4112', data:'21/04/2026', categoria:'Serviços Profissionais',   fornecedor:'Consultoria Vértice',    valor:47500.00},
+  {pedido:'PC-4113', data:'28/04/2026', categoria:'Materiais de Escritório',  fornecedor:'Suprimais',              valor:12300.00},
+  {pedido:'PC-4114', data:'05/05/2026', categoria:'TI e Tecnologia',          fornecedor:'TechCorp Distribuidora', valor:76200.00}
+];
+
+async function carregarPedidos(){
+  try{
+    var resp=await fetch('api/tabela/pedidos');
+    if(!resp.ok) throw new Error('HTTP '+resp.status);
+    var data=await resp.json();
+    var linhas=data.linhas||data.root||(Array.isArray(data)?data:[]);
+    if(!linhas.length) throw new Error('sem registros');
+    PEDIDOS=linhas.map(normalizarPedido);
+  }catch(e){
+    MODO_DEMO=true;
+    PEDIDOS=DEMO.map(normalizarPedido);
+  }
+  if(MODO_DEMO){
+    document.getElementById('aviso').innerHTML=
+      '<div class="aviso-demo"><b>Modo demonstração.</b> O endpoint <code>api/tabela/pedidos</code> não respondeu — '+
+      'a tela está exibindo dados de exemplo. Ao publicar no Desk Manager, os dados reais entram sozinhos.</div>';
+  }
+  popularFiltros();
+  renderKpis();
+  renderPedidos();
+}
+
+// ============================================================
+// AGREGAÇÕES (calculadas localmente — não dependem da IA)
+// ============================================================
+function agrupar(lista, campo){
+  var mapa={};
+  lista.forEach(function(p){
+    var k=p[campo]||'Não informado';
+    if(!mapa[k]) mapa[k]={ chave:k, valor:0, pedidos:0 };
+    mapa[k].valor+=p.valor;
+    mapa[k].pedidos+=1;
+  });
+  var total=lista.reduce(function(s,p){ return s+p.valor; },0);
+  return Object.keys(mapa).map(function(k){
+    var o=mapa[k];
+    o.percentual = total>0 ? (o.valor/total*100) : 0;
+    return o;
+  }).sort(function(a,b){ return b.valor-a.valor; });
+}
+function totalGasto(lista){ return lista.reduce(function(s,p){ return s+p.valor; },0); }
+function periodoTexto(lista){
+  var datas=lista.map(function(p){ return paraData(p.data); }).filter(Boolean).sort(function(a,b){ return a-b; });
+  if(!datas.length) return '';
+  var f=function(d){ return String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear(); };
+  var ini=f(datas[0]), fim=f(datas[datas.length-1]);
+  return ini===fim ? ini : ini+' — '+fim;
+}
+
+function renderKpis(){
+  var total=totalGasto(PEDIDOS);
+  var cats=agrupar(PEDIDOS,'categoria');
+  var forns=agrupar(PEDIDOS,'fornecedor');
+  var maiorForn=forns[0];
+  var ticket= PEDIDOS.length ? total/PEDIDOS.length : 0;
+
+  document.getElementById('kpis').innerHTML=
+    '<div class="kpi"><div class="k">Gasto total</div><div class="v destaque tnum">'+moedaCurta(total)+'</div>'+
+      '<div class="sub">'+PEDIDOS.length+' pedidos no período</div></div>'+
+    '<div class="kpi"><div class="k">Ticket médio</div><div class="v tnum">'+moedaCurta(ticket)+'</div>'+
+      '<div class="sub">por pedido de compra</div></div>'+
+    '<div class="kpi"><div class="k">Categorias</div><div class="v tnum">'+cats.length+'</div>'+
+      '<div class="sub">maior: '+esc(cats.length?cats[0].chave:'—')+'</div></div>'+
+    '<div class="kpi"><div class="k">Concentração</div><div class="v tnum">'+(maiorForn?pct(maiorForn.percentual):'—')+'</div>'+
+      '<div class="sub">'+esc(maiorForn?maiorForn.chave:'—')+'</div></div>';
+
+  var pl=document.getElementById('periodo_label');
+  if(pl) pl.textContent=periodoTexto(PEDIDOS);
+}
+
+// ============================================================
+// SPEND ANALYSIS
+// ============================================================
+// Agregação é local; oportunidades/riscos/relatório vêm da IA quando disponível.
+async function gerarSpend(){
+  var btn=document.getElementById('btn_sp'), load=document.getElementById('load_sp');
+  var out=document.getElementById('sp_out');
+  btn.disabled=true; load.style.display='block';
+  var ia=null;
+  try{
+    var resp=await fetch('api/spend-analysis',{
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({})
+    });
+    if(resp.ok){
+      var data=await resp.json();
+      if(data && !data.erro) ia=data;
+    }
+  }catch(e){
+    ia=null; // segue com a análise local
+  }finally{
+    btn.disabled=false; load.style.display='none';
+  }
+  renderSpend(ia);
+}
+
+function renderSpend(ia){
+  var out=document.getElementById('sp_out');
+  var total=totalGasto(PEDIDOS);
+  var cats=agrupar(PEDIDOS,'categoria');
+  var forns=agrupar(PEDIDOS,'fornecedor');
+
+  var linhasCat=cats.map(function(c){
+    return '<tr class="clicavel" tabindex="0" onclick="abrirCategoria(\''+esc(c.chave).replace(/'/g,"\\'")+'\')"'+
+      ' onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.click();}">'+
+      '<td><span class="chave">'+esc(c.chave)+'</span></td>'+
+      '<td class="num">'+moeda(c.valor)+'</td>'+
+      '<td class="num">'+c.pedidos+'</td>'+
+      '<td><div class="share"><span class="bar"><i style="width:'+Math.min(c.percentual,100).toFixed(1)+'%"></i></span>'+
+        '<b>'+pct(c.percentual)+'</b></div></td>'+
+      '<td class="chevron">&rsaquo;</td></tr>';
+  }).join('');
+
+  var linhasForn=forns.slice(0,6).map(function(f){
+    var alerta = f.percentual>=40 ? ' <span class="badge urg">concentração</span>' : '';
+    return '<tr><td><span class="chave">'+esc(f.chave)+'</span>'+alerta+'</td>'+
+      '<td class="num">'+moeda(f.valor)+'</td>'+
+      '<td class="num">'+f.pedidos+'</td>'+
+      '<td><div class="share"><span class="bar"><i style="width:'+Math.min(f.percentual,100).toFixed(1)+'%"></i></span>'+
+        '<b>'+pct(f.percentual)+'</b></div></td></tr>';
+  }).join('');
+
+  var html=
+    '<div class="grid-info">'+
+      '<div class="info"><div class="info-k">Gasto total</div><div class="info-v tnum">'+moeda(total)+'</div></div>'+
+      '<div class="info"><div class="info-k">Pedidos</div><div class="info-v tnum">'+PEDIDOS.length+'</div></div>'+
+      '<div class="info"><div class="info-k">Período</div><div class="info-v">'+esc(periodoTexto(PEDIDOS)||'—')+'</div></div>'+
+      '<div class="info"><div class="info-k">Fornecedores</div><div class="info-v tnum">'+forns.length+'</div></div>'+
+    '</div>';
+
+  html+='<div class="sec-block" style="margin-top:22px"><div class="sec-title">Gasto por categoria</div>'+
+    '<div class="tbl-wrap"><table class="tbl">'+
+    '<thead><tr><th>Categoria</th><th class="num">Valor</th><th class="num">Pedidos</th><th>Participação</th><th></th></tr></thead>'+
+    '<tbody>'+linhasCat+'</tbody>'+
+    '<tfoot><tr><td>Total</td><td class="num">'+moeda(total)+'</td><td class="num">'+PEDIDOS.length+'</td><td>100,0%</td><td></td></tr></tfoot>'+
+    '</table></div></div>';
+
+  html+='<div class="sec-block"><div class="sec-title">Top fornecedores</div>'+
+    '<div class="tbl-wrap"><table class="tbl">'+
+    '<thead><tr><th>Fornecedor</th><th class="num">Valor</th><th class="num">Pedidos</th><th>Participação</th></tr></thead>'+
+    '<tbody>'+linhasForn+'</tbody></table></div></div>';
+
+  // Oportunidades e riscos: da IA quando houver; senão, derivados dos próprios números
+  var oportunidades=(ia && ia.oportunidades_economia) || derivarOportunidades(cats,forns);
+  var riscos=(ia && ia.riscos_identificados) || derivarRiscos(cats,forns);
+
+  if(oportunidades.length){
+    html+='<div class="sec-block"><div class="sec-title">Oportunidades de economia</div>'+
+      '<ul class="linhas oport">'+oportunidades.map(function(o){ return '<li>'+esc(o)+'</li>'; }).join('')+'</ul></div>';
+  }
+  if(riscos.length){
+    html+='<div class="sec-block"><div class="sec-title">Riscos identificados</div>'+
+      '<ul class="linhas risco">'+riscos.map(function(r){ return '<li>'+esc(r)+'</li>'; }).join('')+'</ul></div>';
+  }
+  if(ia && ia.relatorio_executivo){
+    html+='<div class="sec-block"><div class="sec-title">Relatório executivo</div>'+
+      '<div class="relatorio">'+esc(ia.relatorio_executivo)+'</div></div>';
+  }else{
+    html+='<div class="sec-block"><div class="sec-title">Relatório executivo</div>'+
+      '<div class="relatorio muted">Análise textual gerada pela IA. Disponível quando o endpoint '+
+      '<b>api/spend-analysis</b> estiver ativo — os números acima já são calculados localmente.</div></div>';
+  }
+
+  out.innerHTML=html;
+}
+
+// Leituras derivadas dos números, para a tela ser útil mesmo sem a IA
+function derivarOportunidades(cats,forns){
+  var r=[];
+  if(cats.length && cats[0].percentual>=35){
+    r.push('A categoria "'+cats[0].chave+'" concentra '+pct(cats[0].percentual)+' do gasto — candidata natural a acordo de preço ou contrato guarda-chuva.');
+  }
+  forns.forEach(function(f){
+    if(f.pedidos>=3){
+      r.push('"'+f.chave+'" teve '+f.pedidos+' pedidos somando '+moeda(f.valor)+' — consolidar em um único contrato tende a render desconto por volume.');
+    }
+  });
+  var fragmentadas=cats.filter(function(c){ return c.pedidos>=3 && c.valor/c.pedidos < 15000; });
+  if(fragmentadas.length){
+    r.push('Compras pulverizadas em '+fragmentadas.map(function(c){ return '"'+c.chave+'"'; }).join(', ')+' — agrupar pedidos reduz custo de processo.');
+  }
+  return r;
+}
+function derivarRiscos(cats,forns){
+  var r=[];
+  if(forns.length && forns[0].percentual>=40){
+    r.push('Dependência de fornecedor: "'+forns[0].chave+'" responde por '+pct(forns[0].percentual)+' do gasto total — risco de continuidade e de perda de poder de negociação.');
+  }
+  var unicos=cats.filter(function(c){
+    var f=agrupar(PEDIDOS.filter(function(p){ return p.categoria===c.chave; }),'fornecedor');
+    return f.length===1 && c.pedidos>=2;
+  });
+  unicos.forEach(function(c){
+    r.push('A categoria "'+c.chave+'" tem fornecedor único — sem base comparativa de preço.');
+  });
+  if(forns.length<4){
+    r.push('Base de fornecedores enxuta ('+forns.length+') — pouca alternativa em caso de ruptura.');
+  }
+  return r;
+}
+
+// ============================================================
+// TABELA DE PEDIDOS + FILTROS
+// ============================================================
+function distintos(campo){
+  var set={}, out=[];
+  PEDIDOS.forEach(function(p){
+    var v=(p[campo]||'').toString().trim();
+    if(v && !set[v]){ set[v]=1; out.push(v); }
+  });
+  return out.sort(function(a,b){ return a.localeCompare(b,'pt-BR'); });
+}
+function popularFiltros(){
+  function preencher(id, valores, rotuloTodos){
+    var sel=document.getElementById(id); if(!sel) return;
+    var atual=sel.value;
+    sel.innerHTML='<option value="">'+rotuloTodos+'</option>'+
+      valores.map(function(v){ return '<option value="'+esc(v)+'">'+esc(v)+'</option>'; }).join('');
+    sel.value=atual;
+  }
+  preencher('f_categoria',  distintos('categoria'),  'Todas');
+  preencher('f_fornecedor', distintos('fornecedor'), 'Todos');
+}
+function pedidosFiltrados(){
+  var busca=((document.getElementById('f_busca')||{}).value||'').trim().toLowerCase();
+  var fCat=(document.getElementById('f_categoria')||{}).value||'';
+  var fForn=(document.getElementById('f_fornecedor')||{}).value||'';
+  return PEDIDOS.filter(function(p){
+    if(fCat && p.categoria!==fCat) return false;
+    if(fForn && p.fornecedor!==fForn) return false;
+    if(busca){
+      var alvo=[p.pedido,p.categoria,p.fornecedor].join(' ').toLowerCase();
+      if(alvo.indexOf(busca)===-1) return false;
+    }
+    return true;
+  });
+}
+function renderPedidos(){
+  var lista=pedidosFiltrados().slice().sort(function(a,b){
+    var da=paraData(a.data), db=paraData(b.data);
+    if(da&&db) return db-da;
+    return 0;
+  });
+  var cab='<thead><tr><th>Pedido</th><th>Data</th><th>Categoria</th><th>Fornecedor</th><th class="num">Valor</th><th></th></tr></thead>';
+  var corpo;
+  if(!lista.length){
+    corpo='<tbody><tr><td colspan="6"><div class="sem-resultado">Nenhum pedido encontrado para os filtros aplicados.</div></td></tr></tbody>';
+  }else{
+    corpo='<tbody>'+lista.map(function(p){
+      return '<tr class="clicavel" tabindex="0" onclick="abrirPedido(\''+esc(p.pedido).replace(/'/g,"\\'")+'\')"'+
+        ' onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.click();}">'+
+        '<td><span class="chave">'+esc(p.pedido)+'</span></td>'+
+        '<td>'+dataBR(p.data)+'</td>'+
+        '<td>'+esc(p.categoria)+'</td>'+
+        '<td>'+esc(p.fornecedor)+'</td>'+
+        '<td class="num">'+moeda(p.valor)+'</td>'+
+        '<td class="chevron">&rsaquo;</td></tr>';
+    }).join('')+'</tbody>';
+    corpo+='<tfoot><tr><td colspan="4">Subtotal ('+lista.length+')</td>'+
+      '<td class="num">'+moeda(totalGasto(lista))+'</td><td></td></tr></tfoot>';
+  }
+  document.getElementById('tbl_pedidos').innerHTML=cab+corpo;
+
+  var cnt=document.getElementById('count_pedidos');
+  if(cnt){
+    cnt.textContent=(lista.length===PEDIDOS.length)
+      ? PEDIDOS.length+(PEDIDOS.length===1?' pedido':' pedidos')
+      : lista.length+' de '+PEDIDOS.length+' pedidos';
+  }
+}
+function limparFiltros(){
+  ['f_busca','f_categoria','f_fornecedor'].forEach(function(id){
+    var el=document.getElementById(id); if(el) el.value='';
+  });
+  renderPedidos();
+}
+
+// ============================================================
+// POPUP — detalhe do pedido e drill-down da categoria
+// ============================================================
+function abrirPedido(chave){
+  var p=PEDIDOS.filter(function(x){ return x.pedido===chave; })[0];
+  if(!p) return;
+  var total=totalGasto(PEDIDOS);
+  var doForn=PEDIDOS.filter(function(x){ return x.fornecedor===p.fornecedor; });
+  var totalForn=totalGasto(doForn);
+  var daCat=PEDIDOS.filter(function(x){ return x.categoria===p.categoria; });
+
+  var html=
+    '<div class="grid-info">'+
+      '<div class="info"><div class="info-k">Pedido</div><div class="info-v">'+esc(p.pedido)+'</div></div>'+
+      '<div class="info"><div class="info-k">Data</div><div class="info-v">'+dataBR(p.data)+'</div></div>'+
+      '<div class="info"><div class="info-k">Categoria</div><div class="info-v">'+esc(p.categoria)+'</div></div>'+
+      '<div class="info"><div class="info-k">Fornecedor</div><div class="info-v">'+esc(p.fornecedor)+'</div></div>'+
+      '<div class="info"><div class="info-k">Valor</div><div class="info-v tnum">'+moeda(p.valor)+'</div></div>'+
+      '<div class="info"><div class="info-k">Peso no gasto total</div><div class="info-v tnum">'+
+        pct(total>0?p.valor/total*100:0)+'</div></div>'+
+    '</div>';
+
+  html+='<div class="sec-block" style="margin-top:20px"><div class="sec-title">Contexto do fornecedor</div>'+
+    '<ul class="linhas">'+
+    '<li><b>'+esc(p.fornecedor)+'</b> soma '+moeda(totalForn)+' em '+doForn.length+
+      (doForn.length===1?' pedido':' pedidos')+' — '+pct(total>0?totalForn/total*100:0)+' do gasto total.</li>'+
+    '<li>A categoria <b>'+esc(p.categoria)+'</b> concentra '+moeda(totalGasto(daCat))+' em '+daCat.length+
+      (daCat.length===1?' pedido':' pedidos')+'.</li>'+
+    '</ul></div>';
+
+  html+='<div class="sec-block"><div class="sec-title">Demais pedidos deste fornecedor</div>'+
+    '<div class="tbl-wrap"><table class="tbl">'+
+    '<thead><tr><th>Pedido</th><th>Data</th><th>Categoria</th><th class="num">Valor</th></tr></thead><tbody>'+
+    doForn.map(function(x){
+      var atual = x.pedido===p.pedido ? ' style="background:rgba(2,55,255,.05)"' : '';
+      return '<tr'+atual+'><td><span class="chave">'+esc(x.pedido)+'</span></td><td>'+dataBR(x.data)+'</td>'+
+        '<td>'+esc(x.categoria)+'</td><td class="num">'+moeda(x.valor)+'</td></tr>';
+    }).join('')+
+    '</tbody><tfoot><tr><td colspan="3">Total</td><td class="num">'+moeda(totalForn)+'</td></tr></tfoot>'+
+    '</table></div></div>';
+
+  abrirModal('Pedido de compra', esc(p.pedido)+' · '+esc(p.fornecedor), html);
+}
+
+function abrirCategoria(categoria){
+  var lista=PEDIDOS.filter(function(p){ return p.categoria===categoria; })
+    .sort(function(a,b){ return b.valor-a.valor; });
+  if(!lista.length) return;
+  var total=totalGasto(PEDIDOS);
+  var subtotal=totalGasto(lista);
+  var forns=agrupar(lista,'fornecedor');
+
+  var html=
+    '<div class="grid-info">'+
+      '<div class="info"><div class="info-k">Gasto na categoria</div><div class="info-v tnum">'+moeda(subtotal)+'</div></div>'+
+      '<div class="info"><div class="info-k">Participação</div><div class="info-v tnum">'+pct(total>0?subtotal/total*100:0)+'</div></div>'+
+      '<div class="info"><div class="info-k">Pedidos</div><div class="info-v tnum">'+lista.length+'</div></div>'+
+      '<div class="info"><div class="info-k">Fornecedores</div><div class="info-v tnum">'+forns.length+'</div></div>'+
+    '</div>';
+
+  if(forns.length===1){
+    html+='<div class="sec-block" style="margin-top:20px"><div class="sec-title">Atenção</div>'+
+      '<ul class="linhas risco"><li>Fornecedor único nesta categoria (<b>'+esc(forns[0].chave)+
+      '</b>) — não há base comparativa de preço.</li></ul></div>';
+  }
+
+  html+='<div class="sec-block" style="margin-top:20px"><div class="sec-title">Pedidos da categoria</div>'+
+    '<div class="tbl-wrap"><table class="tbl">'+
+    '<thead><tr><th>Pedido</th><th>Data</th><th>Fornecedor</th><th class="num">Valor</th></tr></thead><tbody>'+
+    lista.map(function(p){
+      return '<tr><td><span class="chave">'+esc(p.pedido)+'</span></td><td>'+dataBR(p.data)+'</td>'+
+        '<td>'+esc(p.fornecedor)+'</td><td class="num">'+moeda(p.valor)+'</td></tr>';
+    }).join('')+
+    '</tbody><tfoot><tr><td colspan="3">Subtotal</td><td class="num">'+moeda(subtotal)+'</td></tr></tfoot>'+
+    '</table></div></div>';
+
+  abrirModal('Categoria', esc(categoria), html);
+}
+
+// ============================================================
+// MODAL
+// ============================================================
+var ultimoFoco=null;
+function abrirModal(eyebrow, titulo, htmlCorpo){
+  ultimoFoco=document.activeElement;
+  document.getElementById('modal_eyebrow').textContent=eyebrow;
+  document.getElementById('modal_titulo').innerHTML=titulo;
+  document.getElementById('modal_body').innerHTML=htmlCorpo;
+  document.getElementById('modal_overlay').classList.add('aberto');
+  document.body.style.overflow='hidden';
+  var fechar=document.querySelector('.modal-close');
+  if(fechar) fechar.focus();
+}
+function fecharModal(){
+  document.getElementById('modal_overlay').classList.remove('aberto');
+  document.body.style.overflow='';
+  if(ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
+}
+document.addEventListener('keydown', function(e){
+  if(e.key==='Escape' && document.getElementById('modal_overlay').classList.contains('aberto')) fecharModal();
+});
+
+// ============================================================
+// INICIALIZAÇÃO
+// ============================================================
+carregarPedidos();
+</script>
+</body>
+</html>

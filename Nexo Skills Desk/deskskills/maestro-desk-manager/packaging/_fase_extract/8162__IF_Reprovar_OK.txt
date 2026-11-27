@@ -1,0 +1,3 @@
+{
+  "statement": "{{PARSE_Reprovar_RC.ok}}=\"S\" and {{PARSE_Reprovar_RC.solEmail}}!=\"\""
+}

@@ -1,0 +1,3 @@
+﻿compile() OK | PARSE_App 69772 -> 77587 bytes (+7815)
+blocos alterados: ['PARSE_App']
+DRY-RUN (use --apply para gravar)

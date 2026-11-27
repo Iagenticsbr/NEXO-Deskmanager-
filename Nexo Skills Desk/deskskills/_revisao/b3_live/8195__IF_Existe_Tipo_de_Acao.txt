@@ -1,0 +1,1 @@
+$exists({{BEGIN_init.acao}})

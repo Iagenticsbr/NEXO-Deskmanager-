@@ -1,0 +1,6 @@
+BACKUP salvo em backups\BUGN-P1-8162-20260930T151503
+TRAVA_OK: sintaxe Python valida
+TRAVA_OK: apenas PARSE_Aprovar_RC mudou
+FLUXO_B64 193428 ROUNDTRIP_OK
+TENTATIVA 1 -> 200 (resp=8162)
+VERIFICACAO: sem_table3=True com_logica_pacote=True

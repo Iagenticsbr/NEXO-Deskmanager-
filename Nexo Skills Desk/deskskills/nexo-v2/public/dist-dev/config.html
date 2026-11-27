@@ -1,0 +1,408 @@
+<!DOCTYPE htm>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Configuração de compras · Nexo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--brand:#6020EE;--brand-ink:#4B14C4;--brand-2:#6693F8;--sky:#55AFED;--violet:#8426EA;--indigo:#6C66F3;--brand-soft:rgba(96,32,238,.08);--brand-softer:rgba(96,32,238,.04);--ai:#6C66F3;--ai-2:#5A54E0;--ai-soft:#EFEEFE;--ai-line:#D6D4FA;--ai-grad:linear-gradient(120deg,#55AFED 0%,#6C66F3 46%,#8426EA 100%);--bg:#F8F8F8;--surface:#FFFFFF;--surface-2:#F4F4F7;--surface-3:#ECECF2;--ink:#131723;--ink-2:#4B5162;--ink-3:#6B7080;--ink-inv:#FFFFFF;--night:#131723;--line:rgba(19,23,35,.09);--line-2:rgba(19,23,35,.05);--line-strong:rgba(19,23,35,.20);--overlay:rgba(19,23,35,.50);--ok:#2A6B3B;--ok-soft:#EAF3EC;--ok-line:#C6DECB;--warn:#8A5A00;--warn-soft:#FBF3DB;--warn-line:#EBD9A0;--err:#B42318;--err-soft:#FDEBEC;--err-line:#F3C4C0;--info:#3556C8;--info-soft:#E8EEFD;--info-line:#C3D1F8;--font:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--mono:ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace;--fs-2xs:11px;--fs-xs:12px;--fs-sm:13px;--fs-md:14px;--fs-base:15px;--fs-lg:17px;--fs-xl:20px;--fs-2xl:24px;--fs-3xl:32px;--lh-tight:1.2;--lh:1.5;--lh-loose:1.65;--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;--s-8:32px;--s-10:40px;--s-12:48px;--r-xs:4px;--r-sm:6px;--r-md:8px;--r-lg:12px;--r-xl:16px;--r-full:999px;--sh-sm:0 1px 1px rgba(19,23,35,.03);--sh-md:0 1px 2px rgba(19,23,35,.03);--sh-lg:0 16px 48px rgba(19,23,35,.10);--ring:0 0 0 3px rgba(96,32,238,.20);--t-fast:.12s;--t:.18s;--t-slow:.28s;--ease:cubic-bezier(.32,.72,0,1);--ease-out:cubic-bezier(.16,1,.3,1);--z-sticky:20;--z-drawer:40;--z-modal:60;--z-toast:90;--sidebar-w:264px;--topbar-h:56px;--content-max:1180px;color-scheme:light}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--brand:#8B5CF6;--brand-ink:#A78BFA;--brand-2:#7FA3FF;--sky:#55AFED;--brand-soft:rgba(139,92,246,.18);--brand-softer:rgba(139,92,246,.09);--ai:#8F8AF7;--ai-2:#A6A2FA;--ai-soft:#1D1B3D;--ai-line:#3A3778;--bg:#0E111B;--surface:#161A27;--surface-2:#121623;--surface-3:#1E2334;--ink:#EDEFF6;--ink-2:#B3B8CA;--ink-3:#8A90A6;--ink-inv:#131723;--night:#0A0D15;--line:rgba(200,206,230,.12);--line-2:rgba(200,206,230,.07);--line-strong:rgba(200,206,230,.28);--overlay:rgba(4,6,12,.72);--ok:#6FD08A;--ok-soft:#12261A;--ok-line:#245B36;--warn:#F0B84A;--warn-soft:#2A2109;--warn-line:#5A4517;--err:#FF8A80;--err-soft:#2E1212;--err-line:#6A2A26;--info:#8FB0FF;--info-soft:#141D3D;--info-line:#2B418F;--sh-md:0 1px 2px rgba(0,0,0,.3);--sh-lg:0 16px 48px rgba(0,0,0,.55);--ring:0 0 0 3px rgba(167,139,250,.38);color-scheme:dark}}:root[data-theme="dark"]{--brand:#8B5CF6;--brand-ink:#A78BFA;--brand-2:#7FA3FF;--sky:#55AFED;--brand-soft:rgba(139,92,246,.18);--brand-softer:rgba(139,92,246,.09);--ai:#8F8AF7;--ai-2:#A6A2FA;--ai-soft:#1D1B3D;--ai-line:#3A3778;--bg:#0E111B;--surface:#161A27;--surface-2:#121623;--surface-3:#1E2334;--ink:#EDEFF6;--ink-2:#B3B8CA;--ink-3:#8A90A6;--ink-inv:#131723;--night:#0A0D15;--line:rgba(200,206,230,.12);--line-2:rgba(200,206,230,.07);--line-strong:rgba(200,206,230,.28);--overlay:rgba(4,6,12,.72);--ok:#6FD08A;--ok-soft:#12261A;--ok-line:#245B36;--warn:#F0B84A;--warn-soft:#2A2109;--warn-line:#5A4517;--err:#FF8A80;--err-soft:#2E1212;--err-line:#6A2A26;--info:#8FB0FF;--info-soft:#141D3D;--info-line:#2B418F;--sh-md:0 1px 2px rgba(0,0,0,.3);--sh-lg:0 16px 48px rgba(0,0,0,.55);--ring:0 0 0 3px rgba(167,139,250,.38);color-scheme:dark}*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--fs-base);line-height:var(--lh);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}h1,h2,h3{letter-spacing:-.02em}ul,ol{list-style:none}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--brand-2);text-decoration:none}a:hover{text-decoration:underline}img,svg{display:block;max-width:100%}::selection{background:var(--sky);color:var(--ink)}:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:var(--r-xs)}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}.tnum{font-variant-numeric:tabular-nums}.muted{color:var(--ink-2)}.faint{color:var(--ink-3)}.trunc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}.nx-i{width:18px;height:18px;flex:none;fill:currentColor}.nx-i.sm{width:14px;height:14px}.nx-i.lg{width:22px;height:22px}.nx-i.xl{width:28px;height:28px}.nx-page{max-width:var(--content-max);margin:0 auto;padding:var(--s-8) var(--s-8) 88px}.nx-page.narrow{max-width:760px}.nx-stack{display:flex;flex-direction:column;gap:var(--s-4)}.nx-row{display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap}.nx-grid{display:grid;gap:var(--s-4)}.nx-grid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.nx-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.nx-grid.auto{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}.nx-span-all{grid-column:1/-1}@media (max-width:720px){.nx-page{padding:var(--s-5) var(--s-4) 72px}.nx-grid.c2,.nx-grid.c3{grid-template-columns:1fr}}.nx-topbar{position:sticky;top:0;z-index:var(--z-sticky);display:flex;align-items:center;gap:var(--s-3);min-height:var(--topbar-h);padding:0 var(--s-6);background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--line)}.nx-topbar .spacer{flex:1}.nx-brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;letter-spacing:-.02em;font-size:var(--fs-base)}.nx-brand svg{width:26px;height:auto}.nx-brand .sep{width:1px;height:18px;background:var(--line-strong)}.nx-brand .prod{font-weight:600;color:var(--ink-2);letter-spacing:-.01em}.nx-topbar .title{font-size:var(--fs-md);color:var(--ink-2);font-weight:500}@keyframes nx-pulse{0%,100%{opacity:1}50%{opacity:.4}}html.is-embedded .nx-topbar{display:none}html.is-embedded .nx-page{padding-top:var(--s-5)}.nx-eyebrow{font-size:var(--fs-2xs);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand)}.nx-head{margin-bottom:var(--s-6)}.nx-head h1{font-size:clamp(26px,3vw,var(--fs-3xl));font-weight:700;letter-spacing:-.035em;line-height:1.1;margin:8px 0 10px}.nx-head p{color:var(--ink-2);max-width:72ch}.nx-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:40px;padding:0 var(--s-4);border:1px solid transparent;border-radius:var(--r-md);background:var(--brand);color:#fff;font-size:var(--fs-md);font-weight:600;line-height:1;white-space:nowrap;letter-spacing:-.005em;transition:background var(--t) var(--ease),transform var(--t-fast) var(--ease),border-color var(--t) var(--ease),filter var(--t)}.nx-btn:hover:not(:disabled){background:var(--brand-ink)}.nx-btn:active:not(:disabled){transform:scale(.98)}.nx-btn:disabled,.nx-btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed}.nx-btn.secondary{background:var(--surface);color:var(--brand);border-color:var(--line-strong)}.nx-btn.secondary:hover:not(:disabled){background:var(--brand-soft);border-color:var(--brand)}.nx-btn.ghost{background:transparent;color:var(--ink-2);border-color:var(--line)}.nx-btn.ghost:hover:not(:disabled){background:var(--surface-2);color:var(--ink);box-shadow:none}.nx-btn.link{background:transparent;color:var(--brand-2);border-color:transparent;padding:0 var(--s-2);min-height:32px}.nx-btn.link:hover:not(:disabled){background:transparent;text-decoration:underline;box-shadow:none}.nx-btn.ok{background:var(--ok)}.nx-btn.ok:hover:not(:disabled){background:var(--ok);filter:brightness(.92);box-shadow:none}.nx-btn.danger{background:var(--err)}.nx-btn.danger:hover:not(:disabled){background:var(--err);filter:brightness(.92);box-shadow:none}.nx-btn.danger-outline{background:transparent;color:var(--err);border-color:var(--err-line)}.nx-btn.danger-outline:hover:not(:disabled){background:var(--err-soft);box-shadow:none}.nx-btn.ai{background:var(--ai-grad);color:#fff;border-color:transparent}.nx-btn.ai:hover:not(:disabled){filter:brightness(.94);background:var(--ai-grad)}.nx-btn.sm{min-height:32px;padding:0 var(--s-3);font-size:var(--fs-sm);border-radius:var(--r-sm)}.nx-btn.lg{min-height:48px;padding:0 var(--s-6);font-size:var(--fs-base)}.nx-btn.block{width:100%}.nx-btn.icon{width:40px;padding:0}.nx-btn.icon.sm{width:32px}.nx-btn.is-loading{position:relative;color:transparent!important;pointer-events:none}.nx-btn.is-loading::after{content:"";position:absolute;width:16px;height:16px;border:2px solid #fff;border-right-color:transparent;border-radius:50%;animation:nx-spin .7s linear infinite}.nx-btn.ghost.is-loading::after,.nx-btn.secondary.is-loading::after{border-color:var(--brand);border-right-color:transparent}@keyframes nx-spin{to{transform:rotate(360deg)}}.nx-field{display:flex;flex-direction:column;gap:6px;min-width:0}.nx-field>label,.nx-label{font-size:var(--fs-sm);font-weight:600;color:var(--ink-2)}.nx-field.req>label::after,.nx-label.req::after{content:" *";color:var(--err)}.nx-hint{font-size:var(--fs-xs);color:var(--ink-3)}.nx-error-msg{font-size:var(--fs-xs);color:var(--err);font-weight:500;display:flex;gap:4px;align-items:center}.nx-input,.nx-select,.nx-textarea{width:100%;min-height:40px;padding:9px 12px;background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:var(--r-md);font-size:var(--fs-md);transition:border-color var(--t-fast),box-shadow var(--t-fast),background var(--t-fast)}.nx-input::placeholder,.nx-textarea::placeholder{color:var(--ink-3)}.nx-input:hover,.nx-select:hover,.nx-textarea:hover{border-color:var(--ink-3)}.nx-input:focus,.nx-select:focus,.nx-textarea:focus{outline:none;border-color:var(--brand);box-shadow:var(--ring)}.nx-input[readonly]{background:var(--surface-2);color:var(--ink-2)}.nx-input:disabled,.nx-select:disabled,.nx-textarea:disabled{background:var(--surface-3);color:var(--ink-3);cursor:not-allowed}.nx-field.is-invalid .nx-input,.nx-field.is-invalid .nx-select,.nx-field.is-invalid .nx-textarea,.nx-input.is-invalid{border-color:var(--err);box-shadow:0 0 0 3px var(--err-soft)}.nx-textarea{min-height:96px;resize:vertical;line-height:var(--lh)}.nx-select{appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2366717F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}.nx-input-affix{position:relative}.nx-input-affix>.affix{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink-3);font-size:var(--fs-md);pointer-events:none}.nx-input-affix>.nx-input{padding-left:38px}input[type=checkbox],input[type=radio]{accent-color:var(--brand)}.nx-switch{display:inline-flex;align-items:center;gap:var(--s-2);cursor:pointer}.nx-switch input{position:absolute;opacity:0;width:0;height:0}.nx-switch .track{position:relative;width:38px;height:24px;background:var(--line-strong);border-radius:var(--r-full);transition:background var(--t);flex:none}.nx-switch .track::before{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;background:#fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform var(--t) var(--ease)}.nx-switch input:checked+.track{background:var(--brand)}.nx-switch input:checked+.track::before{transform:translateX(14px)}.nx-switch input:focus-visible+.track{outline:2px solid var(--brand);outline-offset:2px}.nx-switch input:disabled+.track{opacity:.45;cursor:not-allowed}.nx-switch .state{font-size:var(--fs-xs);font-weight:700;color:var(--ink-3);letter-spacing:.05em;min-width:26px}.nx-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s-6);box-shadow:var(--sh-md)}.nx-card.flat{box-shadow:none}.nx-card.tight{padding:var(--s-4)}.nx-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--r-full);font-size:var(--fs-xs);font-weight:700;letter-spacing:.01em;line-height:1.4;white-space:nowrap;background:var(--surface-3);color:var(--ink-2)}.nx-badge.dot::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}.nx-badge.ok{background:var(--ok-soft);color:var(--ok)}.nx-badge.warn{background:var(--warn-soft);color:var(--warn)}.nx-badge.err{background:var(--err-soft);color:var(--err)}.nx-badge.info{background:var(--info-soft);color:var(--info)}.nx-badge.brand{background:var(--brand-soft);color:var(--brand)}.nx-badge.ai{background:var(--ai-soft);color:var(--ai-2);box-shadow:inset 0 0 0 1px var(--ai-line)}.nx-badge.sm{padding:1px 8px;font-size:var(--fs-2xs)}.nx-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:var(--r-full);border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);font-size:var(--fs-sm);font-weight:500;cursor:pointer;user-select:none;transition:background var(--t-fast),border-color var(--t-fast),color var(--t-fast)}.nx-chip:hover{border-color:var(--sky)}.nx-chip.is-on,.nx-chip:has(input:checked){background:var(--brand-soft);color:var(--brand);border-color:var(--brand);font-weight:600}.nx-chip input{accent-color:var(--brand);margin:0}.nx-chip .x{opacity:.6;margin-left:2px}.nx-chip .x:hover{opacity:1}.nx-chips{display:flex;flex-wrap:wrap;gap:var(--s-2)}.nx-urg{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--r-xs);font-size:var(--fs-xs);font-weight:600;white-space:nowrap}.nx-urg::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.nx-urg.baixa{background:var(--surface-3);color:var(--ink-2)}.nx-urg.media{background:var(--info-soft);color:var(--info)}.nx-urg.alta{background:var(--warn-soft);color:var(--warn)}.nx-urg.critica{background:var(--err-soft);color:var(--err)}.nx-callout{display:flex;gap:var(--s-3);padding:var(--s-3) var(--s-4);border-radius:var(--r-md);border:1px solid var(--line);border-left:4px solid var(--brand);background:var(--surface-2);font-size:var(--fs-md);line-height:var(--lh)}.nx-callout>.nx-i{margin-top:2px;color:var(--brand)}.nx-callout .ttl{font-weight:700;margin-bottom:2px}.nx-callout.ok{border-left-color:var(--ok);background:var(--ok-soft);border-color:var(--ok-line)}.nx-callout.ok>.nx-i{color:var(--ok)}.nx-callout.warn{border-left-color:var(--warn);background:var(--warn-soft);border-color:var(--warn-line)}.nx-callout.warn>.nx-i{color:var(--warn)}.nx-callout.err{border-left-color:var(--err);background:var(--err-soft);border-color:var(--err-line)}.nx-callout.err>.nx-i{color:var(--err)}.nx-callout.ai{border-left-color:var(--ai);background:var(--ai-soft);border-color:var(--ai-line)}.nx-callout.ai>.nx-i{color:var(--ai)}.nx-callout .close{margin-left:auto;background:none;border:0;color:inherit;opacity:.6;padding:0 4px}.nx-callout .close:hover{opacity:1}.nx-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}.nx-table{width:100%;border-collapse:collapse;font-size:var(--fs-md)}.nx-table th{position:sticky;top:0;text-align:left;font-size:var(--fs-2xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:12px 14px;background:var(--surface-2);border-bottom:1px solid var(--line);white-space:nowrap}.nx-table td{padding:12px 14px;color:var(--ink-2);border-bottom:1px solid var(--line-2);vertical-align:middle}.nx-table tr:last-child td{border-bottom:0}.nx-table .num{text-align:right;font-variant-numeric:tabular-nums}.nx-table .center{text-align:center}.nx-table td .key{font-weight:600;color:var(--ink);white-space:nowrap}.nx-table tbody tr:hover td{background:var(--brand-softer)}.nx-table tr.is-click{cursor:pointer}.nx-table tr.is-click:focus-visible{outline-offset:-2px}.nx-table tfoot td{background:var(--surface-2);font-weight:600;color:var(--ink);border-top:1px solid var(--line)}.nx-table .chev{color:var(--ink-3);text-align:right;width:28px}.nx-table input.cell{width:100%;min-width:0;border:1px solid transparent;background:transparent;border-radius:var(--r-sm);padding:8px 9px;font-size:var(--fs-md);color:var(--ink)}.nx-table input.cell:focus{outline:none;border-color:var(--brand);background:var(--surface);box-shadow:var(--ring)}@media (max-width:820px){.nx-table.stack{display:block}.nx-table.stack thead{display:none}.nx-table.stack tbody,.nx-table.stack tr,.nx-table.stack td{display:block}.nx-table.stack tr{padding:var(--s-3) var(--s-4);border-bottom:1px solid var(--line)}.nx-table.stack td{border:0;padding:4px 0;display:flex;justify-content:space-between;gap:var(--s-3);text-align:right}.nx-table.stack td::before{content:attr(data-l);color:var(--ink-3);font-size:var(--fs-2xs);font-weight:700;letter-spacing:.05em;text-transform:uppercase;text-align:left}.nx-table.stack td.no-l::before{display:none}}.nx-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--s-2)}.nx-kv>div{background:var(--surface-2);border-radius:var(--r-md);padding:10px 14px;min-width:0}.nx-kv dt{font-size:var(--fs-2xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}.nx-kv dd{margin-top:3px;font-weight:600;color:var(--ink);word-break:break-word}.nx-timeline{position:relative;margin-left:5px}.nx-timeline li{position:relative;padding:0 0 var(--s-4) var(--s-5);border-left:2px solid var(--line)}.nx-timeline li:last-child{border-left-color:transparent;padding-bottom:0}.nx-timeline li::before{content:"";position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--surface);border:2px solid var(--brand);box-shadow:0 0 0 3px var(--surface)}.nx-timeline .when{font-size:var(--fs-xs);font-weight:600;color:var(--ink-3)}.nx-timeline .what{font-size:var(--fs-md);color:var(--ink)}.nx-overlay{position:fixed;inset:0;z-index:var(--z-modal);display:none;align-items:flex-start;justify-content:center;padding:var(--s-8) var(--s-4);background:var(--overlay);overflow-y:auto}.nx-overlay.is-open{display:flex}.nx-dialog{width:100%;max-width:640px;background:var(--surface);border-radius:var(--r-xl);border:1px solid var(--line);box-shadow:var(--sh-lg);animation:nx-in var(--t-slow) var(--ease-out)}.nx-dialog.wide{max-width:960px}.nx-dialog.sm{max-width:460px}.nx-dialog-head{display:flex;align-items:flex-start;gap:var(--s-3);padding:var(--s-5) var(--s-6);border-bottom:1px solid var(--line)}.nx-dialog-head h2,.nx-dialog-head h3{font-size:var(--fs-xl);font-weight:600;letter-spacing:-.01em}.nx-dialog-head .nx-eyebrow{font-size:var(--fs-2xs);margin-bottom:2px}.nx-dialog-head .close{margin-left:auto}.nx-dialog-body{padding:var(--s-6)}.nx-dialog-foot{display:flex;justify-content:flex-end;gap:var(--s-2);padding:var(--s-4) var(--s-6);border-top:1px solid var(--line);flex-wrap:wrap}@keyframes nx-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.nx-drawer{position:fixed;top:0;right:0;bottom:0;z-index:var(--z-modal);width:min(560px,100vw);background:var(--surface);box-shadow:var(--sh-lg);display:none;flex-direction:column;animation:nx-slide var(--t-slow) var(--ease)}.nx-drawer.is-open{display:flex}.nx-drawer .nx-dialog-body{flex:1;overflow-y:auto}@keyframes nx-slide{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}.nx-toasts{position:fixed;right:var(--s-5);bottom:var(--s-5);z-index:var(--z-toast);display:flex;flex-direction:column;gap:var(--s-2);align-items:flex-end;pointer-events:none}.nx-toast{pointer-events:auto;display:flex;align-items:center;gap:10px;max-width:min(420px,90vw);padding:12px 16px;border-radius:var(--r-md);background:var(--night);color:#fff;font-size:var(--fs-md);font-weight:500;box-shadow:var(--sh-lg);animation:nx-in var(--t-slow) var(--ease-out)}.nx-toast .nx-i{color:var(--ok)}.nx-toast.err .nx-i{color:#FF8A80}.nx-toast.warn .nx-i{color:#FFCF70}.nx-toast .undo{margin-left:8px;background:none;border:0;color:var(--sky);font-weight:700}.nx-empty{display:flex;flex-direction:column;align-items:center;gap:var(--s-2);text-align:center;padding:var(--s-8) var(--s-4);color:var(--ink-3);background:var(--surface-2);border-radius:var(--r-md);font-size:var(--fs-md)}.nx-empty .nx-i{width:32px;height:32px;opacity:.6}.nx-empty b{color:var(--ink-2);font-weight:600}.nx-skel{background:linear-gradient(90deg,var(--surface-3) 25%,var(--surface-2) 50%,var(--surface-3) 75%);background-size:200% 100%;animation:nx-shimmer 1.3s infinite linear;border-radius:var(--r-sm);min-height:14px}@keyframes nx-shimmer{to{background-position:-200% 0}}@keyframes nx-blink{0%,60%,100%{opacity:.25}30%{opacity:1}}.nx-mt-2{margin-top:var(--s-2)}.nx-mt-3{margin-top:var(--s-3)}.nx-mt-4{margin-top:var(--s-4)}.nx-mb-2{margin-bottom:var(--s-2)}.nx-mb-4{margin-bottom:var(--s-4)}@media print{.nx-topbar,.nx-toasts,.nx-btn{display:none!important}.nx-card{box-shadow:none;break-inside:avoid}}kbd{font-family:var(--mono);font-size:var(--fs-xs);background:var(--surface-2);border:1px solid var(--line);border-bottom-width:2px;border-radius:var(--r-xs);padding:1px 6px;color:var(--ink-2)}</style>
+<style>#nav{position:sticky;top:var(--topbar-h);z-index:var(--z-sticky);display:flex;overflow-x:auto;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:var(--s-6);scrollbar-width:none}html.is-embedded #nav{top:0}#nav a{padding:13px 14px;color:var(--ink-3);font-weight:600;white-space:nowrap}#nav a:hover{color:var(--ink);text-decoration:none}#nav a[aria-current=true]{color:var(--brand);box-shadow:inset 0 -2px var(--brand)}.sec{padding-bottom:var(--s-12);scroll-margin-top:calc(var(--topbar-h) + 60px)}.cfg-sh{margin-bottom:var(--s-5)}.cfg-sh h2{font-size:var(--fs-2xl);font-weight:700;letter-spacing:-.03em;margin:6px 0}.cfg-ch{display:flex;justify-content:space-between;gap:var(--s-4);margin-bottom:var(--s-4)}.cfg-ch h3{font-size:var(--fs-base);font-weight:700}.cfg-ch p{color:var(--ink-2);font-size:var(--fs-sm);max-width:58ch}.is-off{opacity:.45}.cfg-sub{font-size:var(--fs-xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:var(--s-6) 0 var(--s-3)}.act{width:52px;text-align:right}.cellp{position:relative;display:block}.cellp>span{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--ink-3);font-size:var(--fs-sm)}.nx-table .cellp .cell{padding-left:32px}.cfg-foot{display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap;border-top:1px solid var(--line-2);margin-top:var(--s-6);padding-top:var(--s-4)}.cfg-foot .nx-hint{flex:1}#bar{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-sticky);background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}#bar>div{max-width:var(--content-max);margin:0 auto;padding:var(--s-3) var(--s-8);display:flex;align-items:center;gap:var(--s-3)}#bar .t{flex:1;min-width:0;display:flex;flex-direction:column;font-size:var(--fs-xs);color:var(--ink-3)}#bar.d b{color:var(--brand)}#bar.e b{color:var(--err)}.mdf{max-height:160px;overflow:auto;padding-left:16px;list-style:disc;font-size:var(--fs-sm)}@media (max-width:820px){.nx-table.stack td .cell,.nx-table.stack td .cellp{flex:1;max-width:64%}.nx-table.stack .cell{border-color:var(--line)}.nx-table.stack td.act::before{display:none}#bar>div{padding:var(--s-3) 16px;flex-wrap:wrap}#bar .t{flex-basis:100%}#bar .nx-btn{flex:1}}</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs><symbol id="i-x" viewBox="0 0 256 256"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></symbol><symbol id="i-check-circle" viewBox="0 0 256 256"><path d="M176.49,95.51a12,12,0,0,1,0,17l-56,56a12,12,0,0,1-17,0l-24-24a12,12,0,1,1,17-17L112,143l47.51-47.52A12,12,0,0,1,176.49,95.51ZM236,128A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-24,0a84,84,0,1,0-84,84A84.09,84.09,0,0,0,212,128Z"/></symbol><symbol id="i-alert" viewBox="0 0 256 256"><path d="M240.26,186.1,152.81,34.23h0a28.74,28.74,0,0,0-49.62,0L15.74,186.1a27.45,27.45,0,0,0,0,27.71A28.31,28.31,0,0,0,40.55,228h174.9a28.31,28.31,0,0,0,24.79-14.19A27.45,27.45,0,0,0,240.26,186.1Zm-20.8,15.7a4.46,4.46,0,0,1-4,2.2H40.55a4.46,4.46,0,0,1-4-2.2,3.56,3.56,0,0,1,0-3.73L124,46.2a4.77,4.77,0,0,1,8,0l87.44,151.87A3.56,3.56,0,0,1,219.46,201.8ZM116,136V104a12,12,0,0,1,24,0v32a12,12,0,0,1-24,0Zm28,40a16,16,0,1,1-16-16A16,16,0,0,1,144,176Z"/></symbol><symbol id="i-plus" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></symbol><symbol id="i-file" viewBox="0 0 256 256"><path d="M216.49,79.52l-56-56A12,12,0,0,0,152,20H56A20,20,0,0,0,36,40V216a20,20,0,0,0,20,20H200a20,20,0,0,0,20-20V88A12,12,0,0,0,216.49,79.52ZM160,57l23,23H160ZM60,212V44h76V92a12,12,0,0,0,12,12h48V212Zm112-80a12,12,0,0,1-12,12H96a12,12,0,0,1,0-24h64A12,12,0,0,1,172,132Zm0,40a12,12,0,0,1-12,12H96a12,12,0,0,1,0-24h64A12,12,0,0,1,172,172Z"/></symbol><linearGradient id="nx-grad" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="316" y2="0"><stop offset="0" stop-color="#6B9EF8"/><stop offset=".38" stop-color="#6C66F3"/><stop offset=".72" stop-color="#7607E8"/><stop offset="1" stop-color="#3B1478"/></linearGradient><symbol id="nx-mark" viewBox="0 0 330 243"><g fill="none" stroke="url(#nx-grad)" stroke-width="14"><circle cx="45" cy="121" r="24"/><circle cx="45" cy="201" r="24"/><circle cx="125" cy="41" r="24"/><circle cx="125" cy="121" r="24"/><circle cx="125" cy="201" r="24"/><circle cx="205" cy="121" r="24"/><circle cx="285" cy="201" r="24"/><path d="M45 145v32M125 65v32M142 184l46-46M222 138l46 46"/></g></symbol></defs></svg>
+<header class="nx-topbar"><span class="nx-brand"><svg viewBox="0 0 330 243"><use href="#nx-mark"/></svg>IAgentics<span class="sep"></span><span class="prod">Nexo</span></span><span class="title">Configuração de compras</span></header>
+<main class="nx-page">
+<div class=nx-head><div class=nx-eyebrow>Configuração</div><h1>Regras de compras</h1><p>Alçada, notificações, cotação e materiais. A IA usa estas regras.</p></div>
+<div id=lerr class="nx-callout err nx-mb-4" hidden><svg class=nx-i><use href="#i-alert"/></svg><div><div class=ttl>Não foi possível carregar a configuração</div><div class=nx-mt-2><button type=button class="nx-btn sm ghost" id=b-retry>Tentar novamente</button></div></div></div>
+<nav id=nav aria-label="Seções"></nav><div id=main>
+<div id=pg-alc>
+<section class=sec id=s-alcada><div class=cfg-sh><div class=nx-eyebrow>01 · Alçada de aprovação</div><h2>Quem aprova cada RC</h2></div>
+<div class=nx-stack>
+<div class=nx-card><hd id=tg-cat>Por categoria de compra|Valor-limite e aprovador de cada categoria</hd><div class=is-off id=b-cat><tb k=cat>Adicionar categoria</tb></div></div>
+<div class=nx-card><hd id=tg-eq>Por equipe de compras|Aprovador de cada equipe responsável</hd><div class=is-off id=b-eq><tb k=eq>Adicionar equipe</tb></div></div>
+</div></section>
+<section class=sec id=s-auto><div class=cfg-sh><div class=nx-eyebrow>02 · Auto-aprovação</div><h2>Quando dispensar aprovador</h2></div>
+<div class=nx-card><hd id=tg-auto>Auto-aprovação ativa|Desligue para exigir aprovação humana em todas as RCs</hd><div class=is-off id=b-auto><div class="nx-grid c3 nx-mb-4"><f id=auto_valor_limite type=number step=0.01 min=0 m>Valor-limite|Até este valor a RC é aprovada sozinha.</f></div><div class="nx-label nx-mb-2">Categorias elegíveis</div><div class=nx-chips id=auto-chips></div></div></div></section>
+<section class=sec id=s-resp><div class=cfg-sh><div class=nx-eyebrow>03 · Responsáveis e escalonamento</div><h2>Quem aprova o quê, e quando escalar</h2></div>
+<div class=nx-stack>
+<div class=nx-card><hd r="Sempre ativo">Responsáveis por aprovação|Usada em toda classificação</hd><tb k=apr>Adicionar responsável</tb></div>
+<div class=nx-card><hd id=tg-esc>Escalonamento por valor|RCs acima destes valores sobem para um superior</hd><div class="is-off nx-grid c2" id=b-esc><f id=escalonamento_valor_minimo type=number step=0.01 min=0 m>Valor mínimo para escalar|Acima disso, exige um superior.</f><f id=escalonamento_valor_maximo type=number step=0.01 min=0 m>Valor máximo por alçada|Acima disso, exige diretoria.</f></div></div>
+<div class=nx-card><hd r="Teste local">Simulador de alçada|Usa as regras da tela, mesmo sem salvar. Não grava nada</hd>
+<div class="nx-grid c2"><div class=nx-field><label for=s-cat>Categoria</label><select id=s-cat class=nx-select></select></div><f id=s-val type=number step=0.01 min=0 m placeholder="0,00">Valor da RC</f></div><div id=s-out class=nx-mt-4 role=status></div></div>
+</div></section>
+</div>
+<div id=pg-smtp>
+<section class=sec id=s-smtp><div class=cfg-sh><div class=nx-eyebrow>04 · Notificação por e-mail</div><h2>Conta de e-mail (SMTP)</h2><p>Avisa aprovações e reprovações e envia cotações a fornecedores. Sem conta, as aprovações usam a notificação interna.</p></div>
+<div class=nx-card><div class="nx-grid c3"><f id=smtp_host type=text autocomplete=off placeholder=smtp.suaempresa.com.br>Servidor SMTP</f><f id=smtp_porta type=number>Porta</f><div class=nx-field><label for=smtp_seguranca>Segurança</label><select id=smtp_seguranca class=nx-select><option>TLS<option>SSL<option>Nenhum</select></div><f id=smtp_usuario type=text autocomplete=off>Usuário</f><f id=smtp_senha type=password autocomplete=new-password placeholder="••••••••">Senha</f><f id=smtp_remetente type=text autocomplete=off>Remetente (From)</f></div>
+<div class=cfg-foot><button type=button class="nx-btn secondary" id=b-test>Enviar e-mail de teste</button><span class=nx-hint>O teste vai para o usuário (ou, se vazio, o remetente).</span></div></div></section>
+</div>
+<div id=pg-rfq>
+<section class=sec id=s-rfq><div class=cfg-sh><div class=nx-eyebrow>05 · Cotação de fornecedores</div><h2>Regras da Central de Cotações</h2></div>
+<div class=nx-card><div class=cfg-sub>Envio e prazos</div>
+<div class="nx-grid c3"><div class=nx-field><label for=rfq_email>Conta de e-mail de envio</label><select id=rfq_email class=nx-select></select></div><f id=rfq_prazo type=number min=1>Prazo de resposta (dias)</f><f id=rfq_min type=number min=1>Mínimo de cotações para aprovar</f></div>
+<div class=cfg-sub>Pesos do mapa comparativo</div>
+<div class="nx-grid c3"><f id=rfq_pp type=number min=0 max=100>Peso do preço (%)</f><f id=rfq_pz type=number min=0 max=100>Peso do prazo (%)</f><f id=rfq_pc type=number min=0 max=100>Peso das condições (%)</f></div>
+<div class=nx-mt-3><span class="nx-badge dot" id=wsum role=status></span></div>
+<div class=cfg-sub>Lembretes (FUP)</div>
+<div class="nx-grid c3"><f id=rfq_fi type=number min=1>Intervalo entre envios (dias)</f><f id=rfq_fm type=number min=0>Máximo de envios</f></div>
+<div class=cfg-sub>Regras de aceite</div>
+<div class="nx-grid c3"><f id=rfq_prazo_entrega type=text inputmode=numeric placeholder="Sem limite">Prazo máximo de entrega (dias)</f>
+<div class="nx-field nx-span-all"><div class=nx-label id=pg-l>Prazos de pagamento aceitos (dias)</div><div class=nx-chips id=pgto role=group aria-labelledby=pg-l><label class=nx-chip><input type=checkbox value=30>30 dias</label><label class=nx-chip><input type=checkbox value=60>60 dias</label><label class=nx-chip><input type=checkbox value=90>90 dias</label></div><input id=pg-add class=nx-input type=text inputmode=numeric placeholder="Outros prazos, separados por vírgula (ex.: 45, 120)" aria-label="Outros prazos de pagamento" style="margin-top:8px"><span class=nx-hint>Sem nenhum prazo, qualquer condição é aceita.</span></div></div>
+<div class="nx-grid c2 nx-mt-4"><f id=rfq_regras_aceite ta rows=2 placeholder="Ex.: recusar pagamento acima de 60 dias">Regras de aceite automático</f><f id=rfq_instrucoes_mapa ta rows=2 placeholder="Ex.: priorize fornecedores homologados">Instruções para o mapa comparativo (IA)</f></div>
+<div class=cfg-foot><button type=button class=nx-btn id=b-rfq>Salvar cotação (RFQ)</button><span class=nx-hint>Salva só a seção 05. A barra inferior salva as seções 01 a 04.</span></div></div></section>
+</div>
+<div id=pg-md>
+<section class=sec id=s-md><div class=cfg-sh><div class=nx-eyebrow>06 · Master Data</div><h2>Cadastro de materiais e serviços</h2></div>
+<div class=nx-stack>
+<div class=nx-card><div class=cfg-ch><h3>Situação atual</h3><span class="nx-badge dot" id=md-b></span></div><dl class=nx-kv id=md-kv></dl></div>
+<div class=nx-card><hd>Subir planilha (CSV ou XLSX)|Baixe o modelo, preencha sem mudar as colunas e envie de volta</hd>
+<div class=nx-row><button type=button class="nx-btn secondary" id=b-modelo>Baixar modelo (CSV)</button><input type=file id=md_arquivo accept=".csv,.xlsx" hidden><button type=button class="nx-btn secondary" id=b-file>Escolher arquivo</button><span class=nx-hint id=md-nome role=status>Nenhum arquivo selecionado.</span></div>
+<div class="nx-row nx-mt-3"><button type=button class=nx-btn id=b-up disabled>Enviar planilha</button></div><div id=md-f class=nx-mt-3 hidden></div></div>
+<div class=nx-card><hd>Sincronização com o ERP|Endereço do ERP que devolve os materiais em JSON</hd>
+<div class="nx-grid c2"><f id=md_erp_endpoint type=text placeholder="https://erp.suaempresa.com.br/api/materiais">Endereço (URL)</f><f id=md_erp_auth type=password autocomplete=new-password>Authorization (opcional)</f>
+<div class="nx-field nx-span-all" id=f-map><label for=md_erp_mapeamento>Mapeamento de campos (JSON, opcional)</label><textarea id=md_erp_mapeamento class=nx-textarea rows=2 style="font-family:var(--mono)" placeholder='{"MATNR":"codigo","MAKTX":"descricao"}'></textarea><span class=nx-error-msg id=map-err hidden>O mapeamento não é um JSON válido.</span><span class=nx-hint>Campos internos: codigo, descricao, categoria, subcategoria, unidade, preco_referencia, moeda, fornecedor_padrao, ncm, conta_contabil, ativo, palavras_chave.</span></div></div>
+<div class=cfg-foot><button type=button class="nx-btn secondary" id=b-erp>Salvar configuração</button><button type=button class=nx-btn id=b-sync>Sincronizar agora</button></div></div>
+</div></section>
+</div>
+</div>
+</main>
+<datalist id=dl-cat></datalist>
+<div id=bar role=region aria-label="Salvar alterações"><div><div class=t><b id=bt></b><span id=bs></span></div><button type=button class="nx-btn ghost" id=b-reset disabled>Descartar</button><button type=button class=nx-btn id=b-save disabled>Salvar alçada e e-mail</button></div></div>
+<script>(function(w,d){
+'use strict';
+var NX=w.NX=w.NX||{};
+NX.$=function(s,r){return (r||d).querySelector(s)};
+NX.$$=function(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s))};
+NX.esc=function(v){var x=d.createElement('div');x.textContent=(v==null?'':v);return x.innerHTML.replace(/"/g,'&quot;').replace(/'/g,'&#39;')};
+NX.icon=function(n,c){return '<svg class="nx-i '+(c||'')+'" aria-hidden="true"><use href="#i-'+n+'"/></svg>'};
+NX.uuid=function(){return (w.crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(16).slice(2))};
+NX.debounce=function(fn,ms){var t;return function(){var a=arguments,c=this;clearTimeout(t);t=setTimeout(function(){fn.apply(c,a)},ms||300)}};
+NX.num=function(v){if(v==null||v==='')return 0;if(typeof v==='number')return v;var s=String(v).trim();if(s.indexOf(',')>-1)s=s.replace(/\./g,'').replace(',','.');var n=parseFloat(s);return isNaN(n)?0:n};
+NX.money=function(v,o){var n=NX.num(v);return n.toLocaleString('pt-BR',{style:'currency',currency:(o&&o.cur)||'BRL'})};
+NX.moneyShort=function(v){var n=NX.num(v);if(n>=1e6)return 'R$ '+(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi';if(n>=1e3)return 'R$ '+(n/1e3).toLocaleString('pt-BR',{maximumFractionDigits:0})+' mil';return NX.money(n)};
+NX.pct=function(v,dec){return NX.num(v).toLocaleString('pt-BR',{minimumFractionDigits:dec==null?1:dec,maximumFractionDigits:dec==null?1:dec})+'%'};
+NX.date=function(s,withTime){if(!s)return '—';var m=String(s).match(/(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}:\d{2}))?/);if(m)return m[3]+'/'+m[2]+'/'+m[1]+(withTime&&m[4]?' '+m[4]:'');var b=String(s).match(/^(\d{2})\/(\d{2})\/(\d{4})/);return b?b[0]:NX.esc(s)};
+NX.toDate=function(s){if(!s)return null;var t=String(s).trim(),m=t.match(/^(\d{2})\/(\d{2})\/(\d{4})/);if(m)return new Date(+m[3],+m[2]-1,+m[1]);m=t.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return new Date(+m[1],+m[2]-1,+m[3]);var x=new Date(t);return isNaN(x)?null:x};
+NX.plural=function(n,a,b){return n+' '+(n===1?a:b)};
+var _mem={};
+NX.mem={get:function(k,def){try{var v=w.localStorage.getItem('nx:'+k);if(v!=null)return v}catch(e){}return (k in _mem)?_mem[k]:(def==null?'':def)},
+set:function(k,v){_mem[k]=String(v);try{w.localStorage.setItem('nx:'+k,String(v))}catch(e){}}};
+try{if(w.self!==w.top)d.documentElement.classList.add('is-embedded')}catch(e){d.documentElement.classList.add('is-embedded')}
+var qs=new URLSearchParams(w.location.search);
+if(qs.get('theme'))d.documentElement.setAttribute('data-theme',qs.get('theme'));
+NX.busy=function(btn,on,label){if(!btn)return;if(on){btn._t=btn.innerHTML;btn.classList.add('is-loading');btn.disabled=true;if(label)btn.setAttribute('aria-label',label)}else{btn.classList.remove('is-loading');btn.disabled=false;btn.removeAttribute('aria-label')}};
+var toasts;
+NX.toast=function(msg,type,ms){
+if(!toasts){toasts=d.createElement('div');toasts.className='nx-toasts';toasts.setAttribute('role','status');toasts.setAttribute('aria-live','polite');d.body.appendChild(toasts)}
+var t=d.createElement('div');t.className='nx-toast '+(type||'ok');
+var ic=type==='err'?'alert':(type==='warn'?'alert':'check-circle');
+t.innerHTML=NX.icon(ic)+'<span>'+NX.esc(msg)+'</span>';
+toasts.appendChild(t);
+setTimeout(function(){t.style.transition='opacity .2s';t.style.opacity='0';setTimeout(function(){t.remove()},220)},ms||(type==='err'?5200:3600));
+return t;
+};
+var stack=[];
+var FOCUSABLE='a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+NX.open=function(id){
+var el=typeof id==='string'?d.getElementById(id):id;if(!el)return;
+el._prev=d.activeElement;el.classList.add('is-open');el.removeAttribute('hidden');
+d.body.style.overflow='hidden';stack.push(el);
+if(!el.getAttribute('role')&&!el.querySelector('[role=dialog]'))el.setAttribute('role','dialog');
+el.setAttribute('aria-modal','true');
+setTimeout(function(){var f=el.querySelector('[autofocus]')||el.querySelector(FOCUSABLE);if(f)f.focus()},30);
+return el;
+};
+NX.close=function(id){
+var el=typeof id==='string'?d.getElementById(id):id;if(!el)return;
+el.classList.remove('is-open');stack=stack.filter(function(x){return x!==el});
+if(!stack.length)d.body.style.overflow='';
+if(el._prev&&el._prev.focus)try{el._prev.focus()}catch(e){}
+if(el.onclosed)el.onclosed();
+};
+d.addEventListener('keydown',function(e){
+var top=stack[stack.length-1];if(!top)return;
+if(e.key==='Escape'){e.preventDefault();NX.close(top)}
+if(e.key==='Tab'){var f=NX.$$(FOCUSABLE,top).filter(function(x){return x.offsetParent!==null});if(!f.length)return;
+var first=f[0],last=f[f.length-1];
+if(e.shiftKey&&d.activeElement===first){e.preventDefault();last.focus()}
+else if(!e.shiftKey&&d.activeElement===last){e.preventDefault();first.focus()}}
+});
+d.addEventListener('mousedown',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('nx-overlay')&&t.dataset.static!=='1')NX.close(t)});
+d.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('[data-close]');if(c){var ov=c.closest('.nx-overlay,.nx-drawer');if(ov)NX.close(ov)}});
+function dlg(html){
+var ov=d.createElement('div');ov.className='nx-overlay';ov.dataset.static='1';
+ov.innerHTML='<div class="nx-dialog sm" role="alertdialog" aria-modal="true">'+html+'</div>';
+d.body.appendChild(ov);return ov;
+}
+NX.confirm=function(o){
+return new Promise(function(res){
+var ov=dlg('<div class="nx-dialog-head"><div><h3>'+NX.esc(o.title||'Confirmar')+'</h3></div></div><div class="nx-dialog-body"><p class="muted">'+NX.esc(o.message||'')+'</p></div><div class="nx-dialog-foot"><button class="nx-btn ghost" data-a="0">'+NX.esc(o.cancelText||'Cancelar')+'</button><button class="nx-btn '+(o.danger?'danger':'')+'" data-a="1" autofocus>'+NX.esc(o.confirmText||'Confirmar')+'</button></div>');
+var done=function(v){NX.close(ov);ov.remove();res(v)};
+ov.onclosed=function(){res(false)};
+ov.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(b){ov.onclosed=null;done(b.dataset.a==='1')}});
+NX.open(ov);
+});
+};
+NX.prompt=function(o){
+return new Promise(function(res){
+var ov=dlg('<div class="nx-dialog-head"><div><h3>'+NX.esc(o.title||'Informe')+'</h3></div></div><div class="nx-dialog-body"><div class="nx-field"><label for="nxp">'+NX.esc(o.label||'')+'</label><input id="nxp" class="nx-input" maxlength="'+(o.max||80)+'" placeholder="'+NX.esc(o.placeholder||'')+'" value="'+NX.esc(o.value||'')+'" autofocus></div></div><div class="nx-dialog-foot"><button class="nx-btn ghost" data-a="0">Cancelar</button><button class="nx-btn" data-a="1">'+NX.esc(o.confirmText||'OK')+'</button></div>');
+var inp=ov.querySelector('input');
+var done=function(v){ov.onclosed=null;NX.close(ov);ov.remove();res(v)};
+ov.onclosed=function(){res(null)};
+ov.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(b)done(b.dataset.a==='1'?inp.value.trim():null)});
+inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();done(inp.value.trim())}});
+NX.open(ov);
+});
+};
+NX.tabs=function(root,onChange){
+var tabs=NX.$$('[role=tab]',root),panels=tabs.map(function(t){return d.getElementById(t.getAttribute('aria-controls'))});
+function sel(i,focus){tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(panels[k])panels[k].hidden=!on});if(focus)tabs[i].focus();if(onChange)onChange(tabs[i].dataset.tab,i)}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(i)});t.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;if(e.key==='Home')n=0;if(e.key==='End')n=tabs.length-1;if(n!=null){e.preventDefault();sel(n,true)}})});
+var start=tabs.findIndex(function(t){return t.getAttribute('aria-selected')==='true'});sel(start<0?0:start);
+return {select:function(name){var i=tabs.findIndex(function(t){return t.dataset.tab===name});if(i>-1)sel(i)}};
+};
+NX.mask={
+cnpj:function(el){el.addEventListener('input',function(){var v=el.value.replace(/\D/g,'').slice(0,14);v=v.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d)/,'$1-$2');el.value=v})},
+money:function(el){el.addEventListener('input',function(){var dg=el.value.replace(/\D/g,'').slice(0,15);if(!dg){el.value='';return}var f=(parseInt(dg,10)/100).toFixed(2).split('.');f[0]=f[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');el.value=f[0]+','+f[1]})},
+decimal:function(el,places){places=places==null?3:places;el.addEventListener('input',function(){var v=el.value.trim();if(v.indexOf(',')>-1&&v.indexOf('.')>-1)v=v.replace(/\./g,'');else v=v.replace('.',',');v=v.replace(/[^\d,]/g,'');var hc=v.indexOf(',')>-1,p=v.split(',');var whole=(p.shift()||'0').replace(/^0+(?=\d)/,'');el.value=whole+(hc?','+p.join('').slice(0,places):'')})},
+integer:function(el){el.addEventListener('input',function(){var m=parseInt(el.maxLength,10);el.value=el.value.replace(/\D/g,'').slice(0,m>0?m:10)})},
+apply:function(root){NX.$$('[data-mask]',root).forEach(function(el){var k=el.dataset.mask;if(NX.mask[k]&&!el._m){el._m=1;NX.mask[k](el)}})}
+};
+NX.tone=function(s){
+var t=String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+if(/reprov|devolv|erro|nao selecion|não selecion|inv[aá]lid|cancel/.test(t))return 'err';
+if(/aprovad|vencedor|enviada ao erp|respondid|conforme|ok\b|sucesso/.test(t))return 'ok';
+if(/aguard|convidad|gerad|recomend|pendent|aten[cç]/.test(t))return 'warn';
+if(/abert|novo|rascunho/.test(t))return '';
+return 'info';
+};
+NX.statusBadge=function(s,extra){var tn=NX.tone(s);return '<span class="nx-badge dot '+tn+' '+(extra||'')+'">'+NX.esc(s||'—')+'</span>'};
+NX.urgBadge=function(u){var s=String(u||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''),c='baixa',l='Baixa';if(s.indexOf('crit')>-1){c='critica';l='Crítica'}else if(s.indexOf('alta')>-1){c='alta';l='Alta'}else if(s.indexOf('med')>-1||s.indexOf('méd')>-1){c='media';l='Média'}else if(!s){return '<span class="nx-urg baixa">—</span>'}return '<span class="nx-urg '+c+'">'+l+'</span>'};
+NX.api=function(url,payload,opt){
+opt=opt||{};
+if(w.NX_MOCK){return Promise.resolve().then(function(){return w.NX_MOCK(url,payload)}).then(function(r){return new Promise(function(ok){setTimeout(function(){ok(r)},opt.mockDelay==null?220:opt.mockDelay)})})}
+var ctl=('AbortController' in w)?new AbortController():null,timer=ctl&&setTimeout(function(){ctl.abort()},opt.timeout||70000);
+return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ctl&&ctl.signal})
+.then(function(r){return r.text().then(function(t){return {r:r,t:t}})})
+.then(function(o){var j;try{j=JSON.parse(o.t)}catch(e){return {ok:'N',erro:'Resposta inesperada do servidor',raw:String(o.t).slice(0,180),http:o.r.status}}return NX.unwrap(j)})
+.catch(function(e){return {ok:'N',erro:(e&&e.name==='AbortError')?'Tempo esgotado. Tente novamente.':'Falha de rede: '+(e&&e.message||e)}})
+.then(function(x){if(timer)clearTimeout(timer);return x});
+};
+NX.unwrap=function(d0){var x=d0;if(x&&x.RESPONSE_BODY!==undefined){x=x.RESPONSE_BODY;if(typeof x==='string'){try{x=JSON.parse(x)}catch(e){return {ok:'N',erro:x}}}}if(x&&x.response&&typeof x.response==='object')x=x.response;return x||{}};
+NX.parseJSON=function(s,def){try{return JSON.parse(s)}catch(e){return def}};
+NX.failed=function(r){return !r||r.ok==='N'||r.ok===false||!!r.erro&&r.ok!=='S'};
+NX.empty=function(title,text,icon){return '<div class="nx-empty">'+NX.icon(icon||'file')+'<b>'+NX.esc(title)+'</b>'+(text?'<span>'+NX.esc(text)+'</span>':'')+'</div>'};
+NX.skeleton=function(rows,h){var o='';for(var i=0;i<(rows||3);i++)o+='<div class="nx-skel" style="height:'+(h||44)+'px;margin-bottom:10px"></div>';return o};
+NX.errorBox=function(msg,retryId){return '<div class="nx-callout err">'+NX.icon('alert')+'<div><div class="ttl">Não foi possível carregar</div>'+NX.esc(msg||'')+(retryId?'<div class="nx-mt-2"><button class="nx-btn sm ghost" id="'+retryId+'">Tentar novamente</button></div>':'')+'</div></div>'};
+NX.svgLine=function(pts,o){o=o||{};var W=o.w||520,H=o.h||140,P=10;if(!pts.length)return '';var mx=Math.max.apply(null,pts)||1,mn=Math.min(0,Math.min.apply(null,pts));var x=function(i){return P+i*(W-2*P)/Math.max(1,pts.length-1)},y=function(v){return H-P-(v-mn)*(H-2*P)/((mx-mn)||1)};var dd=pts.map(function(v,i){return (i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)}).join(' ');return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+NX.esc(o.label||'Tendência')+'" preserveAspectRatio="none"><path d="'+dd+' L'+x(pts.length-1).toFixed(1)+' '+(H-P)+' L'+x(0)+' '+(H-P)+'Z" fill="var(--brand-soft)"/><path d="'+dd+'" fill="none" stroke="var(--brand)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>'};
+NX.toggleTheme=function(){var r=d.documentElement,cur=r.getAttribute('data-theme');r.setAttribute('data-theme',cur==='dark'?'light':'dark')};
+NX.html=function(el,h){if(typeof el==='string')el=d.getElementById(el);if(el){el.innerHTML=h;NX.mask.apply(el)}return el};
+NX.ready=function(fn){if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',fn);else fn()};
+})(window,document);</script>
+<script src="/src/dev/mock-store.js"></script><script src="/src/dev/mock-config.js"></script>
+<script>var URL_8276='__URL_8276__';
+const $=i=>document.getElementById(i),Q=(s,r)=>NX.$$(s,r),E=NX.esc,M=NX.money,N=NX.num,
+say=(i,t)=>{$(i).textContent=t},T=(m,e)=>NX.toast(m,e&&'err'),nm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim(),
+api=o=>NX.api(URL_8276,o),bad=r=>!r||r.ok==='N'||!!(r.erro&&r.ok!=='S'),
+CATS=[['TI e Tecnologia','TI e Tecnologia'],['Facilities e Infraestrutura','Facilities e Infraestrutura'],['Administrativo e Escritorio','Administrativo e Escritório'],['Marketing e Eventos','Marketing e Eventos'],['RH e Treinamento','RH e Treinamento'],['Operacoes e Logistica','Operações e Logística']],
+NAV=[['alcada','Aprovação'],['auto','Auto-aprovação'],['resp','Responsáveis'],['smtp','E-mail (SMTP)'],['rfq','Cotação (RFQ)'],['md','Master Data']],
+COLS={cat:[['Categoria','categoria','text'],['Valor-limite','limite','number'],['Aprovador padrão','aprovador','text']],eq:[['Equipe de compras','equipe','text'],['Aprovador responsável','aprovador','text']],apr:[['Nome','nome','text'],['Cargo','cargo','text'],['Categoria ou equipe','vinculo','text'],['Alçada máxima','alcada','number'],['Escalar para','escalar','text']]},
+BODY={cat:'r-cat',eq:'r-eq',apr:'r-apr'},
+TG={alcada_categoria_ativo:'tg-cat',alcada_equipe_ativo:'tg-eq',auto_aprovacao_ativo:'tg-auto',escalonamento_valor_ativo:'tg-esc'},
+TB={alcada_categoria_regras:'cat',alcada_equipe_regras:'eq',aprovadores:'apr'},
+FLD=['auto_valor_limite','escalonamento_valor_minimo','escalonamento_valor_maximo','smtp_host','smtp_porta','smtp_seguranca','smtp_usuario','smtp_remetente'],
+RF=[['rfq_email','email_envio','Campo26',''],['rfq_prazo','prazo_resposta','Campo1',7],['rfq_min','min_cotacoes','Campo2',1],['rfq_pp','peso_preco','Campo3',50],['rfq_pz','peso_prazo','Campo4',30],['rfq_pc','peso_condicoes','Campo5',20],['rfq_fi','fup_intervalo','Campo6',2],['rfq_fm','fup_max','Campo7',3],['rfq_prazo_entrega','prazo_max_entrega','Campo9',''],['rfq_regras_aceite','regras_aceite','Campo31',''],['rfq_instrucoes_mapa','instrucoes_mapa','Campo29','']];
+var LOADED=0,CHAVE='',BASE={},RBASE={},RLOADED=0,MDB64='',MDFMT='',SAVING=0,BERR=0,LOAD_P;
+function expand(){
+const m=$('main'),at=(a,n)=>(new RegExp(n+'="([^"]*)"').exec(a)||[])[1],op=CATS.map(c=>'<option value="'+c[0]+'">'+c[1]+'</option>').join('');
+m.innerHTML=m.innerHTML.replace(/<f ([^>]*)>([^<|]*)\|?([^<]*)<\/f>/g,(_,a,l,h)=>{
+const money=/ m=""/.test(' '+a),x=a.replace(/ ?(m|ta)=""/g,''),i=/ ta=""/.test(' '+a)?'<textarea class="nx-textarea" '+x+'></textarea>':'<input class="nx-input" '+x+'>';
+return '<div class="nx-field"><label for="'+at(a,'id')+'">'+l+'</label>'+(money?'<div class="nx-input-affix"><span class="affix">R$</span>'+i+'</div>':i)+(h?'<span class="nx-hint">'+h+'</span>':'')+'</div>';
+}).replace(/<hd([^>]*)>([^<|]*)\|?([^<]*)<\/hd>/g,(_,a,t,d)=>{
+const id=at(a,'id'),r=at(a,'r');
+return '<div class="cfg-ch"><div><h3>'+t+'</h3><p>'+d+'</p></div>'+(id?'<label class="nx-switch"><input type="checkbox" id="'+id+'" aria-label="'+t+'"><span class="track"></span><span class="state"></span></label>':'')+(r?'<span class="nx-badge dot ok">'+r+'</span>':'')+'</div>';
+}).replace(/<tb k="(\w+)">([^<]*)<\/tb>/g,(_,k,a)=>'<div class="nx-table-wrap"><table class="nx-table stack"><thead><tr>'+COLS[k].map(c=>'<th>'+c[0]+'</th>').join('')+'<th class="act"><span class="sr-only">Ações</span></th></tr></thead><tbody id="'+BODY[k]+'"></tbody></table></div><div class="nx-mt-3"><button type="button" class="nx-btn secondary sm" data-add="'+k+'">'+NX.icon('plus','sm')+a+'</button></div>');
+$('nav').innerHTML=NAV.map((p,i)=>'<a href="#s-'+p[0]+'">0'+(i+1)+' · '+p[1]+'</a>').join('');
+$('auto-chips').innerHTML=CATS.map(c=>'<label class="nx-chip"><input type="checkbox" name="ac" value="'+c[0]+'">'+c[1]+'</label>').join('');
+$('dl-cat').innerHTML=op;$('s-cat').innerHTML='<option value="">Selecione</option>'+op;
+}
+function tog(cb){const b=$(cb.id.replace('tg-','b-'));b.classList.toggle('is-off',!cb.checked);Q('input,select,button',b).forEach(x=>{x.disabled=!cb.checked});cb.parentNode.lastChild.textContent=cb.checked?'ON':'OFF'}
+function setTog(id,on){const c=$(id);c.checked=!!on;tog(c)}
+function rowH(k,v){v=v||{};return '<tr>'+COLS[k].map(c=>{const i='<input class="cell" type="'+c[2]+'" data-f="'+c[1]+'" value="'+E(v[c[1]]==null?'':v[c[1]])+'" aria-label="'+c[0]+'"'+(c[2]==='number'?' step="0.01" min="0" inputmode="decimal"':'')+(c[1]==='categoria'?' list="dl-cat"':'')+'>';return '<td data-l="'+c[0]+'">'+(c[2]==='number'?'<span class="cellp"><span>R$</span>'+i+'</span>':i)+'</td>'}).join('')+'<td class="no-l act"><button type="button" class="nx-btn ghost icon sm" data-rm aria-label="Remover linha">'+NX.icon('x')+'</button></td></tr>'}
+const setRows=(k,a)=>{$(BODY[k]).innerHTML=(a||[]).map(v=>rowH(k,v)).join('')},
+ser=k=>Q('tr',$(BODY[k])).map(tr=>{const o={};Q('[data-f]',tr).forEach(i=>{o[i.dataset.f]=i.value});return o});
+function addRow(k){
+const b=$(BODY[k]);b.insertAdjacentHTML('beforeend',rowH(k));
+const tr=b.lastElementChild,t=$({cat:'tg-cat',eq:'tg-eq'}[k]||'x');
+if(t&&!t.checked)Q('input,button',tr).forEach(x=>{x.disabled=true});else Q('input',tr)[0].focus();
+}
+function rowToCfg(r){
+const j=(v,d)=>NX.parseJSON(v,d)||d;
+return {chave:r.Chave||'',alcada_categoria_ativo:r.Campo26==='S',alcada_categoria_regras:j(r.Campo27,[]),alcada_equipe_ativo:r.Campo28==='S',alcada_equipe_regras:j(r.Campo29,[]),
+auto_aprovacao_ativo:r.Campo30==='S',auto_valor_limite:r.Campo42||r.Campo1||'0',auto_aprovacao_categorias:j(r.Campo31,[]),aprovadores:j(r.Campo32,[]),
+escalonamento_valor_ativo:r.Campo33==='S',escalonamento_valor_minimo:r.Campo43||r.Campo2||'0',escalonamento_valor_maximo:r.Campo44||r.Campo3||'0',
+smtp_host:r.Campo35||'',smtp_porta:r.Campo4||'587',smtp_seguranca:r.Campo36||'TLS',smtp_usuario:r.Campo37||'',smtp_remetente:r.Campo39||''};
+}
+function applyCfg(c,senha){
+CHAVE=c.chave;const s=$('smtp_senha');s.value='';s.placeholder=senha?'senha salva — preencha só para alterar':'••••••••';
+for(const k in TG)setTog(TG[k],c[k]);
+for(const k in TB)setRows(TB[k],c[k]);
+FLD.forEach(i=>{$(i).value=c[i]});
+Q('[name=ac]').forEach(x=>{x.checked=c.auto_aprovacao_categorias.indexOf(x.value)>-1});
+}
+function collect(){
+const o={acao:'SalvarConfigAlcada',chave:CHAVE,smtp_senha:$('smtp_senha').value,auto_aprovacao_categorias:JSON.stringify(Q('[name=ac]:checked').map(x=>x.value))};
+for(const k in TG)o[k]=$(TG[k]).checked?'S':'N';
+for(const k in TB)o[k]=JSON.stringify(ser(TB[k]));
+FLD.forEach(i=>{o[i]=$(i).value});return o;
+}
+const grp=k=>/^alcada_c/.test(k)?'Categoria':/^alcada_e/.test(k)?'Equipe':/^auto/.test(k)?'Auto-aprovação':/^apro/.test(k)?'Responsáveis':/^esc/.test(k)?'Escalonamento':/host|porta|seg/.test(k)?'Servidor SMTP':/usuario|senha/.test(k)?'Acesso SMTP':'Remetente',
+pl=n=>NX.plural(n,'alteração não salva','alterações não salvas');
+function diff(b,c,f){const d=[];Object.keys(b).forEach(k=>{if(k!=='acao'&&k!=='chave'&&b[k]!==c[k]&&d.indexOf(f(k))<0)d.push(f(k))});return d}
+function refresh(){
+const d=LOADED?diff(BASE,collect(),grp):[],n=d.length,rn=RLOADED?diff(RBASE,rcollect(),k=>k).length:0;
+$('bar').className=BERR?'e':n?'d':'';
+say('bt',!LOADED?'Carregando…':BERR?'Não foi possível salvar':n?pl(n):'Tudo salvo');
+say('bs',(BERR?'Suas alterações continuam na tela.':n?'Alterado: '+d.slice(0,3).join(', ')+(n>3?' e mais '+(n-3):'')+'.':'Este botão salva as seções 01 a 04.')+(rn?' Cotação (RFQ): '+pl(rn)+', salve na seção 05.':''));
+$('b-save').disabled=$('b-reset').disabled=!LOADED||!n||SAVING;
+}
+async function loadCfg(){
+LOADED=0;$('lerr').hidden=true;refresh();
+const d=await api({acao:'CarregarConfigAlcada'});
+if(!d||d.ok==='N'){$('lerr').hidden=false;return T('Erro ao carregar configurações do servidor.',1)}
+applyCfg(rowToCfg(d.cfg_json?NX.parseJSON(d.cfg_json,{}):{}),d.senha_definida==='S');
+LOADED=1;BERR=0;BASE=collect();refresh();sim();
+}
+async function saveCfg(){
+if(!LOADED)return T('Aguarde o carregamento da configuração antes de salvar.',1);
+const b=$('b-save');SAVING=1;NX.busy(b,1);
+const r=await api(collect());SAVING=0;NX.busy(b,0);
+if(bad(r)){BERR=1;refresh();return T('Erro ao salvar. Tente novamente.',1)}
+BERR=0;$('smtp_senha').value='';BASE=collect();refresh();T('Configurações salvas — já valem para a próxima classificação de RC.');
+}
+async function discard(){
+if(!await NX.confirm({title:'Descartar alterações?',message:'As alterações não salvas serão perdidas e a configuração salva será recarregada.',confirmText:'Descartar',danger:1}))return;
+await loadCfg();T('Alterações descartadas — configuração recarregada.');
+}
+async function testMail(){
+const g=i=>$(i).value,dest=g('smtp_usuario')||g('smtp_remetente'),b=$('b-test');
+if(!dest)return T('Preencha o usuário ou o remetente SMTP antes do teste.',1);
+NX.busy(b,1);T('Enviando e-mail de teste…');
+const o={acao:'EnviarEmailTeste',destino:dest,smtp_senha:g('smtp_senha')};FLD.slice(3).forEach(i=>{o[i]=g(i)});const r=await api(o);
+NX.busy(b,0);const e=r&&(r.erro||r.error||r.fail)||'';
+if(!e&&r&&r.ok!=='N')T('E-mail de teste enviado para '+dest+'. Confira a caixa de entrada.');else T('Falha ao enviar e-mail de teste'+(e?': '+e:'.'),1);
+}
+const lab=v=>(CATS.filter(c=>c[0]===v)[0]||[0,v])[1];
+function so(t,ti,S){$('s-out').innerHTML=(ti?'<div class="nx-callout '+t+'">'+NX.icon(t==='ok'?'check-circle':t?'alert':'info')+'<div class="ttl">'+E(ti)+'</div></div>':'<p class="nx-hint">Escolha a categoria e informe o valor para ver quem aprova.</p>')+(S.length?'<ol class="nx-timeline nx-mt-4">'+S.map((s,i)=>'<li><div class="when">Passo '+(i+1)+'</div><div class="what">'+E(s)+'</div></li>').join('')+'</ol>':'')}
+function sim(){
+const cat=$('s-cat').value,v=N($('s-val').value),on=i=>$(i).checked,apr=ser('apr'),al=N($('auto_valor_limite').value),by=n=>apr.filter(r=>nm(r.nome)===nm(n))[0]||{nome:n};
+if(!cat||!(v>0))return so('','',[]);
+if(on('tg-auto')&&v<=al&&Q('[name=ac]:checked').some(x=>x.value===cat))return so('ok','Aprovada automaticamente',['Valor dentro do limite de '+M(al)+' e categoria '+lab(cat)+' elegível.']);
+const r=on('tg-cat')&&ser('cat').filter(x=>nm(x.categoria)===nm(cat)&&x.aprovador)[0],S=[];let lim=r?N(r.limite):0,cur=r?by(r.aprovador):apr.filter(x=>nm(x.vinculo)===nm(cat))[0];
+if(!cur)return so('warn','Nenhum aprovador definido',['Nenhuma regra cobre esta categoria.']);
+const ch=[cur.nome],ov=()=>lim&&v>lim||N(cur.alcada)&&v>N(cur.alcada);
+S.push('Aprovador: '+cur.nome+(lim?', limite de '+M(lim):'')+'.');
+for(let h=0;h<5&&ov()&&cur.escalar;h++){S.push('Valor acima da alçada de '+cur.nome+': escala para '+cur.escalar+'.');ch.push(cur.escalar);cur=by(cur.escalar);lim=0}
+const mx=N($('escalonamento_valor_maximo').value),mn=N($('escalonamento_valor_minimo').value),e=on('tg-esc'),up=e&&(mx>0&&v>mx||mn>0&&v>mn&&ch.length<2);
+if(up)S.push(mx>0&&v>mx?'Acima de '+M(mx)+': exige diretoria.':'Acima de '+M(mn)+': exige também um superior.');
+so(ch.length>1||up?'warn':'',ch.length>1?'Escalada até '+cur.nome:'Aprovação de '+cur.nome+(up?' e de um superior':''),S);
+}
+const parsePg=t=>String(t||'').split(/\D+/).filter(Boolean).map(Number).filter((n,i,a)=>n>0&&a.indexOf(n)===i),
+getPg=()=>parsePg(Q('#pgto input:checked').map(x=>x.value).concat($('pg-add').value).join(',')).sort((a,b)=>a-b).join(', ');
+function rcollect(){
+const o={acao:'SalvarConfigRFQ',prazos_pagamento_aceitos:getPg()};
+RF.forEach(f=>{o[f[1]]=$(f[0]).value});return o;
+}
+function weights(){
+const s=['rfq_pp','rfq_pz','rfq_pc'].reduce((a,i)=>a+Math.max(0,N($(i).value)),0),b=$('wsum');
+b.textContent=!s?'Os pesos precisam somar mais que zero':s===100?'Pesos somam 100%':'Pesos somam '+Math.round(s*10)/10+'%. O ideal é 100%';
+b.className='nx-badge dot '+(!s?'err':s===100?'ok':'warn');
+}
+async function loadRfq(){
+const d=await api({acao:'CarregarConfigRFQ'});
+if(!d||d.ok==='N')return T('Erro ao carregar configurações de RFQ.',1);
+const r=d.cfg_json?NX.parseJSON(d.cfg_json,{}):{};
+$('rfq_email').innerHTML='<option value="">— nenhuma —</option>'+(d.contas_email||[]).map(c=>'<option>'+E(c)+'</option>').join('');
+RF.forEach(f=>{$(f[0]).value=r[f[2]]||f[3]});
+const pg=parsePg(r.Campo30);Q('#pgto input').forEach(x=>{x.checked=pg.indexOf(+x.value)>-1});$('pg-add').value=pg.filter(n=>n%30||n>90).join(', ');weights();RLOADED=1;RBASE=rcollect();refresh();
+}
+async function saveRfq(){
+if(!(N($('rfq_pp').value)+N($('rfq_pz').value)+N($('rfq_pc').value)>0)){$('rfq_pp').focus();return T('Os pesos do mapa precisam somar mais que zero.',1)}
+const b=$('b-rfq'),c=rcollect();NX.busy(b,1);const r=await api(c);NX.busy(b,0);
+if(bad(r))return T('Erro ao salvar configurações de RFQ.',1);
+RBASE=c;refresh();T('Configurações de RFQ salvas.');
+}
+const mb=d=>!d||!d.ok||d.ok==='N',md=o=>{o.acao='MasterData';return api(o)},
+mf=(d,ok,ko)=>mb(d)?(T(ko+(d&&d.erro?': '+d.erro:'.'),1),1):(T(ok),0);
+async function loadMd(){
+const d=await md({sub_acao:'carregar'}),u=d&&d.ultimo_sync,b=$('md-b');
+if(mb(d)){b.textContent='Indisponível';b.className='nx-badge dot err';$('md-kv').innerHTML='<div class="nx-span-all"><dd>Não foi possível carregar a situação do Master Data.</dd></div>';return}
+b.textContent=u?'Sincronizado':'Sem sincronização';b.className='nx-badge dot '+(u?'ok':'warn');
+$('md-kv').innerHTML=[['Itens cadastrados',d.total_itens],['Itens ativos',d.total_ativos],['Última sincronização',u?u.quando+' · '+u.fonte+' ('+u.processados+' processados, '+u.falhos+' falhas)':'Nenhuma ainda']].map(k=>'<div><dt>'+k[0]+'</dt><dd>'+E(k[1])+'</dd></div>').join('');
+$('md_erp_endpoint').value=d.erp_endpoint||'';$('md_erp_mapeamento').value=d.erp_mapeamento&&d.erp_mapeamento!=='{}'?d.erp_mapeamento:'';
+$('md_erp_auth').placeholder=d.erp_auth_definido?'Já configurado — deixe em branco para manter':'Deixe em branco se não exigir autenticação';
+}
+async function modelo(){
+const b=$('b-modelo');b.disabled=true;const d=await md({sub_acao:'baixar_modelo'});
+try{const bin=atob(d.arquivo_base64),by=new Uint8Array(bin.length),a=document.createElement('a');for(let i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);
+a.href=URL.createObjectURL(new Blob([by],{type:'text/csv;charset=utf-8'}));a.download=d.nome_arquivo||'modelo_masterdata_nexo.csv';document.body.appendChild(a);a.click();a.remove()}catch(e){T('Não foi possível baixar o modelo.',1)}
+b.disabled=false;
+}
+function pickFile(f){
+const up=$('b-up'),no=t=>{say('md-nome',t);up.disabled=true;MDB64=''},x=f&&f.name.split('.').pop().toLowerCase();
+if(!f)return no('Nenhum arquivo selecionado.');
+if(x!=='csv'&&x!=='xlsx')return no('Formato não suportado — use .csv ou .xlsx.');
+MDFMT=x;const rd=new FileReader();
+rd.onload=()=>{MDB64=String(rd.result).split(',')[1]||'';say('md-nome',f.name+' ('+Math.max(1,Math.round(f.size/1024))+' KB) pronto para enviar.');up.disabled=false};
+rd.onerror=()=>no('Falha ao ler o arquivo.');rd.readAsDataURL(f);
+}
+async function upload(){
+const b=$('b-up'),fb=$('md-f');NX.busy(b,1);fb.hidden=true;
+const d=await md({sub_acao:'upload',formato:MDFMT,arquivo_b64:MDB64});NX.busy(b,0);
+if(mf(d,d.processados+' item(ns) de Master Data importado(s), '+d.falhos+' falha(s).','Falha ao enviar a planilha'))return;
+const f=d.detalhes_falhas||[];
+if(d.falhos>0&&f.length){fb.hidden=false;fb.innerHTML='<div class="nx-callout err">'+NX.icon('alert')+'<div><div class="ttl">'+NX.plural(f.length,'linha falhou','linhas falharam')+'</div>Corrija na planilha e envie de novo.<ul class="mdf">'+f.map(x=>'<li>Linha '+(x.indice+2)+': '+E(x.motivo)+'</li>').join('')+'</ul></div></div>'}
+loadMd();
+}
+async function saveErp(){
+const t=$('md_erp_mapeamento').value.trim(),f=$('f-map'),e=$('map-err');f.classList.remove('is-invalid');e.hidden=true;
+if(t)try{JSON.parse(t)}catch(x){f.classList.add('is-invalid');e.hidden=false;return $('md_erp_mapeamento').focus()}
+const b=$('b-erp');b.disabled=true;
+const d=await md({sub_acao:'salvar_config_erp',erp_endpoint:$('md_erp_endpoint').value.trim(),erp_auth:$('md_erp_auth').value.trim(),erp_mapeamento:t||'{}'});
+if(!mf(d,'Configuração do ERP salva.','Falha ao salvar')){$('md_erp_auth').value='';loadMd()}
+b.disabled=false;
+}
+async function syncErp(){
+const b=$('b-sync');NX.busy(b,1);const d=await md({sub_acao:'sincronizar_erp'});NX.busy(b,0);
+if(!mf(d,'Sincronização concluída: '+(d&&d.processados)+' registro(s), '+(d&&d.falhos)+' falha(s).','Falha ao sincronizar com o ERP'))loadMd();
+}
+function init(){
+expand();
+document.addEventListener('click',e=>{
+const t=e.target,x=s=>t.closest(s);let c;
+if(c=x('[data-add]')){addRow(c.dataset.add);refresh();sim()}
+else if(c=x('[data-rm]')){c.closest('tr').remove();refresh();sim()}
+});
+const chg=e=>{const t=e.target;if(t.id.indexOf('tg-')===0)tog(t);if(t.closest('#pg-alc'))sim();if(/^rfq_p[pzc]$/.test(t.id))weights();refresh()};
+document.addEventListener('input',chg);document.addEventListener('change',chg);
+$('b-save').onclick=saveCfg;$('b-reset').onclick=discard;$('b-retry').onclick=loadCfg;$('b-test').onclick=testMail;$('b-rfq').onclick=saveRfq;
+$('b-modelo').onclick=modelo;$('b-file').onclick=()=>$('md_arquivo').click();$('md_arquivo').onchange=function(){pickFile(this.files[0])};
+$('b-up').onclick=upload;$('b-erp').onclick=saveErp;$('b-sync').onclick=syncErp;
+if(window.IntersectionObserver){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;Q('#nav a').forEach(a=>a.removeAttribute('aria-current'));const a=NX.$('#nav a[href="#'+e.target.id+'"]');if(a)a.setAttribute('aria-current','true')}),{rootMargin:'-30% 0px -60% 0px'});Q('section[id]').forEach(s=>io.observe(s))}
+sim();
+LOAD_P=Promise.all([loadCfg(),loadRfq(),loadMd()]);
+}
+NX.ready(init);</script>
+<script>NX.ready(function(){
+var S=(new URLSearchParams(location.search).get('state')||'').split(','),has=function(k){return S.indexOf(k)>-1};
+LOAD_P.then(function(){
+if(has('sim')){$('s-cat').value='TI e Tecnologia';$('s-val').value='148500';sim()}
+if(has('sim2')){$('s-cat').value='Administrativo e Escritorio';$('s-val').value='1800';sim()}
+if(has('off')){['tg-cat','tg-eq','tg-auto','tg-esc'].forEach(function(i){setTog(i,false)});refresh()}
+if(has('dirty')){$('smtp_host').value='smtp.novo.com.br';$('auto_valor_limite').value='4000';addRow('cat');refresh()}
+if(has('err')){$('smtp_host').value='smtp.novo.com.br';window.NX_FAIL_SAVE=true;refresh();$('b-save').click()}
+if(has('falha')){MDFMT='csv';MDB64=btoa('codigo;descricao\nA1;Item ok\n;Sem codigo\nA3;\n');upload()}
+if(has('teste')){$('smtp_host').value='smtp.falha.com';$('b-test').click()}
+});
+});</script>
+</body></html>

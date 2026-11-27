@@ -1,0 +1,4 @@
+{
+ "name": "CASE_EnviarEmailTeste",
+ "statement": "{{BEGIN_init.acao}}=\"EnviarEmailTeste\""
+}

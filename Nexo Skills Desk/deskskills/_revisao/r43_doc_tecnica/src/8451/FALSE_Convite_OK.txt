@@ -1,0 +1,8 @@
+{
+ "name": "FALSE_Convite_OK",
+ "return": {
+  "ok": "N",
+  "erro": "{{PARSE_Provisionar_Fornecedor.erroMsg}}",
+  "pass": true
+ }
+}

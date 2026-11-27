@@ -1,0 +1,118 @@
+#python,resultado!
+def logica(memoria):
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid, q=""):
+  import requests
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def _cfg(H):
+  import json as _j
+  def _snap_to_cfg(_sn):
+   return {"Campo26": _sn.get("email_envio",""), "Campo1": _sn.get("prazo_resposta",""),
+    "Campo2": _sn.get("min_cotacoes",""), "Campo3": _sn.get("peso_preco",""),
+    "Campo4": _sn.get("peso_prazo",""), "Campo5": _sn.get("peso_condicoes",""),
+    "Campo6": _sn.get("fup_intervalo",""), "Campo7": _sn.get("fup_max",""),
+    "Campo8": _sn.get("peso_historico",""), "Campo9": _sn.get("prazo_max_entrega",""),
+    "Campo10": _sn.get("peso_qualidade",""), "Campo27": _sn.get("erp_endpoint",""),
+    "Campo28": _sn.get("erp_auth",""), "Campo29": _sn.get("instrucoes_mapa",""),
+    "Campo30": _sn.get("prazos_pagamento_aceitos",""), "Campo31": _sn.get("regras_aceite",""),
+    "Campo37": _sn.get("acompanhar_oc_endpoint",""), "Campo38": _sn.get("erp_resp_map","")}
+  try:
+   _bi = memoria.get("BEGIN_init", {})
+   _rk = str(_bi.get("chaveRFQ") or "").strip()
+   if not _rk:
+    _cf = str(_bi.get("chaveFornecedorRFQ") or "").strip()
+    if _cf:
+     for _c in _rows(H, 6):
+      if str(_c.get("Chave")) == _cf:
+       _rk = str(_c.get("Campo26") or "").strip(); break
+   if not _rk:
+    _oc = str(_bi.get("chaveOC") or "").strip()
+    if _oc:
+     for _o in _rows(H, 11):
+      if str(_o.get("Chave")) == _oc or str(_o.get("Campo26")) == _oc:
+       _rk = str(_o.get("Campo27") or _o.get("Campo26") or "").strip(); break
+   if _rk:
+    for _s in _rows(H, 25):
+     if str(_s.get("Campo26")) == _rk:
+      return _snap_to_cfg(_j.loads(_s.get("Campo27") or "{}"))
+  except Exception:
+   pass
+  rows = _rows(H, 8)
+  return rows[0] if rows else {}
+ def _smtp(H, cfg):
+  rows = _rows(H, 4)
+  alvo = rows[0] if rows else {}
+  idu = str(cfg.get("Campo26") or "").strip()
+  for x in rows:
+   if idu and str(x.get("Campo26") or "").strip() == idu:
+    alvo = x
+    break
+  return {"host": alvo.get("Campo27", ""), "senha": alvo.get("Campo28", ""), "user": alvo.get("Campo29", ""),
+   "from": alvo.get("Campo30", ""), "porta": str(alvo.get("Campo1", "") or "587")}
+
+ import requests, json, datetime, secrets
+ b = memoria.get("BEGIN_init", {})
+ H = _api(memoria)
+ out = {"ok": "N", "erro": "", "destino": "", "assunto": "", "corpo": "",
+  "smtpHost": "", "smtpUser": "", "smtpSenha": "", "smtpFrom": "", "smtpPorta": "",
+  "chaveOCInterna": "", "tokenAceite": ""}
+ try:
+  ck = str(b.get("chaveOC", "")).strip()
+  forcar = str(b.get("forcar", "")) == "S"
+  if not ck:
+   out["erro"] = "chaveOC obrigatoria"
+   return out
+  ocs = [x for x in _rows(H, 11) if str(x.get("Chave")) == ck or str(x.get("Campo26")) == ck]
+  if not ocs:
+   out["erro"] = "OC nao encontrada"
+   return out
+  oc = ocs[0]
+  status_atual = str(oc.get("Campo35", ""))
+  if status_atual != "Aprovacao Concluida (ERP)" and not forcar:
+   out["erro"] = "OC ainda nao esta com Aprovacao Concluida (ERP) -- status atual: %s" % status_atual
+   return out
+  email_forn = str(oc.get("Campo32", "")).strip()
+  if not email_forn:
+   out["erro"] = "OC sem e-mail de fornecedor cadastrado"
+   return out
+  cfg = _cfg(H)
+  s = _smtp(H, cfg)
+  if not (s["host"] and s["user"] and s["senha"]):
+   out["erro"] = "Configuracao SMTP incompleta"
+   return out
+  token = secrets.token_urlsafe(24)
+  link = "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8495.EHY65WzBa5iMJRYuTgpdE4sAZcUsj3ihntQlI0bNSDpFck9qhyx6ujVLy4G8QbU7&get=true&acao=ConfirmarAceite&oc=" + str(oc.get("Campo26", "")) + "&tk=" + token
+  try:
+   payload = json.loads(oc.get("Campo39") or "{}")
+  except Exception:
+   payload = {}
+  itens_html = ("<tr><td style='padding:6px 10px;'>%s</td><td style='padding:6px 10px;'>%s</td><td style='padding:6px 10px;'>R$ %s</td></tr>"
+   % (oc.get("Campo29", ""), oc.get("Campo30", ""), oc.get("Campo41", "")))
+  corpo = ("<!DOCTYPE html><html><body style='margin:0;background:#EEF2FB;font-family:Arial,sans-serif;padding:22px;'>"
+   "<div style='max-width:620px;margin:auto;background:#fff;border-radius:12px;overflow:hidden;'>"
+   "<div style='background:#060E28;padding:18px 26px;'><h2 style='color:#fff;margin:0;font-size:18px;'>Ordem de Compra "
+   + str(oc.get("Campo26", "")) + "</h2><p style='color:#0062FF;margin:4px 0 0;font-size:12px;'><b>Central de Compras - Nexo</b></p></div>"
+   "<div style='padding:22px 26px;color:#333;font-size:14px;'>"
+   "<p>Ola, <b>" + str(oc.get("Campo31", "")) + "</b>!</p>"
+   "<p>Segue a Ordem de Compra aprovada, referente a RFQ <b>" + str(oc.get("Campo27", "")) + "</b>:</p>"
+   "<table style='width:100%;border-collapse:collapse;background:#F7F9FD;border-radius:8px;'>"
+   "<tr style='font-weight:bold;background:#E4EAF7;'><td style='padding:6px 10px;'>Item</td><td style='padding:6px 10px;'>Qtd</td><td style='padding:6px 10px;'>Valor Total</td></tr>"
+   + itens_html + "</table>"
+   "<p style='margin-top:14px;'>Condicao de pagamento: <b>" + str(oc.get("Campo33", "")) + "</b> &middot; Prazo de entrega: <b>" + str(oc.get("Campo34", "")) + " dias</b></p>"
+   "<p>Por favor confirme o aceite desta Ordem de Compra clicando no botao abaixo:</p>"
+   "<p style='text-align:center;margin-top:18px;'><a href='" + link + "' style='background:#0062FF;color:#fff;text-decoration:none;padding:11px 26px;border-radius:8px;font-weight:bold;'>Confirmar Aceite da OC</a></p>"
+   "<p style='font-size:12px;color:#888;'>Link direto: " + link + "</p>"
+   "</div></div></body></html>")
+  out.update({"ok": "S", "destino": email_forn, "assunto": "Ordem de Compra " + str(oc.get("Campo26", "")) + " - Central de Compras",
+   "corpo": corpo, "smtpHost": s["host"], "smtpUser": s["user"], "smtpSenha": s["senha"], "smtpFrom": s["from"], "smtpPorta": s["porta"],
+   "chaveOCInterna": str(oc.get("Chave")), "tokenAceite": token})
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

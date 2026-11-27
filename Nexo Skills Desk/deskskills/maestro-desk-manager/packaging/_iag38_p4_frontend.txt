@@ -1,0 +1,8 @@
+BACKUP salvo em backups\IAG-38-P4-008784-20261002T064601
+Bloco PARSE_Page_Html criado
+Tree atualizada com PARSE_Page_Html (filho de FALSE_Existe_Tipo_de_Acao)
+TRAVA_OK: todos os blocos originais continuam presentes (total agora: 14)
+TRAVA_OK: node --check no JS final OK
+TRAVA_OK: round-trip base64(urlencode(json)) confere. len_b64=56844
+TENTATIVA 1 -> 200 (resp=8784)
+VERIFICACAO: page_html_ok=True titulo_ok=True

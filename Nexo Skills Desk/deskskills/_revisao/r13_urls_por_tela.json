@@ -1,0 +1,116 @@
+{
+ "alc": {
+  "maestro": "8162",
+  "perfil": "comprador",
+  "urls": [
+   "8162",
+   "8784"
+  ],
+  "mails": [],
+  "ctx": true,
+  "bytes": 90173
+ },
+ "rfq": {
+  "maestro": "8195",
+  "perfil": "comprador",
+  "urls": [
+   "8195",
+   "8451",
+   "8495",
+   "8784"
+  ],
+  "mails": [],
+  "ctx": true,
+  "bytes": 126403
+ },
+ "spend": {
+  "maestro": "8197",
+  "perfil": "comprador",
+  "urls": [
+   "8197"
+  ],
+  "mails": [],
+  "ctx": false,
+  "bytes": 36943
+ },
+ "cfg": {
+  "maestro": "8276",
+  "perfil": "master",
+  "urls": [
+   "8276"
+  ],
+  "mails": [],
+  "ctx": false,
+  "bytes": 51769
+ },
+ "adm": {
+  "maestro": "8784",
+  "perfil": "solicitante(master p/ abas admin)",
+  "urls": [
+   "8784"
+  ],
+  "mails": [],
+  "ctx": true,
+  "bytes": 65502
+ },
+ "apr": {
+  "maestro": "8784",
+  "perfil": "gestor",
+  "urls": [
+   "8784"
+  ],
+  "mails": [],
+  "ctx": true,
+  "bytes": 65502
+ },
+ "torre": {
+  "maestro": "8704",
+  "perfil": "master",
+  "urls": [
+   "8704"
+  ],
+  "mails": [],
+  "ctx": true,
+  "bytes": 42319
+ },
+ "mia": {
+  "maestro": "8784",
+  "perfil": "solicitante",
+  "urls": [
+   "8784"
+  ],
+  "mails": [],
+  "ctx": true,
+  "bytes": 65502
+ },
+ "minhas": {
+  "maestro": "8784",
+  "perfil": "solicitante",
+  "urls": [
+   "8784"
+  ],
+  "mails": [],
+  "ctx": true,
+  "bytes": 65502
+ },
+ "ausencia": {
+  "maestro": "8784",
+  "perfil": "gestor",
+  "urls": [
+   "8784"
+  ],
+  "mails": [],
+  "ctx": true,
+  "bytes": 65502
+ },
+ "destravar": {
+  "maestro": "8784",
+  "perfil": "superaprovador",
+  "urls": [
+   "8784"
+  ],
+  "mails": [],
+  "ctx": true,
+  "bytes": 65502
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "name": "HTTP_Email_PdfOC",
+ "request": {
+  "method": "SMTP",
+  "user": "{{PARSE_EnviarPdfOC.smtpUser}}",
+  "pwd": "{{PARSE_EnviarPdfOC.smtpSenha}}",
+  "server": "{{PARSE_EnviarPdfOC.smtpHost}}",
+  "port": "{{PARSE_EnviarPdfOC.smtpPorta}}",
+  "tls": "1",
+  "from": {
+   "email": "{{PARSE_EnviarPdfOC.smtpFrom}}"
+  },
+  "to": [
+   {
+    "email": "{{PARSE_EnviarPdfOC.destino}}"
+   }
+  ],
+  "subject": "{{PARSE_EnviarPdfOC.assunto}}",
+  "body": "{{PARSE_EnviarPdfOC.corpo}}"
+ },
+ "response_model": {
+  "key": ""
+ }
+}

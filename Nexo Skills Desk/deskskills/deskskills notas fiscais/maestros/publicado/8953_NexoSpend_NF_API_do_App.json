@@ -1,0 +1,31 @@
+{
+ "chave": "8953",
+ "nome": "NexoSpend NF - API do App",
+ "descricao": "Painel, banco de notas, fornecedores, revisao, decisoes de recomendacao, configuracoes, perfis e exportacao.",
+ "papel": "api",
+ "fluxo": {
+  "config": [
+   {
+    "name": "BEGIN_init",
+    "response_model": []
+   },
+   {
+    "name": "PARSE_Authorization",
+    "jsonata": "{\n  \"Authorization\":{{CRON_nexospend_auth.access_token}}\n}",
+    "response_model": {
+     "Authorization": ""
+    }
+   },
+   {
+    "name": "PARSE_Api",
+    "jsonata": "<codigo montado por tools/deploy.py a partir de maestros/api.py (49224 bytes)>",
+    "response_model": {}
+   }
+  ],
+  "tree": "BEGIN_init;BEGIN_init.PARSE_Authorization;BEGIN_init.PARSE_Authorization.PARSE_Api;",
+  "constants": [],
+  "cron": [
+   "CRON_nexospend_auth"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+BACKUP salvo em backups\FIX-SALVARCONFIGRFQ-8495-20260930T092835
+Bloco 'PARSE_SalvarConfigRFQ' adicionado ao config
+Bloco 'CASE_SalvarConfigRFQ' adicionado ao config (statement confirmado no formato real)
+Tree atualizada com: BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_SalvarConfigRFQ e BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_SalvarConfigRFQ.PARSE_SalvarConfigRFQ
+TRAVA_OK: sintaxe do bloco Python valida
+TRAVA_OK: nenhum bloco existente foi alterado, so 2 blocos novos adicionados
+TRAVA_OK: tree original preservada, so estendida no final
+TRAVA_OK: round-trip base64(urlencode(json)) confere. len_b64=249436
+TENTATIVA 1 -> HTTP-413
+TENTATIVA 2 -> HTTP-413
+TENTATIVA 3 -> 200 (resp=8495)
+VERIFICACAO: parse_ok=True case_ok=True tree_ok=True total_blocos=55

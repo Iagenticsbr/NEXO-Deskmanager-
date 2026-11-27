@@ -1,0 +1,154 @@
+#python,resultado!
+def logica(memoria):
+ import requests, json, datetime
+ b = memoria.get("BEGIN_init", {})
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ out = {"ok": "N", "erro": "", "chave_proposta": "", "atualizada": "N", "anexo": "N"}
+ try:
+  t = str(b.get("t", "")).strip()
+  if not t or len(t) < 8:
+   out["erro"] = "Token de acesso ausente ou invalido."
+   return out
+  r = requests.post("https://api.desk.ms/TablesMaestro6/lista", headers=H, json={"Pesquisa": t, "Ativo": "1"}, timeout=30)
+  convs = [x for x in ((r.json() or {}).get("root") or []) if str(x.get("Campo35", "")).strip() == t]
+  if not convs:
+   out["erro"] = "Convite nao encontrado."
+   return out
+  conv = convs[0]
+  rfq = conv.get("Campo26", "")
+  chave_conv = str(conv.get("Chave", ""))
+  r2 = requests.post("https://api.desk.ms/TablesMaestro26/lista", headers=H, json={"Pesquisa": rfq, "Ativo": "1"}, timeout=30)
+  rfqs = [x for x in ((r2.json() or {}).get("root") or []) if str(x.get("Campo27", "")) == rfq]
+  if rfqs and str(rfqs[0].get("Campo33", "")).lower().startswith("cotacao aprovada"):
+   out["erro"] = "Esta cotacao ja foi encerrada e nao aceita mais propostas."
+   return out
+  try:
+   preco = float(str(b.get("preco", "")).replace(",", "."))
+  except Exception:
+   preco = 0
+  if preco <= 0:
+   out["erro"] = "Informe um preco valido (maior que zero)."
+   return out
+  prazo = str(b.get("prazo", "")).strip()
+  if not prazo or not prazo.isdigit() or int(prazo) <= 0:
+   out["erro"] = "Informe o prazo de entrega em dias (numero inteiro)."
+   return out
+  condicao = str(b.get("condicao", "")).strip()
+  if not condicao:
+   out["erro"] = "Informe a condicao de pagamento."
+   return out
+  obs = str(b.get("obs", "")).strip()
+  # Fase 4 (2026-09-10): campos extras definidos pelo admin (Nexo_RFQ_Config).
+  # Validado aqui (servidor), nunca so no front, e sempre tolerante a erro de
+  # config (nunca impede o fornecedor de enviar por causa disso).
+  campos_extras_out = {}
+  try:
+   r8 = requests.post("https://api.desk.ms/TablesMaestro8/lista", headers=H, json={"Pesquisa": "", "Ativo": "1"}, timeout=20)
+   cfg8 = ((r8.json() or {}).get("root") or [{}])[0]
+   extras_cfg = json.loads(cfg8.get("Campo33") or "[]")
+   if not isinstance(extras_cfg, list):
+    extras_cfg = []
+  except Exception:
+   extras_cfg = []
+  campos_extras_in = b.get("campos_extras") or {}
+  if not isinstance(campos_extras_in, dict):
+   campos_extras_in = {}
+  for c in extras_cfg:
+   if not isinstance(c, dict):
+    continue
+   label = str(c.get("label", "")).strip()
+   if not label:
+    continue
+   valor = str(campos_extras_in.get(label, "")).strip()[:500]
+   if not valor and str(c.get("obrigatorio", "")).strip().upper() in ("S", "TRUE", "1", "ON"):
+    out["erro"] = "Preencha o campo obrigatorio: " + label
+    return out
+   campos_extras_out[label] = valor
+  # Fase 4 (2026-09-10): preco net (sem impostos), moeda e unidade cotada --
+  # todos opcionais/com default, nunca quebram uma proposta que ja funcionava.
+  moeda = str(b.get("moeda", "") or "BRL").strip()[:10] or "BRL"
+  unidade_cotada = str(b.get("unidade", "") or "").strip()[:40]
+  try:
+   precoNetRaw = str(b.get("preco_net", "") or "").replace(",", ".").strip()
+   preco_net = float(precoNetRaw) if precoNetRaw else None
+  except Exception:
+   preco_net = None
+  agora = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+  r3 = requests.post("https://api.desk.ms/TablesMaestro7/lista", headers=H, json={"Pesquisa": chave_conv, "Ativo": "1"}, timeout=30)
+  props = [x for x in ((r3.json() or {}).get("root") or []) if str(x.get("Campo27", "")) == chave_conv]
+  prop_anterior = props[0] if props else None
+  row = {"Chave": (str(prop_anterior.get("Chave")) if prop_anterior else ""), "Campo26": rfq, "Campo27": chave_conv,
+   "Campo28": conv.get("Campo31", ""), "Campo1": str(int(round(preco * 100))), "Campo34": ("%.2f" % preco), "Campo29": prazo,
+   "Campo30": condicao, "Campo31": obs, "Campo32": agora, "Campo33": "Enviada",
+   "Campo39": moeda, "Campo40": ("%.2f" % preco_net) if preco_net is not None else "", "Campo41": unidade_cotada,
+   "Campo45": json.dumps(campos_extras_out, ensure_ascii=False)[:4000] if campos_extras_out else (prop_anterior.get("Campo45", "") if prop_anterior else "")}
+  if prop_anterior:
+   # nao apaga a nota de qualidade nem o flag de outlier ja calculados
+   row["Campo42"] = prop_anterior.get("Campo42", "")
+   row["Campo43"] = prop_anterior.get("Campo43", "")
+   # Fase 4 (2026-09-10): historico de versoes -- guarda um snapshot da versao
+   # anterior antes de sobrescrever (append-only, nunca derruba o envio se falhar).
+   try:
+    hist = json.loads(prop_anterior.get("Campo44") or "[]")
+    if not isinstance(hist, list):
+     hist = []
+   except Exception:
+    hist = []
+   hist.append({
+    "preco": prop_anterior.get("Campo34", ""), "preco_net": prop_anterior.get("Campo40", ""),
+    "moeda": prop_anterior.get("Campo39", "") or "BRL", "prazo": prop_anterior.get("Campo29", ""),
+    "condicao": prop_anterior.get("Campo30", ""), "obs": prop_anterior.get("Campo31", ""),
+    "unidade": prop_anterior.get("Campo41", ""), "data": prop_anterior.get("Campo32", ""),
+   })
+   row["Campo44"] = json.dumps(hist[-20:], ensure_ascii=False)[:9000]
+  r4 = requests.put("https://api.desk.ms/TablesMaestro7", headers=H, json={"TTableMaestro": row}, timeout=30)
+  if r4.status_code != 200:
+   out["erro"] = "Falha ao gravar a proposta (" + str(r4.status_code) + ")."
+   return out
+  chave_prop = (str(props[0].get("Chave")) if props else r4.text.strip().strip('"'))
+  out["chave_proposta"] = chave_prop
+  out["atualizada"] = "S" if props else "N"
+  row["Chave"] = chave_prop
+  ab64 = str(b.get("anexo_b64", "") or "")
+  anome = str(b.get("anexo_nome", "") or "").strip()
+  atipo = str(b.get("anexo_tipo", "") or "application/octet-stream")
+  out["anexo_tipo"] = ""
+  out["anexo_analisado"] = "N"
+  if ab64 and anome and len(ab64) < 4200000:
+   rf = requests.put("https://files.desk.ms/v1/enviar", headers=H,
+    json={"codtable": chave_prop, "tables": "TablesMaestro7", "base64": ab64, "type": atipo, "name": anome[:80]}, timeout=90)
+   out["anexo"] = "S" if rf.status_code == 200 else "ERRO"
+   out["anexo_tipo"] = atipo
+   if rf.status_code == 200 and (atipo.startswith("image/") or atipo == "application/pdf"):
+    try:
+     rl = requests.post("https://files.desk.ms/v1/lista", headers=H, json={"codtable": chave_prop, "tables": "TablesMaestro7"}, timeout=20)
+     url_arquivo = ""
+     for a in ((rl.json() or {}).get("root") or []):
+      if a.get("name") == anome[:80]:
+       url_arquivo = a.get("urltmp", "")
+     if url_arquivo:
+      rv = requests.post("https://integrations.desk.ms/v1/deskmanager.ai.prompt", headers=H,
+       json={"url": url_arquivo, "user": "Este e um documento anexado a uma proposta comercial de fornecedor (imagem ou PDF, geralmente tabela de precos ou apresentacao de servico). Extraia e liste em texto corrido, em portugues, os itens, precos, prazos e condicoes visiveis. Se nao conseguir ler nada relevante, diga isso."},
+       timeout=60)
+      texto_extraido = str((rv.json() or {}).get("response", ""))[:4000]
+      if texto_extraido:
+       row2 = dict(row)
+       row2["Campo38"] = texto_extraido
+       requests.put("https://api.desk.ms/TablesMaestro7", headers=H, json={"TTableMaestro": row2}, timeout=30)
+       out["anexo_analisado"] = "S"
+    except Exception:
+     pass
+  upd = {("Campo%d" % i): (conv.get("Campo%d" % i) if conv.get("Campo%d" % i) is not None else "") for i in range(26, 38)}
+  upd["Chave"] = conv.get("Chave", "")
+  upd["Campo34"] = "Respondido"
+  upd["Campo37"] = agora
+  requests.put("https://api.desk.ms/TablesMaestro6", headers=H, json={"TTableMaestro": upd}, timeout=30)
+  requests.put("https://api.desk.ms/TablesMaestro10", headers=H, json={"TTableMaestro": {"Chave": "",
+   "Campo26": rfq, "Campo27": chave_conv, "Campo28": conv.get("Campo31", ""), "Campo29": "resposta",
+   "Campo30": agora, "Campo31": "Proposta " + ("atualizada" if props else "registrada") + " pelo portal"}}, timeout=30)
+  out["ok"] = "S"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

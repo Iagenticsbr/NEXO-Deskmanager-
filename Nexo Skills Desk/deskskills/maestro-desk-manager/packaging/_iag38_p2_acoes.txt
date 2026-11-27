@@ -1,0 +1,13 @@
+BACKUP salvo em backups\IAG-38-P2-008784-20261002T064334
+Blocos 'CASE_ListarCompradoresConfig'/'PARSE_ListarCompradoresConfig' adicionados
+Blocos 'CASE_ListarOperadoresDisponiveis'/'PARSE_ListarOperadoresDisponiveis' adicionados
+Blocos 'CASE_SalvarComprador'/'PARSE_SalvarComprador' adicionados
+Blocos 'CASE_RemoverComprador'/'PARSE_RemoverComprador' adicionados
+TRAVA_OK: todos os 5 blocos originais continuam presentes (total agora: 13)
+TRAVA_OK: sintaxe Python de 'PARSE_ListarCompradoresConfig' valida
+TRAVA_OK: sintaxe Python de 'PARSE_ListarOperadoresDisponiveis' valida
+TRAVA_OK: sintaxe Python de 'PARSE_SalvarComprador' valida
+TRAVA_OK: sintaxe Python de 'PARSE_RemoverComprador' valida
+TRAVA_OK: round-trip base64(urlencode(json)) confere. len_b64=23520
+TENTATIVA 1 -> 200 (resp=8784)
+VERIFICACAO: listar=True salvar=True operadores=True remover=True | blocos totais=13

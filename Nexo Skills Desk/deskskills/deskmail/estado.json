@@ -1,0 +1,94 @@
+{
+ "tables": {
+  "config": {
+   "tid": 59,
+   "titulo": "DeskMail - Configuracoes",
+   "cols": {
+    "chave": "Campo26",
+    "valor_json": "Campo27",
+    "alterado_por": "Campo28",
+    "alterado_em": "Campo29"
+   }
+  },
+  "templates": {
+   "tid": 60,
+   "titulo": "DeskMail - Templates",
+   "cols": {
+    "nome": "Campo26",
+    "assunto": "Campo27",
+    "html_z": "Campo28",
+    "texto_z": "Campo29",
+    "atualizado_em": "Campo30",
+    "atualizado_por": "Campo31",
+    "ativo": "Campo32"
+   }
+  },
+  "campanhas": {
+   "tid": 61,
+   "titulo": "DeskMail - Campanhas",
+   "cols": {
+    "nome": "Campo26",
+    "template_k": "Campo27",
+    "assunto": "Campo28",
+    "html_z": "Campo29",
+    "destinatarios_z": "Campo30",
+    "links_json": "Campo31",
+    "status": "Campo32",
+    "agendada_para": "Campo33",
+    "criada_por": "Campo34",
+    "criada_em": "Campo35",
+    "iniciada_em": "Campo36",
+    "concluida_em": "Campo37",
+    "cursor": "Campo38",
+    "totais_json": "Campo39",
+    "trava": "Campo40",
+    "opcoes_json": "Campo41",
+    "arquivada": "Campo42"
+   }
+  },
+  "envios": {
+   "tid": 62,
+   "titulo": "DeskMail - Envios",
+   "cols": {
+    "uid": "Campo26",
+    "campanha_k": "Campo27",
+    "email": "Campo28",
+    "nome": "Campo29",
+    "status": "Campo30",
+    "msg_id": "Campo31",
+    "enviado_em": "Campo32",
+    "erro": "Campo33",
+    "aberto_em": "Campo34",
+    "aberturas": "Campo35",
+    "clicado_em": "Campo36",
+    "cliques": "Campo37",
+    "respondido_em": "Campo38",
+    "resposta": "Campo39",
+    "bounce_em": "Campo40",
+    "bounce_motivo": "Campo41",
+    "descadastro_em": "Campo42",
+    "eventos_z": "Campo43",
+    "atualizado_em": "Campo44"
+   }
+  },
+  "supressao": {
+   "tid": 63,
+   "titulo": "DeskMail - Lista de Supressao",
+   "cols": {
+    "email": "Campo26",
+    "motivo": "Campo27",
+    "data_hora": "Campo28",
+    "campanha_k": "Campo29",
+    "detalhe": "Campo30"
+   }
+  }
+ },
+ "cron_auth": "000009",
+ "maestros": {
+  "interface": "9145",
+  "api": "9146",
+  "rastreio": "9147"
+ },
+ "embed": "000019",
+ "cron_envio": "000010"
+}

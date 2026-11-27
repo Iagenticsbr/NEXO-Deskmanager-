@@ -1,0 +1,229 @@
+#python,response!
+def _main(memoria):
+    import requests, json, re, unicodedata
+    from concurrent.futures import ThreadPoolExecutor
+    auth = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+    begin = memoria.get("BEGIN_init", {}) or {}
+    cfg = memoria.get("PARSE_Config_Sourcing", {}) or {}
+    H = {"Authorization": auth, "Content-Type": "application/json"}
+    clientes_url = cfg.get("clientes_url", "https://api.desk.ms/Clientes")
+    ai_url = cfg.get("ai_url", "https://integrations.desk.ms/v1/deskmanager.ai.prompt")
+    STOP = set("de da do das dos e em para com sem por ao aos ou que se um uma no na nos nas mais menos tipo item itens servico servicos produto produtos geral diversos corporativo corporativa corporativos corporativas empresa empresas empresarial profissional profissionais nacional brasil brasileira premium qualidade especializada especializado completo completa grande pequeno".split())
+
+    def _sa(s):
+        s = unicodedata.normalize("NFKD", str(s or ""))
+        return "".join(c for c in s if not unicodedata.combining(c)).lower()
+
+    def _stem(t):
+        if len(t) > 6:
+            return t[:6]
+        if t.endswith("s") and len(t) > 4:
+            return t[:-1]
+        return t
+
+    def _toks(s):
+        return set(_stem(t) for t in re.findall(r"[a-z0-9]{3,}", _sa(s)) if t not in STOP)
+
+    def _obs(o):
+        o = str(o or "")
+        cat = ""
+        desc = ""
+        m = re.search(r"(?im)^\s*categoria\s*:\s*(.+)$", o)
+        if m:
+            cat = m.group(1).strip()
+        m = re.search(r"(?is)descri[cç][aã]o(?:\s+do\s+que\s+(?:faz|fornece))?\s*:\s*(.+?)(?:\n\s*\n|\n\s*(?:categoria|justificativa|observa[cç][oõ]es)\s*:|\Z)", o)
+        if m:
+            desc = " ".join(m.group(1).split())
+        return cat, desc
+
+    def _lista(apenas_fornecedores):
+        r = requests.post(clientes_url + "/lista", headers=H, json={"Pesquisa": "", "Ativo": "S", "Colunas": {"Chave": "on", "Fornecedor": "on", "Fantasia": "on", "RazaoSocial": "on", "Email": "on", "Cnpj": "on", "Observacoes": "on"}}, timeout=60)
+        out = []
+        for c in (r.json() or {}).get("root") or []:
+            eh_f = str(c.get("Fornecedor", "")).upper() in ("S", "ON", "1")
+            if apenas_fornecedores and not eh_f:
+                continue
+            cat, desc = _obs(c.get("Observacoes"))
+            nome = c.get("Fantasia") or c.get("RazaoSocial") or ""
+            out.append({"chave": c.get("Chave"), "nome": nome, "razao": c.get("RazaoSocial") or "", "email": c.get("Email") or "", "cnpj": c.get("Cnpj") or "",
+                "categoria": cat, "descricao": desc, "homologado": "S" if eh_f else "N", "t_nome": _toks(nome), "t_cat": _toks(cat), "t_desc": _toks(desc)})
+        return out
+
+    def _ia(system, user):
+        try:
+            r = requests.post(ai_url, headers=H, json={"system": system, "user": user}, timeout=50)
+            j = r.json()
+            tx = j.get("response", "") if isinstance(j, dict) else ""
+            i0, i1 = tx.find("{"), tx.rfind("}")
+            if i0 > -1 and i1 > i0:
+                return json.loads(tx[i0:i1 + 1])
+        except Exception:
+            pass
+        return None
+
+    def _ia_cats(consulta, cats):
+        if not cats:
+            return None
+        u = "CONSULTA: %s\nCATEGORIAS:\n%s" % (consulta, "\n".join("- " + c for c in cats))
+        s = ('Escolha ate 3 categorias da lista que possam fornecer o que a CONSULTA pede. Responda SOMENTE JSON valido em uma linha: {"categorias":["nome exato"],"nenhum":false}. '
+             'Se nenhuma servir, use "categorias":[] e "nenhum":true. SEMPRE responda com o JSON.')
+        j = _ia(s, u)
+        if not isinstance(j, dict) or not isinstance(j.get("categorias"), list):
+            return None
+        res = []
+        mapa = dict((_sa(c).strip(), c) for c in cats)
+        for x in j["categorias"]:
+            k = _sa(x).strip()
+            c = mapa.get(k)
+            if c is None:
+                for kk, cc in mapa.items():
+                    if k and (k in kk or kk in k):
+                        c = cc
+                        break
+            if c is not None and c not in res:
+                res.append(c)
+        return res
+
+    def _ia_mercado(consulta):
+        s = ('Responda SOMENTE JSON valido em uma linha: {"mercado":[{"nome":"","motivo":"ate 10 palavras"}]}. '
+             'Cite 1 empresa conhecida no Brasil que fornece o que a CONSULTA pede (nunca invente e-mail).')
+        j = _ia(s, "CONSULTA: " + consulta)
+        try:
+            m = (j or {}).get("mercado") or []
+            if m and str(m[0].get("nome", "")).strip():
+                return {"nome": str(m[0]["nome"]).strip()[:80], "motivo": str(m[0].get("motivo", "")).strip()[:140]}
+        except Exception:
+            pass
+        return None
+
+    def _ia_palavras(consulta):
+        s = ('Liste ate 8 palavras-chave (sinonimos, termos relacionados e ramo de atividade de quem fornece) para encontrar fornecedores do que a CONSULTA pede, '
+             'em portugues, sem acentos, em minusculas. Responda SOMENTE JSON valido em uma linha: {"palavras":["..."]}')
+        j = _ia(s, "CONSULTA: " + consulta)
+        try:
+            return [str(x) for x in (j or {}).get("palavras") or []][:8]
+        except Exception:
+            return []
+
+    def _ia_rank(consulta, pool, limite):
+        linhas = "\n".join("%s | %s | %s | %s" % (f["chave"], f["nome"][:40], f["categoria"] or "-", (f["descricao"] or "-")[:120]) for f in pool)
+        u = "CONSULTA: %s\nFORNECEDORES (id | nome | categoria | o que fornece):\n%s" % (consulta, linhas)
+        s1 = ('Liste os ids de ate %d fornecedores da lista que realmente fornecem o que a CONSULTA pede. '
+              'Responda SOMENTE JSON valido em uma linha: {"ids":[numeros],"nenhum":false}. Se nenhum servir, use "ids":[] e "nenhum":true. SEMPRE responda com o JSON.' % limite)
+        j = _ia(s1, u)
+        if isinstance(j, dict) and isinstance(j.get("ids"), list):
+            return j
+        if len(pool) > 6:
+            return _ia_rank(consulta, pool[:6], limite)
+        return None
+
+    def _buscar(consulta, rfqcat, base, limite):
+        """devolve (escolhidos, fonte, pool, mercado, cats_sel, total)"""
+        q = _toks(consulta)
+        rn = _sa(rfqcat).strip()
+        cats = sorted(set(f["categoria"] for f in base if f["categoria"]))
+        with ThreadPoolExecutor(max_workers=3) as ex:
+            fc = ex.submit(_ia_cats, consulta, cats)
+            fm = ex.submit(_ia_mercado, consulta)
+            fk = ex.submit(_ia_palavras, consulta)
+            cats_ia = fc.result()
+            mercado = fm.result()
+            kws = fk.result()
+        qs = set()
+        for w in kws:
+            qs |= _toks(w)
+        qs -= q
+        for f in base:
+            alvo = f["t_desc"] | f["t_cat"] | f["t_nome"]
+            s = 3.0 * len(q & f["t_desc"]) + 2.0 * len(q & f["t_cat"]) + 1.0 * len(q & f["t_nome"])
+            s += 1.5 * len(qs & f["t_desc"]) + 0.8 * len(qs & f["t_cat"]) + 0.5 * len(qs & f["t_nome"])
+            f["s_txt"] = s
+            cn = _sa(f["categoria"])
+            if rn and cn and (rn == cn or rn in cn or cn in rn):
+                s += 4.0
+            f["score"] = s
+        cats_sel = []
+        if rn:
+            cats_sel += [c for c in cats if _sa(c) == rn or rn in _sa(c) or _sa(c) in rn]
+        for c in (cats_ia or []):
+            if c not in cats_sel:
+                cats_sel.append(c)
+        if not cats_sel:
+            soma = {}
+            for f in base:
+                if f["s_txt"] > 0 and f["categoria"]:
+                    soma[f["categoria"]] = soma.get(f["categoria"], 0) + f["s_txt"]
+            cats_sel = [c for c, v in sorted(soma.items(), key=lambda z: -z[1])[:2]]
+        cats_sel = cats_sel[:3]
+        for f in base:
+            if f["categoria"] in cats_sel:
+                f["score"] += 1.0
+        ordem = lambda f: (-f["score"], 0 if f["descricao"] else 1, str(f["nome"]))
+        com_texto = sorted([f for f in base if f["s_txt"] > 0], key=ordem)
+        if com_texto:
+            melhor = max(f["s_txt"] for f in com_texto)
+            com_texto = [f for f in com_texto if f["s_txt"] >= 0.35 * melhor]
+        so_categoria = sorted([f for f in base if f["s_txt"] <= 0 and f["categoria"] in cats_sel], key=ordem)
+        escolhidos = (com_texto if com_texto else so_categoria)[:limite]
+        fonte = "ia" if (kws or cats_ia) else "regra"
+        return escolhidos, fonte, bool(com_texto), mercado, cats_sel, len(base)
+
+    def _motivo(f, q, fonte):
+        termos = sorted(set(w for w in re.findall(r"[a-zA-ZÀ-ÿ0-9]{3,}", " ".join([f["descricao"], f["categoria"], f["nome"]])) if _stem(_sa(w)) in q))[:4]
+        if f["descricao"]:
+            m = "Fornece: " + f["descricao"][:140]
+        elif f["categoria"]:
+            m = "Categoria " + f["categoria"] + " (cadastro sem descricao do que fornece)"
+        else:
+            m = "Cadastro sem descricao nem categoria"
+        if termos:
+            m += " | palavras em comum: " + ", ".join(termos)
+        return m
+
+    def _item(f, q, fonte):
+        return {"tipo": "homologado", "chave_cliente": f["chave"], "nome": f["nome"], "email": f["email"], "motivo": _motivo(f, q, fonte), "categoria": f["categoria"],
+                "homologado": "S", "descricao": f["descricao"], "sem_descricao": (not f["descricao"]), "fonte": fonte}
+
+    termos = str(begin.get("termos", "") or "").strip()
+    item_rc = str(begin.get("item", "") or "").strip()
+    if not termos:
+        return {"resultados_json": "[]", "aviso_geral": "Digite palavras para buscar."}
+    try:
+        base = _lista(True)
+    except Exception:
+        base = []
+    if not base:
+        return {"resultados_json": "[]", "aviso_geral": "Nao ha fornecedores cadastrados. Cadastre fornecedores (com a descricao do que fornecem) na Base de fornecedores."}
+    escolhidos, fonte, tem_texto, mercado, cats_sel, total = _buscar(termos, "", base, 5)
+    q = _toks(termos)
+    qrc = _toks(item_rc)
+    res = []
+    for f in escolhidos:
+        it = _item(f, q, fonte)
+        if item_rc:
+            evid = qrc & (f["t_desc"] | f["t_cat"] | f["t_nome"])
+            it["compativel_rc"] = bool(evid)
+            if not evid:
+                it["alerta"] = ("Cadastro sem descricao do que fornece; nao ha evidencia de que atende ao item da RC. Valide com o fornecedor antes de convidar."
+                                if not f["descricao"] else "A descricao cadastrada nao menciona o item da RC. Valide com o fornecedor antes de convidar.")
+            else:
+                it["alerta"] = None
+        else:
+            it["compativel_rc"] = True
+            it["alerta"] = None
+        res.append(it)
+    aviso = []
+    if not escolhidos:
+        aviso.append("Nenhum dos %d fornecedores cadastrados combina com \"%s\". Recomendamos cadastrar fornecedores desse ramo (com descricao) ou convidar o de mercado sugerido." % (total, termos[:60]))
+        if mercado:
+            res.append({"tipo": "mercado", "chave_cliente": None, "nome": mercado["nome"], "email": None, "motivo": mercado["motivo"] or "Fornecedor de mercado (fora do cadastro)",
+                        "compativel_rc": True, "alerta": None, "fonte": "ia"})
+    elif not tem_texto:
+        aviso.append("Nenhum cadastro menciona \"%s\"; mostrando fornecedores da categoria %s. Confirme com o fornecedor antes de convidar." % (termos[:60], ", ".join(cats_sel) or "sugerida"))
+    if escolhidos and fonte == "regra":
+        aviso.append("A IA nao respondeu agora: resultados por correspondencia de palavras com o cadastro (nome, categoria e descricao).")
+    if any(x.get("sem_descricao") for x in res if x["tipo"] == "homologado"):
+        aviso.append("Alguns cadastros nao tem descricao do que o fornecedor fornece.")
+    return {"resultados_json": json.dumps(res, ensure_ascii=False), "aviso_geral": " ".join(aviso) if aviso else None}
+
+response = _main(memoria)

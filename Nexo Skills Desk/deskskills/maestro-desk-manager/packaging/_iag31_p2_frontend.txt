@@ -1,0 +1,13 @@
+BACKUP salvo em backups\IAG-31-P2-8238-20261002T075215
+PASSO 1 OK: campo 'aprovador' ganhou <datalist> + hint
+PASSO 2 OK: carregarAprovadores() adicionada e chamada no load
+PASSO 3 OK: validacao de obrigatoriedade/auto-indicacao inserida no submit
+Template: mudou=True len_novo=22760
+TRAVA_OK: nenhum bloco adicionado/removido
+TRAVA_OK: unica constante que pode ter mudado foi CST_FORM_TEMPLATE_LZSS (mudou=True)
+TRAVA_OK: elementos novos presentes no HTML final
+TRAVA_OK: round-trip base64(urlencode(json)) confere. len_b64=260464
+TENTATIVA 1 -> HTTP-413
+TENTATIVA 2 -> HTTP-413
+TENTATIVA 3 -> 200 (resp=8238)
+VERIFICACAO: datalist_ok=True js_ok=True

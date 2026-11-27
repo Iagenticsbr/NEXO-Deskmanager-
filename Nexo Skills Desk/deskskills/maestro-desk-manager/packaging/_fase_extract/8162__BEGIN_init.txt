@@ -1,0 +1,10 @@
+{
+  "response_model": {
+    "acao": "Ping",
+    "chave": "RC-EXEMPLO",
+    "decisao": "",
+    "aprovador": "",
+    "motivo": "",
+    "registro": {}
+  }
+}

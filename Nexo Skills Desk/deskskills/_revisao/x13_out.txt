@@ -1,0 +1,42 @@
+.rfq-card{border:1px solid var(--line);border-radius:var(--r-sm);padding:16px;cursor:pointer;background:var(--white);transition:.15s}
+.rfq-card:hover{box-shadow:var(--shadow-lg);border-color:var(--claro);transform:translateY(-1px)}
+.rfq-card .code{font-weight:700;font-size:12.5px;color:var(--faint);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.rfq-card .item{font-size:14.5px;font-weight:600;margin:7px 0 9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--escuro)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:600;background:var(--cinza);color:var(--mut);white-space:nowrap}
+.chip:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7}
+.chip.ok{background:var(--oksf);color:var(--ok)}
+.chip.warn{background:var(--warnsf);color:var(--warn)}
+.chip.err{background:var(--errsf);color:var(--err)}
+.chip.blue{background:var(--claro);color:var(--vibrante)}
+.chip.mini{padding:2px 8px;font-size:10.5px}
+.chip-picker{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.chip-pick{display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:99px;font-size:12.5px;font-weight:600;background:var(--cinza);color:var(--mut);border:1px solid var(--line);cursor:pointer;transition:.15s;user-select:none}
+.chip-pick:hover{border-color:var(--claro)}
+.chip-pick.on{background:var(--claro);color:var(--vibrante);border-color:var(--vibrante)}
+.chip-pick .rm{margin-left:3px;opacity:.6}
+.chip-pick .rm:hover{opacity:1}
+.topbar{background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line);padding:14px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:30}
+.topbar b{font-size:15.5px;font-weight:600;margin-right:auto;letter-spacing:-.01em}
+.topbar{gap:10px 12px}
+.topbar .nxlogo{margin-right:4px}
+.topbar #nx_eu_sou{width:auto;min-width:170px}
+.topbar input[type=checkbox]{width:auto}
+.topbar{padding:10px 14px}
+.topbar b{flex:1 1 100%;margin-right:0}
+.topbar #nx_eu_sou{flex:1;min-width:0}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.filtros input,.filtros select{padding:9px 13px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:13.5px;background:var(--white);font-family:var(--font);transition:.15s}
+.filtros input{flex:1;min-width:200px}
+.filtros input:focus,.filtros select:focus{outline:none;border-color:var(--vibrante);box-shadow:0 0 0 3px rgba(2,55,255,.1)}
+.filtros input{min-width:0}
+.filtro_aplicado&&n>0){box.style.display='block';box.textContent='+'+n+' RC/RFQ fora das suas categorias — visível para o gestor de compras.';}
+.filtro_aplicado?'Nenhuma cotação nas suas categorias. Se isso não é esperado, peça à Torre de Controle para vincular suas categorias.':'Nenhuma RFQ encontrada.');el('lista_rfqs').innerHTML=lista.map(function(q){return '<div class="rfq-card" onclick="abrirDossie(\''+esc(q.rfq)+'\')"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="code">'+esc(q.rfq)+'</span>'+chipSt
+.rc-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line-soft);flex-wrap:wrap}
+.rc-row:first-child{border-top:0}
+.rc-row .info{flex:1;min-width:220px}
+
+---HTML---
+).style.display=lista.length?'none':'block';el('vazio_rfqs').textContent=(D.filtro_aplicado?'Nenhuma cotação nas suas categorias. Se isso não é esperado, peça à Torre de Controle para vincular suas categorias.':'Nenhuma RFQ encontrada.');el('lista_rfqs').innerHTML=lista.map(function(q){return '<div class="rfq-card" onclick="abrirDossie(\''+esc(q.rfq)+'\')"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="code">'+esc(q.rfq)+'</span>'+chipStatus(q.status)+(q.oc?chipStatus(q.oc_status||'OC'):'')+'</div><div class="item" title="'+esc(q.item)+'">'+esc(q.item)+'</div><div class="meta"><span>Qtd '+esc(q.qtd)+'</span><span>'+fmoney(q.valor)+'</span><span class="badge-n">Fornecedores '+q.respondidos+'/'+q.convidados+'</span><span class="badge-n">Propostas '+q.propostas+'</span></div></div>';}).join('');}async function gerarRFQ(rc,btn){btn.disabled=true;var d=await api(W95,{acao:'GerarRFQ',chaveRC:rc});if(d.ok==='S'){toast(d.ja_existia==='S'?'RFQ já existia para esta RC.':'RFQ '+d.rfq+' gerada.');boot();abrirSetup(d.rfq)}else{toast('Falha: '+(d.erro||''),true);btn.disabled=false}}function nxQ(){var o='',g=false;try{o=localStorage.getItem('nx_chave_operador')||
+
+---JS---
+function renderLista(){var b=(el('f_busca').value||'').toLowerCase(),fs=el('f_status').value;var lista=D.rfqs.filter(function(q){if(fs&&q.status!==fs)return false;if(b){var alvo=(q.rfq+' '+q.rc+' '+q.item+' '+q.solicitante).toLowerCase();if(alvo.indexOf(b)===-1)return false}return true;});el('vazio_rfqs').style.display=lista.length?'none':'block';el('vazio_rfqs').textContent=(D.filtro_aplicado?'Nenhuma cotação nas suas categorias. Se isso não é esperado, peça à Torre de Controle para vincular suas categorias.':'Nenhuma RFQ encontrada.');el('lista_rfqs').innerHTML=lista.map(function(q){return '<div class="rfq-card" onclick="abrirDossie(\''+esc(q.rfq)+'\')"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="code">'+esc(q.rfq)+'</span>'+chipStatus(q.status)+(q.oc?chipStatus(q.oc_status||'OC'):'')+'</div><div class="item" title="'+esc(q.item)+'">'+esc(q.item)+'</div><div class="meta"><span>Qtd '+esc(q.qtd)+'</span><span>'+fmoney(q.valor)+'</span><span class="badge-n">Fornecedores '+q.respondidos+'/'+q.convidados+'</span><span class="badge-n">Propostas '+q.propostas+'</span></div></div>';}).join('');}async function gerarRFQ(rc,btn){btn.disabled=true;var d=await api(W95,{acao:'GerarRFQ',chaveRC:rc});if(d.ok==='S'){toast(d.ja_existia==='S'?'RFQ já existia para esta RC.':'RFQ '+d.rfq+' gerada.');boot();abrirSetup(d.rfq)}else{toast('Falha: '+(d.erro||''),true);btn.disabled=false}}function nxQ(){var o='',g=false;try{o=localStorage.getItem('nx_chave_operador')||'';g=localStorage.getItem('nx_sou_gestor')==='1'}catch(e){}return {chaveOperador:o,papel:g?'gestor':'',ctx:((window.NX_CTX&&window.NX_CTX.ctx)||'')}}async function abrirDossie(rfq){abrir('ov_dossie');MAPA=null;SUGS=[];el('d_titulo').textContent=rfq;el('d_meta').innerHTML='';el('d_status').textContent='…';['rc','rfq','forn','mapa','prop','oc','hist'].forEach(function(t){var x=el('tb_'+t);if(x)x.innerHTML='<div class="spin">Carregando…</div>'});tab('rc');var d=await api(W95,Object.assign({acao:'Dossie',chaveRFQ:rfq},nxQ()));if(d.ok!=='S'){el('tb_rc').innerHTML='<div class="empty">'+esc(d.erro||'Erro ao abrir a cotação')+'</div>';return}DOS=JSON.parse(d.dossie_json);renderDossie();marcarDo

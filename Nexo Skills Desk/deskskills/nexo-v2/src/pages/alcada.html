@@ -1,0 +1,250 @@
+<!DOCTYPE htm>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classificação e Alçadas · Nexo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!--@css tokens components-->
+<style>
+.kps{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-bottom:var(--s-5)}
+.kp{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s-3) var(--s-4);min-height:64px;min-width:148px;transition:border-color var(--t) var(--ease),box-shadow var(--t) var(--ease)}
+.kp:hover{border-color:var(--line-strong)}
+.kp[aria-pressed=true]{border-color:var(--brand);box-shadow:var(--ring)}
+.kp .k{font-size:var(--fs-2xs);font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.kp b{font-size:24px;line-height:1.1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.kp.crit b{color:var(--err)}
+.flt{display:grid;grid-template-columns:minmax(200px,2fr) repeat(3,minmax(130px,1fr)) auto;gap:var(--s-3);align-items:end;margin:var(--s-4) 0}
+.tb{font-size:var(--fs-sm)}
+.tb td,.tb th{padding:11px 7px}
+.kc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.sb{margin-top:1px}
+.nx-badge.cl{white-space:normal;max-width:140px;border-radius:var(--r-md);align-items:flex-start;line-height:1.3;padding:3px 8px}.nx-badge.cl .nx-i{margin-top:2px}
+.it{width:165px;max-width:100%;color:var(--ink);font-weight:500}
+.nx-badge .nx-i{width:12px;height:12px}
+.scrim{position:fixed;inset:0;z-index:calc(var(--z-modal) - 1);background:var(--overlay)}
+#drw{width:min(680px,100vw)}
+.dsub{color:var(--ink-2);font-size:var(--fs-sm);margin-top:2px}
+.bd{display:flex;flex-wrap:wrap;gap:var(--s-2);align-items:center;margin-bottom:var(--s-2)}
+.sec{margin-top:var(--s-6)}
+.sec .nx-section-title{margin:0 0 var(--s-3)}
+.sec .nx-section-title .nx-badge{margin-left:auto}
+.ls{display:flex;flex-direction:column;gap:8px}
+.ls li{position:relative;padding-left:16px;font-size:var(--fs-md);color:var(--ink-2)}
+.ls li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--line-strong)}
+.ls.risk li{color:var(--err)}.ls.risk li::before{background:var(--err)}
+.chain{overflow-x:auto;padding:6px 2px 10px}
+.chain .nx-stepper{flex-wrap:nowrap}
+.chain .nx-step.after{opacity:.55}
+.chain .nx-step-line{width:32px}
+.fo{display:block}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3)}
+.fa{display:flex;justify-content:flex-end;gap:var(--s-2);margin-top:var(--s-3)}
+.sd{display:flex;align-items:center;gap:8px;color:var(--warn);font-size:var(--fs-sm);font-weight:600;margin-top:var(--s-3)}
+#fb .nx-callout{margin-top:var(--s-3)}
+.nx-callout .nx-badge{align-self:flex-start;flex:none}
+@media (max-width:1000px){.flt{grid-template-columns:1fr 1fr}.flt .nx-search-f{grid-column:1/-1}}
+@media (max-width:820px){
+.tb td,.tb th{padding:4px 0}.nx-table.stack td.act{display:block;padding-top:10px}.nx-table.stack td.act .nx-btn{width:100%}
+.nx-table.stack td .it{width:auto;max-width:none;white-space:normal}.nx-table.stack td .ic{min-width:0}
+.nx-table.stack tr{padding:var(--s-3) var(--s-4)}
+.kp{flex:1;min-width:0;padding:var(--s-3)}
+}
+@media (max-width:560px){.fg{grid-template-columns:1fr;gap:var(--s-2)}#dfoot{padding:var(--s-3) var(--s-4)}.nx-dialog-body{padding:var(--s-4)}.nx-dialog-head{padding:var(--s-4)}.nx-kv{grid-template-columns:1fr 1fr}.fa .nx-btn{flex:1}.flt{gap:var(--s-2) var(--s-3)}}
+</style>
+</head>
+<body>
+<!--@icons-->
+<svg hidden aria-hidden="true"><use href="#i-check-circle"/><use href="#i-alert"/></svg>
+<header class="nx-topbar"><span class="nx-brand"><svg viewBox="0 0 330 243"><use href="#nx-mark"/></svg>IAgentics<span class="sep"></span><span class="prod">Nexo</span></span><span class="title">Classificação e Alçadas</span><span class="spacer"></span></header>
+<main class="nx-page">
+<div class="nx-head">
+<div class="nx-eyebrow">Classificação</div>
+<h1>Classificação e Aprovação por Alçada</h1>
+<p>Análise automática das requisições em aberto: categoria, fornecedores sugeridos e enquadramento na alçada, com trilha de escalonamento e registro da decisão.</p>
+</div>
+<div class="kps" id="kps">
+<button class="kp" data-k="all" aria-pressed="true"><span class="k">Abertas</span><b id="k1">0</b></button>
+<button class="kp crit" data-k="crit" aria-pressed="false"><span class="k">Críticas</span><b id="k2">0</b></button>
+<button class="kp" data-k="ag" aria-pressed="false"><span class="k">Aguardando</span><b id="k3">0</b></button>
+</div>
+<section class="nx-card" aria-labelledby="h-req">
+<div class="nx-card-head"><h2 id="h-req">Requisições abertas</h2><span class="count" id="cnt" role="status"></span></div>
+<div class="flt">
+<div class="nx-field nx-search-f"><label for="f_busca">Buscar</label><div class="nx-search"><svg class="nx-i" aria-hidden="true"><use href="#i-search"/></svg><input id="f_busca" class="nx-input" type="search" placeholder="Chave, item, solicitante, centro de custo…" autocomplete="off"></div></div>
+<div class="nx-field"><label for="f_urg">Urgência</label><select id="f_urg" class="nx-select"><option value="">Todas</option></select></div>
+<div class="nx-field"><label for="f_cc">Centro de custo</label><select id="f_cc" class="nx-select"><option value="">Todos</option></select></div>
+<div class="nx-field"><label for="f_st">Status</label><select id="f_st" class="nx-select"><option value="">Todos</option></select></div>
+<button class="nx-btn ghost" id="lmp" type="button">Limpar</button>
+</div>
+<div id="tw"></div>
+</section>
+</main>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="nx-drawer" id="drw" role="dialog" aria-modal="true" aria-labelledby="dt">
+<div class="nx-dialog-head"><div class="nx-grow"><div class="nx-eyebrow">Relatório de classificação</div><h2 id="dt">Registro</h2><div class="dsub" id="dsub"></div></div><button class="nx-btn ghost icon sm close" data-close aria-label="Fechar relatório"><svg class="nx-i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+<div class="nx-dialog-body" id="dbody"></div>
+<div class="nx-dialog-foot fo" id="dfoot" hidden>
+<div class="fg">
+<div class="nx-field req" id="apf"><label for="ap">Nome do aprovador</label><input id="ap" class="nx-input" maxlength="80" autocomplete="name" aria-describedby="ape"><div class="nx-error-msg" id="ape" role="alert" hidden></div></div>
+<div class="nx-field" id="mof"><label for="mo">Motivo ou observação <span class="faint" style="font-weight:500">· obrigatório ao reprovar</span></label><input id="mo" class="nx-input" maxlength="300" aria-describedby="moe"><div class="nx-error-msg" id="moe" role="alert" hidden></div></div>
+</div>
+<div id="fb" role="status" aria-live="polite"></div>
+<div class="fa"><button class="nx-btn danger-outline" id="brp" type="button">Reprovar</button><button class="nx-btn ok" id="bap" type="button">Aprovar</button></div>
+</div>
+</aside>
+<!--@js core-->
+<!--DEV--><script src="/src/dev/mock-store.js"></script><script src="/src/dev/mock-alcada.js"></script><!--/DEV-->
+<script>
+var URL_8162='__URL_8162__';
+var DADOS=[],BAD=false,CUR=null,SENDING=false,FIRST=true;
+var nrm=function(v){return String(v||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()};
+var E=NX.esc,ID=function(i){return document.getElementById(i)};
+var IC={ok:NX.icon('check-circle'),warn:NX.icon('warning-circle'),err:NX.icon('alert')};
+var REC={aprovar:['ok','Recomenda aprovar'],aprovar_com_ressalvas:['warn','Aprovar com ressalvas'],reprovar:['err','Recomenda reprovar']};
+function carregar(){
+var raw=/*@MAESTRO:HTTP_Lista_Registros.RESPONSE_BODY*/ (window.NX_DB?NX_DB.rcListBody():null) /*@END*/;
+try{if(typeof raw==='string')raw=JSON.parse(raw);DADOS=(raw&&raw.root)||(Array.isArray(raw)?raw:(raw?[raw]:[]))}catch(e){DADOS=[];BAD=true}
+}
+function emAberto(c){var s=String(c.Campo33||'').toLowerCase();return s.indexOf('aprovado')<0&&s.indexOf('reprovado')<0}
+function filtrada(){
+var b=ID('f_busca').value.trim().toLowerCase(),u=ID('f_urg').value,cc=ID('f_cc').value,st=ID('f_st').value;
+return DADOS.filter(function(c){
+if(!emAberto(c))return false;
+if(u&&c.Campo29!==u)return false;if(cc&&c.Campo31!==cc)return false;if(st&&c.Campo33!==st)return false;
+if(b&&[c.Campo26,c.Campo27,c.Campo31,c.Campo32].join(' ').toLowerCase().indexOf(b)<0)return false;
+return true});
+}
+function popular(){
+function dist(k,fn){var s={},o=[];DADOS.forEach(function(c){var v=String(c[k]||'').trim();if(v&&!s[v]&&(!fn||fn(v))){s[v]=1;o.push(v)}});return o.sort(function(a,b){return a.localeCompare(b,'pt-BR')})}
+function pre(id,arr,t){var el=ID(id),a=el.value;el.innerHTML='<option value="">'+t+'</option>'+arr.map(function(v){return '<option value="'+E(v)+'">'+E(v)+'</option>'}).join('');el.value=a}
+pre('f_urg',dist('Campo29'),'Todas');pre('f_cc',dist('Campo31'),'Todos');
+pre('f_st',dist('Campo33',function(v){v=v.toLowerCase();return v.indexOf('aprovado')<0&&v.indexOf('reprovado')<0}),'Todos');
+}
+function idade(c){
+var d=NX.toDate(c.Campo55||c.Campo34);if(!d)return '';
+var n=Math.max(0,Math.floor((Date.now()-d.getTime())/864e5)),t=n===0?'Hoje':(n===1?'1 dia':n+' dias');
+return '<span class="nx-badge sm '+(n>=5?'err':(n>=3?'warn':''))+'" title="Classificada há '+t.toLowerCase()+'">'+NX.icon('clock')+t+'</span>';
+}
+function iaOf(c){return c.Campo54?NX.parseJSON(c.Campo54,null):null}
+function classif(c){
+if(!c.Campo54)return '<span class="nx-badge">Sem análise</span>';
+var ia=iaOf(c);if(!ia)return '<span class="nx-badge info">Classificado</span>';
+var r=String(ia.recomendacao||'').toLowerCase().replace(/ /g,'_'),t=r==='aprovar'?'ok':(r==='reprovar'?'err':'warn');
+return '<span class="nx-badge cl '+t+'" title="'+E((REC[r]||REC.aprovar_com_ressalvas)[1])+'">'+NX.icon('sparkles')+E(ia.categoria||c.Campo37||'Classificado')+'</span>';
+}
+function kpis(){
+var A=DADOS.filter(emAberto),u=ID('f_urg').value,s=ID('f_st').value,sem=!u&&!s&&!ID('f_cc').value&&!ID('f_busca').value;
+ID('k1').textContent=A.length;
+ID('k2').textContent=A.filter(function(c){return /crit/.test(nrm(c.Campo29))}).length;
+ID('k3').textContent=A.filter(function(c){return /aguard/.test(nrm(c.Campo33))}).length;
+var p={all:sem,crit:/crit/.test(nrm(u))&&!s,ag:/aguard/.test(nrm(s))&&!u};
+NX.$$('.kp').forEach(function(b){b.setAttribute('aria-pressed',!!p[b.dataset.k])});
+return A.length;
+}
+function render(){
+var L=filtrada(),n=kpis(),tw=ID('tw');
+ID('cnt').textContent=L.length===n?NX.plural(n,'registro','registros'):L.length+' de '+n+' registros';
+if(BAD){tw.innerHTML=NX.errorBox('Não foi possível ler a lista de requisições. Recarregue a tela.');return}
+if(!L.length){tw.innerHTML=n?NX.empty('Nenhuma requisição encontrada para os filtros aplicados.','Ajuste a busca ou clique em Limpar.','search'):NX.empty('Fila em dia','Não há requisições em aberto no momento.','check-circle');return}
+var h='<div class="nx-table-wrap"><table class="nx-table stack tb"><caption class="sr-only">Requisições em aberto</caption><thead><tr><th>Chave</th><th>Item</th><th>Solicitante</th><th>Urgência</th><th class="num">Valor estimado</th><th>Status</th><th>Classificação</th><th><span class="sr-only">Ação</span></th></tr></thead><tbody>';
+L.forEach(function(c,i){
+h+='<tr'+(FIRST&&i<8?' class="nx-reveal" style="--i:'+i+'"':'')+'><td data-l="Chave"><div class="kc"><span class="key nx-mono">'+E(c.Campo26)+'</span>'+idade(c)+'</div></td>'
++'<td data-l="Item"><div class="ic"><div class="it" title="'+E(c.Campo27)+'">'+E(c.Campo27)+'</div><div class="nx-hint sb">'+E([c.Campo28?c.Campo28+' un.':'',c.Campo31].filter(Boolean).join(' · '))+'</div></div></td>'
++'<td data-l="Solicitante">'+E(c.Campo32)+'</td><td data-l="Urgência">'+NX.urgBadge(nrm(c.Campo29))+'</td>'
++'<td class="num" data-l="Valor estimado"><span class="tnum" style="color:var(--ink);font-weight:600">'+NX.money(c.Campo30)+'</span></td>'
++'<td data-l="Status">'+NX.statusBadge(c.Campo33||'Aberto')+'</td><td data-l="Classificação">'+classif(c)+'</td>'
++'<td class="act no-l">'+(c.Campo54?'<button class="nx-btn sm secondary" data-v="'+E(c.Chave)+'" aria-label="Ver análise da '+E(c.Campo26)+'">Ver análise</button>':'<span class="faint">—</span>')+'</td></tr>';
+});
+tw.innerHTML=h+'</tbody></table></div>';FIRST=false;
+}
+function limpar(){['f_busca','f_urg','f_cc','f_st'].forEach(function(i){ID(i).value=''});render()}
+function setSel(id,re){var o=NX.$$('#'+id+' option').filter(function(x){return re.test(nrm(x.textContent))})[0];if(o)ID(id).value=o.value}
+/* ---------- drawer ---------- */
+function sec(t,inner,ai){return '<section class="sec"><div class="nx-section-title">'+t+(ai?'<span class="nx-badge ai sm">'+NX.icon('sparkles')+'IA</span>':'')+'</div>'+inner+'</section>'}
+function ul(a,c){return '<ul class="ls '+(c||'')+'">'+a.map(function(x){return '<li>'+E(x)+'</li>'}).join('')+'</ul>'}
+function cadeia(a,nivel){
+var ix=-1,n=String(nivel||'').toLowerCase();
+a.forEach(function(x,i){if(ix<0&&n&&String(x).toLowerCase()===n)ix=i});
+return '<div class="chain"><div class="nx-stepper" role="list">'+a.map(function(x,i){
+return (i?'<span class="nx-step-line"></span>':'')+'<div class="nx-step'+(i===ix?' current':(ix>-1&&i>ix?' after':''))+'" role="listitem"'+(i===ix?' aria-current="step"':'')+'><span class="dot">'+(i+1)+'</span>'+E(x)+(i===ix?'<span class="nx-badge brand sm">Aprova</span>':'')+'</div>'}).join('')+'</div></div>';
+}
+function corpo(c,ia){
+var v=ia.requisicao_valida!==false,r=String(ia.recomendacao||'aprovar_com_ressalvas').toLowerCase().replace(/ /g,'_'),rc=REC[r]||['warn',E(ia.recomendacao||'')];
+var dn=ia.dentro_alcada,dent=dn===true||/^(sim|comprador)$/i.test(String(dn||'')),nivel=ia.nivel_aprovacao_necessario||ia.nivel_aprovacao||'Comprador';
+var h='<div class="bd">'+(v?'<span class="nx-badge warn dot">Aguardando aprovação por alçada</span>':'<span class="nx-badge err dot">Inválida — devolvida ao solicitante</span>')+'<span class="nx-badge ai">'+NX.icon('sparkles')+'Classificação automática · Agente de Compras</span></div>';
+if(c.Campo55)h+='<div class="nx-hint">Classificada em '+NX.date(c.Campo55,true)+'</div>';
+if(!v)h+='<div class="nx-callout err nx-mt-4">'+NX.icon('alert')+'<div><div class="ttl">Motivo da invalidez</div>'+E(ia.motivo_invalidez||'Não informado.')+'</div></div>';
+h+='<dl class="nx-kv nx-mt-4"><div><dt>Categoria</dt><dd>'+E(ia.categoria||'Não classificado')+(ia.subcategoria?' · '+E(ia.subcategoria):'')+'</dd></div><div><dt>Urgência avaliada</dt><dd>'+NX.urgBadge(nrm(ia.urgencia_avaliada)||'media')+'</dd></div>';
+if(v)h+='<div><dt>Valor estimado</dt><dd class="tnum">'+NX.money(c.Campo30||ia.valor_estimado)+'</dd></div>';
+if(ia.comprador_sugerido)h+='<div><dt>Comprador sugerido</dt><dd>'+E(ia.comprador_sugerido)+'</dd></div>';
+if(v)h+='<div><dt>Dentro da alçada</dt><dd>'+(dent?'<span class="nx-badge ok">Sim</span>':'<span class="nx-badge warn">Não — escalar</span>')+'</dd></div><div><dt>Nível de aprovação</dt><dd>'+E(nivel)+'</dd></div>';
+h+='</dl>';
+if(v)h+='<div class="nx-callout '+rc[0]+' nx-mt-4">'+IC[rc[0]]+'<div class="nx-grow"><div class="ttl">'+rc[1]+'</div>'+(ia.justificativa?E(ia.justificativa):'')+'</div><span class="nx-badge ai sm">'+NX.icon('sparkles')+'IA</span></div>';
+var a=ia.cadeia_escalonamento||[],fs=ia.fornecedores_sugeridos||[],cs=ia.condicoes_sugeridas||[],rk=ia.riscos||[],pp=ia.perguntas_pendentes||[];
+if(a.length)h+=sec('Cadeia de escalonamento',cadeia(a,nivel),1);
+if(fs.length)h+=sec('Fornecedores sugeridos',ul(fs),1);
+if(cs.length)h+=sec('Condições sugeridas',ul(cs),1);
+if(rk.length)h+=sec('Riscos identificados',ul(rk,'risk'),1);
+if(pp.length)h+=sec('Pendências para o comprador',ul(pp),1);
+if(ia.resumo_para_comprador)h+=sec('Resumo para o comprador','<p class="muted">'+E(ia.resumo_para_comprador)+'</p>',1);
+var t=ia.responsavel_time;
+if(t)h+=sec('Aprovador responsável','<div class="nx-kv"><div><dt>'+E(t.responsavel_nome)+'</dt><dd><a href="mailto:'+E(t.responsavel_email)+'">'+E(t.responsavel_email)+'</a></dd></div><div><dt>Equipe</dt><dd>'+E(t.time)+'</dd></div></div><p class="nx-hint nx-mt-2">Notificado por e-mail.</p>');
+if(!v)h+='<div class="nx-callout nx-mt-6">'+NX.icon('info')+'<div>Esta requisição volta ao solicitante. Não há decisão a registrar aqui.</div></div>';
+return {h:h,v:v};
+}
+function fe(k,m){var f=ID(k+'f'),e=ID(k+'e'),i=ID(k==='ap'?'ap':'mo');f.classList.toggle('is-invalid',!!m);e.hidden=!m;e.textContent=m||'';i.setAttribute('aria-invalid',!!m)}
+function ver(chave){
+var c=DADOS.filter(function(x){return String(x.Chave)===String(chave)})[0],ia=c&&iaOf(c);
+if(!c||!ia){NX.toast('Não foi possível interpretar a análise salva.','err');return}
+CUR=c;var o=corpo(c,ia);
+ID('dt').textContent=c.Campo26;
+ID('dsub').textContent=[c.Campo27,c.Campo28?c.Campo28+' un.':'',c.Campo32].filter(Boolean).join(' · ');
+ID('dbody').innerHTML=o.h;ID('dbody').scrollTop=0;
+ID('dfoot').hidden=!o.v;ID('fb').innerHTML='';fe('ap','');fe('mo','');ID('mo').value='';
+if(!ID('ap').value)ID('ap').value=NX.mem.get('aprovador','');
+ID('scrim').hidden=false;NX.open('drw');
+}
+function decidir(dec){
+if(SENDING||!CUR)return;
+var ap=ID('ap').value.trim(),mo=ID('mo').value.trim(),rep=dec==='reprovado';
+fe('ap',ap?'':'Informe o nome do aprovador.');fe('mo',rep&&!mo?'Informe o motivo da reprovação.':'');
+if(!ap){ID('ap').focus();return}if(rep&&!mo){ID('mo').focus();return}
+if(!rep)return envia(dec,ap,mo);
+NX.confirm({title:'Reprovar requisição?',message:'A '+CUR.Campo26+' volta ao solicitante e sai da fila de aprovação.',confirmText:'Reprovar',danger:true}).then(function(y){if(y)envia(dec,ap,mo)});
+}
+function envia(dec,ap,mo){
+var c=CUR,ok=dec==='aprovado';SENDING=true;ID('bap').disabled=ID('brp').disabled=true;NX.busy(ID(ok?'bap':'brp'),true,'Enviando');
+ID('fb').innerHTML='<div class="sd"><span class="nx-spinner"></span>Enviando decisão…</div>';
+NX.api(URL_8162,{acao:ok?'Aprovar':'Reprovar',decisao:dec,aprovador:ap,motivo:mo,chave:c.Campo26,registro:c}).then(function(r){
+SENDING=false;ID('bap').disabled=ID('brp').disabled=false;NX.busy(ID('bap'),false);NX.busy(ID('brp'),false);
+if(NX.failed(r)){ID('fb').innerHTML='<div class="nx-callout err" role="alert">'+NX.icon('alert')+'<div class="nx-grow">'+E(r.erro||'Falha ao registrar a decisão no servidor.')+'</div><button class="close" type="button" aria-label="Dispensar" onclick="this.parentNode.remove()">'+NX.icon('x','sm')+'</button></div>';return}
+NX.mem.set('aprovador',ap);c.Campo33=ok?'Aprovado':'Reprovado';c.Campo42=c.Campo50=ap;
+ID('fb').innerHTML='';NX.close('drw');render();
+NX.toast(ok?'RC aprovada. A RFQ foi criada automaticamente.':'RC reprovada. O solicitante será avisado.');
+});
+}
+NX.ready(function(){
+carregar();popular();render();
+['f_busca','f_urg','f_cc','f_st'].forEach(function(i){ID(i).addEventListener(i==='f_busca'?'input':'change',render)});
+ID('lmp').onclick=limpar;
+ID('kps').onclick=function(e){var b=e.target.closest('.kp');if(!b)return;var k=b.dataset.k;['f_busca','f_urg','f_cc','f_st'].forEach(function(i){ID(i).value=''});if(k==='crit')setSel('f_urg',/crit/);if(k==='ag')setSel('f_st',/aguard/);render()};
+ID('tw').onclick=function(e){var b=e.target.closest('[data-v]');if(b)ver(b.dataset.v)};
+ID('scrim').onclick=function(){NX.close('drw')};
+ID('drw').onclosed=function(){ID('scrim').hidden=true;CUR=null};
+ID('bap').onclick=function(){decidir('aprovado')};ID('brp').onclick=function(){decidir('reprovado')};
+});
+</script>
+<!--DEV--><script>
+/* estados para verificação: ?state=filtro | filtro0 | vazio | drawer | drawer2 | inv | erro | rep | conf | aprovar */
+NX.ready(function(){var s=new URLSearchParams(location.search).get('state')||'',ap=function(v){ID('ap').value=v||'Marina Duarte'};
+if(s==='filtro'){setSel('f_urg',/alta/);setSel('f_st',/aberto/);render()}
+if(s==='filtro0'){ID('f_busca').value='zzz';render()}
+if(s==='drawer')ver('101');if(s==='drawer2')ver('103');if(s==='inv')ver('107');
+if(s==='erro'){ver('101');ap();ID('bap').click()}
+if(s==='aprovar'){ver('102');ap();ID('bap').click()}
+if(s==='rep'){ver('101');ap();ID('brp').click()}
+if(s==='conf'){ver('101');ap();ID('mo').value='Valor acima do orçamento aprovado para o trimestre.';ID('brp').click()}
+});
+</script><!--/DEV-->
+</body></html>

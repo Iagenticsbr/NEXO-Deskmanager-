@@ -1,0 +1,3 @@
+{
+  "erro": "Este método não pode ser acessado diretamente."
+}

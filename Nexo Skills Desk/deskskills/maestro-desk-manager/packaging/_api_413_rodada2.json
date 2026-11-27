@@ -1,0 +1,170 @@
+[
+  {
+    "chave": 8557,
+    "nome": "RFQ - Negociacao Automatica (IA)",
+    "b64_len": 240,
+    "seq": [
+      200,
+      200,
+      200
+    ],
+    "n_413": 0,
+    "n_200": 3
+  },
+  {
+    "chave": 8704,
+    "nome": "Nexo - Spend - Torre de Controle Geral",
+    "b64_len": 12876,
+    "seq": [
+      200,
+      200,
+      200
+    ],
+    "n_413": 0,
+    "n_200": 3
+  },
+  {
+    "chave": 8657,
+    "nome": "Nexo - RC - Validacao de Requisicoes (IA)",
+    "b64_len": 30616,
+    "seq": [
+      200,
+      200,
+      200
+    ],
+    "n_413": 0,
+    "n_200": 3
+  },
+  {
+    "chave": 8653,
+    "nome": "Nexo - RC - Catalogo de Materiais e Servicos",
+    "b64_len": 32308,
+    "seq": [
+      200,
+      200,
+      200
+    ],
+    "n_413": 0,
+    "n_200": 3
+  },
+  {
+    "chave": 8286,
+    "nome": "Formulario_Compras_Abertura_RC",
+    "b64_len": 42672,
+    "seq": [
+      200,
+      200,
+      200
+    ],
+    "n_413": 0,
+    "n_200": 3
+  },
+  {
+    "chave": 8684,
+    "nome": "Nexo - MasterData - Conector ERP",
+    "b64_len": 43876,
+    "seq": [
+      200,
+      200,
+      200
+    ],
+    "n_413": 0,
+    "n_200": 3
+  },
+  {
+    "chave": 8451,
+    "nome": "RFQ - Sourcing de Fornecedores (IA)",
+    "b64_len": 65676,
+    "seq": [
+      200,
+      200,
+      200
+    ],
+    "n_413": 0,
+    "n_200": 3
+  },
+  {
+    "chave": 8474,
+    "nome": "RFQ - Portal do Fornecedor",
+    "b64_len": 100612,
+    "seq": [
+      200,
+      200,
+      200
+    ],
+    "n_413": 0,
+    "n_200": 3
+  },
+  {
+    "chave": 8197,
+    "nome": "Spend Analysis Agent",
+    "b64_len": 100832,
+    "seq": [
+      200,
+      200,
+      200
+    ],
+    "n_413": 0,
+    "n_200": 3
+  },
+  {
+    "chave": 8195,
+    "nome": "RFQ Agent",
+    "b64_len": 161780,
+    "seq": [
+      413,
+      413,
+      200
+    ],
+    "n_413": 2,
+    "n_200": 1
+  },
+  {
+    "chave": 8276,
+    "nome": "Configurações RC",
+    "b64_len": 187924,
+    "seq": [
+      200,
+      413,
+      413
+    ],
+    "n_413": 2,
+    "n_200": 1
+  },
+  {
+    "chave": 8162,
+    "nome": "Alçada de Requisições Agent",
+    "b64_len": 190744,
+    "seq": [
+      200,
+      200,
+      200
+    ],
+    "n_413": 0,
+    "n_200": 3
+  },
+  {
+    "chave": 8495,
+    "nome": "RFQ - Operacoes de Cotacao",
+    "b64_len": 195320,
+    "seq": [
+      413,
+      413,
+      413
+    ],
+    "n_413": 3,
+    "n_200": 0
+  },
+  {
+    "chave": 8238,
+    "nome": "NEXO",
+    "b64_len": 254424,
+    "seq": [
+      200,
+      413,
+      413
+    ],
+    "n_413": 2,
+    "n_200": 1
+  }
+]

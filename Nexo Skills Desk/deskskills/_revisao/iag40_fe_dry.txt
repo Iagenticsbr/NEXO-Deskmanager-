@@ -1,0 +1,2 @@
+﻿node --check OK | PARSE_Page_Html 37189 -> 43787 bytes | blocos alterados: ['PARSE_Page_Html']
+DRY-RUN (use --apply)

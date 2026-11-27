@@ -1,0 +1,12 @@
+BACKUP salvo em backups\IAG-34-P7-8195-20261002T092641
+PASSO OK: _rows() corrigida em PARSE_Listar
+PASSO OK: _rows() corrigida em PARSE_Dossie
+TRAVA_OK: nenhum bloco adicionado/removido
+TRAVA_OK: blocos alterados dentro do esperado -> ['PARSE_Dossie', 'PARSE_Listar']
+TRAVA_OK: sintaxe Python de 'PARSE_Listar' valida
+TRAVA_OK: sintaxe Python de 'PARSE_Dossie' valida
+TRAVA_OK: round-trip confere. len_b64=232488
+TENTATIVA 1 -> HTTP-413
+TENTATIVA 2 -> HTTP-413
+TENTATIVA 3 -> 200
+VERIFICACAO: listar_ok=True dossie_ok=True

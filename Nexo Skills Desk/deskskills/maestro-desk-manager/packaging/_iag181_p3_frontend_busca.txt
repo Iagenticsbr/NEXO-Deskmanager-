@@ -1,0 +1,11 @@
+BACKUP salvo em backups\IAG-181-P3-8195-20261002T040609
+PASSO 1 OK: bloco HTML de busca estruturada inserido em renderForn()
+PASSO 2 OK: renderSugestoes() exibe categoria/homologado/ultima participacao quando presentes
+PASSO 3 OK: funcoes buscarFornecedorCadastro()/consultarCnpjCadastro() adicionadas
+Tamanho do PARSE_Page_Html: antes=74065 depois=77182 (delta=3117)
+TRAVA_OK: nenhum bloco adicionado/removido (so PARSE_Page_Html foi editado)
+TRAVA_OK: unico bloco alterado foi PARSE_Page_Html
+TRAVA_OK: funcoes novas presentes exatamente 1x cada
+TRAVA_OK: round-trip base64(urlencode(json)) confere. len_b64=218928
+TENTATIVA 1 -> 200 (resp=8195)
+VERIFICACAO: funcao_busca_ok=True funcao_cnpj_ok=True html_ok=True

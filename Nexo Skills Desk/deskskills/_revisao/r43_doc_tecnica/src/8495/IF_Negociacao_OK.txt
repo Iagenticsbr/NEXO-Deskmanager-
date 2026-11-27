@@ -1,0 +1,4 @@
+{
+ "name": "IF_Negociacao_OK",
+ "statement": "{{PARSE_EnviarNegociacao.ok}}=\"S\""
+}

@@ -1,0 +1,161 @@
+#python,resultado!
+def logica(memoria):
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid, q=""):
+  import requests
+  if tid == 28:
+   r28 = requests.post("https://api.desk.ms/TablesMaestro21/lista", headers=H, json={"Pesquisa": "COMP:", "Ativo": "1"}, timeout=30)
+   import json as _j28
+   ev28 = [x for x in ((r28.json() or {}).get("root") or []) if x.get("Campo27") == "CompradorConfig" and str(x.get("Campo26", "")).startswith("COMP:")]
+   ev28.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+   por28 = {}
+   for x28 in ev28:
+    try:
+     d28 = _j28.loads(x28.get("Campo31") or "{}")
+    except Exception:
+     d28 = {}
+    op28 = str(x28.get("Campo26", ""))[5:]
+    por28[op28] = {"Chave": op28, "Campo26": op28, "Campo27": d28.get("nome", ""), "Campo28": d28.get("email", ""),
+     "Campo29": _j28.dumps(d28.get("categorias") or [], ensure_ascii=False), "Campo31": "N" if str(d28.get("ativo", "S")).upper() == "N" else "S"}
+   return [v for v in por28.values() if v["Campo26"]]
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def _put(H, tid, row):
+  import requests
+  return requests.put("https://api.desk.ms/TablesMaestro%d" % tid, headers=H, json={"TTableMaestro": row}, timeout=30)
+ def _preco(p):
+  try:
+   v = str(p.get("Campo34") or "").replace(",", ".")
+   if v:
+    return float(v)
+   return float(p.get("Campo1") or 0) / 100.0
+  except Exception:
+   return 0.0
+
+ def _nx_visibilidade(memoria, H, _rows, b):
+  import base64, hmac, hashlib, json as _jv, time
+  info = {"email": "", "perfis": [], "ctx_ok": False, "sem_vinculo": False}
+  try:
+   cfg = memoria.get("PARSE_ConfigNX", {}) or {}
+   sec = str(cfg.get("nx_secret") or "")
+   masters = [x.strip().lower() for x in str(cfg.get("nx_masters") or "").split(",") if x.strip()]
+   email = ""
+   ctx = str(b.get("ctx") or "")
+   if sec and "." in ctx:
+    part, sig = ctx.rsplit(".", 1)
+    esp = base64.urlsafe_b64encode(hmac.new(sec.encode(), ("nx1." + part).encode(), hashlib.sha256).digest()).decode().rstrip("=")
+    if hmac.compare_digest(esp, sig):
+     dd = _jv.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)).decode())
+     if int(dd.get("x", 0)) >= time.time():
+      email = str(dd.get("e", "")).strip().lower()
+      info["ctx_ok"] = True
+   info["email"] = email
+   if email and email in masters:
+    info["perfis"] = ["master"]
+    return None, info
+   if (not info["ctx_ok"]) and str(b.get("papel", "")).strip().lower() == "gestor":
+    return None, info
+   chave_op = str(b.get("chaveOperador", "")).strip()
+   vinculo = None
+   for x in _rows(H, 28):
+    if str(x.get("Campo31", "S")).upper() == "N":
+     continue
+    if (email and str(x.get("Campo28", "")).strip().lower() == email) or (chave_op and str(x.get("Campo26")) == chave_op):
+     vinculo = x
+     break
+   cats = set()
+   if vinculo:
+    for c in _jv.loads(vinculo.get("Campo29") or "[]"):
+     if isinstance(c, dict) and c.get("categoria"):
+      cats.add(str(c.get("categoria")).strip().lower())
+   if not cats:
+    info["sem_vinculo"] = True
+    return None, info
+   info["perfis"] = ["comprador"]
+   return cats, info
+  except Exception:
+   return None, info
+
+ import json, requests
+ b = memoria.get("BEGIN_init", {})
+ H = _api(memoria)
+ out = {"ok": "N", "erro": "", "dossie_json": ""}
+ try:
+  rfq = str(b.get("chaveRFQ", "")).strip()
+  rfqs = [x for x in _rows(H, 26, rfq) if str(x.get("Campo27")) == rfq]
+  if not rfqs:
+   out["erro"] = "RFQ nao encontrada"
+   return out
+  q = rfqs[0]
+
+  # IAG-37 (rev. 2026-10-07): so bloqueia se o master vinculou categorias a este comprador
+  categorias_comprador, _quem = _nx_visibilidade(memoria, H, _rows, b)
+  if categorias_comprador is not None:
+   if str(q.get("Campo38") or "").strip().lower() not in categorias_comprador:
+    out["erro"] = "RFQ nao encontrada"
+    return out
+
+  fups = [f for f in _rows(H, 10, rfq) if str(f.get("Campo26")) == rfq]
+  convs = []
+  for c in _rows(H, 6, rfq):
+   if str(c.get("Campo26")) != rfq:
+    continue
+   lem = len([f for f in fups if str(f.get("Campo27")) == str(c.get("Chave")) and str(f.get("Campo29")) == "lembrete"])
+   convs.append({"chave": str(c.get("Chave")), "nome": c.get("Campo31", ""), "email": c.get("Campo32", ""),
+    "tipo": c.get("Campo28", ""), "motivo": c.get("Campo33", ""), "status": c.get("Campo34", ""),
+    "data_convite": c.get("Campo36", ""), "data_resposta": c.get("Campo37", ""), "lembretes": lem})
+  propostas = []
+  for p in _rows(H, 7, rfq):
+   if str(p.get("Campo26")) != rfq:
+    continue
+   anexos = []
+   try:
+    ra = requests.post("https://files.desk.ms/v1/lista", headers=H, json={"codtable": str(p.get("Chave")), "tables": "TablesMaestro7"}, timeout=20)
+    anexos = [{"nome": a.get("name"), "url": a.get("urltmp", "")} for a in ((ra.json() or {}).get("root") or [])]
+   except Exception:
+    pass
+   valorNeg = p.get("Campo35", "")
+   economia = None
+   economiaPct = None
+   if valorNeg:
+    try:
+     vn = float(str(valorNeg).replace(",", "."))
+     eco = _preco(p) - vn
+     economia = ("%.2f" % eco)
+     economiaPct = ("%.1f" % ((eco / _preco(p) * 100.0) if _preco(p) > 0 else 0.0))
+    except Exception:
+     pass
+   propostas.append({"chave": str(p.get("Chave")), "fornecedor": p.get("Campo28", ""), "preco": ("%.2f" % _preco(p)),
+    "prazo": p.get("Campo29", ""), "condicao": p.get("Campo30", ""), "obs": p.get("Campo31", ""),
+    "data": p.get("Campo32", ""), "status": p.get("Campo33", ""), "anexos": anexos, "chave_fornecedor": str(p.get("Campo27") or ""),
+    "valor_negociado": valorNeg, "motivo_aprovacao": p.get("Campo36", ""), "economia": economia, "economia_pct": economiaPct})
+  ocs = [o for o in _rows(H, 11) if str(o.get("Campo27")) == rfq]
+  oc = None
+  if ocs:
+   o = ocs[0]
+   oc = {"chave": str(o.get("Chave")), "oc": o.get("Campo26", ""), "status": o.get("Campo35", ""),
+    "valor": o.get("Campo41", ""), "fornecedor": o.get("Campo31", ""), "gerada_em": o.get("Campo37", ""),
+    "enviada_em": o.get("Campo38", ""), "resposta_erp": o.get("Campo40", ""), "payload": o.get("Campo39", "")}
+  timeline = sorted([{"tipo": f.get("Campo29", ""), "quem": f.get("Campo28", ""), "data": f.get("Campo30", ""),
+   "detalhe": f.get("Campo31", "")} for f in fups], key=lambda x: x["data"], reverse=True)
+  # IAG-171: 3 pessoas do cabecalho
+  out["dossie_json"] = json.dumps({"rfq": {"chave": str(q.get("Chave")), "rfq": rfq, "rc": q.get("Campo26", ""),
+   "item": q.get("Campo28", ""), "qtd": q.get("Campo29", ""), "valor": q.get("Campo31", ""),
+   "status": q.get("Campo33", ""), "solicitante": q.get("Campo34", ""), "urgencia": q.get("Campo30", ""),
+   "data_necessidade": q.get("Campo36", ""), "aprovador": q.get("Campo51", ""),
+   "requisitante": q.get("Campo34", ""), "aprovador_gestor": q.get("Campo51", ""), "aprovador_compras": q.get("Campo43", ""),
+   "centro_custo": q.get("Campo32", ""), "codigo_item": q.get("Campo37", ""), "categoria": q.get("Campo38", ""),
+   "unidade": q.get("Campo39", ""), "moeda": q.get("Campo41", ""), "justificativa": q.get("Campo48", ""),
+   "observacoes": q.get("Campo50", ""), "condicao_pagamento": q.get("Campo46", ""), "prazo_entrega": q.get("Campo47", ""),
+   "num_cotacoes": q.get("Campo48", ""), "data_solicitacao": q.get("Campo35", "")},
+   "fornecedores": convs, "propostas": propostas, "oc": oc, "timeline": timeline}, ensure_ascii=False)
+  out["ok"] = "S"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

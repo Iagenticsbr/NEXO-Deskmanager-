@@ -1,0 +1,25 @@
+{
+  "TMaestro": {
+    "Chave": 8784,
+    "Nome": "Nexo - Central de Compradores",
+    "Descricao": "Central de controle: vincula compradores a categorias e times, para roteamento de RCs/RFQs (IAG-38).",
+    "Fluxo": "{\"config\": [{\"name\": \"BEGIN_init\", \"response_model\": {\"acao\": \"Ping\"}}, {\"name\": \"PARSE_Authorization\", \"jsonata\": \"{\\n  \\\"Authorization\\\":{{CRON_comprai_auth.access_token}}\\n}\", \"response_model\": {\"Authorization\": \"\"}}, {\"name\": \"IF_Existe_Tipo_de_Acao\", \"statement\": \"$exists({{BEGIN_init.acao}})\"}, {\"name\": \"TRUE_Existe_Tipo_de_Acao\", \"return\": {\"msg\": \"\", \"pass\": true}}, {\"name\": \"FALSE_Existe_Tipo_de_Acao\", \"return\": {\"msg\": \"backend Central de Compradores - use o MiniApp Nexo\", \"pass\": true}}], \"tree\": \"BEGIN_init;BEGIN_init.PARSE_Authorization;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.FALSE_Existe_Tipo_de_Acao\", \"constants\": [], \"cron\": [\"CRON_comprai_auth\"]}",
+    "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8784.HO82uGCsE3WPlmIRloYjzDpfDZuiH7Ehq0cNZ6LtAQxTrkv5aVePJqxd4kBOACvF",
+    "Publicado": "N",
+    "Valor": 0,
+    "Converter": "N",
+    "PermPerf": "",
+    "Versao": 1,
+    "Ativo": "S",
+    "Privado": "N",
+    "Criado": "2026-10-02",
+    "TokenEmail": "iagentics.8784.HO82uGCsE3WPlmI@desk.ms",
+    "TokenEmailFUrl": "iagentics.8784.HO82uGCsE3WPlmI.furl@desk.ms",
+    "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8784.HO82uGCsE3WPlmIRloYjzDpfDZuiH7Ehq0cNZ6LtAQxTrkv5aVePJqxd4kBOACvF&get=true"
+  },
+  "TFiles": [
+    {
+      "Imagem": "8784/no_image_128x128.png"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+ "name": "IF_Notif_Interno_Reprovado",
+ "statement": "{{PARSE_Reprovar_RC.usarNotificacaoInterna}}=\"S\""
+}

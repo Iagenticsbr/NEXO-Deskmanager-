@@ -1,0 +1,4 @@
+{
+ "name": "IF_SLA_Notificar",
+ "statement": "{{PARSE_SLA_Escalonar.notificar}}=\"S\""
+}

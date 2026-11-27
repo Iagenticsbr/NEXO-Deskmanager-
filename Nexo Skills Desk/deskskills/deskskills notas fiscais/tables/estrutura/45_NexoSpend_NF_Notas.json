@@ -1,0 +1,137 @@
+{
+ "tid": 45,
+ "titulo": "NexoSpend NF - Notas",
+ "colunas": [
+  {
+   "campo": "Campo26",
+   "rotulo": "chave_unica",
+   "descricao": "chave de acesso (44) / id NFS-e / hash fornecedor+numero+data+valor"
+  },
+  {
+   "campo": "Campo27",
+   "rotulo": "tipo",
+   "descricao": "NF-e | NFS-e | Invoice | PDF | ERP"
+  },
+  {
+   "campo": "Campo28",
+   "rotulo": "numero",
+   "descricao": "numero da nota"
+  },
+  {
+   "campo": "Campo29",
+   "rotulo": "serie",
+   "descricao": "serie"
+  },
+  {
+   "campo": "Campo30",
+   "rotulo": "data_emissao",
+   "descricao": "AAAA-MM-DD"
+  },
+  {
+   "campo": "Campo31",
+   "rotulo": "fornecedor_doc",
+   "descricao": "CNPJ/CPF/identificador estrangeiro (so digitos/letras)"
+  },
+  {
+   "campo": "Campo32",
+   "rotulo": "fornecedor_nome",
+   "descricao": "razao social do fornecedor"
+  },
+  {
+   "campo": "Campo33",
+   "rotulo": "comprador_doc",
+   "descricao": "CNPJ da entidade compradora"
+  },
+  {
+   "campo": "Campo34",
+   "rotulo": "pais_fornecedor",
+   "descricao": "pais do fornecedor"
+  },
+  {
+   "campo": "Campo35",
+   "rotulo": "moeda",
+   "descricao": "BRL, USD, EUR..."
+  },
+  {
+   "campo": "Campo36",
+   "rotulo": "valor_total",
+   "descricao": "valor total na moeda original"
+  },
+  {
+   "campo": "Campo37",
+   "rotulo": "taxa_brl",
+   "descricao": "taxa moeda->BRL (PTAX venda do dia util anterior)"
+  },
+  {
+   "campo": "Campo38",
+   "rotulo": "data_taxa",
+   "descricao": "data da PTAX usada"
+  },
+  {
+   "campo": "Campo39",
+   "rotulo": "valor_brl",
+   "descricao": "valor total em BRL"
+  },
+  {
+   "campo": "Campo40",
+   "rotulo": "status",
+   "descricao": "no_gasto | fora | revisao | problema | cancelada | conferencia"
+  },
+  {
+   "campo": "Campo41",
+   "rotulo": "motivo",
+   "descricao": "motivo (fora do gasto / problema)"
+  },
+  {
+   "campo": "Campo42",
+   "rotulo": "origens",
+   "descricao": "lista JSON de origens (Upload, E-mail, ERP, Busca automatica)"
+  },
+  {
+   "campo": "Campo43",
+   "rotulo": "dados_json",
+   "descricao": "itens, totais, impostos, pagamento (comprimido)"
+  },
+  {
+   "campo": "Campo44",
+   "rotulo": "historico_json",
+   "descricao": "historico da nota (comprimido)"
+  },
+  {
+   "campo": "Campo45",
+   "rotulo": "recebida_em",
+   "descricao": "AAAA-MM-DD HH:MM:SS"
+  },
+  {
+   "campo": "Campo46",
+   "rotulo": "situacao",
+   "descricao": "autorizada | cancelada | denegada | sem_confirmacao"
+  },
+  {
+   "campo": "Campo47",
+   "rotulo": "alertas",
+   "descricao": "lista JSON de alertas"
+  },
+  {
+   "campo": "Campo48",
+   "rotulo": "natureza",
+   "descricao": "natureza da operacao"
+  },
+  {
+   "campo": "Campo49",
+   "rotulo": "valor_gasto_brl",
+   "descricao": "parte da nota que entra no gasto, em BRL"
+  },
+  {
+   "campo": "Campo50",
+   "rotulo": "categoria_principal",
+   "descricao": "categoria de maior valor"
+  },
+  {
+   "campo": "Campo51",
+   "rotulo": "arquivos_json",
+   "descricao": "arquivos originais (XML/PDF) comprimidos, ate ~60 KB por nota"
+  }
+ ],
+ "registros": 73
+}

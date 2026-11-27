@@ -1,0 +1,769 @@
+{
+  "generated": "2026-08-12",
+  "ambiente_origem": "iagentics",
+  "maestros": {
+    "Alcada_Requisicoes": {
+      "chave_origem": "8162",
+      "table_refs": [
+        {
+          "block": "HTTP_Registros_RC",
+          "table_id": 1,
+          "pattern": "string_literal",
+          "table_logical": "RC_Compras"
+        },
+        {
+          "block": "HTTP_Lista_Registros",
+          "table_id": 1,
+          "pattern": "string_literal",
+          "table_logical": "RC_Compras"
+        },
+        {
+          "block": "HTTP_Carregar_Config_Alcada",
+          "table_id": 5,
+          "pattern": "string_literal",
+          "table_logical": "Config_Alcada_RC"
+        },
+        {
+          "block": "PARSE_Persistir_Classificacao",
+          "table_id": 1,
+          "pattern": "string_literal",
+          "table_logical": "RC_Compras"
+        },
+        {
+          "block": "PARSE_Aprovar_RC",
+          "table_id": 1,
+          "pattern": "string_literal",
+          "table_logical": "RC_Compras"
+        },
+        {
+          "block": "PARSE_Aprovar_RC",
+          "table_id": 3,
+          "pattern": "string_literal",
+          "table_logical": "RFQ_Compras"
+        },
+        {
+          "block": "PARSE_Aprovar_RC",
+          "table_id": 4,
+          "pattern": "string_literal",
+          "table_logical": "Email_Configuracoes"
+        },
+        {
+          "block": "PARSE_Reprovar_RC",
+          "table_id": 1,
+          "pattern": "string_literal",
+          "table_logical": "RC_Compras"
+        },
+        {
+          "block": "PARSE_Reprovar_RC",
+          "table_id": 4,
+          "pattern": "string_literal",
+          "table_logical": "Email_Configuracoes"
+        }
+      ],
+      "webhook_refs": [
+        {
+          "block": "PARSE_Page_Html",
+          "target_chave": "8162",
+          "pattern": "lambda_url_literal",
+          "raw_token_prefix": "iagentics.8162",
+          "target_logical": "Alcada_Requisicoes",
+          "is_self": true
+        }
+      ],
+      "cron_refs_por_bloco": [
+        "PARSE_Authorization",
+        "FALSE_Reprovar_OK"
+      ]
+    },
+    "RFQ_Agent": {
+      "chave_origem": "8195",
+      "table_refs": [
+        {
+          "block": "PARSE_Listar",
+          "table_id": 1,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RC_Compras"
+        },
+        {
+          "block": "PARSE_Listar",
+          "table_id": 3,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_Compras"
+        },
+        {
+          "block": "PARSE_Listar",
+          "table_id": 6,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_Fornecedores"
+        },
+        {
+          "block": "PARSE_Listar",
+          "table_id": 7,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_Propostas"
+        },
+        {
+          "block": "PARSE_Listar",
+          "table_id": 11,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "OC_Compras"
+        },
+        {
+          "block": "PARSE_Listar",
+          "table_id": 9,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_Templates"
+        },
+        {
+          "block": "PARSE_Listar",
+          "table_id": 8,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "Config_RFQ"
+        },
+        {
+          "block": "PARSE_Listar",
+          "table_id": 4,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "Email_Configuracoes"
+        },
+        {
+          "block": "PARSE_Dossie",
+          "table_id": 3,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_Compras"
+        },
+        {
+          "block": "PARSE_Dossie",
+          "table_id": 10,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_FUP"
+        },
+        {
+          "block": "PARSE_Dossie",
+          "table_id": 6,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_Fornecedores"
+        },
+        {
+          "block": "PARSE_Dossie",
+          "table_id": 7,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_Propostas"
+        },
+        {
+          "block": "PARSE_Dossie",
+          "table_id": 11,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "OC_Compras"
+        },
+        {
+          "block": "PARSE_Dossie",
+          "table_id": 7,
+          "pattern": "string_literal",
+          "table_logical": "RFQ_Propostas"
+        },
+        {
+          "block": "PARSE_GerarRFQ",
+          "table_id": 1,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RC_Compras"
+        },
+        {
+          "block": "PARSE_GerarRFQ",
+          "table_id": 3,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_Compras"
+        }
+      ],
+      "webhook_refs": [
+        {
+          "block": "PARSE_Page_Html",
+          "target_chave": "8195",
+          "pattern": "lambda_url_literal",
+          "raw_token_prefix": "iagentics.8195",
+          "target_logical": "RFQ_Agent",
+          "is_self": true
+        },
+        {
+          "block": "PARSE_Page_Html",
+          "target_chave": "8451",
+          "pattern": "lambda_url_literal",
+          "raw_token_prefix": "iagentics.8451",
+          "target_logical": "RFQ_Sourcing",
+          "is_self": false
+        },
+        {
+          "block": "PARSE_Page_Html",
+          "target_chave": "8495",
+          "pattern": "lambda_url_literal",
+          "raw_token_prefix": "iagentics.8495",
+          "target_logical": "RFQ_Operacoes",
+          "is_self": false
+        }
+      ],
+      "cron_refs_por_bloco": [
+        "PARSE_Authorization",
+        "PARSE_Page_Html"
+      ]
+    },
+    "Spend_Analysis": {
+      "chave_origem": "8197",
+      "table_refs": [
+        {
+          "block": "HTTP_Registros_RC",
+          "table_id": 1,
+          "pattern": "string_literal",
+          "table_logical": "RC_Compras"
+        },
+        {
+          "block": "HTTP_Lista_Registros",
+          "table_id": 1,
+          "pattern": "string_literal",
+          "table_logical": "RC_Compras"
+        }
+      ],
+      "webhook_refs": [],
+      "cron_refs_por_bloco": [
+        "PARSE_Authorization",
+        "PARSE_Page_Html"
+      ]
+    },
+    "NEXO_Master": {
+      "chave_origem": "8238",
+      "table_refs": [
+        {
+          "block": "PARSE_App",
+          "table_id": 1,
+          "pattern": "string_literal",
+          "table_logical": "RC_Compras"
+        }
+      ],
+      "webhook_refs": [
+        {
+          "block": "PARSE_App",
+          "target_chave": "8238",
+          "pattern": "lambda_url_literal",
+          "raw_token_prefix": "iagentics.8238",
+          "target_logical": "NEXO_Master",
+          "is_self": true
+        }
+      ],
+      "cron_refs_por_bloco": [
+        "PARSE_MiniApp",
+        "PARSE_App"
+      ]
+    },
+    "Configuracoes_RC": {
+      "chave_origem": "8276",
+      "table_refs": [
+        {
+          "block": "HTTP_Registros_RC",
+          "table_id": 1,
+          "pattern": "string_literal",
+          "table_logical": "RC_Compras"
+        },
+        {
+          "block": "HTTP_Lista_Registros",
+          "table_id": 1,
+          "pattern": "string_literal",
+          "table_logical": "RC_Compras"
+        },
+        {
+          "block": "HTTP_Carregar_Config_Alcada",
+          "table_id": 5,
+          "pattern": "string_literal",
+          "table_logical": "Config_Alcada_RC"
+        },
+        {
+          "block": "PARSE_Carregar_Config",
+          "table_id": 5,
+          "pattern": "string_literal",
+          "table_logical": "Config_Alcada_RC"
+        },
+        {
+          "block": "PARSE_Salvar_Config",
+          "table_id": 5,
+          "pattern": "string_literal",
+          "table_logical": "Config_Alcada_RC"
+        }
+      ],
+      "webhook_refs": [
+        {
+          "block": "PARSE_Page_Html",
+          "target_chave": "8276",
+          "pattern": "lambda_url_literal",
+          "raw_token_prefix": "iagentics.8276",
+          "target_logical": "Configuracoes_RC",
+          "is_self": true
+        }
+      ],
+      "cron_refs_por_bloco": [
+        "PARSE_Authorization",
+        "PARSE_Salvar_Config"
+      ]
+    },
+    "RFQ_Sourcing": {
+      "chave_origem": "8451",
+      "table_refs": [
+        {
+          "block": "PARSE_Provisionar_Fornecedor",
+          "table_id": 6,
+          "pattern": "string_literal",
+          "table_logical": "RFQ_Fornecedores"
+        },
+        {
+          "block": "PARSE_Provisionar_Fornecedor",
+          "table_id": 4,
+          "pattern": "string_literal",
+          "table_logical": "Email_Configuracoes"
+        },
+        {
+          "block": "PARSE_Provisionar_Fornecedor",
+          "table_id": 8,
+          "pattern": "string_literal",
+          "table_logical": "Config_RFQ"
+        },
+        {
+          "block": "PARSE_Provisionar_Fornecedor",
+          "table_id": 9,
+          "pattern": "string_literal",
+          "table_logical": "RFQ_Templates"
+        },
+        {
+          "block": "PARSE_Provisionar_Fornecedor",
+          "table_id": 10,
+          "pattern": "string_literal",
+          "table_logical": "RFQ_FUP"
+        }
+      ],
+      "webhook_refs": [
+        {
+          "block": "PARSE_Provisionar_Fornecedor",
+          "target_chave": "8474",
+          "pattern": "lambda_url_literal",
+          "raw_token_prefix": "iagentics.8474",
+          "target_logical": "RFQ_PortalFornecedor",
+          "is_self": false
+        }
+      ],
+      "cron_refs_por_bloco": [
+        "PARSE_Authorization",
+        "PARSE_Buscar_Fornecedor_IA"
+      ]
+    },
+    "RFQ_PortalFornecedor": {
+      "chave_origem": "8474",
+      "table_refs": [
+        {
+          "block": "PARSE_Carregar",
+          "table_id": 6,
+          "pattern": "string_literal",
+          "table_logical": "RFQ_Fornecedores"
+        },
+        {
+          "block": "PARSE_Carregar",
+          "table_id": 3,
+          "pattern": "string_literal",
+          "table_logical": "RFQ_Compras"
+        },
+        {
+          "block": "PARSE_Carregar",
+          "table_id": 8,
+          "pattern": "string_literal",
+          "table_logical": "Config_RFQ"
+        },
+        {
+          "block": "PARSE_Carregar",
+          "table_id": 7,
+          "pattern": "string_literal",
+          "table_logical": "RFQ_Propostas"
+        },
+        {
+          "block": "PARSE_Enviar",
+          "table_id": 6,
+          "pattern": "string_literal",
+          "table_logical": "RFQ_Fornecedores"
+        },
+        {
+          "block": "PARSE_Enviar",
+          "table_id": 3,
+          "pattern": "string_literal",
+          "table_logical": "RFQ_Compras"
+        },
+        {
+          "block": "PARSE_Enviar",
+          "table_id": 7,
+          "pattern": "string_literal",
+          "table_logical": "RFQ_Propostas"
+        },
+        {
+          "block": "PARSE_Enviar",
+          "table_id": 10,
+          "pattern": "string_literal",
+          "table_logical": "RFQ_FUP"
+        },
+        {
+          "block": "PARSE_Portal_Proposta",
+          "table_id": 6,
+          "pattern": "string_literal",
+          "table_logical": "RFQ_Fornecedores"
+        },
+        {
+          "block": "PARSE_Portal_Proposta",
+          "table_id": 3,
+          "pattern": "string_literal",
+          "table_logical": "RFQ_Compras"
+        },
+        {
+          "block": "PARSE_Portal_Proposta",
+          "table_id": 7,
+          "pattern": "string_literal",
+          "table_logical": "RFQ_Propostas"
+        },
+        {
+          "block": "PARSE_Portal_Proposta",
+          "table_id": 10,
+          "pattern": "string_literal",
+          "table_logical": "RFQ_FUP"
+        }
+      ],
+      "webhook_refs": [
+        {
+          "block": "PARSE_Page_Html",
+          "target_chave": "8474",
+          "pattern": "lambda_url_literal",
+          "raw_token_prefix": "iagentics.8474",
+          "target_logical": "RFQ_PortalFornecedor",
+          "is_self": true
+        },
+        {
+          "block": "PARSE_Portal",
+          "target_chave": "8474",
+          "pattern": "lambda_url_literal",
+          "raw_token_prefix": "iagentics.8474",
+          "target_logical": "RFQ_PortalFornecedor",
+          "is_self": true
+        }
+      ],
+      "cron_refs_por_bloco": [
+        "PARSE_Authorization",
+        "FALSE_Portal"
+      ]
+    },
+    "RFQ_Operacoes": {
+      "chave_origem": "8495",
+      "table_refs": [
+        {
+          "block": "PARSE_FUP",
+          "table_id": 8,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "Config_RFQ"
+        },
+        {
+          "block": "PARSE_FUP",
+          "table_id": 4,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "Email_Configuracoes"
+        },
+        {
+          "block": "PARSE_FUP",
+          "table_id": 6,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_Fornecedores"
+        },
+        {
+          "block": "PARSE_FUP",
+          "table_id": 10,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_FUP"
+        },
+        {
+          "block": "PARSE_FUP",
+          "table_id": 3,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_Compras"
+        },
+        {
+          "block": "PARSE_FUP",
+          "table_id": 9,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_Templates"
+        },
+        {
+          "block": "PARSE_FUPAuto",
+          "table_id": 8,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "Config_RFQ"
+        },
+        {
+          "block": "PARSE_FUPAuto",
+          "table_id": 4,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "Email_Configuracoes"
+        },
+        {
+          "block": "PARSE_FUPAuto",
+          "table_id": 10,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_FUP"
+        },
+        {
+          "block": "PARSE_FUPAuto",
+          "table_id": 6,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_Fornecedores"
+        },
+        {
+          "block": "PARSE_Mapa",
+          "table_id": 8,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "Config_RFQ"
+        },
+        {
+          "block": "PARSE_Mapa",
+          "table_id": 4,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "Email_Configuracoes"
+        },
+        {
+          "block": "PARSE_Mapa",
+          "table_id": 3,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_Compras"
+        },
+        {
+          "block": "PARSE_Mapa",
+          "table_id": 7,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_Propostas"
+        },
+        {
+          "block": "PARSE_AprovarCotacao",
+          "table_id": 8,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "Config_RFQ"
+        },
+        {
+          "block": "PARSE_AprovarCotacao",
+          "table_id": 11,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "OC_Compras"
+        },
+        {
+          "block": "PARSE_AprovarCotacao",
+          "table_id": 7,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_Propostas"
+        },
+        {
+          "block": "PARSE_AprovarCotacao",
+          "table_id": 3,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_Compras"
+        },
+        {
+          "block": "PARSE_AprovarCotacao",
+          "table_id": 10,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_FUP"
+        },
+        {
+          "block": "PARSE_EmpacotarOC",
+          "table_id": 8,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "Config_RFQ"
+        },
+        {
+          "block": "PARSE_EmpacotarOC",
+          "table_id": 4,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "Email_Configuracoes"
+        },
+        {
+          "block": "PARSE_EmpacotarOC",
+          "table_id": 3,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_Compras"
+        },
+        {
+          "block": "PARSE_EmpacotarOC",
+          "table_id": 7,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_Propostas"
+        },
+        {
+          "block": "PARSE_EmpacotarOC",
+          "table_id": 11,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "OC_Compras"
+        },
+        {
+          "block": "PARSE_EmpacotarOC",
+          "table_id": 6,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_Fornecedores"
+        },
+        {
+          "block": "PARSE_EmpacotarOC",
+          "table_id": 7,
+          "pattern": "string_literal",
+          "table_logical": "RFQ_Propostas"
+        },
+        {
+          "block": "PARSE_EnviarERP",
+          "table_id": 8,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "Config_RFQ"
+        },
+        {
+          "block": "PARSE_EnviarERP",
+          "table_id": 4,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "Email_Configuracoes"
+        },
+        {
+          "block": "PARSE_EnviarERP",
+          "table_id": 11,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "OC_Compras"
+        },
+        {
+          "block": "PARSE_SalvarTemplate",
+          "table_id": 8,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "Config_RFQ"
+        },
+        {
+          "block": "PARSE_SalvarTemplate",
+          "table_id": 4,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "Email_Configuracoes"
+        },
+        {
+          "block": "PARSE_SalvarTemplate",
+          "table_id": 9,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_Templates"
+        },
+        {
+          "block": "PARSE_SalvarTemplate",
+          "table_id": 9,
+          "pattern": "string_literal",
+          "table_logical": "RFQ_Templates"
+        },
+        {
+          "block": "PARSE_SalvarConfigRFQ",
+          "table_id": 8,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "Config_RFQ"
+        },
+        {
+          "block": "PARSE_Log_FUP",
+          "table_id": 10,
+          "pattern": "string_literal",
+          "table_logical": "RFQ_FUP"
+        },
+        {
+          "block": "PARSE_EnviarNegociacao",
+          "table_id": 8,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "Config_RFQ"
+        },
+        {
+          "block": "PARSE_EnviarNegociacao",
+          "table_id": 4,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "Email_Configuracoes"
+        },
+        {
+          "block": "PARSE_EnviarNegociacao",
+          "table_id": 6,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_Fornecedores"
+        },
+        {
+          "block": "PARSE_Log_Negociacao",
+          "table_id": 10,
+          "pattern": "string_literal",
+          "table_logical": "RFQ_FUP"
+        },
+        {
+          "block": "PARSE_SalvarRegrasNegociacao",
+          "table_id": 12,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_NegociacaoAuto"
+        },
+        {
+          "block": "PARSE_SalvarRegrasNegociacao",
+          "table_id": 10,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_FUP"
+        },
+        {
+          "block": "PARSE_PararAutoNegociacao",
+          "table_id": 12,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_NegociacaoAuto"
+        },
+        {
+          "block": "PARSE_PararAutoNegociacao",
+          "table_id": 10,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_FUP"
+        },
+        {
+          "block": "PARSE_AvancarRodadaNegociacao",
+          "table_id": 12,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_NegociacaoAuto"
+        },
+        {
+          "block": "PARSE_AvancarRodadaNegociacao",
+          "table_id": 7,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_Propostas"
+        },
+        {
+          "block": "PARSE_AvancarRodadaNegociacao",
+          "table_id": 10,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_FUP"
+        },
+        {
+          "block": "PARSE_InsightsNegociacao",
+          "table_id": 10,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_FUP"
+        },
+        {
+          "block": "PARSE_InsightsNegociacao",
+          "table_id": 7,
+          "pattern": "helper_call(_rows/_put)",
+          "table_logical": "RFQ_Propostas"
+        }
+      ],
+      "webhook_refs": [
+        {
+          "block": "PARSE_FUP",
+          "target_chave": "8474",
+          "pattern": "lambda_url_literal",
+          "raw_token_prefix": "iagentics.8474",
+          "target_logical": "RFQ_PortalFornecedor",
+          "is_self": false
+        },
+        {
+          "block": "PARSE_FUPAuto",
+          "target_chave": "8495",
+          "pattern": "lambda_url_literal",
+          "raw_token_prefix": "iagentics.8495",
+          "target_logical": "RFQ_Operacoes",
+          "is_self": true
+        }
+      ],
+      "cron_refs_por_bloco": [
+        "PARSE_Authorization",
+        "PARSE_InsightsNegociacao"
+      ]
+    }
+  }
+}

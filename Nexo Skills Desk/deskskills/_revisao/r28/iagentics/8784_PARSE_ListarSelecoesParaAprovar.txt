@@ -1,0 +1,183 @@
+#python,resultado!
+def logica(memoria):
+ def _nx_guard(memoria, nivel):
+   import base64, hmac, hashlib, json, time, requests
+   b = memoria.get("BEGIN_init", {}) or {}
+   cfg = memoria.get("PARSE_Config28", {}) or {}
+   sec = str(cfg.get("nx_secret") or "")
+   def negar(m):
+    return {"ok": "N", "erro": m}
+   ctx = str(b.get("ctx") or "")
+   if not sec or "." not in ctx:
+    return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+   part, sig = ctx.rsplit(".", 1)
+   esp = base64.urlsafe_b64encode(hmac.new(sec.encode(), ("nx1." + part).encode(), hashlib.sha256).digest()).decode().rstrip("=")
+   if not hmac.compare_digest(esp, sig):
+    return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+   try:
+    d = json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)).decode())
+   except Exception:
+    return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+   if int(d.get("x", 0)) < time.time():
+    return negar("Sessao expirada. Recarregue o Nexo (F5).")
+   email = str(d.get("e", "")).strip().lower()
+   perfis = set()
+   alias = ""
+   if email in [x.strip().lower() for x in str(cfg.get("nx_masters") or "").split(",") if x.strip()]:
+    perfis.add("master")
+   H = {"Authorization": memoria.get("PARSE_Authorization", {}).get("Authorization", ""), "Content-Type": "application/json"}
+   try:
+    r = requests.post("https://api.desk.ms/TablesMaestro21/lista", headers=H, json={"Pesquisa": "PERFIL:" + email, "Ativo": "1"}, timeout=30)
+    linhas = [x for x in ((r.json() or {}).get("root") or []) if x.get("Campo27") == "PerfilAcesso" and str(x.get("Campo26", "")) == "PERFIL:" + email]
+    linhas.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+    if linhas:
+     dd = json.loads(linhas[-1].get("Campo31") or "{}")
+     if str(dd.get("ativo", "S")).upper() != "N":
+      perfis.update([p for p in (dd.get("perfis") or []) if p in ("master", "comprador", "gestor", "superaprovador")])
+     alias = str(dd.get("alias") or "").strip()
+   except Exception:
+    pass
+   if nivel != "qualquer" and nivel not in perfis:
+    return negar("Voce nao tem permissao para esta acao.")
+   b["por"] = str(d.get("n", "")).strip()[:80]
+   b["_email"] = email
+   b["_nome"] = str(d.get("n", "")).strip()
+   b["_alias"] = alias
+   b["_perfis"] = sorted(perfis)
+   return True
+ r = _nx_guard(memoria, 'qualquer')
+ if r is not True:
+  return r
+
+ import requests, json as _j, datetime
+ b = memoria.get("BEGIN_init", {})
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ T21 = "https://api.desk.ms/TablesMaestro21"
+ def _norm(s):
+  return str(s or "").strip().lower()
+ def _rows(tid, q=""):
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=40)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def _put21(row):
+  return requests.put(T21, headers=H, json={"TTableMaestro": row}, timeout=30)
+ def _flt(v, d=0.0):
+  try:
+   return float(str(v).replace(".", "").replace(",", ".")) if ("," in str(v) and "." in str(v)) else float(str(v).replace(",", "."))
+  except Exception:
+   return d
+ def _pacote(rfq):
+  import re as _re
+  m = _re.match(r"^(RFQ-.+)-(\d{2})$", str(rfq or ""))
+  return m.group(1) if m else str(rfq or "")
+ def _faixas():
+  r = requests.post(T21 + "/lista", headers=H, json={"Pesquisa": "CFG:alcada_compra", "Ativo": "1"}, timeout=40)
+  ev = [x for x in ((r.json() or {}).get("root") or []) if x.get("Campo27") == "ConfigNexo" and str(x.get("Campo26", "")) == "CFG:alcada_compra"]
+  ev.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+  if not ev:
+   return []
+  try:
+   d = _j.loads(ev[-1].get("Campo31") or "{}")
+   fx = d.get("faixas") or []
+  except Exception:
+   fx = []
+  norm = []
+  for f in fx:
+   try:
+    norm.append({"empresa": str(f.get("empresa", "")).strip(), "min": float(f.get("min", 0) or 0),
+     "max": (float(f.get("max")) if str(f.get("max", "")).strip() not in ("", "None") else None),
+     "aprovador": str(f.get("aprovador", "")).strip(), "aprovador_email": str(f.get("aprovador_email", "")).strip().lower(),
+     "papel": str(f.get("papel", "")).strip()})
+   except Exception:
+    pass
+  norm.sort(key=lambda x: x["min"])
+  return norm
+ def _faixa_do_total(faixas, total, empresa=""):
+  cand = None
+  for f in faixas:
+   if empresa and f.get("empresa") and _norm(f["empresa"]) != _norm(empresa):
+    continue
+   lo = f.get("min") or 0
+   hi = f.get("max")
+   if total >= lo and (hi is None or total <= hi):
+    if cand is None or f["min"] > cand["min"]:
+     cand = f
+  return cand
+ def _aprovadores():
+  r = requests.post(T21 + "/lista", headers=H, json={"Pesquisa": "PERFIL:", "Ativo": "1"}, timeout=40)
+  linhas = [x for x in ((r.json() or {}).get("root") or []) if x.get("Campo27") == "PerfilAcesso" and str(x.get("Campo26", "")).startswith("PERFIL:")]
+  linhas.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+  por = {}
+  for x in linhas:
+   try:
+    dd = _j.loads(x.get("Campo31") or "{}")
+   except Exception:
+    dd = {}
+   em = str(x.get("Campo26", ""))[7:].strip().lower()
+   if str(dd.get("ativo", "S")).upper() == "N":
+    por.pop(em, None)
+    continue
+   pf = [p for p in (dd.get("perfis") or []) if p in ("gestor", "master", "superaprovador")]
+   if pf:
+    por[em] = {"email": em, "nome": dd.get("alias") or dd.get("nome", "") or em, "perfis": pf}
+  mstr = memoria.get("PARSE_Config28", {}).get("nx_masters", "")
+  for em in [x.strip().lower() for x in str(mstr).split(",") if x.strip()]:
+   if em not in por:
+    por[em] = {"email": em, "nome": em, "perfis": ["master"]}
+  return list(por.values())
+ def _sel(pacote):
+  chave = "SELECAO:" + pacote
+  evs = [x for x in _rows(21, chave) if str(x.get("Campo26")) == chave and str(x.get("Campo27")) in ("SelecaoSalva", "SelecaoConcluida")]
+  evs.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+  if not evs:
+   return None
+  try:
+   return _j.loads(evs[-1].get("Campo31") or "{}") if str(evs[-1].get("Campo27")) == "SelecaoConcluida" else None
+  except Exception:
+   return None
+ def _aprovsel(pacote):
+  chave = "APROVSEL:" + pacote
+  evs = [x for x in _rows(21, chave) if str(x.get("Campo26")) == chave]
+  evs.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+  return evs
+
+ out = {"ok": "N", "erro": "", "selecoes_json": "[]"}
+ try:
+  eu_email = _norm(b.get("_email"))
+  eu_nome = _norm(b.get("_nome"))
+  eu_alias = _norm(b.get("_alias"))
+  perfis = b.get("_perfis") or []
+  r = requests.post(T21 + "/lista", headers=H, json={"Pesquisa": "APROVSEL:", "Ativo": "1"}, timeout=40)
+  evs = [x for x in ((r.json() or {}).get("root") or []) if str(x.get("Campo26", "")).startswith("APROVSEL:")]
+  evs.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+  ult = {}
+  for x in evs:
+   ult[str(x.get("Campo26"))] = x
+  res = []
+  for chave, x in ult.items():
+   if str(x.get("Campo27")) != "AprovacaoSelecaoSolicitada":
+    continue
+   try:
+    ped = _j.loads(x.get("Campo31") or "{}")
+   except Exception:
+    ped = {}
+   apr_email = _norm(ped.get("aprovador_email"))
+   apr_nome = _norm(ped.get("aprovador"))
+   mine = ("master" in perfis) or (apr_email and apr_email == eu_email) or (not apr_email and apr_nome and apr_nome in (eu_nome, eu_alias))
+   if not mine:
+    continue
+   # nao mostrar as que o proprio usuario solicitou
+   if eu_email and eu_email == _norm(ped.get("solicitante_email")):
+    continue
+   res.append({"pacote": ped.get("pacote", chave[9:]), "total": ped.get("total", 0),
+    "faixa": ped.get("faixa"), "solicitante": ped.get("solicitante", ""),
+    "aprovador": ped.get("aprovador", ""), "solicitado_em": ped.get("solicitado_em", x.get("Campo29", ""))})
+  out["selecoes_json"] = _j.dumps(res, ensure_ascii=False)
+  out["ok"] = "S"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

@@ -1,0 +1,50 @@
+### PARSE_FUP : DEF _cfg ###
+def _cfg(H):
+  rows = _rows(H, 8)
+  return rows[0] if rows else {}
+  PARSE_FUP: chamadas={'_cfg(H)'} | vars_rfq={'rfqs', 'rfq'}
+### PARSE_FUPAuto : DEF _cfg ###
+def _cfg(H):
+  rows = _rows(H, 8)
+  return rows[0] if rows else {}
+  PARSE_FUPAuto: chamadas={'_cfg(H)'} | vars_rfq=set()
+### PARSE_Mapa : DEF _cfg ###
+def _cfg(H):
+  rows = _rows(H, 8)
+  return rows[0] if rows else {}
+  PARSE_Mapa: chamadas={'_cfg(H)'} | vars_rfq={'rfq', 'rfq_rows'}
+### PARSE_AprovarCotacao : DEF _cfg ###
+def _cfg(H):
+  rows = _rows(H, 8)
+  return rows[0] if rows else {}
+  PARSE_AprovarCotacao: chamadas={'_cfg(H)'} | vars_rfq={'rfqs', 'rfq'}
+### PARSE_EmpacotarOC : DEF _cfg ###
+def _cfg(H):
+  rows = _rows(H, 8)
+  return rows[0] if rows else {}
+  PARSE_EmpacotarOC: chamadas={'_cfg(H)'} | vars_rfq={'rfqs', 'rfq'}
+### PARSE_EnviarERP : DEF _cfg ###
+def _cfg(H):
+  rows = _rows(H, 8)
+  return rows[0] if rows else {}
+  PARSE_EnviarERP: chamadas={'_cfg(H)'} | vars_rfq=set()
+### PARSE_SalvarTemplate : DEF _cfg ###
+def _cfg(H):
+  rows = _rows(H, 8)
+  return rows[0] if rows else {}
+  PARSE_SalvarTemplate: chamadas={'_cfg(H)'} | vars_rfq=set()
+### PARSE_EnviarNegociacao : DEF _cfg ###
+def _cfg(H):
+  rows = _rows(H, 8)
+  return rows[0] if rows else {}
+  PARSE_EnviarNegociacao: chamadas={'_cfg(H)'} | vars_rfq={'rfq'}
+### PARSE_AcompanharOC : DEF _cfg ###
+def _cfg(H):
+  rows = _rows(H, 8)
+  return rows[0] if rows else {}
+  PARSE_AcompanharOC: chamadas={'_cfg(H)'} | vars_rfq=set()
+### PARSE_EnviarPdfOC : DEF _cfg ###
+def _cfg(H):
+  rows = _rows(H, 8)
+  return rows[0] if rows else {}
+  PARSE_EnviarPdfOC: chamadas={'_cfg(H)'} | vars_rfq=set()

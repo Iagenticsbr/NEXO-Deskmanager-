@@ -1,0 +1,100 @@
+#python,resultado!
+def logica(memoria):
+ import requests, json, base64, hmac, hashlib, time, datetime
+ b = memoria.get("BEGIN_init", {})
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ SEG = "{{CST_PORTAL_SECRET}}"
+ out = {"ok": "N", "erro": "", "chave_proposta": "", "atualizada": "N", "anexo": "N"}
+ try:
+  bruto = str(b.get("s", "") or "")
+  try:
+   dados = base64.urlsafe_b64decode(bruto.encode("ascii")).decode("utf-8")
+   uid, cid, exp, assin = dados.split("|")
+  except Exception:
+   out["erro"] = "Sessão inválida. Recarregue a página."
+   return out
+  esperado = hmac.new(SEG.encode("utf-8"), (uid + "|" + cid + "|" + exp).encode("utf-8"), hashlib.sha256).hexdigest()
+  if not hmac.compare_digest(esperado, assin):
+   out["erro"] = "Sessão inválida. Recarregue a página."
+   return out
+  if int(exp) < int(time.time()):
+   out["erro"] = "Sessão expirada. Recarregue a página e reenvie."
+   return out
+  ck = str(b.get("cf", "")).strip()
+  if not ck:
+   out["erro"] = "Cotação não identificada."
+   return out
+  rr = requests.post("https://api.desk.ms/TablesMaestro6/lista", headers=H, json={"Pesquisa": "", "Ativo": "1"}, timeout=30)
+  convs = [x for x in ((rr.json() or {}).get("root") or []) if str(x.get("Chave")) == ck]
+  if not convs:
+   out["erro"] = "Convite não encontrado."
+   return out
+  conv = convs[0]
+  email_user = ""
+  try:
+   du = requests.post("https://api.desk.ms/Usuarios", headers=H, json={"Chave": uid}, timeout=30).json()
+   u = du.get("TUsuario") or du.get("TCliente") or {}
+   email_user = str(u.get("Email", "")).strip().lower()
+  except Exception:
+   pass
+  do_cliente = cid and str(conv.get("Campo29", "")).strip() == cid
+  do_email = email_user and str(conv.get("Campo32", "")).strip().lower() == email_user
+  if not (do_cliente or do_email):
+   out["erro"] = "Esta cotação não está atribuída ao seu cadastro."
+   return out
+  rfq = str(conv.get("Campo26", ""))
+  r2 = requests.post("https://api.desk.ms/TablesMaestro26/lista", headers=H, json={"Pesquisa": rfq, "Ativo": "1"}, timeout=30)
+  rfqs = [x for x in ((r2.json() or {}).get("root") or []) if str(x.get("Campo27", "")) == rfq]
+  if rfqs and str(rfqs[0].get("Campo33", "")).lower().startswith("cotacao aprovada"):
+   out["erro"] = "Esta cotação já foi encerrada e não aceita mais propostas."
+   return out
+  try:
+   preco = float(str(b.get("preco", "")).replace(",", "."))
+  except Exception:
+   preco = 0
+  if preco <= 0:
+   out["erro"] = "Informe um preço válido (maior que zero)."
+   return out
+  prazo = str(b.get("prazo", "")).strip()
+  if not prazo or not prazo.isdigit() or int(prazo) <= 0:
+   out["erro"] = "Informe o prazo de entrega em dias (número inteiro)."
+   return out
+  condicao = str(b.get("condicao", "")).strip()
+  if not condicao:
+   out["erro"] = "Informe a condição de pagamento."
+   return out
+  obs = str(b.get("obs", "")).strip()
+  agora = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+  r3 = requests.post("https://api.desk.ms/TablesMaestro7/lista", headers=H, json={"Pesquisa": ck, "Ativo": "1"}, timeout=30)
+  props = [x for x in ((r3.json() or {}).get("root") or []) if str(x.get("Campo27", "")) == ck]
+  row = {"Chave": (str(props[0].get("Chave")) if props else ""), "Campo26": rfq, "Campo27": ck,
+   "Campo28": conv.get("Campo31", ""), "Campo1": str(int(round(preco * 100))), "Campo34": ("%.2f" % preco),
+   "Campo29": prazo, "Campo30": condicao, "Campo31": obs, "Campo32": agora, "Campo33": "Enviada"}
+  r4 = requests.put("https://api.desk.ms/TablesMaestro7", headers=H, json={"TTableMaestro": row}, timeout=30)
+  if r4.status_code != 200:
+   out["erro"] = "Falha ao gravar a proposta (" + str(r4.status_code) + ")."
+   return out
+  chave_prop = (str(props[0].get("Chave")) if props else r4.text.strip().strip(chr(34)))
+  out["chave_proposta"] = chave_prop
+  out["atualizada"] = "S" if props else "N"
+  ab64 = str(b.get("anexo_b64", "") or "")
+  anome = str(b.get("anexo_nome", "") or "").strip()
+  atipo = str(b.get("anexo_tipo", "") or "application/octet-stream")
+  if ab64 and anome and len(ab64) < 4200000:
+   rf = requests.put("https://files.desk.ms/v1/enviar", headers=H,
+    json={"codtable": chave_prop, "tables": "TablesMaestro7", "base64": ab64, "type": atipo, "name": anome[:80]}, timeout=90)
+   out["anexo"] = "S" if rf.status_code == 200 else "ERRO"
+  upd = {("Campo%d" % i): (conv.get("Campo%d" % i) if conv.get("Campo%d" % i) is not None else "") for i in range(26, 38)}
+  upd["Chave"] = conv.get("Chave", "")
+  upd["Campo34"] = "Respondido"
+  upd["Campo37"] = agora
+  requests.put("https://api.desk.ms/TablesMaestro6", headers=H, json={"TTableMaestro": upd}, timeout=30)
+  requests.put("https://api.desk.ms/TablesMaestro10", headers=H, json={"TTableMaestro": {"Chave": "",
+   "Campo26": rfq, "Campo27": ck, "Campo28": conv.get("Campo31", ""), "Campo29": "resposta",
+   "Campo30": agora, "Campo31": "Proposta " + ("atualizada" if props else "registrada") + " pelo Portal do Solicitante"}}, timeout=30)
+  out["ok"] = "S"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

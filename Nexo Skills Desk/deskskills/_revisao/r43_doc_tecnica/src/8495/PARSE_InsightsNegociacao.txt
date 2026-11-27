@@ -1,0 +1,95 @@
+#python,resultado!
+# BUGN: propostas por pacote
+def logica(memoria):
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid, q=""):
+  import requests
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+
+ import requests, json
+ b = memoria.get("BEGIN_init", {})
+ H = _api(memoria)
+ out = {"ok": "N", "erro": "", "sem_dados": "N", "insights_json": "", "eventos_considerados": 0}
+ try:
+  rfq = str(b.get("chaveRFQ", "")).strip()
+  import re as _re_bugn
+  _m_pac_bugn = _re_bugn.match(r"^(RFQ-.+)-(\d{2})$", rfq)
+  _pacote_rfq_bugn = _m_pac_bugn.group(1) if _m_pac_bugn else rfq
+  conv = str(b.get("chaveFornecedorRFQ", "")).strip()
+  if not rfq:
+   out["erro"] = "chaveRFQ obrigatoria"
+   return out
+  fup = [x for x in _rows(H, 10, rfq) if str(x.get("Campo26")) == rfq]
+  if conv:
+   fup = [x for x in fup if str(x.get("Campo27")) == conv]
+  fup.sort(key=lambda x: str(x.get("Campo30") or ""))
+  relevantes = [x for x in fup if str(x.get("Campo29")) in ("negociacao", "resposta", "convite", "lembrete", "aprovacao")]
+  neg_ou_resp = [x for x in fup if str(x.get("Campo29")) in ("negociacao", "resposta")]
+  if not neg_ou_resp:
+   out.update({"ok": "S", "sem_dados": "S"})
+   return out
+
+  props = [x for x in _rows(H, 7, _pacote_rfq_bugn) if str(x.get("Campo26")) == rfq or str(x.get("Campo26")) == _pacote_rfq_bugn]
+  if conv:
+   props = [x for x in props if str(x.get("Campo27")) == conv]
+
+  fornecedor_nome = ""
+  if relevantes:
+   fornecedor_nome = relevantes[-1].get("Campo28", "")
+
+  linhas = []
+  for x in relevantes:
+   linhas.append("[%s] %s (%s): %s" % (x.get("Campo30", ""), x.get("Campo29", ""), x.get("Campo28", ""), str(x.get("Campo31", ""))[:400]))
+  transcript = "\n".join(linhas)
+
+  prop_txt = []
+  for p in props:
+   try:
+    preco = float(str(p.get("Campo34") or "").replace(",", ".") or 0) or (float(p.get("Campo1") or 0) / 100.0)
+   except Exception:
+    preco = 0
+   linha = "Proposta %s: preco=%.2f, prazo=%s dias, condicao=%s, obs=%s, status=%s" % (
+    p.get("Chave"), preco, p.get("Campo29", ""), p.get("Campo30", ""), p.get("Campo31", ""), p.get("Campo33", ""))
+   anexo_txt = str(p.get("Campo38") or "").strip()
+   if anexo_txt:
+    linha += "\nConteudo extraido do anexo desta proposta (IA): " + anexo_txt[:1500]
+   prop_txt.append(linha)
+  propostas_txt = "\n".join(prop_txt)
+
+  prompt = (
+   "Voce e um assistente de compras que ajuda o comprador a negociar melhor com fornecedores. "
+   "Analise o historico de interacoes abaixo (mensagens de negociacao enviadas pelo comprador, respostas/propostas recebidas do fornecedor, convites e lembretes) "
+   "para a RFQ " + rfq + (" com o fornecedor " + fornecedor_nome if fornecedor_nome else "") + ". "
+   "IMPORTANTE: nao invente fatos que nao estao no historico abaixo. Se o historico for insuficiente para alguma conclusao, diga isso explicitamente em vez de supor. Se alguma proposta tiver conteudo extraido de anexo (documento enviado pelo fornecedor, geralmente tabela de precos ou apresentacao de servico), leve esse conteudo em conta na analise e na faixa de valor sugerida. "
+   "Historico (ordem cronologica):\n" + transcript + "\n\n"
+   "Propostas registradas:\n" + (propostas_txt or "(nenhuma proposta formal ainda)") + "\n\n"
+   "Responda SOMENTE JSON no formato: {"
+   "\"resumo\": \"resumo objetivo da negociacao ate agora (2-4 frases)\", "
+   "\"sinais_identificados\": [\"sinal 1\", \"sinal 2\"], "
+   "\"recomendacao_proxima_acao\": \"o que o comprador deveria fazer agora\", "
+   "\"faixa_valor_sugerida\": {\"min\": numero_ou_null, \"max\": numero_ou_null, \"justificativa\": \"...\"}, "
+   "\"risco\": {\"nivel\": \"baixo|medio|alto\", \"motivo\": \"...\"}, "
+   "\"rascunho_proxima_mensagem\": {\"assunto\": \"...\", \"mensagem\": \"...\"}"
+   "}"
+  )
+  ria = requests.post("https://integrations.desk.ms/v1/deskmanager.ai.prompt", headers=H,
+   json={"system": "Responda somente JSON valido, sem markdown.", "user": prompt}, timeout=120)
+  txt = (ria.json() or {}).get("response", "")
+  ini, fim = txt.find("{"), txt.rfind("}")
+  ja = json.loads(txt[ini:fim + 1]) if ini > -1 else {}
+
+  out.update({
+   "ok": "S",
+   "insights_json": json.dumps(ja, ensure_ascii=False),
+   "eventos_considerados": len(relevantes)
+  })
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

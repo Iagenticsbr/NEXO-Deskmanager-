@@ -1,0 +1,5 @@
+total linhas: 1
+Campo26 (alcada_categoria_ativo): 'S'
+Campo32 (aprovadores): '[{"nome":"Ana Ribeiro","cargo":"Gerente de TI","vinculo":"TI e Tecnologia","alcada":"5000","escalar":"Diretoria Financeira"},{"nome":"Beatriz Nunes","cargo":"Head de Compras","vinculo":"Equipe de Compras Corporativas","alcada":"15000","escalar":"Diretoria de Operações"},{"nome":"Carlos Mendes","cargo":"Coordenador de Marketing","vinculo":"Marketing e Eventos","alcada":"3000","escalar":"Ana Ribeiro"}]'
+Campo28 (alcada_equipe_ativo): 'N'
+Campo56 (gestor_requisitante_ativo): ''

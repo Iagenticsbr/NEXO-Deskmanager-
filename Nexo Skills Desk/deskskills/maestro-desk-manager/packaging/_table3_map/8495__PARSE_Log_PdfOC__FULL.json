@@ -1,0 +1,9 @@
+{
+  "name": "PARSE_Log_PdfOC",
+  "jsonata": "#python,resultado!\ndef logica(memoria):\n def _api(memoria):\n  t = memoria.get(\"PARSE_Authorization\", {}).get(\"Authorization\", \"\")\n  return {\"Authorization\": t, \"Content-Type\": \"application/json\"}\n def _rows(H, tid, q=\"\"):\n  import requests\n  r = requests.post(\"https://api.desk.ms/TablesMaestro%d/lista\" % tid, headers=H, json={\"Pesquisa\": q, \"Ativo\": \"1\"}, timeout=30)\n  try:\n   return (r.json() or {}).get(\"root\") or []\n  except Exception:\n   return []\n def _put(H, tid, row):\n  import requests\n  return requests.put(\"https://api.desk.ms/TablesMaestro%d\" % tid, headers=H, json={\"TTableMaestro\": row}, timeout=30)\n def _full(row, a, b):\n  return {(\"Campo%d\" % i): (row.get(\"Campo%d\" % i) if row.get(\"Campo%d\" % i) is not None else \"\") for i in range(a, b)}\n\n import datetime\n p = memoria.get(\"PARSE_EnviarPdfOC\", {})\n out = {\"ok\": \"N\", \"registrado\": \"N\"}\n try:\n  if str(p.get(\"ok\")) != \"S\":\n   return out\n  H = _api(memoria)\n  ck = str(p.get(\"chaveOCInterna\", \"\")).strip()\n  if not ck:\n   return out\n  ocs = [x for x in _rows(H, 11) if str(x.get(\"Chave\")) == ck]\n  if not ocs:\n   return out\n  row = _full(ocs[0], 26, 42)\n  row[\"Chave\"] = ck\n  row[\"Campo35\"] = \"PDF Enviado ao Fornecedor\"\n  row[\"Campo42\"] = p.get(\"tokenAceite\", \"\")\n  row[\"Campo44\"] = datetime.datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\")\n  _put(H, 11, row)\n  out.update({\"ok\": \"S\", \"registrado\": \"S\"})\n except Exception as e:\n  out[\"erro\"] = str(e)[:200]\n return out\nresultado = logica(memoria)\n",
+  "response_model": {
+    "ok": "",
+    "registrado": "",
+    "erro": ""
+  }
+}

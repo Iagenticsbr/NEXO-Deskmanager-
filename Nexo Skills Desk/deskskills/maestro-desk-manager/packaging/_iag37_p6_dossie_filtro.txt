@@ -1,0 +1,10 @@
+BACKUP salvo em backups\IAG-37-P6-8195-20261002T071439
+PASSO OK: verificacao de acesso por categoria inserida em PARSE_Dossie
+Tamanho do PARSE_Dossie: antes=4744 depois=5561 (delta=817)
+TRAVA_OK: nenhum bloco adicionado/removido
+TRAVA_OK: unico bloco alterado foi PARSE_Dossie
+TRAVA_OK: sintaxe Python valida (ast.parse)
+TRAVA_OK: round-trip base64(urlencode(json)) confere. len_b64=230840
+TENTATIVA 1 -> HTTP-413
+TENTATIVA 2 -> 200 (resp=8195)
+VERIFICACAO: dossie_filtro_ok=True

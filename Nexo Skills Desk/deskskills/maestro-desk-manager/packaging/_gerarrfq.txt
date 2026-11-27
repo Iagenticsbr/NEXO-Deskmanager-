@@ -1,0 +1,81 @@
+#python,resultado!
+def logica(memoria):
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid, q=""):
+  import requests
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def _put(H, tid, row):
+  import requests
+  return requests.put("https://api.desk.ms/TablesMaestro%d" % tid, headers=H, json={"TTableMaestro": row}, timeout=30)
+ def _preco(p):
+  try:
+   v = str(p.get("Campo34") or "").replace(",", ".")
+   if v:
+    return float(v)
+   return float(p.get("Campo1") or 0) / 100.0
+  except Exception:
+   return 0.0
+
+ import datetime, json
+ b = memoria.get("BEGIN_init", {})
+ H = _api(memoria)
+ out = {"ok": "N", "erro": "", "rfq": "", "ja_existia": "N"}
+ try:
+  rc_code = str(b.get("chaveRC", "")).strip()
+  if not rc_code:
+   out["erro"] = "chaveRC obrigatoria"
+   return out
+  rcs = [x for x in _rows(H, 1, rc_code) if str(x.get("Campo26")) == rc_code]
+  if not rcs:
+   out["erro"] = "RC nao encontrada"
+   return out
+  rc = rcs[0]
+  if str(rc.get("Campo33", "")).lower() != "aprovado":
+   out["erro"] = "Apenas RCs aprovadas podem gerar RFQ (status atual: %s)" % rc.get("Campo33", "")
+   return out
+  rfq_code = rc_code.replace("RC-", "RFQ-", 1) if rc_code.startswith("RC-") else "RFQ-" + rc_code
+  out["rfq"] = rfq_code
+  ja = [x for x in _rows(H, 3, rc_code) if str(x.get("Campo26")) == rc_code]
+  if ja:
+   out["ok"] = "S"
+   out["ja_existia"] = "S"
+   return out
+  d = {("Campo%d" % i): (rc.get("Campo%d" % i) if rc.get("Campo%d" % i) is not None else "") for i in range(26, 52)}
+  rfq = {"Chave": "", "Campo26": rc_code, "Campo27": rfq_code, "Campo33": "Aprovado", "Campo34": d["Campo32"],
+   "Campo51": d["Campo50"] or d["Campo42"], "Campo52": d["Campo51"]}
+  for n in range(28, 33):
+   rfq["Campo%d" % n] = d["Campo%d" % (n - 1)]
+  for n in range(35, 51):
+   rfq["Campo%d" % n] = d["Campo%d" % (n - 1)]
+
+  # Fase 4 (2026-09-10): roteirizacao para o comprador responsavel, por categoria.
+  # Config em Nexo_RFQ_Config.Campo32 (JSON): [{categoria, comprador, email}].
+  try:
+   categoria = str(d.get("Campo37") or "").strip().lower()
+   cfgrows = _rows(H, 8)
+   cfg8 = cfgrows[0] if cfgrows else {}
+   mapa = json.loads(cfg8.get("Campo32") or "[]")
+   comprador_resp = ""
+   for m in mapa:
+    if isinstance(m, dict) and str(m.get("categoria", "")).strip().lower() == categoria:
+     comprador_resp = str(m.get("comprador", "")).strip()
+     break
+   rfq["Campo53"] = comprador_resp
+   out["comprador_responsavel"] = comprador_resp
+  except Exception:
+   rfq["Campo53"] = ""
+
+  r = _put(H, 3, rfq)
+  out["ok"] = "S" if r.status_code == 200 else "N"
+  if r.status_code != 200:
+   out["erro"] = "Falha ao gravar RFQ (%d)" % r.status_code
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

@@ -1,0 +1,31 @@
+#python,resultado!
+def logica(memoria):
+ import datetime
+ b = memoria.get("BEGIN_init", {})
+ host = str(b.get("smtp_host", "")).strip()
+ porta = str(b.get("smtp_porta", "") or "587").strip() or "587"
+ seg = str(b.get("smtp_seguranca", "TLS")).strip()
+ usuario = str(b.get("smtp_usuario", "")).strip()
+ senha = str(b.get("smtp_senha", ""))
+ remetente = str(b.get("smtp_remetente", "")).strip() or usuario
+ destino = str(b.get("destino", "")).strip() or usuario or remetente
+ tls = "0" if seg.lower().startswith("nenhum") else "1"
+ agora = datetime.datetime.now().strftime("%d/%m/%Y %H:%M")
+ corpo = ("<!DOCTYPE html><html><body style='margin:0;background:#EEF2FB;font-family:Arial,sans-serif;padding:22px;'>"
+  "<div style='max-width:560px;margin:auto;background:#fff;border-radius:12px;overflow:hidden;'>"
+  "<div style='background:#060E28;padding:20px 28px;'><h2 style='color:#fff;margin:0;font-size:19px;'>E-mail de Teste</h2>"
+  "<p style='color:#0062FF;margin:4px 0 0;font-size:12px;'><b>Central de Compras - IAgentics</b></p></div>"
+  "<div style='padding:24px 28px;color:#333;font-size:14px;'>"
+  "<p>Este e um e-mail de teste da configuracao de notificacoes da Central de Compras.</p>"
+  "<table width='100%' cellpadding='7' style='border-collapse:collapse;font-size:13px;background:#F7F9FE;'>"
+  "<tr><td style='color:#555;width:40%;'>Servidor</td><td><b>" + host + ":" + porta + "</b></td></tr>"
+  "<tr><td style='color:#555;'>Seguranca</td><td><b>" + seg + "</b></td></tr>"
+  "<tr><td style='color:#555;'>Remetente</td><td><b>" + remetente + "</b></td></tr>"
+  "<tr><td style='color:#555;'>Enviado em</td><td><b>" + agora + "</b></td></tr></table>"
+  "<p>Se voce recebeu esta mensagem, a configuracao SMTP esta funcionando.</p>"
+  "</div></div></body></html>")
+ erro = "" if (host and usuario and senha) else "Configuracao SMTP incompleta (host, usuario e senha sao obrigatorios)."
+ return {"host": host, "porta": porta, "tls": tls, "usuario": usuario, "senha": senha,
+  "remetente": remetente, "destino": destino, "assunto": "E-mail de teste | Central de Compras - " + agora,
+  "corpo": corpo, "erro": erro}
+resultado = logica(memoria)

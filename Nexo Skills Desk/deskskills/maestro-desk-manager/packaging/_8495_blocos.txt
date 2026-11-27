@@ -1,0 +1,72 @@
+TOTAL jsonata/request chars: 82123 | blocos: 52 | tree_len=5949
+
+ 12115  PARSE_Mapa
+  6650  PARSE_EnviarNegociacao
+  6527  PARSE_FUP
+  6240  PARSE_EnviarPdfOC
+  5812  PARSE_EmpacotarOC
+  5667  PARSE_AprovarCotacao
+  5078  PARSE_AcompanharOC
+  4943  PARSE_EnviarERP
+  4645  PARSE_FUPAuto
+  4354  PARSE_InsightsNegociacao
+  3924  PARSE_SalvarTemplate
+  3440  PARSE_AvancarRodadaNegociacao
+  2525  PARSE_SalvarRegrasNegociacao
+  2496  PARSE_HistoricoContrato
+  1896  PARSE_ConfirmarAceite
+  1481  PARSE_PararAutoNegociacao
+  1464  PARSE_Log_PdfOC
+   817  PARSE_Log_Negociacao
+   792  PARSE_Log_FUP
+   429  HTTP_Email_Negociacao
+   389  HTTP_Email_PdfOC
+   325  HTTP_Email_FUP
+    56  PARSE_Authorization
+     2  BEGIN_init
+     2  IF_Existe_Tipo_de_Acao
+     2  TRUE_Existe_Tipo_de_Acao
+     2  FALSE_Existe_Tipo_de_Acao
+     2  CASE_FUP
+     2  CASE_FUPAuto
+     2  CASE_Mapa
+     2  CASE_AprovarCotacao
+     2  CASE_EmpacotarOC
+     2  CASE_EnviarERP
+     2  CASE_SalvarTemplate
+     2  IF_FUP_OK
+     2  TRUE_FUP_OK
+     2  FALSE_FUP_OK
+     2  CASE_EnviarNegociacao
+     2  IF_Negociacao_OK
+     2  TRUE_Negociacao_OK
+     2  FALSE_Negociacao_OK
+     2  CASE_SalvarRegrasNegociacao
+     2  CASE_PararAutoNegociacao
+     2  CASE_AvancarRodadaNegociacao
+     2  CASE_InsightsNegociacao
+     2  CASE_AcompanharOC
+     2  CASE_EnviarPdfOC
+     2  IF_PdfOC_OK
+     2  TRUE_PdfOC_OK
+     2  FALSE_PdfOC_OK
+     2  CASE_ConfirmarAceite
+     2  CASE_HistoricoContrato
+
+CASEs (acoes):
+  CASE_FUP -> {{BEGIN_init.acao}}="FUP"
+  CASE_FUPAuto -> {{BEGIN_init.acao}}="FUPAutomatico"
+  CASE_Mapa -> {{BEGIN_init.acao}}="MapaComparativo"
+  CASE_AprovarCotacao -> {{BEGIN_init.acao}}="AprovarCotacao"
+  CASE_EmpacotarOC -> {{BEGIN_init.acao}}="EmpacotarOC"
+  CASE_EnviarERP -> {{BEGIN_init.acao}}="EnviarERP"
+  CASE_SalvarTemplate -> {{BEGIN_init.acao}}="SalvarTemplate"
+  CASE_EnviarNegociacao -> {{BEGIN_init.acao}}="EnviarNegociacao"
+  CASE_SalvarRegrasNegociacao -> {{BEGIN_init.acao}}="SalvarRegrasNegociacao"
+  CASE_PararAutoNegociacao -> {{BEGIN_init.acao}}="PararAutoNegociacao"
+  CASE_AvancarRodadaNegociacao -> {{BEGIN_init.acao}}="AvancarRodadaNegociacao"
+  CASE_InsightsNegociacao -> {{BEGIN_init.acao}}="InsightsNegociacao"
+  CASE_AcompanharOC -> {{BEGIN_init.acao}}="AcompanharOC"
+  CASE_EnviarPdfOC -> {{BEGIN_init.acao}}="EnviarPdfOC"
+  CASE_ConfirmarAceite -> {{BEGIN_init.acao}}="ConfirmarAceite"
+  CASE_HistoricoContrato -> {{BEGIN_init.acao}}="HistoricoContrato"

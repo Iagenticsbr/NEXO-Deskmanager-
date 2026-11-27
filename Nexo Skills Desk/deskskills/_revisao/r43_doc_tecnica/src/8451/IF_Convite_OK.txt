@@ -1,0 +1,4 @@
+{
+ "name": "IF_Convite_OK",
+ "statement": "{{PARSE_Provisionar_Fornecedor.ok}}=\"S\" and {{PARSE_Provisionar_Fornecedor.email}}!=\"\""
+}

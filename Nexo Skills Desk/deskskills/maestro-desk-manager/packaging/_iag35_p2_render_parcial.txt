@@ -1,0 +1,2 @@
+PASSO 3 OK: renderTabela() reescrita com agrupamento + expansao
+Tamanho PARSE_Page_Html: antes=35698 depois=37458

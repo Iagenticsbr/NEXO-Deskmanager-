@@ -1,0 +1,3 @@
+{
+  "statement": "{{PARSE_Aprovar_RC.usarNotificacaoInterna}}=\"S\""
+}

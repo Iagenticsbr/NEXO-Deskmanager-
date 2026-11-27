@@ -1,0 +1,84 @@
+#python,resultado!
+def logica(memoria):
+ import requests, json, datetime
+ b = memoria.get("BEGIN_init", {})
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ out = {"ok": "N", "erro": "", "rc_code": "", "rfq_code": "", "rfq_criada": "N", "smtpServer": "", "smtpPorta": "", "smtpUser": "", "smtpSenha": "", "smtpFrom": "", "solEmail": "", "solNome": "", "item": "", "qtd": "", "valor": "", "cc": "", "urg": "", "aprovador": "", "motivo": ""}
+ try:
+  chave = str(b.get("chave", "")).strip()
+  aprovador = str(b.get("aprovador", "")).strip()
+  motivo = str(b.get("motivo", "")).strip()
+  out["aprovador"] = aprovador
+  out["motivo"] = motivo or "Nao informado"
+  r = requests.post("https://api.desk.ms/TablesMaestro1/lista", headers=H, json={"Pesquisa": chave, "Ativo": "1"}, timeout=30)
+  rows = (r.json() or {}).get("root") or []
+  row = None
+  for x in rows:
+   if str(x.get("Campo26")) == chave or str(x.get("Chave")) == chave:
+    row = x; break
+  if row is None:
+   out["erro"] = "RC nao encontrada: " + chave
+   return out
+  rc = {("Campo%d" % i): (row.get("Campo%d" % i) if row.get("Campo%d" % i) is not None else "") for i in range(26, 52)}
+  out.update({"rc_code": rc["Campo26"], "item": rc["Campo27"], "qtd": rc["Campo28"], "valor": rc["Campo30"], "cc": rc["Campo31"], "urg": rc["Campo29"], "solEmail": rc["Campo51"], "solNome": rc["Campo32"]})
+  upd = dict(rc)
+  upd["Chave"] = row.get("Chave", "")
+  upd["Campo33"] = "Reprovado"
+  upd["Campo42"] = aprovador
+  upd["Campo50"] = aprovador
+  if motivo:
+   upd["Campo49"] = ((rc["Campo49"] + " | ") if rc["Campo49"] else "") + "Motivo da reprovacao: " + motivo
+  r2 = requests.put("https://api.desk.ms/TablesMaestro1", headers=H, json={"TTableMaestro": upd}, timeout=30)
+  if r2.status_code != 200:
+   out["erro"] = "Falha ao atualizar RC (" + str(r2.status_code) + ")"
+   return out
+  r5 = requests.post("https://api.desk.ms/TablesMaestro4/lista", headers=H, json={"Pesquisa": "", "Ativo": "1"}, timeout=30)
+  rows4 = (r5.json() or {}).get("root") or []
+  em = None
+  for x in rows4:
+   if str(x.get("Campo26") or "").strip() == "RC_SMTP":
+    em = x; break
+  if em is None and rows4:
+   em = rows4[0]
+  em = em or {}
+  out["smtpServer"] = em.get("Campo27", "")
+  out["smtpSenha"] = em.get("Campo28", "")
+  out["smtpUser"] = em.get("Campo29", "")
+  out["smtpFrom"] = em.get("Campo30", "")
+  out["smtpPorta"] = str(em.get("Campo1", "") or "587")
+  out["usarNotificacaoInterna"] = "N" if (out["smtpServer"] and out["smtpUser"] and out["smtpSenha"] and out["smtpFrom"]) else "S"
+  out["ok"] = "S"
+  # Fase 3 (2026-09-09): trilha de auditoria formal (append-only). Nunca deve
+  # derrubar a reprovacao se o log falhar -- por isso fica isolado num try proprio.
+  try:
+   aud = {"Chave": "", "Campo26": rc["Campo26"], "Campo27": "Reprovacao", "Campo28": aprovador or "sistema",
+          "Campo29": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "Campo30": motivo,
+          "Campo31": json.dumps({"valor": rc["Campo30"]}, ensure_ascii=False)}
+   requests.put("https://api.desk.ms/TablesMaestro21", headers=H, json={"TTableMaestro": aud}, timeout=15)
+  except Exception:
+   pass
+  # Fase 8 (2026-09-09): notificacao multicanal (Slack/Teams), 100% opcional e
+  # configuravel em Nexo_Alcada_Config. Nunca derruba a reprovacao se falhar.
+  try:
+   r5n = requests.post("https://api.desk.ms/TablesMaestro5/lista", headers=H, json={"Pesquisa": "", "Ativo": "1"}, timeout=20)
+   cfg5 = ((r5n.json() or {}).get("root") or [{}])[0]
+   evento = "reprovacao"
+   titulo = "RC " + rc["Campo26"] + " reprovada"
+   msg = "RC *" + rc["Campo26"] + "* reprovada por *" + (aprovador or "sistema") + "*.\nItem: " + rc["Campo27"] + "\nMotivo: " + (motivo or "Nao informado")
+   slack_url = str(cfg5.get("Campo52", "") or "").strip()
+   try: slack_eventos = json.loads(cfg5.get("Campo53") or "[]")
+   except Exception: slack_eventos = []
+   if slack_url and evento in slack_eventos:
+    requests.post(slack_url, json={"text": msg}, timeout=10)
+   teams_url = str(cfg5.get("Campo54", "") or "").strip()
+   try: teams_eventos = json.loads(cfg5.get("Campo55") or "[]")
+   except Exception: teams_eventos = []
+   if teams_url and evento in teams_eventos:
+    requests.post(teams_url, json={"@type": "MessageCard", "@context": "http://schema.org/extensions", "summary": titulo, "themeColor": "C0392B", "title": titulo, "text": msg}, timeout=10)
+  except Exception:
+   pass
+ except Exception as e:
+  out["erro"] = str(e)[:300]
+ return out
+resultado = logica(memoria)

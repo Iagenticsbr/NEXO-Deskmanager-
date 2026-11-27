@@ -1,0 +1,32 @@
+#python,response!
+import requests, re
+
+auth = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+begin = memoria.get("BEGIN_init", {})
+cfg = memoria.get("PARSE_Config_Sourcing", {})
+headers_json = {"Authorization": auth, "Content-Type": "application/json"}
+
+cnpj_filtro = re.sub(r"\D", "", str(begin.get("cnpj", "") or ""))
+clientes_url = cfg.get("clientes_url", "https://api.desk.ms/Clientes")
+
+out = {"encontrado": "N", "chave": "", "nome": "", "razaoSocial": "", "email": ""}
+if len(cnpj_filtro) == 14:
+    try:
+        resp = requests.post(clientes_url + "/lista", headers=headers_json,
+                              json={"Pesquisa": "", "Ativo": "S"}, timeout=30)
+        lista = (resp.json() or {}).get("root") or []
+        for c in lista:
+            chave = str(c.get("Chave") or "")
+            try:
+                det = requests.post(clientes_url, headers=headers_json, json={"Chave": chave}, timeout=20)
+                tc = (det.json() or {}).get("TCliente") or {}
+                cnpj_digitos = re.sub(r"\D", "", str(tc.get("Cnpj") or ""))
+                if cnpj_digitos == cnpj_filtro:
+                    out = {"encontrado": "S", "chave": chave, "nome": tc.get("Fantasia") or "",
+                           "razaoSocial": tc.get("RazaoSocial") or "", "email": tc.get("Email") or ""}
+                    break
+            except Exception:
+                continue
+    except Exception:
+        pass
+response = out

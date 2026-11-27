@@ -1,0 +1,15 @@
+﻿base: 1009 homologados (a sugestao automatica olha os 15 primeiros; a busca livre os 40 primeiros)
+
+[Sugerir auto (como o front: categoria vazia) | Notebook corporativo HP EliteB] 14.0s -> 0 resultado(s) 
+[Sugerir auto (como o front: categoria vazia) | Loca├º├úo de equipamento audiovi] 18.0s -> 0 resultado(s) 
+[Sugerir auto (como o front: categoria vazia) | Cantea esferografica azul] 17.5s -> 0 resultado(s) 
+[Busca IA 'notebooks e equipamentos de inform├ítica'] 29.0s -> 0 resultado(s) 
+[Busca IA 'licen├ºas de software'] 28.7s -> 0 resultado(s) 
+[Busca IA 'servi├ºos de eventos e cenografia'] 27.1s -> 0 resultado(s) 
+
+== busca estruturada (sem IA) ==
+[Cadastro {'categoria': 'TI e Tecnologia'}] 130.2s -> 30 resultado(s) 
+[Cadastro {'nome': 'Cloud'}] 170.2s FALHA {'_erro': 'The read operation timed out'}
+[Cadastro {'categoria': 'LOG-EMBALAGEM'}] 115.9s -> 30 resultado(s) 
+[CNPJ existente (pos 3)] 3.6s -> {'encontrado': 'S', 'chave': '...', 'nome': '...', 'razaoSocial': '...', 'email': '...'}
+[CNPJ inexistente] 170.3s -> {'_erro': '...'}

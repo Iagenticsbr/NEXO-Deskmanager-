@@ -1,0 +1,8 @@
+{
+  "name": "PARSE_PararAutoNegociacao",
+  "jsonata": "#python,resultado!\ndef logica(memoria):\n def _api(memoria):\n  t = memoria.get(\"PARSE_Authorization\", {}).get(\"Authorization\", \"\")\n  return {\"Authorization\": t, \"Content-Type\": \"application/json\"}\n def _rows(H, tid, q=\"\"):\n  import requests\n  r = requests.post(\"https://api.desk.ms/TablesMaestro%d/lista\" % tid, headers=H, json={\"Pesquisa\": q, \"Ativo\": \"1\"}, timeout=30)\n  try:\n   return (r.json() or {}).get(\"root\") or []\n  except Exception:\n   return []\n def _put(H, tid, row):\n  import requests\n  return requests.put(\"https://api.desk.ms/TablesMaestro%d\" % tid, headers=H, json={\"TTableMaestro\": row}, timeout=30)\n\n import datetime\n b = memoria.get(\"BEGIN_init\", {})\n H = _api(memoria)\n out = {\"ok\": \"N\", \"erro\": \"\"}\n try:\n  rfq = str(b.get(\"chaveRFQ\", \"\")).strip()\n  if not rfq:\n   out[\"erro\"] = \"chaveRFQ obrigatoria\"\n   return out\n  existentes = [x for x in _rows(H, 12, rfq) if str(x.get(\"Campo26\")) == rfq]\n  if not existentes:\n   out[\"erro\"] = \"Nenhuma negociacao automatica configurada para esta RFQ\"\n   return out\n  row = existentes[0]\n  agora = datetime.datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\")\n  row[\"Campo33\"] = \"Parada\"\n  row[\"Campo37\"] = agora\n  _put(H, 12, row)\n  _put(H, 10, {\"Chave\": \"\", \"Campo26\": rfq, \"Campo27\": \"\", \"Campo28\": \"\",\n   \"Campo29\": \"negociacao_auto_parada\", \"Campo30\": agora, \"Campo31\": \"Auto-negociacao interrompida manualmente\"})\n  out[\"ok\"] = \"S\"\n except Exception as e:\n  out[\"erro\"] = str(e)[:200]\n return out\nresultado = logica(memoria)\n",
+  "response_model": {
+    "ok": "",
+    "erro": ""
+  }
+}

@@ -1,0 +1,8 @@
+PASSO 4 OK: larguras de coluna recalculadas (10 colunas) + classes novas
+Tamanho PARSE_Page_Html: antes=37458 depois=38017
+TRAVA_OK: nenhum bloco adicionado/removido
+TRAVA_OK: unico bloco alterado foi PARSE_Page_Html
+TRAVA_OK: node --check no JS final OK
+TRAVA_OK: round-trip confere. len_b64=212672
+TENTATIVA 1 -> 200
+VERIFICACAO: agrupamento_ok=True expand_ok=True css_ok=True

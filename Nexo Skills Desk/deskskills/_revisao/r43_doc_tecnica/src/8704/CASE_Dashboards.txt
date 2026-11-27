@@ -1,0 +1,4 @@
+{
+ "name": "CASE_Dashboards",
+ "statement": "{{BEGIN_init.acao}}=\"Dashboards\""
+}

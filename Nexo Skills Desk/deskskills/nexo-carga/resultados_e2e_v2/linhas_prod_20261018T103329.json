@@ -1,0 +1,941 @@
+{
+ "tipo": "linhas",
+ "env": "prod",
+ "host": "https://iagentics.desk.ms",
+ "timestamp": "2026-10-18T10:33:29",
+ "iag31": [
+  true,
+  "off(ativo=False,obrig=False) on(ativo=True,obrig=True)"
+ ],
+ "pontos": [
+  {
+   "usuarios": 1,
+   "linhas_por_rc": 150,
+   "email": "real",
+   "tag": "90DAC",
+   "abortou_deadline": false,
+   "fluxos": 1,
+   "fluxos_ok": 0,
+   "fluxos_nucleo_ok": 0,
+   "duracao_parede_s": 1428.2,
+   "duracao_fluxo_s": {
+    "n": 1,
+    "min": 1428.2,
+    "media": 1428.2,
+    "p50": 1428.2,
+    "p95": 1428.2,
+    "max": 1428.2
+   },
+   "vazao_fluxos_por_min": 0.04,
+   "http": {
+    "chamadas": 996,
+    "erros": 0,
+    "taxa_erro_pct": 0.0,
+    "req_por_s": 0.7
+   },
+   "etapas": {
+    "1a. Form reflete flag aprovacao_gestor LIGADA (obrigatorio)": {
+     "ok": 1,
+     "total": 1,
+     "dur_s": {
+      "n": 1,
+      "min": 2.3,
+      "media": 2.3,
+      "p50": 2.3,
+      "p95": 2.3,
+      "max": 2.3
+     }
+    },
+    "1b. RC criada (N linhas) com aprovador indicado; aparece na fila do gestor indicado": {
+     "ok": 1,
+     "total": 1,
+     "dur_s": {
+      "n": 1,
+      "min": 161.8,
+      "media": 161.8,
+      "p50": 161.8,
+      "p95": 161.8,
+      "max": 161.8
+     }
+    },
+    "2a. Auto-aprovacao do solicitante BLOQUEADA": {
+     "ok": 1,
+     "total": 1,
+     "dur_s": {
+      "n": 1,
+      "min": 1.2,
+      "media": 1.2,
+      "p50": 1.2,
+      "p95": 1.2,
+      "max": 1.2
+     }
+    },
+    "2b. Gestor indicado aprova -> todas as linhas 'Aberto'": {
+     "ok": 0,
+     "total": 1,
+     "dur_s": {
+      "n": 1,
+      "min": 73.9,
+      "media": 73.9,
+      "p50": 73.9,
+      "p95": 73.9,
+      "max": 73.9
+     }
+    },
+    "3. Alcada + RFQ gerada (GerarRFQ) -> N linhas na Table 26": {
+     "ok": 1,
+     "total": 1,
+     "dur_s": {
+      "n": 1,
+      "min": 378.8,
+      "media": 378.8,
+      "p50": 378.8,
+      "p95": 378.8,
+      "max": 378.8
+     }
+    },
+    "4. Setup salvo (SalvarSetupRFQ) -> colunas no snapshot": {
+     "ok": 1,
+     "total": 1,
+     "dur_s": {
+      "n": 1,
+      "min": 4.8,
+      "media": 4.8,
+      "p50": 4.8,
+      "p95": 4.8,
+      "max": 4.8
+     }
+    },
+    "5. Convite a 3 fornecedores -> convites + tokens na Table 6 (real)": {
+     "ok": 1,
+     "total": 1,
+     "dur_s": {
+      "n": 1,
+      "min": 23.2,
+      "media": 23.2,
+      "p50": 23.2,
+      "p95": 23.2,
+      "max": 23.2
+     }
+    },
+    "6. Propostas pelo portal (token): A parcial, B completa (N linhas)": {
+     "ok": 1,
+     "total": 1,
+     "dur_s": {
+      "n": 1,
+      "min": 11.7,
+      "media": 11.7,
+      "p50": 11.7,
+      "p95": 11.7,
+      "max": 11.7
+     }
+    },
+    "7. MapaMatriz le propostas e destaca melhores valores (N linhas)": {
+     "ok": 1,
+     "total": 1,
+     "dur_s": {
+      "n": 1,
+      "min": 9.3,
+      "media": 9.3,
+      "p50": 9.3,
+      "p95": 9.3,
+      "max": 9.3
+     }
+    },
+    "8. Selecao dividida 60/40 + total fecha + ajuste s/ mudar status + desconto": {
+     "ok": 1,
+     "total": 1,
+     "dur_s": {
+      "n": 1,
+      "min": 14.1,
+      "media": 14.1,
+      "p50": 14.1,
+      "p95": 14.1,
+      "max": 14.1
+     }
+    },
+    "9. Aprovacao por alcada de VALOR: nivel correto, bloqueio antes, anti auto-aprovacao": {
+     "ok": 1,
+     "total": 1,
+     "dur_s": {
+      "n": 1,
+      "min": 176.0,
+      "media": 176.0,
+      "p50": 176.0,
+      "p95": 176.0,
+      "max": 176.0
+     }
+    },
+    "10. Notificacao: 1 e-mail por fornecedor (2 venc + 1 perdedor s/ preco), idempotente": {
+     "ok": 1,
+     "total": 1,
+     "dur_s": {
+      "n": 1,
+      "min": 10.0,
+      "media": 10.0,
+      "p50": 10.0,
+      "p95": 10.0,
+      "max": 10.0
+     }
+    },
+    "11. OC gerada por vencedor (EmpacotarOC)": {
+     "ok": 1,
+     "total": 1,
+     "dur_s": {
+      "n": 1,
+      "min": 9.7,
+      "media": 9.7,
+      "p50": 9.7,
+      "p95": 9.7,
+      "max": 9.7
+     }
+    },
+    "12. Trilha/cadeia coerente": {
+     "ok": 1,
+     "total": 1,
+     "dur_s": {
+      "n": 1,
+      "min": 2.9,
+      "media": 2.9,
+      "p50": 2.9,
+      "p95": 2.9,
+      "max": 2.9
+     }
+    },
+    "O2-IAG34. Reprova exige motivo; RC reprovada volta ao solicitante": {
+     "ok": 1,
+     "total": 1,
+     "dur_s": {
+      "n": 1,
+      "min": 8.8,
+      "media": 8.8,
+      "p50": 8.8,
+      "p95": 8.8,
+      "max": 8.8
+     }
+    },
+    "O2-IAG36. Cadeia mostra etapa reprovada": {
+     "ok": 1,
+     "total": 1,
+     "dur_s": {
+      "n": 1,
+      "min": 3.1,
+      "media": 3.1,
+      "p50": 3.1,
+      "p95": 3.1,
+      "max": 3.1
+     }
+    },
+    "O2-IAG40. Editar RC pendente OK; recusa apos aprovada": {
+     "ok": 1,
+     "total": 1,
+     "dur_s": {
+      "n": 1,
+      "min": 14.5,
+      "media": 14.5,
+      "p50": 14.5,
+      "p95": 14.5,
+      "max": 14.5
+     }
+    }
+   },
+   "sub": {
+    "perfis de teste": {
+     "n": 1,
+     "min": 4.1,
+     "media": 4.1,
+     "p50": 4.1,
+     "p95": 4.1,
+     "max": 4.1
+    },
+    "gravar linhas da RC (simula submit)": {
+     "n": 1,
+     "min": 157.8,
+     "media": 157.8,
+     "p50": 157.8,
+     "p95": 157.8,
+     "max": 157.8
+    },
+    "alcada RC (atualiza N linhas)": {
+     "n": 1,
+     "min": 160.8,
+     "media": 160.8,
+     "p50": 160.8,
+     "p95": 160.8,
+     "max": 160.8
+    },
+    "GerarRFQ (webhook)": {
+     "n": 1,
+     "min": 211.3,
+     "media": 211.3,
+     "p50": 211.3,
+     "p95": 211.3,
+     "max": 211.3
+    },
+    "convites (real)": {
+     "n": 1,
+     "min": 20.4,
+     "media": 20.4,
+     "p50": 20.4,
+     "p95": 20.4,
+     "max": 20.4
+    },
+    "marcar N linhas 'Cotacao Aprovada'": {
+     "n": 1,
+     "min": 155.4,
+     "media": 155.4,
+     "p50": 155.4,
+     "p95": 155.4,
+     "max": 155.4
+    },
+    "limpeza": {
+     "n": 1,
+     "min": 517.9,
+     "media": 517.9,
+     "p50": 517.9,
+     "p95": 517.9,
+     "max": 517.9
+    }
+   },
+   "endpoints": {
+    "SalvarPerfil": {
+     "n": 4,
+     "ok": 4,
+     "ms": {
+      "n": 4,
+      "min": 1955.7,
+      "media": 2178.7,
+      "p50": 2283.5,
+      "p95": 2375.4,
+      "max": 2375.4
+     },
+     "erros": {}
+    },
+    "listar_aprovadores": {
+     "n": 1,
+     "ok": 1,
+     "ms": {
+      "n": 1,
+      "min": 2341.7,
+      "media": 2341.7,
+      "p50": 2341.7,
+      "p95": 2341.7,
+      "max": 2341.7
+     },
+     "erros": {}
+    },
+    "T1 PUT": {
+     "n": 303,
+     "ok": 303,
+     "ms": {
+      "n": 303,
+      "min": 811.6,
+      "media": 1051.7,
+      "p50": 927.4,
+      "p95": 1807.9,
+      "max": 6338.9
+     },
+     "erros": {}
+    },
+    "T21 PUT": {
+     "n": 5,
+     "ok": 5,
+     "ms": {
+      "n": 5,
+      "min": 824.2,
+      "media": 862.9,
+      "p50": 854.5,
+      "p95": 908.5,
+      "max": 908.5
+     },
+     "erros": {}
+    },
+    "ListarPendenciasAprovadorIndicado": {
+     "n": 1,
+     "ok": 1,
+     "ms": {
+      "n": 1,
+      "min": 2095.3,
+      "media": 2095.3,
+      "p50": 2095.3,
+      "p95": 2095.3,
+      "max": 2095.3
+     },
+     "erros": {}
+    },
+    "AprovarRCIndicada": {
+     "n": 3,
+     "ok": 3,
+     "ms": {
+      "n": 3,
+      "min": 1157.9,
+      "media": 24545.0,
+      "p50": 2162.6,
+      "p95": 70314.5,
+      "max": 70314.5
+     },
+     "erros": {}
+    },
+    "T1 lista": {
+     "n": 4,
+     "ok": 4,
+     "ms": {
+      "n": 4,
+      "min": 777.1,
+      "media": 1017.8,
+      "p50": 847.2,
+      "p95": 1621.2,
+      "max": 1621.2
+     },
+     "erros": {}
+    },
+    "GerarRFQ": {
+     "n": 1,
+     "ok": 1,
+     "ms": {
+      "n": 1,
+      "min": 211348.2,
+      "media": 211348.2,
+      "p50": 211348.2,
+      "p95": 211348.2,
+      "max": 211348.2
+     },
+     "erros": {}
+    },
+    "T26 lista": {
+     "n": 3,
+     "ok": 3,
+     "ms": {
+      "n": 3,
+      "min": 822.6,
+      "media": 1194.0,
+      "p50": 1256.1,
+      "p95": 1503.3,
+      "max": 1503.3
+     },
+     "erros": {}
+    },
+    "T25 lista": {
+     "n": 3,
+     "ok": 3,
+     "ms": {
+      "n": 3,
+      "min": 823.1,
+      "media": 1017.1,
+      "p50": 1085.7,
+      "p95": 1142.4,
+      "max": 1142.4
+     },
+     "erros": {}
+    },
+    "SalvarSetupRFQ": {
+     "n": 1,
+     "ok": 1,
+     "ms": {
+      "n": 1,
+      "min": 2973.5,
+      "media": 2973.5,
+      "p50": 2973.5,
+      "p95": 2973.5,
+      "max": 2973.5
+     },
+     "erros": {}
+    },
+    "Convidar Fornecedor": {
+     "n": 3,
+     "ok": 3,
+     "ms": {
+      "n": 3,
+      "min": 6065.4,
+      "media": 6791.8,
+      "p50": 6740.5,
+      "p95": 7569.5,
+      "max": 7569.5
+     },
+     "erros": {}
+    },
+    "T6 lista": {
+     "n": 2,
+     "ok": 2,
+     "ms": {
+      "n": 2,
+      "min": 802.1,
+      "media": 818.2,
+      "p50": 802.1,
+      "p95": 834.4,
+      "max": 834.4
+     },
+     "erros": {}
+    },
+    "enviar_proposta": {
+     "n": 2,
+     "ok": 2,
+     "ms": {
+      "n": 2,
+      "min": 4023.5,
+      "media": 4321.4,
+      "p50": 4023.5,
+      "p95": 4619.2,
+      "max": 4619.2
+     },
+     "erros": {}
+    },
+    "T7 lista": {
+     "n": 3,
+     "ok": 3,
+     "ms": {
+      "n": 3,
+      "min": 850.1,
+      "media": 970.8,
+      "p50": 1016.5,
+      "p95": 1045.7,
+      "max": 1045.7
+     },
+     "erros": {}
+    },
+    "MapaMatriz": {
+     "n": 1,
+     "ok": 1,
+     "ms": {
+      "n": 1,
+      "min": 9301.9,
+      "media": 9301.9,
+      "p50": 9301.9,
+      "p95": 9301.9,
+      "max": 9301.9
+     },
+     "erros": {}
+    },
+    "SalvarSelecao": {
+     "n": 2,
+     "ok": 2,
+     "ms": {
+      "n": 2,
+      "min": 1871.2,
+      "media": 3527.8,
+      "p50": 1871.2,
+      "p95": 5184.5,
+      "max": 5184.5
+     },
+     "erros": {}
+    },
+    "SolicitarAjustePreco": {
+     "n": 1,
+     "ok": 1,
+     "ms": {
+      "n": 1,
+      "min": 5021.7,
+      "media": 5021.7,
+      "p50": 5021.7,
+      "p95": 5021.7,
+      "max": 5021.7
+     },
+     "erros": {}
+    },
+    "SugerirAprovadorSelecao": {
+     "n": 1,
+     "ok": 1,
+     "ms": {
+      "n": 1,
+      "min": 2569.6,
+      "media": 2569.6,
+      "p50": 2569.6,
+      "p95": 2569.6,
+      "max": 2569.6
+     },
+     "erros": {}
+    },
+    "T26 PUT": {
+     "n": 150,
+     "ok": 150,
+     "ms": {
+      "n": 150,
+      "min": 820.2,
+      "media": 1027.5,
+      "p50": 916.0,
+      "p95": 1723.9,
+      "max": 2265.1
+     },
+     "erros": {}
+    },
+    "EmpacotarOC": {
+     "n": 2,
+     "ok": 2,
+     "ms": {
+      "n": 2,
+      "min": 2246.1,
+      "media": 4055.6,
+      "p50": 2246.1,
+      "p95": 5865.0,
+      "max": 5865.0
+     },
+     "erros": {}
+    },
+    "NotificarResultado": {
+     "n": 3,
+     "ok": 3,
+     "ms": {
+      "n": 3,
+      "min": 1874.0,
+      "media": 3960.1,
+      "p50": 3455.1,
+      "p95": 6551.3,
+      "max": 6551.3
+     },
+     "erros": {}
+    },
+    "SolicitarAprovacaoSelecao": {
+     "n": 2,
+     "ok": 2,
+     "ms": {
+      "n": 2,
+      "min": 1630.1,
+      "media": 2352.5,
+      "p50": 1630.1,
+      "p95": 3074.9,
+      "max": 3074.9
+     },
+     "erros": {}
+    },
+    "DecidirAprovacaoSelecao": {
+     "n": 2,
+     "ok": 2,
+     "ms": {
+      "n": 2,
+      "min": 1504.0,
+      "media": 2202.2,
+      "p50": 1504.0,
+      "p95": 2900.3,
+      "max": 2900.3
+     },
+     "erros": {}
+    },
+    "ListarSelecoesParaAprovar": {
+     "n": 1,
+     "ok": 1,
+     "ms": {
+      "n": 1,
+      "min": 1833.5,
+      "media": 1833.5,
+      "p50": 1833.5,
+      "p95": 1833.5,
+      "max": 1833.5
+     },
+     "erros": {}
+    },
+    "T11 lista": {
+     "n": 3,
+     "ok": 3,
+     "ms": {
+      "n": 3,
+      "min": 888.9,
+      "media": 1076.9,
+      "p50": 940.2,
+      "p95": 1401.6,
+      "max": 1401.6
+     },
+     "erros": {}
+    },
+    "CadeiaAprovacaoRC": {
+     "n": 2,
+     "ok": 2,
+     "ms": {
+      "n": 2,
+      "min": 2880.8,
+      "media": 3014.6,
+      "p50": 2880.8,
+      "p95": 3148.3,
+      "max": 3148.3
+     },
+     "erros": {}
+    },
+    "ReprovarRCIndicada": {
+     "n": 2,
+     "ok": 2,
+     "ms": {
+      "n": 2,
+      "min": 1108.0,
+      "media": 1657.0,
+      "p50": 1108.0,
+      "p95": 2206.0,
+      "max": 2206.0
+     },
+     "erros": {}
+    },
+    "EditarRC": {
+     "n": 2,
+     "ok": 2,
+     "ms": {
+      "n": 2,
+      "min": 1975.2,
+      "media": 2410.4,
+      "p50": 1975.2,
+      "p95": 2845.7,
+      "max": 2845.7
+     },
+     "erros": {}
+    },
+    "T7 DELETE": {
+     "n": 2,
+     "ok": 2,
+     "ms": {
+      "n": 2,
+      "min": 884.6,
+      "media": 900.0,
+      "p50": 884.6,
+      "p95": 915.3,
+      "max": 915.3
+     },
+     "erros": {}
+    },
+    "T11 DELETE": {
+     "n": 2,
+     "ok": 2,
+     "ms": {
+      "n": 2,
+      "min": 854.6,
+      "media": 1279.9,
+      "p50": 854.6,
+      "p95": 1705.2,
+      "max": 1705.2
+     },
+     "erros": {}
+    },
+    "T6 DELETE": {
+     "n": 3,
+     "ok": 3,
+     "ms": {
+      "n": 3,
+      "min": 842.3,
+      "media": 902.6,
+      "p50": 858.5,
+      "p95": 1007.0,
+      "max": 1007.0
+     },
+     "erros": {}
+    },
+    "T26 DELETE": {
+     "n": 150,
+     "ok": 150,
+     "ms": {
+      "n": 150,
+      "min": 792.3,
+      "media": 1123.1,
+      "p50": 908.5,
+      "p95": 2079.0,
+      "max": 4800.6
+     },
+     "erros": {}
+    },
+    "T1 DELETE": {
+     "n": 152,
+     "ok": 152,
+     "ms": {
+      "n": 152,
+      "min": 813.3,
+      "media": 1046.3,
+      "p50": 917.6,
+      "p95": 1819.8,
+      "max": 2651.6
+     },
+     "erros": {}
+    },
+    "T25 DELETE": {
+     "n": 150,
+     "ok": 150,
+     "ms": {
+      "n": 150,
+      "min": 787.3,
+      "media": 994.3,
+      "p50": 885.3,
+      "p95": 1557.2,
+      "max": 5560.5
+     },
+     "erros": {}
+    },
+    "T21 DELETE": {
+     "n": 10,
+     "ok": 10,
+     "ms": {
+      "n": 10,
+      "min": 836.0,
+      "media": 981.6,
+      "p50": 871.2,
+      "p95": 1679.4,
+      "max": 1679.4
+     },
+     "erros": {}
+    },
+    "T21 lista": {
+     "n": 3,
+     "ok": 3,
+     "ms": {
+      "n": 3,
+      "min": 823.2,
+      "media": 874.4,
+      "p50": 867.3,
+      "p95": 932.6,
+      "max": 932.6
+     },
+     "erros": {}
+    },
+    "T10 lista": {
+     "n": 1,
+     "ok": 1,
+     "ms": {
+      "n": 1,
+      "min": 921.4,
+      "media": 921.4,
+      "p50": 921.4,
+      "p95": 921.4,
+      "max": 921.4
+     },
+     "erros": {}
+    },
+    "T10 DELETE": {
+     "n": 10,
+     "ok": 10,
+     "ms": {
+      "n": 10,
+      "min": 845.7,
+      "media": 1030.1,
+      "p50": 921.8,
+      "p95": 1880.2,
+      "max": 1880.2
+     },
+     "erros": {}
+    }
+   },
+   "residuo_varredura_tag": 0,
+   "detalhe_fluxos": [
+    {
+     "ok": false,
+     "nucleo_ok": false,
+     "etapas": [
+      [
+       "1a. Form reflete flag aprovacao_gestor LIGADA (obrigatorio)",
+       true,
+       "ativo=True obrigatorio=True",
+       2.34
+      ],
+      [
+       "1b. RC criada (N linhas) com aprovador indicado; aparece na fila do gestor indicado",
+       true,
+       "linhas=150 pendencias=150 achou=True",
+       161.85
+      ],
+      [
+       "2a. Auto-aprovacao do solicitante BLOQUEADA",
+       true,
+       "Voce nao tem permissao para esta acao.",
+       1.16
+      ],
+      [
+       "2b. Gestor indicado aprova -> todas as linhas 'Aberto'",
+       false,
+       "linhas_lidas=150/150 status=['Aberto', 'Aguardando Aprovador Indicado']",
+       73.94
+      ],
+      [
+       "3. Alcada + RFQ gerada (GerarRFQ) -> N linhas na Table 26",
+       true,
+       "linhas_rfq=150/150 ok=S erro=",
+       378.76
+      ],
+      [
+       "4. Setup salvo (SalvarSetupRFQ) -> colunas no snapshot",
+       true,
+       "ok=S setup=True",
+       4.8
+      ],
+      [
+       "5. Convite a 3 fornecedores -> convites + tokens na Table 6 (real)",
+       true,
+       "convites=3",
+       23.21
+      ],
+      [
+       "6. Propostas pelo portal (token): A parcial, B completa (N linhas)",
+       true,
+       "A.ok=S(parcial=True) B.ok=S(completa=True) erroB=",
+       11.66
+      ],
+      [
+       "7. MapaMatriz le propostas e destaca melhores valores (N linhas)",
+       true,
+       "itens=150/150 L1_cotados=2 melhor_L1=True",
+       9.3
+      ],
+      [
+       "8. Selecao dividida 60/40 + total fecha + ajuste s/ mudar status + desconto",
+       true,
+       "soma_rejeitada=True status_prop=parcial total=3339000.0/esperado=3339000.0 erro=",
+       14.12
+      ],
+      [
+       "9. Aprovacao por alcada de VALOR: nivel correto, bloqueio antes, anti auto-aprovacao",
+       true,
+       "nivel=True bloqueio=True autoind=True autoapr=True fila=True decide=S",
+       176.04
+      ],
+      [
+       "10. Notificacao: 1 e-mail por fornecedor (2 venc + 1 perdedor s/ preco), idempotente",
+       true,
+       "emails=3 tipos=True idemp=True",
+       10.01
+      ],
+      [
+       "11. OC gerada por vencedor (EmpacotarOC)",
+       true,
+       "ok=S ocs=2 erro=",
+       9.7
+      ],
+      [
+       "12. Trilha/cadeia coerente",
+       true,
+       "etapas=['Aprovador indicado', 'Aprovacao da selecao (RFQ)']",
+       2.88
+      ],
+      [
+       "O2-IAG34. Reprova exige motivo; RC reprovada volta ao solicitante",
+       true,
+       "status=Reprovado pelo Aprovador Indicado",
+       8.85
+      ],
+      [
+       "O2-IAG36. Cadeia mostra etapa reprovada",
+       true,
+       "",
+       3.15
+      ],
+      [
+       "O2-IAG40. Editar RC pendente OK; recusa apos aprovada",
+       true,
+       "edita=S recusa=True",
+       14.5
+      ]
+     ],
+     "sub": {
+      "perfis de teste": 4.06,
+      "gravar linhas da RC (simula submit)": 157.76,
+      "alcada RC (atualiza N linhas)": 160.82,
+      "GerarRFQ (webhook)": 211.35,
+      "convites (real)": 20.38,
+      "marcar N linhas 'Cotacao Aprovada'": 155.4,
+      "limpeza": 517.92
+     },
+     "idx": 1,
+     "uid": "U0001",
+     "sfx": "90DAC0001",
+     "duracao_s": 1428.2,
+     "inicio_rel_s": 0,
+     "falhas": [
+      "2b. Gestor indicado aprova -> todas as linhas 'Aberto' (linhas_lidas=150/150 status=['Aberto', 'Aguardando Aprovador Indicado'])"
+     ],
+     "n_calls": 996,
+     "n_erros_http": 0
+    }
+   ]
+  }
+ ]
+}

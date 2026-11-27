@@ -1,0 +1,89 @@
+#python,response!
+
+def build_miniapp_form(memoria):
+    import requests, json, base64, hashlib, hmac, html, time, uuid
+    cfg=memoria.get("PARSE_Config",{}) or {}; cron=memoria.get("CRON_comprai_auth",{}) or {}; begin=memoria.get("BEGIN_init",{}) or {}
+    def cv(k,d=""): v=cfg.get(k); return d if v is None or v=="" else str(v)
+    def dec(encoded):
+        data=base64.b64decode(encoded); out=bytearray(); i=0
+        while i<len(data):
+            flags=data[i]; i+=1
+            for bit in range(8):
+                if i>=len(data): break
+                if flags&(1<<bit):
+                    a,b=data[i],data[i+1]; i+=2; distance=((a<<4)|(b>>4))+1; length=(b&15)+3
+                    for _ in range(length): out.append(out[-distance])
+                else: out.append(data[i]); i+=1
+        return out.decode("utf-8")
+    template=dec(cv("form_template_lzss")); api=cv("api_base","https://api.desk.ms").rstrip("/"); token=cron.get("access_token",""); secret=cv("session_secret"); ttl=int(cv("session_ttl","900")); maestro=cv("maestro_url")
+    try: cats=json.loads(base64.b64decode(cv("autocat_map_b64")).decode())
+    except: cats=[]
+    def req(path,body):
+        r=requests.post(api+path,headers={"Authorization":token,"Content-Type":"application/json"},json=body,timeout=45); d=r.json()
+        if r.status_code<200 or r.status_code>=300 or (isinstance(d,dict) and d.get("erro")): raise RuntimeError(str(d)[:300])
+        return d
+    def error(msg):
+        h="<!DOCTYPE htm><html lang='pt-BR'><meta charset='utf-8'><meta name='viewport' content='width=device-width'><title>Solicitação de Compras</title><body style='font:16px system-ui;background:#eef2fb;padding:32px;color:#060e28'><div style='max-width:720px;margin:auto;background:white;border-radius:14px;padding:24px;border:1px solid #dce3f0'><h2>Solicitação de Compras</h2><p>"+html.escape(msg)+"</p></div></body></html>"; return {"form_base64":base64.b64encode(h.encode()).decode()}
+    try:
+        opid=begin.get("operador_cod"); od=req("/Operadores",{"Chave":str(opid)}).get("TOperador",{}); email=str(od.get("Email","")).strip().lower()
+        ud=req("/Usuarios/lista",{"Pesquisa":email,"Ativo":"S","Colunas":{"Chave":"on","CodigoCliente":"on","Cliente":"on","Email":"on","Nome":"on","Sobrenome":"on"},"Ordem":[]}); matches=[x for x in ud.get("root",[]) if str(x.get("Email","")).strip().lower()==email]
+        if len(matches)!=1: return error("Não existe um solicitante ativo com o mesmo e-mail do operador ("+email+"). Cadastre ou vincule o solicitante para usar este formulário.")
+        row=matches[0]; uid=str(row.get("Chave")); cid=str(row.get("CodigoCliente", "")); full=(str(row.get("Nome","")).strip()+" "+str(row.get("Sobrenome","")).strip()).strip()
+        detail=req("/Usuarios",{"Chave":uid}); u=detail.get("TUsuario") or detail.get("TCliente") or {}; cc=((u.get("CentroCusto") or [{}])[0]).get("text","") if u.get("CentroCusto") else ""
+        payload={"u":uid,"c":cid,"exp":int(time.time())+ttl,"n":uuid.uuid4().hex}; part=base64.urlsafe_b64encode(json.dumps(payload,separators=(",",":"),ensure_ascii=False).encode()).decode().rstrip("="); sig=base64.urlsafe_b64encode(hmac.new(secret.encode(),part.encode(),hashlib.sha256).digest()).decode().rstrip("="); ctx=part+"."+sig
+        repl={"__USER_NAME_HTML__":html.escape(full),"__USER_EMAIL_HTML__":html.escape(email),"__USER_NAME_ATTR__":html.escape(full,quote=True),"__USER_EMAIL_ATTR__":html.escape(email,quote=True),"__CLIENT_NAME_ATTR__":html.escape(str(row.get("Cliente","")),quote=True),"__USER_COSTCENTER_ATTR__":html.escape(str(cc),quote=True),"__MAESTRO_URL_JSON__":json.dumps(maestro),"__CONTEXT_TOKEN_JSON__":json.dumps(ctx),"__CATEGORIES_JSON__":json.dumps(cats,ensure_ascii=False,separators=(",",":"))}
+        for k,v in repl.items(): template=template.replace(k,v)
+        return {"form_base64":base64.b64encode(template.encode()).decode()}
+    except Exception as exc: return error("Não foi possível preparar o formulário: "+str(exc))
+
+def build_nx(memoria):
+    import requests, json, base64, hmac, hashlib, time
+    out = {"nome": "", "email": "", "op": "", "alias": "", "perfis": ["solicitante"], "frames": {}, "ctx": "", "ok": False}
+    try:
+        cfg = memoria.get("PARSE_Config", {}) or {}
+        cron = memoria.get("CRON_comprai_auth", {}) or {}
+        begin = memoria.get("BEGIN_init", {}) or {}
+        api = str(cfg.get("api_base") or "https://api.desk.ms").rstrip("/")
+        H = {"Authorization": cron.get("access_token", ""), "Content-Type": "application/json"}
+        opid = str(begin.get("operador_cod") or "")
+        od = requests.post(api + "/Operadores", headers=H, json={"Chave": opid}, timeout=30).json().get("TOperador", {}) or {}
+        email = str(od.get("Email", "")).strip().lower()
+        nome = (str(od.get("Nome", "")).strip() + " " + str(od.get("Sobrenome", "")).strip()).strip() or email
+        out["nome"] = nome
+        out["email"] = email
+        out["op"] = opid
+        perfis = set(["solicitante"])
+        masters = [x.strip().lower() for x in str(cfg.get("nx_masters") or "").split(",") if x.strip()]
+        if email in masters:
+            perfis.add("master")
+        try:
+            r = requests.post(api + "/TablesMaestro21/lista", headers=H, json={"Pesquisa": "PERFIL:" + email, "Ativo": "1"}, timeout=40)
+            linhas = [x for x in ((r.json() or {}).get("root") or []) if x.get("Campo27") == "PerfilAcesso" and str(x.get("Campo26", "")) == "PERFIL:" + email]
+            linhas.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+            if linhas:
+                dd = json.loads(linhas[-1].get("Campo31") or "{}")
+                if str(dd.get("ativo", "S")).upper() != "N":
+                    perfis.update([p for p in (dd.get("perfis") or []) if p in ("master", "comprador", "gestor")])
+                out["alias"] = str(dd.get("alias") or "").strip()
+        except Exception:
+            pass
+        frames = json.loads(base64.b64decode(cfg.get("nx_frames_b64") or "e30=").decode())
+        exige = {"alc": "comprador", "rfq": "comprador", "spend": "comprador", "apr": "gestor", "adm": "master", "cfg": "master", "torre": "master", "mia": "solicitante"}
+        out["frames"] = dict((k, v) for k, v in frames.items() if exige.get(k) in perfis)
+        out["perfis"] = sorted(perfis)
+        sec = str(cfg.get("nx_secret") or "")
+        if sec and email:
+            part = base64.urlsafe_b64encode(json.dumps({"e": email, "n": nome, "x": int(time.time()) + 43200}, separators=(",", ":")).encode()).decode().rstrip("=")
+            sig = base64.urlsafe_b64encode(hmac.new(sec.encode(), ("nx1." + part).encode(), hashlib.sha256).digest()).decode().rstrip("=")
+            out["ctx"] = part + "." + sig
+        out["ok"] = True
+    except Exception as exc:
+        out["erro"] = str(exc)[:120]
+    return out
+
+response=build_miniapp_form(memoria)
+try:
+    import json as _nj, base64 as _nb
+    response["nx_b64"]=_nb.b64encode(_nj.dumps(build_nx(memoria), ensure_ascii=False).encode("utf-8")).decode()
+except Exception:
+    response["nx_b64"]=""

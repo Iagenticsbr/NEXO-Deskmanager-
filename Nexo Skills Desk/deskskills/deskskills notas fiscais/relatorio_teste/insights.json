@@ -1,0 +1,399 @@
+{
+ "periodo": "últimos 12 meses",
+ "moeda": "BRL",
+ "kpis": {
+  "gasto": 527597.3,
+  "gasto_txt": "R$ 527.597",
+  "notas": 79,
+  "fornecedores": 23,
+  "linhas": 109,
+  "periodo": "últimos 12 meses",
+  "gasto_ant_txt": "R$ 25.800",
+  "variacao_txt": "",
+  "media_mensal_txt": "R$ 43.966",
+  "oportunidade_txt": "R$ 461.912",
+  "oportunidades": 13,
+  "economia_txt": "R$ 31.092 a R$ 67.178"
+ },
+ "insights": [
+  {
+   "sec": "oportunidades",
+   "impacto": "alto",
+   "titulo": "13 oportunidade(s) de sourcing mapeada(s)",
+   "texto": "Somam R$ 461.912 de gasto endereçável; economia estimada de R$ 31.092 a R$ 67.178. A primeira da fila: Contrato de fornecimento com a Contract Packaging Embalagens (score 86/100)",
+   "valor": 461912.3,
+   "acao": {
+    "tela": "recs"
+   }
+  },
+  {
+   "sec": "contratos",
+   "impacto": "alto",
+   "titulo": "Serviços sem contrato registrado",
+   "texto": "R$ 248.714 em serviços de 11 fornecedor(es) sem contrato no cadastro (47,1% do gasto). Maior: Project Sunrise Consultoria com R$ 82.975",
+   "valor": 248714.5,
+   "acao": {
+    "tela": "forns"
+   }
+  },
+  {
+   "sec": "fornecedores",
+   "impacto": "medio",
+   "titulo": "22 fornecedor(es) novo(s) no período",
+   "texto": "Somam R$ 458.602 (86,9% do gasto). Maiores: Contract Packaging Embalagens (R$ 156.180), Project Sunrise Consultoria (R$ 82.975), Global Molds (R$ 60.090). Confira homologação e se houve cotação",
+   "valor": 458602.3,
+   "acao": {
+    "tela": "forns"
+   }
+  },
+  {
+   "sec": "previsao",
+   "impacto": "medio",
+   "titulo": "2 compra(s) recorrente(s) prevista(s) nos próximos 30 dias",
+   "texto": "Cerca de R$ 17.955. Antecipe a negociação: Contract Packaging Embalagens (embalagens) por volta de 07/11/2026, ~R$ 10.412; Project Sunrise Consultoria (consultoria de gestao) por volta de 04/11/2026, ~R$ 7.543",
+   "valor": 17955.18,
+   "acao": {
+    "tela": "forns"
+   }
+  },
+  {
+   "sec": "compras_pequenas",
+   "impacto": "medio",
+   "titulo": "24,1% das notas sao compras pequenas",
+   "texto": "19 notas abaixo de R$ 2.500 somam só R$ 14.713 (2,8% do gasto) e custam cerca de R$ 2.850 em processo (19 x R$ 150)",
+   "valor": 14712.8,
+   "acao": {
+    "tela": "recs"
+   }
+  },
+  {
+   "sec": "precos",
+   "impacto": "medio",
+   "titulo": "Preço variou 22,4%: filme stretch 500 mm 25 micras",
+   "texto": "13 compras entre R$ 38,00 e R$ 46,50 por RL; pago acima do menor preço: R$ 5.220",
+   "valor": 5220.0,
+   "acao": {
+    "tela": "recs"
+   }
+  },
+  {
+   "sec": "panorama",
+   "impacto": "baixo",
+   "titulo": "Panorama do gasto",
+   "texto": "Gasto de R$ 527.597 em 79 notas de 23 fornecedores (média de R$ 43.966 por mês com compra); sem comparacao com o período anterior (notas em só 3 mês(es) antes de 19/10/2025)",
+   "valor": 527597.3,
+   "acao": {
+    "tela": "visao"
+   }
+  },
+  {
+   "sec": "concentracao",
+   "impacto": "baixo",
+   "titulo": "Concentração da base de fornecedores",
+   "texto": "7 de 23 fornecedores respondem por 80% do gasto; os 5 maiores somam R$ 397.640 (75,4%)",
+   "valor": 397639.5,
+   "acao": {
+    "tela": "forns"
+   }
+  },
+  {
+   "sec": "categorias",
+   "impacto": "baixo",
+   "titulo": "Maior categoria: Producao e embalagem",
+   "texto": "R$ 191.860 (36,4% do gasto); depois vem Consultoria com R$ 86.475",
+   "valor": 191860.0,
+   "acao": {
+    "tela": "visao"
+   }
+  },
+  {
+   "sec": "panorama",
+   "impacto": "baixo",
+   "titulo": "Mês de maior gasto: 09/2026",
+   "texto": "R$ 69.597 em 09/2026 (13,2% do período)",
+   "valor": 69596.7,
+   "acao": {}
+  },
+  {
+   "sec": "qualidade",
+   "impacto": "baixo",
+   "titulo": "Qualidade dos dados",
+   "texto": "98,3% do valor com categoria confirmada; 3 nota(s) em revisão; 10 PDF(s) lido(s) (8 entraram sozinhos, 2 conferidos por pessoa, 0 aguardando)",
+   "valor": 98.3,
+   "acao": {
+    "tela": "revisao"
+   }
+  }
+ ],
+ "oportunidades": [
+  {
+   "k": "1342",
+   "titulo": "Contrato de fornecimento com a Contract Packaging Embalagens",
+   "acao": "Volume anual com preço travado e cláusula de índice",
+   "tipo": "Contrato de fornecimento",
+   "prioridade": "ALTA",
+   "score": 86,
+   "enderecavel": 156180.0,
+   "enderecavel_txt": "R$ 156.180",
+   "eco_min": 4685.4,
+   "eco_max": 12494.4,
+   "economia_txt": "R$ 4.685 a R$ 12.494",
+   "evidencias": [
+    "15 notas entre 10/11/2025 e 08/10/2026, em 12 meses diferentes",
+    "R$ 156.180 = 29,6% de todo o gasto do período (R$ 527.597)",
+    "Maior nota: R$ 12.960 (número 1004 de 08/07/2026, Contract Packaging Embalagens)",
+    "Média de R$ 13.015 por mês com compra (compra todo mês)"
+   ],
+   "riscos": [
+    "Fornecedor concentra 91% de embalagens: tenha uma cotação alternativa antes de negociar"
+   ],
+   "passos": [
+    "Levantar o consumo anual pelas notas: R$ 156.180 em 15 compras",
+    "Pedir proposta de contrato anual com preço travado e índice de reajuste",
+    "Cotar ao menos 1 alternativa como referencia"
+   ],
+   "confianca": 100,
+   "porque": "15 compras de embalagens em últimos 12 meses (compra todo mês), somando R$ 156.180. Sem contrato registrado."
+  },
+  {
+   "k": "1346",
+   "titulo": "Formalizar consultoria de gestao com Project Sunrise Consult",
+   "acao": "MSA e SOW com teto de horas e entregas definidas",
+   "tipo": "Formalizar serviço",
+   "prioridade": "MEDIA",
+   "score": 64,
+   "enderecavel": 82975.0,
+   "enderecavel_txt": "R$ 82.975",
+   "eco_min": 4148.75,
+   "eco_max": 9957.0,
+   "economia_txt": "R$ 4.149 a R$ 9.957",
+   "evidencias": [
+    "11 notas entre 05/01/2026 e 05/10/2026, em 10 meses diferentes",
+    "R$ 82.975 = 15,7% de todo o gasto do período (R$ 527.597)",
+    "Maior nota: R$ 7.715 (número 1038 de 05/01/2026, Project Sunrise Consultoria)",
+    "Média de R$ 7.543 por nota de serviço, sem contrato registrado"
+   ],
+   "riscos": [
+    "Fornecedor concentra 96% de consultoria de gestao: tenha uma cotação alternativa antes de negociar"
+   ],
+   "passos": [
+    "Mapear escopo e entregas das 11 notas do período",
+    "Negociar MSA com tabela de preço/hora e teto mensal",
+    "Abrir SOW por projeto com entregas e aceite"
+   ],
+   "confianca": 100,
+   "porque": "11 notas de Project Sunrise Consultoria no período, somando R$ 82.975, sem contrato que defina escopo e teto."
+  },
+  {
+   "k": "1356",
+   "titulo": "Negociar preço de filme stretch 500 mm 25 micras",
+   "acao": "Negociar preço-alvo no menor patamar pago",
+   "tipo": "Diferença de preço",
+   "prioridade": "MEDIA",
+   "score": 60,
+   "enderecavel": 63740.0,
+   "enderecavel_txt": "R$ 63.740",
+   "eco_min": 5220.0,
+   "eco_max": 5220.0,
+   "economia_txt": "R$ 5.220",
+   "evidencias": [
+    "13 notas entre 10/11/2025 e 08/10/2026, em 12 meses diferentes",
+    "R$ 63.740 = 12,1% de todo o gasto do período (R$ 527.597)",
+    "Maior nota: R$ 5.580 (número 1004 de 08/07/2026, Contract Packaging Embalagens)",
+    "Menor preço: R$ 38,00 (nota 1001, 08/10/2026, Contract Packaging Emba.); maior: R$ 46,50 (nota 1004, 08/07/2026)"
+   ],
+   "riscos": [
+    "Confirme se as compras sao do mesmo item (mesma especificação e unidade) antes de usar o menor preço como alvo"
+   ],
+   "passos": [
+    "Mostrar ao fornecedor o menor preço já pago (R$ 38,00)",
+    "Negociar preço-alvo para as próximas compras",
+    "Acompanhar as próximas notas: a economia e medida automaticamente"
+   ],
+   "confianca": 100,
+   "porque": "Mesmo item comprado 13 vezes; preço unitário entre R$ 38,00 e R$ 46,50. Pago acima do menor preço: R$ 5.220."
+  },
+  {
+   "k": "1355",
+   "titulo": "Consolidar fornecedores de frete",
+   "acao": "Concentrar em 1 a 2 fornecedores via RFQ",
+   "tipo": "Consolidar fornecedores",
+   "prioridade": "MEDIA",
+   "score": 56,
+   "enderecavel": 48000.0,
+   "enderecavel_txt": "R$ 48.000",
+   "eco_min": 2400.0,
+   "eco_max": 7200.0,
+   "economia_txt": "R$ 2.400 a R$ 7.200",
+   "evidencias": [
+    "11 notas entre 20/11/2025 e 20/09/2026, em 11 meses diferentes",
+    "R$ 48.000 = 9,1% de todo o gasto do período (R$ 527.597)",
+    "Maior nota: R$ 4.500 (número 1044 de 20/08/2026, Via Norte Logistica)",
+    "Divisão do gasto: Via Norte Logistica 38%, Expresso Leste Cargas 36%, RotaSul Transportes 26%"
+   ],
+   "riscos": [
+    "Concentrar demais aumenta a dependência: mantenha 2 fornecedores qualificados"
+   ],
+   "passos": [
+    "Padronizar a especificação dos itens/serviços",
+    "Abrir RFQ com os 3 fornecedores atuais e pelo menos 1 novo",
+    "Concentrar em 1 a 2 fornecedores com volume garantido"
+   ],
+   "confianca": 100,
+   "porque": "R$ 48.000 divididos entre 3 fornecedores, o maior com 38% do gasto."
+  },
+  {
+   "k": "1351",
+   "titulo": "Contrato de fornecimento com a TechParts Informatica",
+   "acao": "Volume anual com preço travado e cláusula de índice",
+   "tipo": "Contrato de fornecimento",
+   "prioridade": "MEDIA",
+   "score": 51,
+   "enderecavel": 68995.0,
+   "enderecavel_txt": "R$ 68.995",
+   "eco_min": 2069.85,
+   "eco_max": 5519.6,
+   "economia_txt": "R$ 2.070 a R$ 5.520",
+   "evidencias": [
+    "6 notas entre 15/01/2026 e 15/10/2026, em 6 meses diferentes",
+    "R$ 68.995 = 13,1% de todo o gasto do período (R$ 527.597)",
+    "Maior nota: R$ 13.050 (número 1057 de 15/10/2026, TechParts Informatica)",
+    "Média de R$ 11.499 por mês com compra (compra a cada 2 meses)"
+   ],
+   "riscos": [
+    "Fornecedor concentra 100% de hardware: tenha uma cotação alternativa antes de negociar"
+   ],
+   "passos": [
+    "Levantar o consumo anual pelas notas: R$ 68.995 em 6 compras",
+    "Pedir proposta de contrato anual com preço travado e índice de reajuste",
+    "Cotar ao menos 1 alternativa como referencia"
+   ],
+   "confianca": 100,
+   "porque": "6 compras de hardware em últimos 12 meses (compra a cada 2 meses), somando R$ 68.995. Sem contrato registrado."
+  },
+  {
+   "k": "1352",
+   "titulo": "Consolidar compras pequenas de material de escritorio",
+   "acao": "Catálogo e cartão corporativo para compras abaixo de R$ 2.500",
+   "tipo": "Consolidar compras pequenas",
+   "prioridade": "BAIXA",
+   "score": 49,
+   "enderecavel": 12232.8,
+   "enderecavel_txt": "R$ 12.233",
+   "eco_min": 3011.64,
+   "eco_max": 3623.28,
+   "economia_txt": "R$ 3.012 a R$ 3.623",
+   "evidencias": [
+    "16 notas entre 14/11/2025 e 15/10/2026, em 12 meses diferentes",
+    "R$ 12.233 = 2,3% de todo o gasto do período (R$ 527.597)",
+    "Maior nota: R$ 951 (número 1028 de 18/07/2026, Casa do Papel Distribuidora)",
+    "Valor médio por nota: R$ 765; custo de processo estimado: R$ 2.400 (16 notas x R$ 150)"
+   ],
+   "riscos": [],
+   "passos": [
+    "Baixar o escopo e listar os itens mais comprados",
+    "Montar catálogo com 1 ou 2 fornecedores",
+    "Liberar cartão corporativo para compras abaixo de R$ 2.500"
+   ],
+   "confianca": 100,
+   "porque": "16 notas abaixo de R$ 2.500 de 4 fornecedores, somando R$ 12.233 em últimos 12 meses."
+  }
+ ],
+ "qualidade": {
+  "confirmado_txt": "98,3%",
+  "confirmado": 98.3,
+  "revisao": 3,
+  "problema": 2,
+  "conferencia": 0,
+  "pdfs": 10,
+  "pdf_automaticos": 8,
+  "pdf_conferidos": 2,
+  "texto": "98,3% do valor com categoria confirmada; 3 nota(s) em revisão; 10 PDF(s) lido(s) (8 entraram sozinhos, 2 conferidos por pessoa, 0 aguardando)"
+ },
+ "previstas": [
+  {
+   "fornecedor": "Contract Packaging Embalagens",
+   "doc": "11222333000181",
+   "sub": "Embalagens",
+   "data": "2026-11-07",
+   "data_txt": "07/11/2026",
+   "valor": 10412.0,
+   "valor_txt": "R$ 10.412",
+   "cadencia": "Mensal"
+  },
+  {
+   "fornecedor": "Project Sunrise Consultoria",
+   "doc": "60708090000100",
+   "sub": "Consultoria de gestao",
+   "data": "2026-11-04",
+   "data_txt": "04/11/2026",
+   "valor": 7543.18,
+   "valor_txt": "R$ 7.543",
+   "cadencia": "Mensal"
+  }
+ ],
+ "precos": [
+  {
+   "item": "FILME STRETCH 500 MM 25 MICRAS",
+   "un": "RL",
+   "min_txt": "R$ 38,00",
+   "max_txt": "R$ 46,50",
+   "var_txt": "22,4%",
+   "excesso": 5220.0,
+   "excesso_txt": "R$ 5.220",
+   "compras": 13,
+   "fornecedores": 2
+  }
+ ],
+ "acoes": [
+  "Contrato de fornecimento com a Contract Packaging Embalagens: Volume anual com preço travado e cláusula de índice (R$ 156.180 endereçável, score 86/100)",
+  "Formalizar consultoria de gestao com Project Sunrise Consult: MSA e SOW com teto de horas e entregas definidas (R$ 82.975 endereçável, score 64/100)",
+  "Negociar preço de filme stretch 500 mm 25 micras: Negociar preço-alvo no menor patamar pago (R$ 63.740 endereçável, score 60/100)",
+  "Antecipar a negociação das 2 compra(s) recorrente(s) prevista(s) para os próximos 30 dias (~R$ 17.955)",
+  "Revisar 3 nota(s) aguardando categoria para dar firmeza aos números"
+ ],
+ "vazio": false,
+ "gerado_em": "2026-10-19 15:19:44",
+ "texto": {
+  "resumo": "Nos últimos 12 meses, o gasto foi de R$ 527.597 em 79 notas de 23 fornecedores. Ha R$ 461.912 de gasto enderecavel em oportunidades de sourcing, com economia estimada de R$ 31.092 a R$ 67.178.",
+  "destaques": [
+   "13 oportunidade(s) de sourcing mapeada(s): Somam R$ 461.912 de gasto endereçável; economia estimada de R$ 31.092 a R$ 67.178. A primeira da fila: Contrato de fornecimento com a Contract Packaging Embalagens (score 86/100)",
+   "Serviços sem contrato registrado: R$ 248.714 em serviços de 11 fornecedor(es) sem contrato no cadastro (47,1% do gasto). Maior: Project Sunrise Consultoria com R$ 82.975",
+   "22 fornecedor(es) novo(s) no período: Somam R$ 458.602 (86,9% do gasto). Maiores: Contract Packaging Embalagens (R$ 156.180), Project Sunrise Consultoria (R$ 82.975), Global Molds (R$ 60.090). Confira homologação e se houve cotação",
+   "2 compra(s) recorrente(s) prevista(s) nos próximos 30 dias: Cerca de R$ 17.955. Antecipe a negociação: Contract Packaging Embalagens (embalagens) por volta de 07/11/2026, ~R$ 10.412; Project Sunrise Consultoria (consultoria de gestao) por volta de 04/11/2026, ~R$ 7.543"
+  ],
+  "prioridades": [
+   "Contrato de fornecimento com a Contract Packaging Embalagens: Volume anual com preço travado e cláusula de índice (R$ 156.180 endereçável, score 86/100)",
+   "Formalizar consultoria de gestao com Project Sunrise Consult: MSA e SOW com teto de horas e entregas definidas (R$ 82.975 endereçável, score 64/100)",
+   "Negociar preço de filme stretch 500 mm 25 micras: Negociar preço-alvo no menor patamar pago (R$ 63.740 endereçável, score 60/100)",
+   "Antecipar a negociação das 2 compra(s) recorrente(s) prevista(s) para os próximos 30 dias (~R$ 17.955)"
+  ],
+  "fonte": "ia",
+  "camadas": [
+   {
+    "nome": "Cálculo pelas notas",
+    "ok": true,
+    "det": "109 itens de 79 notas no período; nenhum número vem da IA"
+   },
+   {
+    "nome": "Redator IA",
+    "ok": true,
+    "det": "rascunho escrito"
+   },
+   {
+    "nome": "Revisor IA",
+    "ok": true,
+    "det": "aprovou o rascunho sem ressalvas",
+    "problemas": []
+   },
+   {
+    "nome": "Checagem dos números",
+    "ok": true,
+    "det": "todo número do texto confere com os cálculos"
+   }
+  ]
+ },
+ "ok": "S",
+ "erro": "",
+ "ms": 16
+}

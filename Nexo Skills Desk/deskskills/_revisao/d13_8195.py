@@ -1,0 +1,19 @@
+import sys, json
+from dm_deploy import pull, backup, put
+import comp_backend
+apply = "--apply" in sys.argv
+d, fluxo, token = pull("8195")
+orig = json.loads(d["TMaestro"]["Fluxo"])
+by = {b["name"]: b for b in fluxo["config"]}
+for nome in ("PARSE_Listar", "PARSE_Dossie"):
+    by[nome]["jsonata"] = comp_backend.patch_8195_rows28(by[nome]["jsonata"])
+    assert "range(1, 1600)" not in by[nome]["jsonata"]
+    compile(by[nome]["jsonata"].split("\n", 1)[1], nome, "exec")
+difs = [x["name"] for x in fluxo["config"] if x != next(o for o in orig["config"] if o["name"] == x["name"])]
+print("blocos alterados:", difs)
+if apply:
+    bk = backup("8195", d, "REV-8195-COMP")
+    n = put("8195", fluxo, token)
+    d2, f2, _ = pull("8195", token)
+    assert "range(1, 1600)" not in next(b for b in f2["config"] if b["name"] == "PARSE_Listar")["jsonata"]
+    print("DEPLOY OK b64=%d backup=%s" % (n, bk))

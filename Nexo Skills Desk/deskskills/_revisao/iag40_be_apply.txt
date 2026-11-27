@@ -1,0 +1,55 @@
+﻿adicionado CASE_ListarMinhasRequisicoes + PARSE_ListarMinhasRequisicoes
+adicionado CASE_EditarRC + PARSE_EditarRC
+blocos: 37 -> 41
+  tentativa 1 -> HTTP 413
+  tentativa 2 -> HTTP 413
+  tentativa 3 -> HTTP 413
+  tentativa 4 -> HTTP 413
+  tentativa 5 -> HTTP 413
+  tentativa 6 -> HTTP 504
+  tentativa 7 -> HTTP 413
+  tentativa 8 -> HTTP 413
+  tentativa 9 -> HTTP 413
+  tentativa 10 -> HTTP 413
+  tentativa 11 -> HTTP 413
+  tentativa 12 -> HTTP 413
+  tentativa 13 -> HTTP 413
+  tentativa 14 -> HTTP 413
+  tentativa 15 -> HTTP 413
+  tentativa 16 -> HTTP 413
+  tentativa 17 -> HTTP 413
+  tentativa 18 -> HTTP 413
+  tentativa 19 -> HTTP 413
+  tentativa 20 -> conexao
+  tentativa 21 -> HTTP 413
+  tentativa 22 -> HTTP 413
+  tentativa 23 -> conexao
+  tentativa 24 -> HTTP 413
+  tentativa 25 -> conexao
+  tentativa 26 -> HTTP 413
+  tentativa 27 -> HTTP 413
+  tentativa 28 -> conexao
+  tentativa 29 -> HTTP 413
+  tentativa 30 -> HTTP 413
+  tentativa 31 -> HTTP 413
+  tentativa 32 -> HTTP 413
+  tentativa 33 -> HTTP 413
+  tentativa 34 -> HTTP 413
+  tentativa 35 -> HTTP 413
+  tentativa 36 -> HTTP 413
+  tentativa 37 -> HTTP 413
+  tentativa 38 -> HTTP 413
+  tentativa 39 -> HTTP 413
+python : Traceback (most recent call last):
+No linha:1 caractere:32
++ ... ENCODING="utf-8"; python iag40_deploy_backend.py --apply 2>&1 | Out-F ...
++                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\Bueno\Documents\deskskills\_revisao\iag40_deploy_backend.py", line 48, in <module>
+    n = put(CHAVE, fluxo, token)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Bueno\Documents\deskskills\_revisao\dm_deploy.py", line 52, in put
+    raise RuntimeError("PUT falhou")
+RuntimeError: PUT falhou

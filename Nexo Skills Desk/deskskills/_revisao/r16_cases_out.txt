@@ -1,0 +1,39 @@
+﻿CASE_Sugerir_Fornecedores -> {{BEGIN_init.acao}}="Sugerir Fornecedores"
+CASE_Convidar_Fornecedor -> {{BEGIN_init.acao}}="Convidar Fornecedor"
+CASE_Buscar_Fornecedor_IA -> {{BEGIN_init.acao}}="Buscar Fornecedor IA"
+CASE_Buscar_Fornecedor_Cadastro -> {{BEGIN_init.acao}}="Buscar Fornecedor Cadastro"
+CASE_Consultar_CNPJ_Cadastro -> {{BEGIN_init.acao}}="Consultar CNPJ Cadastro"
+
+Provisionar: linhas com Table 6 / chave_cliente / Campo29 / Campo30:
+    chave_cliente = begin.get("chave_cliente", "")
+    table_fornecedores_url = "https://api.desk.ms/TablesMaestro6"
+    chave_cliente_final = chave_cliente
+    if not chave_cliente_final and not hard_fail:
+    chave_cliente_final = str(achou_cli.get("Chave") or "")
+    if not chave_cliente_final and not hard_fail:
+    chave_cliente_final = _chave_de(r)
+    if not chave_cliente_final:
+    "Chave": "", "CodCliente": str(chave_cliente_final), "Email": email,
+    "Campo26": str(chave_rfq), "Campo27": str(chave_rc), "Campo28": tipo,
+    "Campo29": str(chave_cliente_final or ""), "Campo30": str(chave_solicitante or ""),
+    "Campo9": _sn.get("prazo_max_entrega",""), "Campo30": _sn.get("prazos_pagamento_aceitos",""),
+    smtp_senha = cfg_email.get("Campo28", "")
+    smtp_usuario = cfg_email.get("Campo29", "")
+    smtp_email_from = cfg_email.get("Campo30", "")
+    itens_pacote_txt = "".join("<li>" + str(x.get("Campo28", "")) + " (Qtd " + str(x.get("Campo29", "")) + ")</li>" for x in _itens26)
+    assunto_email = tpls[0].get("Campo28") or assunto_email
+    corpo_meio = tpls[0].get("Campo29") or corpo_meio
+    "Campo26": str(chave_rfq), "Campo27": str(chave_fornecedor_rfq or ""), "Campo28": nome,
+    "Campo29": "convite", "Campo30": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+    "chaveCliente": chave_cliente_final,
+
+front: chamadas ao 8451 (W51):
+    Sugerir Fornecedores -> is)">Convidar selecionados</button></div>';}async function sugerir(btn){btn.disabled=true;btn.textContent='Consultando IAÔÇª';var q=DOS.rfq;var d=await 
+    Buscar Fornecedor IA -> 'Digite palavras para buscar.',true);return}btn.disabled=true;var textoOriginal=btn.textContent;btn.textContent='BuscandoÔÇª';var q=DOS.rfq;var d=await 
+    Buscar Fornecedor Cadastro -> ao menos 1 filtro: categoria, nome ou CNPJ.',true);return}btn.disabled=true;var textoOriginal=btn.textContent;btn.textContent='BuscandoÔÇª';var d=await 
+    Consultar CNPJ Cadastro -> eview');if(!prev)return;var digitos=cnpj.replace(/\D/g,'');if(digitos.length!==14){prev.innerHTML='';return}prev.innerHTML='ConsultandoÔÇª';var d=await 
+    Convidar Fornecedor -> almente informando o e-mail.',true);return}btn.disabled=true;var tpl=el('sug_tpl').value,okc=0;for(var i=0;i<sel.length;i++){var s=sel[i];var r=await 
+    Convidar Fornecedor -> ('m_email').value.trim();if(!nome||!email||email.indexOf('@')===-1){toast('Informe nome e e-mail v├ílidos.',true);return}btn.disabled=true;var r=await 
+
+Sugerir no front: 65297
+">Categoria: '+esc(s.categoria)+'</div>':'')+(s.homologado?'<span class="badge-n" style="margin-left:4px">'+(s.homologado==='S'?'Homologado':'N├úo homologado')+'</span>':'')+(s.ultimaParticipacao?'<div class="sub" style="margin:2px 0 0">├Ültima participa├º├úo: '+fdate(s.ultimaParticipacao)+'</div>':'')+'</div></div>';}).join('')+aviso+'<div class="acao-bar"><label style="margin:0" for="sug_tpl">Template:</label><select id="sug_tpl" style="max-width:240px">'+tplOptions()+'</select><button class="btn mini" onclick="convidarSugeridos(this)">Convidar selecionados</button></div>';}async function sugerir(btn){btn.disabled=true;btn.textContent='Consultando IAÔÇª';var q=DOS.rfq;var d=await api(W51,{acao:'Sugerir Fornecedores',item:q.item,categoria:'',qtd:q.qtd,valor:q.valor});btn.disabled=false;btn.textContent='Sugest├úo autom├ítica';var lst=[];try{lst=JSON.parse(d.sugestoes_json||'[]')}catch(e){}if(!lst.length){toast('A IA n├úo retornou sugest├Áes para este item.',true);return}renderSugestoes(lst,'Sugest├Áes da IA',null);}async function buscarFornecedorIA(btn){var termo=(el('busca_ia_termo')?el('busca_ia_termo').value:'').trim();if(!termo){toast('Digite palavras para buscar.',true);return}btn.disabled=true;var textoOriginal=btn.textContent;btn.textContent='BuscandoÔÇª';var q=DOS.rfq;var d=await api(W51,{acao:'Buscar Fornecedor IA',termos:termo,item:q.item,qtd:q.qtd,valor:q.valor});btn.disabled=false;btn.textContent=textoOriginal;var lst=[];try{lst=JSON.parse(d.resultados_json||'[]')}catch(e){}renderSugestoes(lst,'Resultados da busca',d.aviso_geral);}async function buscarFornecedorCadastro(btn)

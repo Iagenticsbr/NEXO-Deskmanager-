@@ -1,0 +1,16 @@
+try:
+            data = api_request("POST", "https://api.desk.ms/TablesMaestro5", {"Chave": 70})
+            row = data.get("TTableMaestro", {}) if isinstance(data, dict) else {}
+        except Exception:
+            row = {}
+        try:
+            data2 = api_request("POST", "https://api.desk.ms/TablesMaestro28/lista", {"Pesquisa": "__CONFIG_APROVADOR_OBRIGATORIO__", "Ativo": "1"})
+            linhas2 = data2.get("root", []) if isinstance(data2, dict) else []
+            cfg_toggle = next((x for x in linhas2 if x.get("Campo26") == "__CONFIG_APROVADOR_OBRIGATORIO__"), {})
+            row = dict(row)
+            row["Campo58"] = cfg_toggle.get("Campo31", "N")
+        except Exception:
+            pass
+        return row
+    def _money(value):
+        raw = str(value or "").strip().replace

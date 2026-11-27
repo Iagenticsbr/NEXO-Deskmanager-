@@ -1,0 +1,6 @@
+﻿[trivial] HTTP 200 1.2s len(system)=21 len(user)=23 -> {"response": "{\"resposta\": \"Ol├í! Tudo bem? Como posso ajudar voc├¬ hoje?\"}"}
+[prompt original, 2 candidatos] HTTP 200 2.5s len(system)=1149 len(user)=368 -> null
+[prompt original sem aspas escapadas] HTTP 200 3.3s len(system)=1149 len(user)=368 -> null
+[prompt curto] HTTP 200 3.5s len(system)=272 len(user)=368 -> null
+[prompt curto, 15 candidatos] HTTP 200 4.2s len(system)=272 len(user)=1815 -> null
+[prompt original, 15 candidatos] HTTP 200 4.0s len(system)=1149 len(user)=1815 -> null

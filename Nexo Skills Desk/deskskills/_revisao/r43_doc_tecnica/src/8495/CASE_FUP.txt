@@ -1,0 +1,4 @@
+{
+ "name": "CASE_FUP",
+ "statement": "{{BEGIN_init.acao}}=\"FUP\""
+}

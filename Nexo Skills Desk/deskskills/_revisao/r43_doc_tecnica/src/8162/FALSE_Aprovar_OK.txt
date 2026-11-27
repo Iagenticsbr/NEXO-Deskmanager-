@@ -1,0 +1,8 @@
+{
+ "name": "FALSE_Aprovar_OK",
+ "return": {
+  "ok": "N",
+  "erro": "{{PARSE_Aprovar_RC.erro}}",
+  "pass": true
+ }
+}

@@ -1,0 +1,5 @@
+﻿LISTAR compile OK (3697 bytes)
+LISTAR guard aplicado + compile OK (6173 bytes)
+EDITAR compile OK (7309 bytes)
+EDITAR guard aplicado + compile OK (9785 bytes)
+TODOS OK

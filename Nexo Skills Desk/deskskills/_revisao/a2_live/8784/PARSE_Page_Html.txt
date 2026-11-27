@@ -1,0 +1,405 @@
+<!DOCTYPE htm>
+<html lang="pt-BR">
+<head><script>(function(){try{window.localStorage.getItem('__ls_probe__');}catch(e){var _m={};Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:function(k){return Object.prototype.hasOwnProperty.call(_m,k)?_m[k]:null;},setItem:function(k,v){_m[k]=String(v);},removeItem:function(k){delete _m[k];},clear:function(){_m={};},key:function(i){return Object.keys(_m)[i]||null;},get length(){return Object.keys(_m).length;}}});}try{window.sessionStorage.getItem('__ss_probe__');}catch(e2){var _s={};Object.defineProperty(window,'sessionStorage',{configurable:true,value:{getItem:function(k){return Object.prototype.hasOwnProperty.call(_s,k)?_s[k]:null;},setItem:function(k,v){_s[k]=String(v);},removeItem:function(k){delete _s[k];},clear:function(){_s={};}}});}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Central de Compradores | Desk Manager</title>
+<style>:root{--escuro:#060E28;--vibrante:#0237FF;--azul:#0062FF;--claro:#A9DBFF;--cinza:#EEF2FB;--white:#FFFFFF;--mut:#4A5565;--faint:#8B96A8;--line:rgba(6,14,40,.10);--line-soft:rgba(6,14,40,.06);--ok:#009B3A;--oksf:#E4F3EA;--warn:#B9770E;--warnsf:#FAF0D6;--err:#D92D20;--errsf:#FDEBEC;--font:'Hanken Grotesk',system-ui,sans-serif;--r:16px;--r-sm:10px;--shadow:0 1px 2px rgba(6,14,40,.04),0 10px 28px rgba(6,14,40,.07)}*{box-sizing:border-box;margin:0;padding:0}body{font-family:var(--font);background:var(--cinza);color:var(--escuro);font-size:14px;line-height:1.5}
+.topbar{background:rgba(255,255,255,.85);border-bottom:1px solid var(--line);padding:14px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:30}
+.topbar b{font-size:15.5px;font-weight:600;margin-right:auto}
+.btn{background:var(--vibrante);color:#fff;border:0;border-radius:var(--r-sm);padding:10px 18px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:var(--font)}
+.btn.sec{background:var(--white);color:var(--vibrante);border:1px solid var(--claro)}
+.btn.ghost{background:var(--white);color:var(--mut);border:1px solid var(--line)}
+.btn.danger{background:var(--err)}
+.btn.mini{padding:7px 13px;font-size:12.5px;border-radius:9px}
+.btn:disabled{opacity:.5;cursor:default}
+.wrap{max-width:1100px;margin:24px auto;padding:0 20px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:18px;box-shadow:var(--shadow)}
+h2{font-size:16.5px;font-weight:600;margin-bottom:4px}
+.sub{color:var(--mut);font-size:12.5px;margin-bottom:14px}
+.tabs{display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.tab{padding:10px 14px;border:0;background:none;font-size:13.5px;font-weight:600;color:var(--faint);cursor:pointer;border-bottom:2.5px solid transparent;font-family:var(--font)}
+.tab.ativa{color:var(--vibrante);border-bottom-color:var(--vibrante)}
+.empty{color:var(--faint);font-size:13px;padding:28px 14px;text-align:center;background:var(--cinza);border-radius:var(--r-sm)}
+.callout{border-left:3px solid var(--warn);background:var(--warnsf);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:13px 16px;margin-bottom:14px;font-size:13px}
+.linha-c{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line-soft);flex-wrap:wrap}
+.linha-c:first-child{border-top:0}
+.linha-c .info{flex:1;min-width:220px}
+.linha-c .nome{font-weight:600}
+.linha-c .mail{font-size:12px;color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:600;background:var(--cinza);color:var(--mut)}
+.chip.blue{background:var(--claro);color:var(--vibrante)}
+.chip.ok{background:var(--oksf);color:var(--ok)}
+.chip.warn{background:var(--warnsf);color:var(--warn)}
+.chips-wrap{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+label{display:block;font-size:12px;color:var(--mut);font-weight:600;margin:14px 0 5px}
+input,select{width:100%;padding:10px 13px;border:1px solid var(--line);border-radius:var(--r-sm);font-size:13.5px;font-family:var(--font);background:var(--white)}
+.frm2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.acao-bar{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;align-items:center}
+.overlay{position:fixed;inset:0;background:rgba(6,14,40,.55);z-index:50;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:32px 12px}
+.overlay.aberto{display:flex}
+.painel{background:var(--white);border-radius:20px;max-width:620px;width:100%;padding:22px 26px;position:relative}
+.fechar{position:absolute;top:18px;right:18px;background:var(--cinza);border:0;border-radius:9px;width:32px;height:32px;font-size:16px;cursor:pointer;color:var(--mut)}
+.cat-pick{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line-soft)}
+.cat-pick:first-child{border-top:0}
+.cat-pick input[type=text]{flex:1}
+.cat-pick label{display:flex;align-items:center;gap:4px;font-size:11.5px;margin:0;white-space:nowrap}
+.cat-pick input[type=checkbox]{width:auto}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--escuro);color:#fff;padding:12px 22px;border-radius:var(--r-sm);font-size:13.5px;z-index:99;display:none}
+#toast.err{background:var(--err)}
+.spin{color:var(--faint);font-size:13px;padding:20px;text-align:center}
+.chk{display:flex;gap:8px;align-items:center;margin:6px 0;font-weight:500;color:var(--escuro)}.chk input{width:auto}@media(max-width:720px){.frm2{grid-template-columns:1fr}.topbar{padding:10px 14px}.wrap{padding:0 12px;margin:14px auto}.card{padding:16px}.tabs{overflow-x:auto}.tab{white-space:nowrap}}.sw{position:relative;display:inline-block;width:46px;height:26px;flex-shrink:0}.sw input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}.sw .trk{position:absolute;inset:0;background:#C9D0DC;border-radius:99px;transition:.18s}.sw .trk:before{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.18s;box-shadow:0 1px 3px rgba(6,14,40,.3)}.sw input:checked+.trk{background:var(--vibrante)}.sw input:checked+.trk:before{transform:translateX(20px)}.sw input:focus-visible+.trk{outline:2px solid var(--vibrante);outline-offset:2px}.sw input:disabled+.trk{opacity:.5}
+.fo-tb{width:100%;border-collapse:collapse;margin-top:12px}.fo-tb th,.fo-tb td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line-soft);font-size:13px}.fo-tb th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);background:var(--cinza)}.tw{overflow-x:auto}.box-ok{background:var(--oksf);color:#065f2b;border-radius:var(--r-sm);padding:12px 14px;margin-top:12px;font-size:13px}.box-err{background:var(--errsf);color:#8a1c14;border-radius:var(--r-sm);padding:12px 14px;margin-top:12px;font-size:13px}
+.mq-card{background:#fff;border:1px solid var(--line,rgba(6,14,40,.1));border-radius:16px;padding:14px 16px;margin-bottom:12px}.mq-card .mq-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.mq-card h3{font-size:15px;margin:0 0 2px}.mq-sub{font-size:12.5px;color:var(--faint,#8B96A8)}.mq-chip{display:inline-block;border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:700}.mq-chip.pend{background:#FFF4E0;color:#B9770E}.mq-chip.ok{background:#E3F6EA;color:#009B3A}.mq-chip.err{background:#FDE7E5;color:#D92D20}.mq-chip.neu{background:#EEF2FB;color:#4A5565}.mq-trail{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}.mq-step{font-size:11.5px;border:1px solid var(--line-soft,rgba(6,14,40,.06));border-radius:8px;padding:4px 8px;color:var(--muted,#4A5565)}.mq-items{margin-top:8px;font-size:13px;color:var(--muted,#4A5565)}.mq-ed{margin-top:10px;border-top:1px solid var(--line-soft,rgba(6,14,40,.06));padding-top:10px;display:none}.mq-ed.open{display:block}.mq-ed .frm2{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.mq-ed label{font-size:11.5px;font-weight:600;color:var(--muted,#4A5565);display:block;margin-bottom:3px}.mq-ed input,.mq-ed select,.mq-ed textarea{width:100%;padding:7px 9px;border:1px solid var(--line,rgba(6,14,40,.1));border-radius:8px;font:inherit}</style>
+</head>
+<body>
+<div class="topbar">
+<span class="nxlogo" style="display:inline-flex;align-items:center;gap:8px;vertical-align:middle"><svg viewBox="0 0 330 243" width="28" height="20" role="img" aria-label="Nexo"><defs><linearGradient id="nxg84" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="316" y2="0"><stop offset="0" stop-color="#6B9EF8"/><stop offset=".38" stop-color="#6C66F3"/><stop offset=".72" stop-color="#7607E8"/><stop offset="1" stop-color="#3B1478"/></linearGradient></defs><g fill="none" stroke="url(#nxg84)" stroke-width="14"><circle cx="45" cy="121" r="24"/><circle cx="45" cy="201" r="24"/><circle cx="125" cy="41" r="24"/><circle cx="125" cy="121" r="24"/><circle cx="125" cy="201" r="24"/><circle cx="205" cy="121" r="24"/><circle cx="285" cy="201" r="24"/><path d="M45 145v32M125 65v32M142 184l46-46M222 138l46 46"/></g></svg><span style="font-weight:800;letter-spacing:-.02em;font-size:15px;color:#131723;font-family:inherit">Nexo</span></span><b>Acessos e compradores</b>
+<span id="topbar_ts" style="font-size:11.5px;color:var(--faint)"></span>
+<button class="btn sec mini" onclick="boot()">Atualizar</button>
+</div>
+<div class="wrap">
+<div class="card" id="alerta_card" style="display:none">
+<div class="callout" id="alerta_sem_comprador"></div>
+</div>
+<div class="card">
+<div class="tabs">
+<button class="tab ativa" data-tab="compradores" onclick="tab('compradores')">Compradores</button>
+<button class="tab" data-tab="times" onclick="tab('times')">Times</button>
+<button class="tab" data-tab="categorias" onclick="tab('categorias')">Categorias</button>
+<button class="tab" data-tab="aprovacoes" onclick="tab('aprovacoes')">Minhas Aprovações</button><button class="tab" data-tab="acessos" onclick="tab('acessos')">Acessos</button><button class="tab" data-tab="fluxo" onclick="tab('fluxo')">Fluxo de aprovação</button><button class="tab" data-tab="fornecedores" onclick="tab('fornecedores')">Fornecedores</button><button class="tab" data-tab="minhas" onclick="tab('minhas')">Minhas requisições</button><button class="tab" data-tab="centros" onclick="tab('centros')">Centros de custo</button>
+</div>
+<div id="tb_compradores">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+<h2 style="margin:0">Compradores vinculados</h2>
+<button class="btn mini" onclick="abrirEdicao()">+ Adicionar comprador</button>
+</div>
+<p class="sub">Cada comprador vê, de uma vez, quais categorias e times atende. Mudar um vínculo aqui muda a fila do comprador imediatamente, sem deploy.</p>
+<div id="lista_compradores"></div>
+</div>
+<div id="tb_times" style="display:none">
+<h2>Times</h2>
+<p class="sub">Compradores agrupados por time atendido.</p>
+<div id="lista_times"></div>
+</div>
+<div id="tb_categorias" style="display:none">
+<h2>Categorias</h2>
+<p class="sub">Comprador padrão de cada categoria (usado na roteirização automática da RC aprovada).</p>
+<div id="lista_categorias"></div>
+</div>
+<div id="tb_aprovacoes" style="display:none">
+<h2>Minhas Aprovações</h2>
+<p class="sub">RCs pendentes em que você é o aprovador indicado. Aprovar libera a RC para a fila do comprador da categoria; reprovar devolve ao solicitante com o motivo.</p>
+<div class="frm2" style="margin-bottom:14px">
+<div><label for="ap_nome_aprovador">Eu sou (nome do aprovador)</label><input id="ap_nome_aprovador" type="text" placeholder="Digite seu nome" onchange="carregarPendenciasAprovador()"></div>
+</div>
+<div id="ap_lista_pendentes"></div>
+<h2 style="margin-top:20px;font-size:14px">RCs da equipe (somente leitura)</h2>
+<div id="ap_lista_equipe"></div>
+</div>
+<div id="tb_acessos" style="display:none">
+<h2>Acessos ao Nexo</h2>
+<p class="sub">Todo usuário cadastrado como solicitante já abre requisições e acompanha as suas. Aqui você libera os demais perfis: <b>Gestor</b> aprova as RCs da equipe, <b>Comprador</b> aprova alçadas, negocia cotações e vê o spend, e <b>Torre de Controle</b> (master) configura tudo e libera acessos. Cada pessoa só vê as telas do seu perfil.</p>
+<div class="frm2">
+<div><label for="ac_operador">Pessoa</label><select id="ac_operador"></select></div>
+<div><label>Perfis liberados</label>
+<label class="chk"><input type="checkbox" id="ac_gestor"> Gestor</label>
+<label class="chk"><input type="checkbox" id="ac_comprador"> Comprador</label>
+<label class="chk"><input type="checkbox" id="ac_master"> Torre de Controle (master)</label><label for="ac_alias">Nome nas aprovações (se diferente do nome do usuário)</label><input id="ac_alias" type="text" placeholder="Ex.: Rodrigo"></div>
+</div>
+<div class="acao-bar"><button class="btn" onclick="salvarAcesso()">Liberar acesso</button></div>
+<h2 style="margin-top:22px;font-size:14px">Quem tem acesso hoje</h2>
+<div id="lista_acessos"></div>
+</div>
+<div id="tb_fluxo" style="display:none">
+<h2>Aprovação do gestor da área</h2>
+<p class="sub">Ligado: o solicitante escolhe o gestor no campo <b>Sugerir aprovador</b> e a RC só segue para compras depois que ele aprovar. Desligado: o campo some do formulário e a RC segue direto para a alçada e para compras. Cada cliente decide.</p>
+<div class="linha-c"><div class="info"><div class="nome">Exigir aprovação do gestor</div><div class="mail" id="fx_estado">Carregando…</div></div><label class="sw" title="Ligar ou desligar"><input type="checkbox" id="fx_toggle" role="switch" aria-label="Exigir aprovação do gestor" onchange="salvarFluxo()" disabled><span class="trk"></span></label></div>
+<h2 style="margin-top:22px;font-size:14px">Gestores que aparecem em “Sugerir aprovador”</h2>
+<p class="sub">São as pessoas com o perfil Gestor na aba Acessos (menu Equipe e acessos).</p>
+<div id="fx_gestores"></div>
+</div>
+<div id="tb_fornecedores" style="display:none">
+<h2>Base de fornecedores</h2>
+<p class="sub">Fornecedores cadastrados que podem ser convidados nas cotações. Suba uma planilha CSV com as colunas <b>nome; cnpj; email; categoria</b> — duplicados (CNPJ, e-mail ou nome) são ignorados.</p>
+<div class="acao-bar" style="margin-top:0"><input id="fo_busca" type="text" placeholder="Buscar por nome, CNPJ ou categoria" aria-label="Buscar fornecedor" oninput="renderFornecedores()" style="max-width:320px"><button class="btn sec mini" type="button" onclick="el('fo_arquivo').click()">Importar planilha (CSV)</button><input id="fo_arquivo" type="file" accept=".csv,text/csv,text/plain" style="display:none" onchange="lerCSV(this)"><button class="btn ghost mini" type="button" onclick="modeloCSV()">Baixar modelo</button></div>
+<div id="fo_preview"></div>
+<div id="lista_fornecedores" class="tw"></div>
+</div>
+<div id="tb_minhas" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Minhas requisições</h2><button class="btn sec mini" type="button" onclick="carregarMinhas()">Atualizar</button></div><p class="sub" id="mq_ts">Suas requisições, com a trilha de aprovação. Enquanto pendentes, você pode editá-las.</p><div id="mq_lista"><div class="spin">Carregando…</div></div></div><div id="tb_centros" style="display:none"><h2>Centros de custo (ERP)</h2><p class="sub">Suba uma planilha CSV (ou XLSX exportado como CSV) com as colunas <b>empresa; unidade; codigo; descricao; pai; ativo</b>. A hierarquia (empresa &rarr; unidade &rarr; centro de custo) passa a aparecer no formulário da RC como seletor em cascata. Inativos não aparecem para seleção.</p><div class="acao-bar" style="margin-top:0"><button class="btn sec mini" type="button" onclick="el('cc_arquivo').click()">Importar planilha (CSV)</button><input id="cc_arquivo" type="file" accept=".csv,text/csv,text/plain" style="display:none" onchange="lerCSVCentros(this)"><button class="btn ghost mini" type="button" onclick="modeloCSVCentros()">Baixar modelo</button><button class="btn ghost mini" type="button" onclick="carregarCentros()">Atualizar</button></div><div id="cc_preview"></div><div id="cc_lista" class="tw"></div></div>
+</div>
+</div>
+
+<div class="overlay" id="ov_edicao"><div class="painel">
+<button class="fechar" onclick="fechar('ov_edicao')">&times;</button>
+<h2 id="ed_titulo">Adicionar comprador</h2>
+<div class="frm2">
+<div><label for="ed_operador">Operador</label><select id="ed_operador" onchange="onOperadorChange()"></select></div>
+<div><label for="ed_email">E-mail</label><input id="ed_email" type="email" disabled></div>
+</div>
+<label>Categorias atendidas</label>
+<div id="ed_categorias_lista"></div>
+<button type="button" class="btn ghost mini" style="margin-top:8px" onclick="addCategoriaEdicao()">+ Adicionar categoria</button>
+<label>Times atendidos</label>
+<div id="ed_times_chips" class="chips-wrap"></div>
+<div class="acao-bar">
+<input id="ed_time_custom" type="text" placeholder="Nome do time" style="max-width:220px">
+<button type="button" class="btn ghost mini" onclick="addTimeEdicao()">Adicionar time</button>
+</div>
+<div class="acao-bar" style="justify-content:space-between;margin-top:20px">
+<button type="button" class="btn danger mini" id="btn_remover_comprador" style="display:none" onclick="removerComprador()">Remover comprador</button>
+<button class="btn" onclick="salvarComprador()">Salvar</button>
+</div>
+</div></div>
+
+<div id="toast"></div>
+<script>
+var WEBHOOK = "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8784.HO82uGCsE3WPlmIRloYjzDpfDZuiH7Ehq0cNZ6LtAQxTrkv5aVePJqxd4kBOACvF";
+var D = {compradores: [], categorias: [], grupos: [], categorias_sem_comprador: []};
+var ED_CATEGORIAS = [];
+var ED_TIMES = [];
+var ED_CHAVE_EXISTENTE = "";
+function el(i){return document.getElementById(i)}
+function esc(s){var d=document.createElement('div');d.textContent=(s==null?'':s);return d.innerHTML}
+function toast(m,err){var t=el('toast');t.textContent=m;t.className=err?'err':'';t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none'},4200)}
+function fechar(id){el(id).classList.remove('aberto')}
+function abrir(id){el(id).classList.add('aberto')}
+async function api(payload){var r=await fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({ctx:(window.NX_CTX&&window.NX_CTX.ctx)||''},payload))});var t=await r.text();try{return JSON.parse(t)}catch(e){return {ok:'N',erro:'Resposta inesperada',raw:t.slice(0,180)}}}
+function marcarAtualizado(){var e=el('topbar_ts');if(!e)return;var d=new Date();var hh=String(d.getHours()).padStart(2,'0'),mm=String(d.getMinutes()).padStart(2,'0'),ss=String(d.getSeconds()).padStart(2,'0');e.textContent='Atualizado às '+hh+':'+mm+':'+ss;}
+function tab(t){document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('ativa',b.dataset.tab===t)});['compradores','times','categorias','aprovacoes','acessos','fluxo','fornecedores','minhas','centros'].forEach(function(x){el('tb_'+x).style.display=x===t?'block':'none'});if(t==='fluxo')carregarFluxo();if(t==='fornecedores')carregarFornecedores();if(t==='acessos')renderAcessos();if(t==='times')renderTimes();if(t==='categorias')renderCategorias();if(t==='aprovacoes')onEntrarAbaAprovacoes();if(t==='minhas')carregarMinhas();if(t==='centros')carregarCentros();}
+async function boot(){el('lista_compradores').innerHTML='<div class="spin">Carregando…</div>';var d=await api({acao:'ListarCompradoresConfig'});if(d.ok!=='S'){el('lista_compradores').innerHTML='<div class="empty">Erro: '+esc(d.erro||'')+'</div>';return}
+try{D.compradores=JSON.parse(d.compradores_json||'[]')}catch(e){D.compradores=[]}
+try{D.categorias=JSON.parse(d.categorias_json||'[]')}catch(e){D.categorias=[]}
+try{D.grupos=JSON.parse(d.grupos_json||'[]')}catch(e){D.grupos=[]}
+try{D.categorias_sem_comprador=JSON.parse(d.categorias_sem_comprador_json||'[]')}catch(e){D.categorias_sem_comprador=[]}
+renderAlerta();renderCompradores();marcarAtualizado();}
+function renderAlerta(){var box=el('alerta_card');if((NXV&&NXV!=='admin')||!D.categorias_sem_comprador.length){box.style.display='none';return}box.style.display='block';el('alerta_sem_comprador').innerHTML='<b>Categorias sem comprador:</b> '+D.categorias_sem_comprador.map(esc).join(', ')+'. RCs nessas categorias vão para a fila do gestor de compras até alguém ser vinculado.';}
+function renderCompradores(){if(!D.compradores.length){el('lista_compradores').innerHTML='<div class="empty">Nenhum comprador vinculado ainda.</div>';return}
+el('lista_compradores').innerHTML=D.compradores.map(function(c){var cats=(c.categorias||[]).map(function(cc){return '<span class="chip'+(cc.padrao?' blue':'')+'">'+esc(cc.categoria)+(cc.padrao?' &middot; padrão':'')+'</span>'}).join(' ');var tms=(c.times||[]).map(function(t){return '<span class="chip">'+esc(t)+'</span>'}).join(' ');return '<div class="linha-c"><div class="info"><div class="nome">'+esc(c.nome)+'</div><div class="mail">'+esc(c.email)+'</div><div class="chips-wrap">'+(cats||'<span class="chip warn">Sem categoria</span>')+'</div><div class="chips-wrap" style="margin-top:4px">'+(tms||'')+'</div></div><button class="btn ghost mini" onclick="abrirEdicao(\''+esc(c.chave)+'\')">Editar</button></div>';}).join('');}
+function renderTimes(){var porTime={};D.compradores.forEach(function(c){(c.times||[]).forEach(function(t){porTime[t]=porTime[t]||[];porTime[t].push(c.nome);});});var nomes=Object.keys(porTime).sort();if(!nomes.length){el('lista_times').innerHTML='<div class="empty">Nenhum time vinculado ainda.</div>';return}
+el('lista_times').innerHTML=nomes.map(function(t){return '<div class="linha-c"><div class="info"><div class="nome">'+esc(t)+'</div><div class="chips-wrap">'+porTime[t].map(function(n){return '<span class="chip">'+esc(n)+'</span>'}).join('')+'</div></div></div>';}).join('');}
+function renderCategorias(){var porCat={};D.compradores.forEach(function(c){(c.categorias||[]).forEach(function(cc){porCat[cc.categoria]=porCat[cc.categoria]||[];porCat[cc.categoria].push({nome:c.nome,padrao:cc.padrao});});});var nomes=Object.keys(porCat).sort();var semComprador=D.categorias_sem_comprador||[];var todas=Array.from(new Set(nomes.concat(semComprador))).sort();if(!todas.length){el('lista_categorias').innerHTML='<div class="empty">Nenhuma categoria encontrada ainda.</div>';return}
+el('lista_categorias').innerHTML=todas.map(function(cat){var compradoresCat=porCat[cat]||[];var padrao=compradoresCat.find(function(x){return x.padrao});if(!compradoresCat.length)return '<div class="linha-c"><div class="info"><div class="nome">'+esc(cat)+'</div><span class="chip warn">Sem comprador vinculado</span></div></div>';return '<div class="linha-c"><div class="info"><div class="nome">'+esc(cat)+'</div><div class="chips-wrap">'+compradoresCat.map(function(x){return '<span class="chip'+(x.padrao?' blue':'')+'">'+esc(x.nome)+(x.padrao?' &middot; padrão':'')+'</span>'}).join('')+'</div></div></div>';}).join('');}
+async function abrirEdicao(chave){ED_CHAVE_EXISTENTE=chave||'';el('ed_titulo').textContent=chave?'Editar comprador':'Adicionar comprador';el('btn_remover_comprador').style.display=chave?'inline-block':'none';
+var dOps=await api({acao:'ListarOperadoresDisponiveis'});var ops=[];try{ops=JSON.parse(dOps.operadores_json||'[]')}catch(e){}
+var sel=el('ed_operador');sel.innerHTML='<option value="">Selecione…</option>'+ops.map(function(o){return '<option value="'+esc(o.chave)+'" data-email="'+esc(o.email)+'" data-nome="'+esc(o.nome)+'">'+esc(o.nome)+'</option>'}).join('');
+var existente=chave?D.compradores.find(function(c){return c.chave===chave}):null;
+if(existente){sel.value=existente.chave_operador;el('ed_email').value=existente.email;ED_CATEGORIAS=JSON.parse(JSON.stringify(existente.categorias||[]));ED_TIMES=(existente.times||[]).slice();}
+else{sel.value='';el('ed_email').value='';ED_CATEGORIAS=[];ED_TIMES=[];}
+renderCategoriasEdicao();renderTimesEdicao();abrir('ov_edicao');}
+function onOperadorChange(){var sel=el('ed_operador');var opt=sel.options[sel.selectedIndex];el('ed_email').value=opt?(opt.dataset.email||''):'';}
+function renderCategoriasEdicao(){el('ed_categorias_lista').innerHTML=ED_CATEGORIAS.map(function(c,i){return '<div class="cat-pick"><input type="text" value="'+esc(c.categoria)+'" placeholder="Nome da categoria" onchange="ED_CATEGORIAS['+i+'].categoria=this.value"><label><input type="checkbox" '+(c.padrao?'checked':'')+' onchange="ED_CATEGORIAS['+i+'].padrao=this.checked"> Padrão</label><button type="button" class="btn ghost mini" onclick="removerCategoriaEdicao('+i+')">&times;</button></div>';}).join('')||'<p class="sub">Nenhuma categoria ainda.</p>';}
+function addCategoriaEdicao(){ED_CATEGORIAS.push({categoria:'',padrao:false});renderCategoriasEdicao();}
+function removerCategoriaEdicao(i){ED_CATEGORIAS.splice(i,1);renderCategoriasEdicao();}
+function renderTimesEdicao(){el('ed_times_chips').innerHTML=ED_TIMES.map(function(t,i){return '<span class="chip blue">'+esc(t)+' <span style="cursor:pointer" onclick="removerTimeEdicao('+i+')">&times;</span></span>';}).join('')||'<span class="sub">Nenhum time ainda.</span>';}
+function addTimeEdicao(){var v=(el('ed_time_custom').value||'').trim();if(!v)return;if(ED_TIMES.indexOf(v)===-1)ED_TIMES.push(v);el('ed_time_custom').value='';renderTimesEdicao();}
+function removerTimeEdicao(i){ED_TIMES.splice(i,1);renderTimesEdicao();}
+async function salvarComprador(){var sel=el('ed_operador');var opt=sel.options[sel.selectedIndex];if(!sel.value){toast('Selecione um operador.',true);return}
+var categoriasValidas=ED_CATEGORIAS.filter(function(c){return c.categoria&&c.categoria.trim()});
+var r=await api({acao:'SalvarComprador',chave_operador:sel.value,nome:opt.dataset.nome,email:opt.dataset.email,categorias:categoriasValidas,times:ED_TIMES});
+if(r.ok==='S'){toast('Comprador salvo.');fechar('ov_edicao');boot()}else{toast('Falha: '+esc(r.erro||''),true)}}
+async function removerComprador(){if(!ED_CHAVE_EXISTENTE)return;if(!confirm('Remover este comprador da central de controle?'))return;var r=await api({acao:'RemoverComprador',chave:ED_CHAVE_EXISTENTE});if(r.ok==='S'){toast('Comprador removido.');fechar('ov_edicao');boot()}else{toast('Falha: '+esc(r.erro||''),true)}}
+
+var AP_PENDENTES=[],AP_EQUIPE=[];
+function onEntrarAbaAprovacoes(){
+var sel=el('ap_nome_aprovador');
+if(sel && !sel.value && NXC && (NXC.alias||NXC.nome)) sel.value=NXC.alias||NXC.nome;
+if(sel && !sel.value && localStorage.getItem('nx_nome_aprovador')) sel.value=localStorage.getItem('nx_nome_aprovador');
+if(sel && sel.value) carregarPendenciasAprovador();
+}
+function renderPendentesAprovacao(){
+var box=el('ap_lista_pendentes');
+if(!AP_PENDENTES.length){box.innerHTML='<div class="empty">Nenhuma RC pendente de aprovação.</div>';return}
+box.innerHTML=AP_PENDENTES.map(function(p,i){
+return '<div class="linha-c"><div class="info"><div class="nome">'+esc(p.rc)+' — '+esc(p.item)+'</div>'+
+'<div class="mail">Solicitante: '+esc(p.solicitante)+' · Centro de custo: '+esc(p.centro_custo)+' · Data: '+esc(p.data_solicitacao)+'</div>'+
+'<div class="chip blue" style="margin-top:4px">R$ '+esc(p.valor)+'</div></div>'+
+'<div style="display:flex;gap:6px;flex-wrap:wrap">'+
+'<button class="btn ok mini" onclick="aprovarRC('+i+')">Aprovar</button>'+
+'<button class="btn danger mini" onclick="abrirReprovar('+i+')">Reprovar</button>'+
+'<button class="btn ghost mini" onclick="abrirDelegar('+i+')">Delegar</button>'+
+'</div></div>'+
+'<div id="ap_reprovar_'+i+'" style="display:none;padding:10px 0"><input type="text" id="ap_motivo_'+i+'" placeholder="Motivo da reprovação (obrigatório)" style="margin-bottom:6px"><button class="btn danger mini" onclick="reprovarRC('+i+')">Confirmar reprovação</button></div>'+
+'<div id="ap_delegar_'+i+'" style="display:none;padding:10px 0"><input type="text" id="ap_delegado_'+i+'" placeholder="Nome de quem vai receber a aprovação"><button class="btn ghost mini" style="margin-top:6px" onclick="delegarRC('+i+')">Confirmar delegação</button></div>';
+}).join('');
+}
+function renderEquipeAprovacao(){
+var box=el('ap_lista_equipe');
+if(!AP_EQUIPE.length){box.innerHTML='<div class="empty">Nenhuma RC da equipe.</div>';return}
+box.innerHTML=AP_EQUIPE.map(function(p){return '<div class="linha-c"><div class="info"><div class="nome">'+esc(p.rc)+' — '+esc(p.item)+'</div><div class="mail">Solicitante: '+esc(p.solicitante)+' · Aprovador: '+esc(p.aprovador_efetivo)+'</div></div></div>';}).join('');
+}
+async function carregarPendenciasAprovador(){
+var nome=(el('ap_nome_aprovador').value||'').trim();
+if(!nome)return;
+localStorage.setItem('nx_nome_aprovador',nome);
+var d=await api({acao:'ListarPendenciasAprovadorIndicado',nome_aprovador:nome});
+if(d.ok!=='S'){toast('Falha: '+esc(d.erro||''),true);return}
+try{AP_PENDENTES=JSON.parse(d.pendentes_json||'[]')}catch(e){AP_PENDENTES=[]}
+try{AP_EQUIPE=JSON.parse(d.equipe_json||'[]')}catch(e){AP_EQUIPE=[]}
+renderPendentesAprovacao();renderEquipeAprovacao();
+}
+async function aprovarRC(i){
+var p=AP_PENDENTES[i];var nome=(el('ap_nome_aprovador').value||'').trim();
+var r=await api({acao:'AprovarRCIndicada',rc_pacote:p.pacote,aprovador:nome});
+if(r.ok==='S'){toast('RC aprovada.');carregarPendenciasAprovador()}else{toast('Falha: '+esc(r.erro||''),true)}
+}
+function abrirReprovar(i){el('ap_reprovar_'+i).style.display='block'}
+async function reprovarRC(i){
+var p=AP_PENDENTES[i];var nome=(el('ap_nome_aprovador').value||'').trim();
+var motivo=(el('ap_motivo_'+i).value||'').trim();
+if(!motivo){toast('Informe o motivo da reprovação.',true);return}
+var r=await api({acao:'ReprovarRCIndicada',rc_pacote:p.pacote,aprovador:nome,motivo:motivo});
+if(r.ok==='S'){toast('RC reprovada.');carregarPendenciasAprovador()}else{toast('Falha: '+esc(r.erro||''),true)}
+}
+function abrirDelegar(i){el('ap_delegar_'+i).style.display='block'}
+async function delegarRC(i){
+var p=AP_PENDENTES[i];var nome=(el('ap_nome_aprovador').value||'').trim();
+var delegado=(el('ap_delegado_'+i).value||'').trim();
+if(!delegado){toast('Informe para quem delegar.',true);return}
+var r=await api({acao:'DelegarAprovacaoIndicada',rc_pacote:p.pacote,aprovador_original:nome,delegado_para:delegado});
+if(r.ok==='S'){toast('Aprovação delegada para '+esc(delegado)+'.');carregarPendenciasAprovador()}else{toast('Falha: '+esc(r.erro||''),true)}
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')fechar('ov_edicao')});
+
+var NXC=window.NX_CTX||null,NXV=window.NX_VIEW||'';
+var PERFIS=[],OPS=[];
+var PF_NOME={master:'Torre de Controle',comprador:'Comprador',gestor:'Gestor'};
+async function renderAcessos(){
+var box=el('lista_acessos');box.innerHTML='<div class="spin">Carregando…</div>';
+var r=await api({acao:'ListarPerfis'});
+if(r.ok!=='S'){box.innerHTML='<div class="empty">Erro: '+esc(r.erro||'')+'</div>';return}
+try{PERFIS=JSON.parse(r.perfis_json||'[]')}catch(e){PERFIS=[]}
+if(!OPS.length){var o=await api({acao:'ListarOperadoresDisponiveis'});try{OPS=JSON.parse(o.operadores_json||'[]')}catch(e){OPS=[]}
+el('ac_operador').innerHTML='<option value="">Selecione…</option>'+OPS.map(function(x){return '<option value="'+esc(String(x.email).toLowerCase())+'">'+esc(x.nome)+' — '+esc(x.email)+'</option>'}).join('')}
+var at=PERFIS.filter(function(p){return p.ativo&&p.perfis.length});
+box.innerHTML=at.length?at.map(function(p){var ch=p.perfis.map(function(x){return '<span class="chip '+(x==='master'?'warn':'blue')+'">'+esc(PF_NOME[x]||x)+'</span>'}).join(' ');
+return '<div class="linha-c"><div class="info"><div class="nome">'+esc(p.nome||p.email)+'</div><div class="mail">'+esc(p.email)+'</div></div><div>'+ch+'</div>'+
+'<button class="btn ghost mini" data-em="'+esc(p.email)+'" onclick="editarAcesso(this.dataset.em)">Editar</button>'+
+'<button class="btn danger mini" data-em="'+esc(p.email)+'" onclick="revogarAcesso(this.dataset.em)">Revogar</button></div>'}).join(''):'<div class="empty">Ninguém com perfil liberado ainda.</div>';
+}
+function editarAcesso(em){var p=PERFIS.filter(function(x){return x.email===em})[0];if(!p)return;el('ac_operador').value=em;el('ac_alias').value=p.alias||'';['gestor','comprador','master'].forEach(function(k){el('ac_'+k).checked=p.perfis.indexOf(k)>-1});window.scrollTo(0,0)}
+async function gravarAcesso(em,perfis,ativo){
+var op=OPS.filter(function(x){return String(x.email).toLowerCase()===em})[0]||{};
+var p=PERFIS.filter(function(x){return x.email===em})[0]||{};
+var r=await api({acao:'SalvarPerfil',email:em,nome:op.nome||p.nome||'',chave_operador:op.chave||p.chave_operador||'',perfis:perfis,ativo:ativo,alias:(el('ac_alias').value||'').trim(),por:(NXC&&NXC.nome)||'master'});
+if(r.ok==='S'){toast(ativo==='N'?'Acesso revogado.':'Acesso liberado.');renderAcessos()}else{toast(r.erro||'Falha ao salvar o acesso.',true)}
+}
+function salvarAcesso(){var em=el('ac_operador').value;if(!em){toast('Selecione a pessoa.',true);return}
+var pf=['gestor','comprador','master'].filter(function(k){return el('ac_'+k).checked});
+if(!pf.length){toast('Marque ao menos um perfil (ou use Revogar).',true);return}gravarAcesso(em,pf,'S')}
+function revogarAcesso(em){gravarAcesso(em,[],'N')}
+function aplicarView(){
+var VIEWS={admin:['acessos','compradores','times','categorias'],fluxo:['fluxo'],fornecedores:['fornecedores'],aprovacoes:['aprovacoes'],minhas:['minhas'],centros:['centros']};
+var TIT={admin:'Equipe e acessos',fluxo:'Fluxo de aprovação',fornecedores:'Base de fornecedores',aprovacoes:'Minhas aprovações',minhas:'Minhas requisições',centros:'Centros de custo'};
+var v=VIEWS[NXV];if(!v)return;
+document.querySelectorAll('.tab').forEach(function(b){b.style.display=v.indexOf(b.dataset.tab)>-1?'':'none'});
+var bar=document.querySelector('.tabs');if(bar&&v.length===1)bar.style.display='none';
+var tb=document.querySelector('.topbar b');if(tb)tb.textContent=TIT[NXV];
+if(NXV==='aprovacoes'){var eq=el('ap_lista_equipe');if(eq){eq.style.display='none';if(eq.previousElementSibling)eq.previousElementSibling.style.display='none'}
+var inp=el('ap_nome_aprovador');if(inp&&NXC&&(NXC.alias||NXC.nome)){inp.value=NXC.alias||NXC.nome;inp.readOnly=true;if(inp.parentNode)inp.parentNode.style.display='none'}}
+tab(v[0])}
+
+var FX_GESTORES=[];
+async function carregarFluxo(){
+var r=await api({acao:'LerConfigNexo'});var t=el('fx_toggle');
+if(r.ok!=='S'){el('fx_estado').textContent='Erro: '+(r.erro||'');return}
+var c={};try{c=JSON.parse(r.config_json||'{}')}catch(e){}
+var on=((c.aprovacao_gestor||{}).ativo||'N')==='S';t.checked=on;t.disabled=false;estadoFluxo(on);
+var p=await api({acao:'ListarPerfis'});try{FX_GESTORES=JSON.parse(p.perfis_json||'[]').filter(function(x){return x.ativo&&x.perfis.indexOf('gestor')>-1})}catch(e){FX_GESTORES=[]}
+el('fx_gestores').innerHTML=FX_GESTORES.length?FX_GESTORES.map(function(g){return '<div class="linha-c"><div class="info"><div class="nome">'+esc(g.alias||g.nome||g.email)+'</div><div class="mail">'+esc(g.email)+'</div></div></div>'}).join(''):'<div class="callout">Nenhum gestor cadastrado. Enquanto não houver, o campo não aparece no formulário mesmo com o fluxo ligado. Libere o perfil Gestor em Equipe e acessos.</div>';
+}
+function estadoFluxo(on){el('fx_estado').textContent=on?'Ligado — RCs passam pelo gestor indicado antes de seguir.':'Desligado — RCs seguem direto para a alçada e compras.'}
+async function salvarFluxo(){var t=el('fx_toggle');t.disabled=true;var on=t.checked;
+var r=await api({acao:'SalvarConfigNexo',chave:'aprovacao_gestor',ativo:on?'S':'N'});t.disabled=false;
+if(r.ok==='S'){estadoFluxo(on);toast(on?'Aprovação do gestor ligada.':'Aprovação do gestor desligada.')}else{t.checked=!on;toast(r.erro||'Falha ao salvar.',true)}}
+var FORN=[],FO_LINHAS=[];
+async function carregarFornecedores(){el('lista_fornecedores').innerHTML='<div class="spin">Carregando…</div>';var r=await api({acao:'ListarFornecedores'});
+if(r.ok!=='S'){el('lista_fornecedores').innerHTML='<div class="empty">Erro: '+esc(r.erro||'')+'</div>';return}
+try{FORN=JSON.parse(r.fornecedores_json||'[]')}catch(e){FORN=[]}renderFornecedores()}
+function renderFornecedores(){var q=((el('fo_busca')||{}).value||'').toLowerCase();var l=FORN.filter(function(f){return !q||(f.nome+' '+f.cnpj+' '+f.categoria+' '+f.email).toLowerCase().indexOf(q)>-1});
+el('lista_fornecedores').innerHTML=l.length?'<table class="fo-tb"><thead><tr><th>Fornecedor</th><th>CNPJ</th><th>E-mail</th><th>Categoria</th></tr></thead><tbody>'+l.map(function(f){return '<tr><td><b>'+esc(f.nome)+'</b></td><td>'+esc(f.cnpj||'—')+'</td><td>'+esc(f.email||'—')+'</td><td>'+(f.categoria?'<span class="chip blue">'+esc(f.categoria)+'</span>':'—')+'</td></tr>'}).join('')+'</tbody></table><p class="sub" style="margin-top:8px">'+l.length+' fornecedor(es)</p>':'<div class="empty">Nenhum fornecedor encontrado.</div>'}
+function parseCSV(txt){txt=txt.replace(/^\uFEFF/,'');var first=txt.split(/\r?\n/)[0]||'';var sep=(first.split(';').length>=first.split(',').length)?';':',';var rows=[],row=[],cur='',q=false;
+for(var i=0;i<txt.length;i++){var ch=txt[i];if(q){if(ch==='"'){if(txt[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}else if(ch==='"')q=true;else if(ch===sep){row.push(cur);cur=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&txt[i+1]==='\n')i++;row.push(cur);cur='';if(row.join('').trim())rows.push(row);row=[]}else cur+=ch}
+row.push(cur);if(row.join('').trim())rows.push(row);return rows}
+function lerCSV(inp){var f=inp.files&&inp.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var rows=parseCSV(String(rd.result||''));inp.value='';if(!rows.length){toast('Arquivo vazio.',true);return}
+var h=rows[0].map(function(x){return x.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')});var tem=h.indexOf('nome')>-1||h.indexOf('fornecedor')>-1;var ix={nome:0,cnpj:1,email:2,categoria:3};
+if(tem){['nome','cnpj','email','categoria'].forEach(function(k){var j=h.indexOf(k);if(k==='nome'&&j<0)j=h.indexOf('fornecedor');if(j>-1)ix[k]=j});rows=rows.slice(1)}
+FO_LINHAS=rows.map(function(r,i){return {n:i+(tem?2:1),nome:(r[ix.nome]||'').trim(),cnpj:(r[ix.cnpj]||'').trim(),email:(r[ix.email]||'').trim(),categoria:(r[ix.categoria]||'').trim()}}).filter(function(x){return x.nome||x.cnpj||x.email});
+el('fo_preview').innerHTML=FO_LINHAS.length?'<div class="box-ok">'+FO_LINHAS.length+' linha(s) lidas de <b>'+esc(f.name)+'</b>. <button class="btn mini" type="button" onclick="importarFornecedores()" style="margin-left:8px">Confirmar importação</button> <button class="btn ghost mini" type="button" onclick="FO_LINHAS=[];el(\'fo_preview\').innerHTML=\'\'">Cancelar</button></div>':'<div class="box-err">Nenhuma linha válida encontrada. Use as colunas nome; cnpj; email; categoria.</div>'};rd.readAsText(f,'utf-8')}
+async function importarFornecedores(){var lote=FO_LINHAS.slice(),tot={c:0,e:0,inv:[]};var box=el('fo_preview');
+for(var i=0;i<lote.length;i+=40){box.innerHTML='<div class="box-ok">Importando '+Math.min(i+40,lote.length)+' de '+lote.length+'…</div>';var r=await api({acao:'ImportarFornecedores',linhas:lote.slice(i,i+40)});
+if(r.ok!=='S'){box.innerHTML='<div class="box-err">Falha: '+esc(r.erro||'')+'</div>';return}tot.c+=Number(r.criados||0);tot.e+=Number(r.existentes||0);try{tot.inv=tot.inv.concat(JSON.parse(r.invalidos_json||'[]'))}catch(e){}}
+FO_LINHAS=[];box.innerHTML='<div class="box-ok"><b>'+tot.c+'</b> criado(s), <b>'+tot.e+'</b> já existia(m), <b>'+tot.inv.length+'</b> com problema.'+(tot.inv.length?'<ul style="margin:8px 0 0 18px">'+tot.inv.slice(0,10).map(function(x){return '<li>Linha '+esc(x.linha)+': '+esc(x.motivo)+'</li>'}).join('')+'</ul>':'')+'</div>';carregarFornecedores()}
+function modeloCSV(){var blob=new Blob(['\uFEFFnome;cnpj;email;categoria\nExemplo Ltda;12.345.678/0001-90;contato@exemplo.com.br;TI e Tecnologia\n'],{type:'text/csv;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='modelo-fornecedores.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+
+var MQ=[];
+async function carregarMinhas(){
+var box=el('mq_lista');box.innerHTML='<div class="spin">Carregando…</div>';
+var r=await api({acao:'ListarMinhasRequisicoes'});
+if(r.ok!=='S'){box.innerHTML='<div class="empty">'+esc(r.erro||'Não foi possível carregar.')+'</div>';return}
+try{MQ=JSON.parse(r.requisicoes_json||'[]')}catch(e){MQ=[]}
+var t=el('mq_ts');if(t)t.textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR')+' · '+MQ.length+' requisição(ões).';
+renderMinhas();}
+function chipStatus(s){var l=String(s||'').toLowerCase();var c='neu';if(l.indexOf('aprovad')>-1&&l.indexOf('repr')<0)c='ok';else if(l.indexOf('repr')>-1)c='err';else if(l.indexOf('aberto')>-1||l.indexOf('aguardando')>-1)c='pend';return '<span class="mq-chip '+c+'">'+esc(s||'—')+'</span>'}
+function stepChip(e){var c=e.status==='aprovado'?'ok':(e.status==='reprovado'?'err':'neu');return '<span class="mq-step">'+esc(e.etapa)+(e.quem?': '+esc(e.quem):'')+' <b class="mq-chip '+c+'" style="padding:1px 6px">'+esc(e.status)+'</b>'+(e.quando?' · '+esc(e.quando):'')+(e.motivo?' · '+esc(e.motivo):'')+'</span>'}
+function renderMinhas(){var box=el('mq_lista');
+if(!MQ.length){box.innerHTML='<div class="empty">Você ainda não tem requisições.</div>';return}
+box.innerHTML=MQ.map(function(g,i){
+var it0=(g.itens&&g.itens[0])||{};
+var itensTxt=(g.itens||[]).map(function(x){return esc(x.item)+' ('+esc(x.qtd)+' '+esc(x.unidade||'')+' · R$ '+esc(x.valor)+')'}).join(' · ');
+var trail=(g.trilha||[]).map(stepChip).join('');
+var botao=g.pode_editar?'<button class="btn ghost mini" type="button" onclick="abrirEdicaoMinha('+i+')">Editar</button>':'<span class="mq-sub">Congelada após aprovação</span>';
+return '<div class="mq-card" id="mq_card_'+i+'"><div class="mq-top"><div><h3>'+esc(g.rc)+'</h3><div class="mq-sub">Aberta em '+esc(g.data)+' · Centro de custo '+esc(g.centro_custo||'—')+' · Total R$ '+esc(g.valor_total)+'</div></div><div style="display:flex;gap:8px;align-items:center">'+chipStatus(g.status)+botao+'</div></div>'+
+'<div class="mq-items">'+itensTxt+'</div>'+
+(trail?'<div class="mq-trail">'+trail+'</div>':'')+
+'<div class="mq-ed" id="mq_ed_'+i+'"><div class="frm2">'+
+'<div><label>Item</label><input id="mqe_item_'+i+'" type="text" value="'+esc(it0.item||'')+'"></div>'+
+'<div><label>Quantidade</label><input id="mqe_qtd_'+i+'" type="text" value="'+esc(it0.qtd||'')+'"></div>'+
+'<div><label>Valor estimado (R$)</label><input id="mqe_valor_'+i+'" type="text" value="'+esc(it0.valor||'')+'"></div>'+
+'<div><label>Urgência</label><select id="mqe_urg_'+i+'"><option value="baixa">Baixa</option><option value="media">Média</option><option value="alta">Alta</option><option value="critica">Crítica</option></select></div>'+
+'<div><label>Data de necessidade (dd/mm/aaaa)</label><input id="mqe_need_'+i+'" type="text" value="'+esc(it0.need||'')+'" placeholder="dd/mm/aaaa"></div>'+
+'<div><label>Centro de custo</label><input id="mqe_cc_'+i+'" type="text" value="'+esc(it0.centro_custo||'')+'"></div>'+
+'</div><div style="margin-top:8px"><label>Justificativa</label><textarea id="mqe_just_'+i+'" rows="2">'+esc(it0.justificativa||'')+'</textarea></div>'+
+'<div class="acao-bar" style="margin-top:10px"><button class="btn mini" type="button" onclick="salvarEdicaoMinha('+i+')">Salvar alterações</button> <button class="btn ghost mini" type="button" onclick="abrirEdicaoMinha('+i+')">Cancelar</button></div></div></div>';
+}).join('');
+MQ.forEach(function(g,i){var s=el('mqe_urg_'+i);if(s)s.value=((g.itens&&g.itens[0])||{}).urgencia||'media'});
+}
+function abrirEdicaoMinha(i){var e=el('mq_ed_'+i);if(e)e.classList.toggle('open')}
+async function salvarEdicaoMinha(i){var g=MQ[i];var it0=(g.itens&&g.itens[0])||{};
+var alt={item:(el('mqe_item_'+i).value||'').trim(),qtd:(el('mqe_qtd_'+i).value||'').trim(),valor:(el('mqe_valor_'+i).value||'').trim(),urgencia:el('mqe_urg_'+i).value,need:(el('mqe_need_'+i).value||'').trim(),centro_custo:(el('mqe_cc_'+i).value||'').trim(),justificativa:(el('mqe_just_'+i).value||'').trim()};
+var r=await api({acao:'EditarRC',chave:it0.chave,alteracoes:alt});
+if(r.ok==='S'){toast('Requisição atualizada.'+(r.aprovador_avisado==='S'?' O aprovador foi avisado.':''));carregarMinhas()}
+else if(r.duplicata_detectada){if(confirm('Já existe uma requisição parecida nos últimos dias. Salvar mesmo assim?')){var r2=await api({acao:'EditarRC',chave:it0.chave,alteracoes:alt,forcar_duplicata:'S'});if(r2.ok==='S'){toast('Requisição atualizada.');carregarMinhas()}else{toast(r2.erro||'Falha ao salvar.',true)}}}
+else{toast(r.erro||'Falha ao salvar.',true)}}
+
+
+var CC=[],CC_LINHAS=[];
+async function carregarCentros(){var box=el('cc_lista');box.innerHTML='<div class="spin">Carregando…</div>';
+var r=await api({acao:'ListarCentrosCusto'});
+if(r.ok!=='S'){box.innerHTML='<div class="empty">'+esc(r.erro||'Erro.')+'</div>';return}
+try{CC=JSON.parse(r.centros_json||'[]')}catch(e){CC=[]}
+if(!CC.length){box.innerHTML='<div class="empty">Nenhum centro de custo carregado. Importe uma planilha CSV.</div>';return}
+var porEmp={};CC.forEach(function(c){var e=c.empresa||'(sem empresa)';var u=c.unidade||'(sem unidade)';porEmp[e]=porEmp[e]||{};porEmp[e][u]=porEmp[e][u]||[];porEmp[e][u].push(c)});
+box.innerHTML=Object.keys(porEmp).sort().map(function(e){return '<div class="linha-c" style="flex-direction:column;align-items:stretch"><div class="nome">'+esc(e)+'</div>'+Object.keys(porEmp[e]).sort().map(function(u){return '<div style="margin:4px 0 2px;font-size:12px;color:var(--faint)">'+esc(u)+'</div><div class="chips-wrap">'+porEmp[e][u].map(function(c){return '<span class="chip blue">'+esc(c.codigo)+' · '+esc(c.descricao)+'</span>'}).join(' ')+'</div>'}).join('')+'</div>'}).join('')+'<p class="sub" style="margin-top:8px">'+CC.length+' centro(s) de custo ativo(s).</p>';
+}
+function lerCSVCentros(inp){var f=inp.files&&inp.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var rows=parseCSV(String(rd.result||''));inp.value='';if(!rows.length){toast('Arquivo vazio.',true);return}
+var h=rows[0].map(function(x){return x.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')});
+var need=['codigo','descricao'];var falta=need.filter(function(k){return h.indexOf(k)<0});
+if(falta.length){el('cc_preview').innerHTML='<div class="box-err">A planilha precisa das colunas: empresa; unidade; codigo; descricao; pai; ativo. Faltou: '+esc(falta.join(', '))+'.</div>';return}
+var ix={};['empresa','unidade','codigo','descricao','pai','ativo'].forEach(function(k){ix[k]=h.indexOf(k)});
+CC_LINHAS=rows.slice(1).map(function(r,i){return {n:i+2,empresa:(r[ix.empresa]||'').trim(),unidade:(r[ix.unidade]||'').trim(),codigo:(r[ix.codigo]||'').trim(),descricao:(r[ix.descricao]||'').trim(),pai:(r[ix.pai]||'').trim(),ativo:(r[ix.ativo]||'S').trim()}}).filter(function(x){return x.codigo||x.descricao});
+el('cc_preview').innerHTML=CC_LINHAS.length?'<div class="box-ok">'+CC_LINHAS.length+' linha(s) lidas de <b>'+esc(f.name)+'</b>. <button class="btn mini" type="button" onclick="importarCentros()" style="margin-left:8px">Confirmar importação</button> <button class="btn ghost mini" type="button" onclick="CC_LINHAS=[];el(\'cc_preview\').innerHTML=\'\'">Cancelar</button></div>':'<div class="box-err">Nenhuma linha válida (codigo/descricao).</div>'};rd.readAsText(f,'utf-8')}
+async function importarCentros(){var box=el('cc_preview');box.innerHTML='<div class="box-ok">Importando '+CC_LINHAS.length+' linha(s)…</div>';
+var r=await api({acao:'ImportarCentrosCusto',linhas:CC_LINHAS});
+if(r.ok!=='S'){box.innerHTML='<div class="box-err">Falha: '+esc(r.erro||'')+'</div>';return}
+var inv=[];try{inv=JSON.parse(r.invalidos_json||'[]')}catch(e){}
+box.innerHTML='<div class="box-ok"><b>'+esc(r.criados)+'</b> centro(s) de custo importado(s).'+(inv.length?' <b>'+inv.length+'</b> linha(s) com problema:<ul style="margin:6px 0 0 18px">'+inv.slice(0,10).map(function(x){return '<li>Linha '+esc(x.linha)+': '+esc(x.motivo)+'</li>'}).join('')+'</ul>':'')+'</div>';CC_LINHAS=[];carregarCentros()}
+function modeloCSVCentros(){var blob=new Blob(['\uFEFFempresa;unidade;codigo;descricao;pai;ativo\nAcme;Matriz;TI-100;Tecnologia;;S\nAcme;Matriz;TI-110;Infraestrutura;TI-100;S\nAcme;Filial SP;ADM-200;Administrativo;;S\n'],{type:'text/csv;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='modelo-centros-custo.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+
+if(NXV==='minhas'){aplicarView()}else{boot();aplicarView()}
+</script>
+</body>
+</html>

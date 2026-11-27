@@ -1,0 +1,10 @@
+{
+  "pagina_com_titulo": true,
+  "pagina_com_3_abas": true,
+  "pagina_com_modal_edicao": true,
+  "listar_operadores_ok": true,
+  "vincular_comprador_ok": true,
+  "vinculo_visivel_sem_deploy": false,
+  "alerta_categoria_sem_comprador_ok": true,
+  "resultado_geral": false
+}

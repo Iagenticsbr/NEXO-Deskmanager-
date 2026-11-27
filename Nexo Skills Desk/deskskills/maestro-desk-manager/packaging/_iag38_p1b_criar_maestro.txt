@@ -1,0 +1,6 @@
+Maestro ja existe? False (chave=None)
+Criar Maestro -> 8784
+Chave do Maestro: 008784
+TRAVA_OK: round-trip base64(urlencode(json)) confere. len_b64=1624
+TENTATIVA 1 -> 200 (resp=8784)
+Maestro criado. Chave=008784 | Token (webhook)=https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iage

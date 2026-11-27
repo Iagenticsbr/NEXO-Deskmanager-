@@ -1,0 +1,11 @@
+BACKUP salvo em backups\IAG-34-P17-008784-20261002T095010
+PASSO 1 OK: aba 'Minhas Aprovações' adicionada
+PASSO 2 OK: conteudo da aba 'Minhas Aprovações' inserido
+PASSO 3 OK: tab() atualizada
+PASSO 4 OK: funcoes JS adicionadas
+Tamanho PARSE_Page_Html: antes=16170 depois=20958
+TRAVA_OK: nenhum bloco removido
+TRAVA_OK: node --check no JS final OK
+TRAVA_OK: round-trip confere. len_b64=94668
+TENTATIVA 1 -> 200
+VERIFICACAO: aba_ok=True funcoes_ok=True

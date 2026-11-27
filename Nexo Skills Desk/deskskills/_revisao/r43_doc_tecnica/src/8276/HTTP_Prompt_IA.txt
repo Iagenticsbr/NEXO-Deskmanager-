@@ -1,0 +1,24 @@
+{
+ "name": "HTTP_Prompt_IA",
+ "request": {
+  "method": "POST",
+  "header": [
+   {
+    "key": "Authorization",
+    "value": "{{PARSE_Authorization.Authorization}}"
+   },
+   {
+    "key": "Content-Type",
+    "value": "application/json"
+   }
+  ],
+  "body": {
+   "system": "{{PARSE_Montar_Prompt_Alcada.system}} ANALISE SOMENTE O REGISTRO {{HTTP_Registros_RC.root[0].Campo26}} = Chave, {{HTTP_Registros_RC.root[0].Campo27}} = ITEM, {{HTTP_Registros_RC.root[0].Campo28}} = Qtd, {{HTTP_Registros_RC.root[0].Campo29}} = Urgência, {{HTTP_Registros_RC.root[0].Campo30}} = Valor estimado, {{HTTP_Registros_RC.root[0].Campo31}} = Centro de custo, {{HTTP_Registros_RC.root[0].Campo32}} = Solicitante, {{HTTP_Registros_RC.root[0].Campo33}} = Status  da tabela HTTP_Registros_RC.",
+   "user": "Responda EXCLUSIVAMENTE com um JSON valido, sem nenhum texto antes ou depois. Use exatamente estas chaves: requisicao_valida (true ou false), motivo_invalidez, categoria, subcategoria, urgencia_avaliada, comprador_sugerido, fornecedores_sugeridos (array), perguntas_pendentes (array), resumo_para_comprador, dentro_alcada (true ou false), nivel_aprovacao_necessario, recomendacao (aprovar ou aprovar_com_ressalvas ou reprovar), justificativa, cadeia_escalonamento (array), condicoes_sugeridas (array), riscos (array). Nao inclua nenhum texto explicativo, apenas o JSON."
+  },
+  "url": "https://integrations.desk.ms/v1/deskmanager.ai.prompt"
+ },
+ "response_model": {
+  "response": ""
+ }
+}

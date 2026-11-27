@@ -1,0 +1,108 @@
+#python,resultado!
+# BUGN: propostas por pacote
+def logica(memoria):
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid, q=""):
+  import requests
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def _put(H, tid, row):
+  import requests
+  return requests.put("https://api.desk.ms/TablesMaestro%d" % tid, headers=H, json={"TTableMaestro": row}, timeout=30)
+ def _preco(p):
+  try:
+   v = str(p.get("Campo34") or "").replace(",", ".")
+   if v:
+    return float(v)
+   return float(p.get("Campo1") or 0) / 100.0
+  except Exception:
+   return 0.0
+
+ import datetime
+ b = memoria.get("BEGIN_init", {})
+ H = _api(memoria)
+ out = {"ok": "N", "erro": "", "rodada": 0, "status": "", "parou": "N", "motivoParada": ""}
+ try:
+  rfq = str(b.get("chaveRFQ", "")).strip()
+  import re as _re_bugn
+  _m_pac_bugn = _re_bugn.match(r"^(RFQ-.+)-(\d{2})$", rfq)
+  _pacote_rfq_bugn = _m_pac_bugn.group(1) if _m_pac_bugn else rfq
+  if not rfq:
+   out["erro"] = "chaveRFQ obrigatoria"
+   return out
+  existentes = [x for x in _rows(H, 12, rfq) if str(x.get("Campo26")) == rfq]
+  if not existentes:
+   out["erro"] = "Nenhuma negociacao automatica configurada para esta RFQ"
+   return out
+  row = existentes[0]
+  if str(row.get("Campo33", "")) != "Ativa":
+   out["erro"] = "A negociacao automatica nao esta ativa"
+   out["status"] = row.get("Campo33", "")
+   return out
+  agora = datetime.datetime.now()
+  nova_rodada = int(float(row.get("Campo32") or 0)) + 1
+  row["Campo32"] = str(nova_rodada)
+  row["Campo37"] = agora.strftime("%Y-%m-%d %H:%M:%S")
+
+  parou = False
+  motivo = ""
+  cond = str(row.get("Campo30", ""))
+  valp = str(row.get("Campo31", ""))
+  if cond == "rodadas":
+   try:
+    if nova_rodada >= int(float(valp)):
+     parou = True
+     motivo = "Limite de %s rodadas atingido" % valp
+   except Exception:
+    pass
+  elif cond == "prazo":
+   try:
+    criado = datetime.datetime.strptime(str(row.get("Campo35", "")), "%Y-%m-%d %H:%M:%S")
+    if (agora - criado).days >= int(float(valp)):
+     parou = True
+     motivo = "Prazo de %s dia(s) atingido" % valp
+   except Exception:
+    pass
+  elif cond == "aceite":
+   props = [x for x in _rows(H, 7, _pacote_rfq_bugn) if str(x.get("Campo26")) == rfq or str(x.get("Campo26")) == _pacote_rfq_bugn and str(x.get("Campo33")) not in ("Vencedora", "Nao selecionada")]
+   precoAlvo_raw = str(row.get("Campo27") or "").strip()
+   descPct_raw = str(row.get("Campo28") or "").strip()
+   todas_ok = True
+   for p in props:
+    pv = _preco(p)
+    if precoAlvo_raw:
+     try:
+      alvo = float(precoAlvo_raw.replace(",", "."))
+     except Exception:
+      alvo = pv
+    elif descPct_raw:
+     try:
+      alvo = pv * (1 - float(descPct_raw.replace(",", ".")) / 100.0)
+     except Exception:
+      alvo = pv
+    else:
+     alvo = pv
+    if pv > alvo + 0.004:
+     todas_ok = False
+     break
+   if todas_ok and props:
+    parou = True
+    motivo = "Todas as propostas em aberto atingiram o preco-alvo"
+
+  if parou:
+   row["Campo33"] = "Concluida"
+  _put(H, 12, row)
+  if parou:
+   _put(H, 10, {"Chave": "", "Campo26": rfq, "Campo27": "", "Campo28": "",
+    "Campo29": "negociacao_auto_concluida", "Campo30": row["Campo37"], "Campo31": motivo})
+
+  out.update({"ok": "S", "rodada": nova_rodada, "status": row["Campo33"], "parou": ("S" if parou else "N"), "motivoParada": motivo})
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

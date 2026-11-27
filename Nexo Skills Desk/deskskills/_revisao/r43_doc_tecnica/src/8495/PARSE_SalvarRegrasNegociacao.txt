@@ -1,0 +1,59 @@
+#python,resultado!
+def logica(memoria):
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid, q=""):
+  import requests
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def _put(H, tid, row):
+  import requests
+  return requests.put("https://api.desk.ms/TablesMaestro%d" % tid, headers=H, json={"TTableMaestro": row}, timeout=30)
+
+ import datetime
+ b = memoria.get("BEGIN_init", {})
+ H = _api(memoria)
+ out = {"ok": "N", "erro": "", "status": ""}
+ try:
+  rfq = str(b.get("chaveRFQ", "")).strip()
+  precoAlvo = str(b.get("precoAlvo", "")).strip()
+  descPct = str(b.get("descontoAlvoPct", "")).strip()
+  gatilho = str(b.get("gatilho", "manual")).strip()
+  condParada = str(b.get("condicaoParada", "")).strip()
+  valorParada = str(b.get("valorParada", "")).strip()
+  tom = str(b.get("instrucoesTom", "")).strip()
+  autor = str(b.get("autor", "")).strip()
+  ativar = str(b.get("ativar", "")).strip().upper() == "S"
+  if not rfq:
+   out["erro"] = "chaveRFQ obrigatoria"
+   return out
+  if not (precoAlvo or descPct):
+   out["erro"] = "Informe um preco-alvo ou um desconto-alvo (%)"
+   return out
+  if condParada != "aceite" and not valorParada:
+   out["erro"] = "Informe o valor da condicao de parada (numero de rodadas ou dias)"
+   return out
+  agora = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+  existentes = [x for x in _rows(H, 12, rfq) if str(x.get("Campo26")) == rfq]
+  row = existentes[0] if existentes else {}
+  novo = {
+   "Chave": row.get("Chave", ""), "Campo26": rfq, "Campo27": precoAlvo, "Campo28": descPct,
+   "Campo29": gatilho, "Campo30": condParada, "Campo31": valorParada,
+   "Campo32": row.get("Campo32", "0"), "Campo33": ("Ativa" if ativar else row.get("Campo33", "Parada")),
+   "Campo34": row.get("Campo34") or autor, "Campo35": row.get("Campo35") or agora,
+   "Campo36": tom, "Campo37": agora
+  }
+  _put(H, 12, novo)
+  if ativar and not existentes:
+   _put(H, 10, {"Chave": "", "Campo26": rfq, "Campo27": "", "Campo28": "",
+    "Campo29": "negociacao_auto_iniciada", "Campo30": agora,
+    "Campo31": "Negociacao automatica iniciada por " + (autor or "operador")})
+  out.update({"ok": "S", "status": novo["Campo33"]})
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

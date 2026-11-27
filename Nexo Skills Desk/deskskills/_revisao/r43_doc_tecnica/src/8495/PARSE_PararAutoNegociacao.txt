@@ -1,0 +1,41 @@
+#python,resultado!
+def logica(memoria):
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid, q=""):
+  import requests
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def _put(H, tid, row):
+  import requests
+  return requests.put("https://api.desk.ms/TablesMaestro%d" % tid, headers=H, json={"TTableMaestro": row}, timeout=30)
+
+ import datetime
+ b = memoria.get("BEGIN_init", {})
+ H = _api(memoria)
+ out = {"ok": "N", "erro": ""}
+ try:
+  rfq = str(b.get("chaveRFQ", "")).strip()
+  if not rfq:
+   out["erro"] = "chaveRFQ obrigatoria"
+   return out
+  existentes = [x for x in _rows(H, 12, rfq) if str(x.get("Campo26")) == rfq]
+  if not existentes:
+   out["erro"] = "Nenhuma negociacao automatica configurada para esta RFQ"
+   return out
+  row = existentes[0]
+  agora = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+  row["Campo33"] = "Parada"
+  row["Campo37"] = agora
+  _put(H, 12, row)
+  _put(H, 10, {"Chave": "", "Campo26": rfq, "Campo27": "", "Campo28": "",
+   "Campo29": "negociacao_auto_parada", "Campo30": agora, "Campo31": "Auto-negociacao interrompida manualmente"})
+  out["ok"] = "S"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

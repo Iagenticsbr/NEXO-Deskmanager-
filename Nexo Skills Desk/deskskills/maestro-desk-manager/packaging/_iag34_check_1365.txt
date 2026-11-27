@@ -1,0 +1,1 @@
+{"TTableMaestro":{"Chave":1365,"Campo26":"__CONFIG_APROVADOR_OBRIGATORIO__","Campo27":"CONFIG - nao e um comprador real","Campo28":"","Campo29":"[]","Campo30":"[]","Campo31":"N","Campo32":"2026-10-02 08:25:40"}}

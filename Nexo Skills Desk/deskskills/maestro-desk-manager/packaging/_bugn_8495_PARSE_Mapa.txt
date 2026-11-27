@@ -1,0 +1,254 @@
+#python,resultado!
+def logica(memoria):
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid, q=""):
+  import requests
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def _put(H, tid, row):
+  import requests
+  return requests.put("https://api.desk.ms/TablesMaestro%d" % tid, headers=H, json={"TTableMaestro": row}, timeout=30)
+ def _full(row, a, b):
+  return {("Campo%d" % i): (row.get("Campo%d" % i) if row.get("Campo%d" % i) is not None else "") for i in range(a, b)}
+ def _cfg(H):
+  import json as _j
+  def _snap_to_cfg(_sn):
+   return {"Campo26": _sn.get("email_envio",""), "Campo1": _sn.get("prazo_resposta",""),
+    "Campo2": _sn.get("min_cotacoes",""), "Campo3": _sn.get("peso_preco",""),
+    "Campo4": _sn.get("peso_prazo",""), "Campo5": _sn.get("peso_condicoes",""),
+    "Campo6": _sn.get("fup_intervalo",""), "Campo7": _sn.get("fup_max",""),
+    "Campo8": _sn.get("peso_historico",""), "Campo9": _sn.get("prazo_max_entrega",""),
+    "Campo10": _sn.get("peso_qualidade",""), "Campo27": _sn.get("erp_endpoint",""),
+    "Campo28": _sn.get("erp_auth",""), "Campo29": _sn.get("instrucoes_mapa",""),
+    "Campo30": _sn.get("prazos_pagamento_aceitos",""), "Campo31": _sn.get("regras_aceite",""),
+    "Campo37": _sn.get("acompanhar_oc_endpoint",""), "Campo38": _sn.get("erp_resp_map","")}
+  try:
+   _bi = memoria.get("BEGIN_init", {})
+   _rk = str(_bi.get("chaveRFQ") or "").strip()
+   if not _rk:
+    _cf = str(_bi.get("chaveFornecedorRFQ") or "").strip()
+    if _cf:
+     for _c in _rows(H, 6):
+      if str(_c.get("Chave")) == _cf:
+       _rk = str(_c.get("Campo26") or "").strip(); break
+   if not _rk:
+    _oc = str(_bi.get("chaveOC") or "").strip()
+    if _oc:
+     for _o in _rows(H, 11):
+      if str(_o.get("Chave")) == _oc or str(_o.get("Campo26")) == _oc:
+       _rk = str(_o.get("Campo27") or _o.get("Campo26") or "").strip(); break
+   if _rk:
+    for _s in _rows(H, 25):
+     if str(_s.get("Campo26")) == _rk:
+      return _snap_to_cfg(_j.loads(_s.get("Campo27") or "{}"))
+  except Exception:
+   pass
+  rows = _rows(H, 8)
+  return rows[0] if rows else {}
+ def _smtp(H, cfg):
+  rows = _rows(H, 4)
+  alvo = rows[0] if rows else {}
+  idu = str(cfg.get("Campo26") or "").strip()
+  for x in rows:
+   if idu and str(x.get("Campo26") or "").strip() == idu:
+    alvo = x
+    break
+  return {"host": alvo.get("Campo27", ""), "senha": alvo.get("Campo28", ""), "user": alvo.get("Campo29", ""),
+   "from": alvo.get("Campo30", ""), "porta": str(alvo.get("Campo1", "") or "587")}
+
+ import requests, json
+ b = memoria.get("BEGIN_init", {})
+ H = _api(memoria)
+ out = {"ok": "N", "erro": "", "mapa_json": ""}
+ try:
+  rfq = str(b.get("chaveRFQ", "")).strip()
+  if not rfq:
+   out["erro"] = "chaveRFQ obrigatoria"
+   return out
+  rfq_rows = [x for x in _rows(H, 26, rfq) if str(x.get("Campo27")) == rfq]
+  encerrada = bool(rfq_rows) and str(rfq_rows[0].get("Campo33", "")).lower() == "cotacao aprovada"
+  props = [x for x in _rows(H, 7, rfq) if str(x.get("Campo26")) == rfq]
+  if not props:
+   out["erro"] = "Nenhuma proposta recebida para esta RFQ ainda. Convide fornecedores e aguarde as respostas."
+   return out
+  cfg = _cfg(H)
+  pp = float(cfg.get("Campo3") or 50)
+  pz = float(cfg.get("Campo4") or 30)
+  pc = float(cfg.get("Campo5") or 20)
+  # Fase 4 (2026-09-10): 2 criterios novos, configuraveis e desligados por
+  # padrao (peso 0) ate o admin decidir usa-los -- nao mudam o resultado de
+  # ninguem que ja usava so preco/prazo/condicoes.
+  ph = float(cfg.get("Campo8") or 0)
+  pq = float(cfg.get("Campo10") or 0)
+  soma = (pp + pz + pc + ph + pq) or 100
+  pp, pz, pc, ph, pq = pp / soma, pz / soma, pc / soma, ph / soma, pq / soma
+
+  # Fase 4 (2026-09-10): historico do fornecedor -- taxa de propostas vencidas
+  # sobre o total de propostas ja registradas por esse fornecedor (qualquer
+  # RFQ), 50 = neutro (sem historico), 100 = sempre venceu.
+  hist_scores = {}
+  try:
+   todas_props = _rows(H, 7, "")
+   by_forn = {}
+   for x in todas_props:
+    nome = str(x.get("Campo28", "")).strip()
+    if not nome:
+     continue
+    reg = by_forn.setdefault(nome, {"total": 0, "vencidas": 0})
+    reg["total"] += 1
+    if str(x.get("Campo33", "")).strip() == "Vencedora":
+     reg["vencidas"] += 1
+   for nome, v in by_forn.items():
+    hist_scores[nome] = round(50 + (v["vencidas"] / v["total"]) * 50, 1) if v["total"] > 0 else 50.0
+  except Exception:
+   hist_scores = {}
+  minc_raw = cfg.get("Campo2")
+  try:
+   minc = int(float(minc_raw or 1))
+  except Exception:
+   minc = 1
+  prazo_max_raw = cfg.get("Campo9")
+  try:
+   prazo_max = float(prazo_max_raw) if prazo_max_raw not in (None, "") else None
+  except Exception:
+   prazo_max = None
+  pagtos_aceitos = [x.strip() for x in str(cfg.get("Campo30") or "").split(",") if x.strip()]
+  regras_extra = str(cfg.get("Campo31") or "").strip()
+  dados = []
+  for p in props:
+   try:
+    preco = float(str(p.get("Campo34") or "").replace(",", ".") or 0) or (float(p.get("Campo1") or 0) / 100.0)
+   except Exception:
+    preco = 0
+   try:
+    prazo = int(float(p.get("Campo29") or 0))
+   except Exception:
+    prazo = 0
+   try:
+    preco_net = float(str(p.get("Campo40") or "").replace(",", ".")) if str(p.get("Campo40") or "").strip() else None
+   except Exception:
+    preco_net = None
+   try:
+    nota_qualidade = float(str(p.get("Campo43") or "").replace(",", ".")) if str(p.get("Campo43") or "").strip() else 50.0
+   except Exception:
+    nota_qualidade = 50.0
+   nome_forn = p.get("Campo28", "")
+   dados.append({"chave": str(p.get("Chave")), "fornecedor": nome_forn, "preco": preco,
+    "prazo": prazo, "condicao": p.get("Campo30", ""), "obs": p.get("Campo31", ""), "data": p.get("Campo32", ""),
+    "conforme_prazo": (prazo_max is None or (prazo > 0 and prazo <= prazo_max)),
+    "moeda": p.get("Campo39", "") or "BRL", "preco_net": preco_net, "unidade": p.get("Campo41", ""),
+    "score_historico": hist_scores.get(nome_forn, 50.0), "score_qualidade": nota_qualidade})
+  precos = [d["preco"] for d in dados if d["preco"] > 0]
+  prazos = [d["prazo"] for d in dados if d["prazo"] > 0]
+  minp = min(precos) if precos else 0
+  minz = min(prazos) if prazos else 0
+
+  # Fase 4 (2026-09-10): normalizacao de moeda (sinaliza, nao converte -- sem
+  # taxa de cambio confiavel disponivel na plataforma) + deteccao de outliers
+  # de preco (desvio > 30% da mediana das propostas desta RFQ).
+  moedas_usadas = sorted(set(d["moeda"] for d in dados if d["moeda"]))
+  moeda_divergente = len(moedas_usadas) > 1
+
+  def _mediana(vals):
+   sv = sorted(vals)
+   n = len(sv)
+   if n == 0:
+    return 0.0
+   meio = n // 2
+   return sv[meio] if n % 2 else (sv[meio - 1] + sv[meio]) / 2.0
+
+  med_preco = _mediana(precos)
+  precos_net = [d["preco_net"] for d in dados if d["preco_net"] is not None and d["preco_net"] > 0]
+  med_preco_net = _mediana(precos_net)
+  for d in dados:
+   d["moeda_atencao"] = bool(d["moeda"] and d["moeda"] != "BRL")
+   if med_preco > 0 and d["preco"] > 0:
+    d["desvio_preco_pct"] = round(abs(d["preco"] - med_preco) / med_preco * 100, 1)
+    d["outlier_preco"] = d["desvio_preco_pct"] > 30
+   else:
+    d["desvio_preco_pct"] = 0.0
+    d["outlier_preco"] = False
+   if med_preco_net > 0 and d["preco_net"]:
+    d["desvio_preco_net_pct"] = round(abs(d["preco_net"] - med_preco_net) / med_preco_net * 100, 1)
+    d["outlier_preco_net"] = d["desvio_preco_net_pct"] > 30
+   else:
+    d["desvio_preco_net_pct"] = 0.0
+    d["outlier_preco_net"] = False
+  instr = str(cfg.get("Campo29") or "")
+  cond_scores = {}
+  cond_conforme = {}
+  just_ia = ""
+  riscos = []
+  try:
+   regras_txt = ""
+   if pagtos_aceitos:
+    regras_txt += "Prazos de pagamento aceitos pela empresa (em dias): " + ", ".join(pagtos_aceitos) + ". Se a condicao de pagamento da proposta nao corresponder a nenhum desses prazos, marque conforme=false. "
+   if regras_extra:
+    regras_txt += "Regras adicionais definidas pelo comprador: " + regras_extra + ". "
+   prompt = ("Voce e um analista de compras. Avalie APENAS a condicao de pagamento e observacoes de cada proposta abaixo, "
+    "dando nota 0-100 para atratividade comercial (prazo para pagar maior e melhor; exigencias e riscos reduzem a nota), "
+    "e um booleano 'conforme' indicando se a proposta respeita as regras de pagamento da empresa. "
+    + regras_txt
+    + ("Instrucoes adicionais do comprador: " + instr + ". " if instr else "")
+    + "Propostas: " + json.dumps([{ "chave": d["chave"], "fornecedor": d["fornecedor"], "condicao": d["condicao"], "obs": d["obs"]} for d in dados], ensure_ascii=False)
+    + ". Responda SOMENTE JSON: {\"notas\": [{\"chave\": \"..\", \"nota\": 0-100, \"conforme\": true ou false, \"comentario\": \"..\"}], \"riscos\": [\"..\"], \"parecer\": \"..\"}")
+   ria = requests.post("https://integrations.desk.ms/v1/deskmanager.ai.prompt", headers=H,
+    json={"system": "Responda somente JSON valido.", "user": prompt}, timeout=120)
+   txt = (ria.json() or {}).get("response", "")
+   ini, fim = txt.find("{"), txt.rfind("}")
+   ja = json.loads(txt[ini:fim + 1]) if ini > -1 else {}
+   for n in ja.get("notas", []):
+    ch = str(n.get("chave"))
+    cond_scores[ch] = (float(n.get("nota", 50)), str(n.get("comentario", ""))[:200])
+    cond_conforme[ch] = bool(n.get("conforme", True)) if pagtos_aceitos or regras_extra else True
+   just_ia = str(ja.get("parecer", ""))[:400]
+   riscos = [str(x)[:150] for x in (ja.get("riscos") or [])][:5]
+  except Exception as e:
+   just_ia = "Analise qualitativa indisponivel (" + str(e)[:60] + ") — score baseado em preco e prazo."
+  melhor = None
+  todas_conformes = True
+  for d in dados:
+   sp = (minp / d["preco"] * 100) if (d["preco"] > 0 and minp > 0) else 0
+   sz = (minz / d["prazo"] * 100) if (d["prazo"] > 0 and minz > 0) else 0
+   sc, com = cond_scores.get(d["chave"], (50.0, ""))
+   d["score"] = round(sp * pp + sz * pz + sc * pc + d["score_historico"] * ph + d["score_qualidade"] * pq, 1)
+   d["score_preco"] = round(sp, 1)
+   d["score_prazo"] = round(sz, 1)
+   d["score_cond"] = round(sc, 1)
+   d["comentario_ia"] = com
+   d["conforme_pagamento"] = cond_conforme.get(d["chave"], True)
+   d["conforme"] = bool(d["conforme_prazo"] and d["conforme_pagamento"])
+   if not d["conforme"]:
+    todas_conformes = False
+   if melhor is None or d["score"] > melhor["score"]:
+    melhor = d
+  candidatos_conformes = [d for d in dados if d["conforme"]]
+  recomendada = max(candidatos_conformes, key=lambda x: x["score"]) if candidatos_conformes else melhor
+  outlier_por_chave = {d["chave"]: d["outlier_preco"] for d in dados}
+  if not encerrada:
+   for p in props:
+    novo = "Recomendada" if str(p.get("Chave")) == recomendada["chave"] else ("Enviada" if str(p.get("Campo33")) in ("Recomendada", "Enviada") else p.get("Campo33"))
+    novo_outlier = "S" if outlier_por_chave.get(str(p.get("Chave")), False) else "N"
+    if novo != p.get("Campo33") or novo_outlier != str(p.get("Campo42", "")):
+     row = _full(p, 26, 35)
+     row["Campo1"] = p.get("Campo1") if p.get("Campo1") is not None else ""
+     row["Chave"] = p.get("Chave")
+     row["Campo33"] = novo
+     row["Campo42"] = novo_outlier
+     _put(H, 7, row)
+  out["mapa_json"] = json.dumps({"encerrada": encerrada, "propostas": dados, "recomendada": recomendada["chave"],
+   "recomendada_fornecedor": recomendada["fornecedor"], "pesos": {"preco": pp, "prazo": pz, "condicoes": pc, "historico": ph, "qualidade": pq},
+   "parecer": just_ia, "riscos": riscos, "moeda_divergente": moeda_divergente, "moedas_usadas": moedas_usadas,
+   "regras": {"min_cotacoes": minc, "cotacoes_recebidas": len(props),
+   "min_atingido": len(props) >= minc, "prazo_max_entrega": prazo_max, "prazos_pagamento_aceitos": pagtos_aceitos,
+   "regras_extra": regras_extra, "todas_conformes": todas_conformes}}, ensure_ascii=False)
+  out["ok"] = "S"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

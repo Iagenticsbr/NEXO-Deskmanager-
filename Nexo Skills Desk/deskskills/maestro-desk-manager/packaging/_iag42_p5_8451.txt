@@ -1,0 +1,6 @@
+BACKUP backups\IAG-42-P5-8451-20260928T180615\maestro-8451.json
+reply-to adicionado ao request (era_str=False)
+TRAVAS_OK: mudaram ['PARSE_Provisionar_Fornecedor', 'HTTP_Enviar_Convite_RFQ']
+FLUXO_B64 68500 ROUNDTRIP_OK
+TENTATIVA 1 -> 200 (resp=8451)
+VERIFICACAO replyTo_no_parse=True reply-to_no_request=True marcador_assunto=True

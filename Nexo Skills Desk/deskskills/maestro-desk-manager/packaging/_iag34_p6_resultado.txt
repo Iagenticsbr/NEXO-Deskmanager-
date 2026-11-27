@@ -1,0 +1,11 @@
+PASSO 2a OK: PARSE_SalvarComprador le via indice
+Tamanho PARSE_SalvarComprador: antes=2895 depois=3085
+PASSO 3 OK: PARSE_RemoverComprador le via indice
+Tamanho PARSE_RemoverComprador: antes=1072 depois=1263
+TRAVA_OK: todos os blocos originais continuam presentes (total agora: 15)
+TRAVA_OK: sintaxe Python de 'PARSE_ListarCompradoresConfig' valida
+TRAVA_OK: sintaxe Python de 'PARSE_SalvarComprador' valida
+TRAVA_OK: sintaxe Python de 'PARSE_RemoverComprador' valida
+TRAVA_OK: round-trip confere. len_b64=59104
+TENTATIVA 1 -> 200
+VERIFICACAO: config28_ok=True listar_ok=True salvar_ok=True remover_ok=True

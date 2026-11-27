@@ -1,0 +1,4 @@
+{
+ "name": "CASE_HistoricoContrato",
+ "statement": "{{BEGIN_init.acao}}=\"HistoricoContrato\""
+}

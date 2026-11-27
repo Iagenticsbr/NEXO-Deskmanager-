@@ -1,0 +1,36 @@
+#python,resultado!
+def logica(memoria):
+ import re, requests, datetime
+ b = memoria.get("BEGIN_init", {})
+ de_ = str(b.get("from", "") or "")
+ assunto = str(b.get("subject", "") or "")
+ corpo = str(b.get("body", "") or "")
+ padrao = {"msg": "backend RFQ Operacoes - use o MiniApp comprAI", "pass": True}
+ if not de_:
+  return padrao
+ out = {"ok": "S", "vinculado": "N"}
+ try:
+  H = {"Authorization": memoria.get("PARSE_Authorization", {}).get("Authorization", ""), "Content-Type": "application/json"}
+  m = re.search(r"\[rfq-([A-Za-z0-9\-]+)\]", assunto)
+  chave_rfq = m.group(1) if m else ""
+  chave_forn = ""
+  if not chave_rfq:
+   r = requests.post("https://api.desk.ms/TablesMaestro6/lista", headers=H, json={"Pesquisa": de_, "Ativo": "1"}, timeout=20)
+   linhas = (r.json() or {}).get("root", []) or []
+   de_low = de_.strip().lower()
+   for linha in linhas:
+    if str(linha.get("Campo32", "")).strip().lower() == de_low:
+     chave_rfq = str(linha.get("Campo26", ""))
+     chave_forn = str(linha.get("Chave", ""))
+     break
+  if chave_rfq:
+   requests.put("https://api.desk.ms/TablesMaestro10", headers=H, json={"TTableMaestro": {"Chave": "",
+    "Campo26": chave_rfq, "Campo27": chave_forn, "Campo28": de_,
+    "Campo29": "resposta", "Campo30": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+    "Campo31": ("Resposta recebida de " + de_ + ": " + corpo)[:2000]}}, timeout=30)
+   out["vinculado"] = "S"
+   out["rfq"] = chave_rfq
+ except Exception:
+  pass
+ return out
+resultado = logica(memoria)

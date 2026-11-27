@@ -1,0 +1,7 @@
+{
+ "name": "TRUE_Convite_OK",
+ "return": {
+  "msg": "",
+  "pass": true
+ }
+}

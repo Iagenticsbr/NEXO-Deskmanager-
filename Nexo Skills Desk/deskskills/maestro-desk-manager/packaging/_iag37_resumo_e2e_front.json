@@ -1,0 +1,11 @@
+{
+  "seletor_eu_sou_presente": true,
+  "checkbox_gestor_presente": true,
+  "funcao_carregar_operadores": true,
+  "funcao_onchange_eu_sou": true,
+  "funcao_onchange_gestor": true,
+  "box_aviso_fila_gestor": true,
+  "funcao_render_aviso": true,
+  "boot_envia_chaveoperador": true,
+  "resultado_geral": true
+}

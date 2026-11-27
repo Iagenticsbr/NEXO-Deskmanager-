@@ -1,0 +1,3 @@
+status=200
+total colunas: 37
+ultimas 3: [{"name": "Campo56", "type": "text", "label": "Gestor do Requisitante - Ativo", "description": "S/N - roteia aprovacao para o gestor direto do solicitante", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}, {"name": "Campo57", "type": "text", "label": "Mapa Solicitante->Gestor (JSON)", "description": "{\"email_solicitante\": {\"nome\":\"...\",\"cargo\":\"...\"}}", "grid": "N", "import": "S", "export": "S", "required": "N", "Ex": "0"}, {"name": "Campo58", "type": "text", "label": "Aprovador Indicado Obrigatorio - Ativo", "description": "S/N -- liga/desliga a exigencia de aprovador indicado na abertura da RC (IAG-31)", "grid": "S", "import": "S", "export": "S", "required": "N", "Ex": "0"}]

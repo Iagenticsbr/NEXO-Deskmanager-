@@ -1,0 +1,90 @@
+def process_submit():
+        corr = uuid.uuid4().hex[:12]
+        try:
+            ctx = verify_context(clean(begin.get("context_token"), 4096))
+            payload = begin.get("payload") or {}
+            if not isinstance(payload, dict): raise ValueError("Payload inválido")
+            uid = str(ctx.get("u", ""))
+            if not uid.isdigit(): raise ValueError("Solicitante inválido")
+            user = get_user(uid)
+            autocat = clean(payload.get("autocategoria"), 20)
+            cat = category_by_id.get(autocat)
+            if not cat: raise ValueError("Tipo de solicitação não permitido")
+            idem = clean(payload.get("idempotency_key"), 100)
+            if not re.fullmatch(r"[A-Za-z0-9-]{16,100}", idem): raise ValueError("Identificador de envio inválido")
+            if autocat == supplier_id: return process_supplier(payload, user, corr)
+            bc = re.sub(r"[^A-Za-z0-9]", "", idem).upper()[:16]
+            if not bc: raise ValueError("Identificador de envio inválido")
+            pac = "PAC-" + bc
+            itensp = payload.get("itens")
+            if not isinstance(itensp, list) or not itensp: raise ValueError("Inclua ao menos um item ou serviço na solicitação")
+            if len(itensp) > 30: raise ValueError("No máximo 30 itens por solicitação")
+            urg = clean(payload.get("urgencia"), 30).lower()
+            need = clean(payload.get("data_necessidade"), 20)
+            cc = clean(payload.get("centro_custo"), 100) or user.get("cost_center", "")
+            just = clean(payload.get("justificativa"), 3000)
+            obs = clean(payload.get("observacoes"), 3000)
+            escopo = clean(payload.get("escopo_tecnico"), 3000)
+            forn = clean(payload.get("fornecedor_sugerido"), 250)
+            forncnpj = clean(payload.get("cnpj_fornecedor"), 20)
+            if urg not in ("baixa", "media", "alta", "critica") or not need or not cc or not just:
+                raise ValueError("Preencha urgência, data de necessidade, centro de custo e justificativa")
+            try:
+                pd = datetime.strptime(need, "%Y-%m-%d").date()
+                if pd < date.today(): raise ValueError("A data de necessidade não pode estar no passado")
+            except ValueError as exc:
+                if "passado" in str(exc): raise
+                raise ValueError("Data de necessidade inválida")
+            if forncnpj and not valid_cnpj(forncnpj): raise ValueError("CNPJ do fornecedor inválido")
+            anexosp = payload.get("anexos")
+            if not isinstance(anexosp, list): anexosp = []
+            if len(anexosp) > 10: raise ValueError("No máximo 10 anexos por solicitação")
+            status0 = cfgv("status_pending", "Pendente abertura de chamado")
+            details = []
+            for label, key in (("Local", "local"), ("Plano de investimentos", "plano_investimentos"), ("Data de expiração", "data_expiracao"), ("Demanda essencial", "demanda_essencial"), ("Tipo de publicidade", "tipo_servico")):
+                val = clean(payload.get(key), 200)
+                if val: details.append(label + ": " + val)
+            moeda = clean(payload.get("moeda"), 10) or "BRL"
+            contac = clean(payload.get("conta_contabil"), 100)
+            aprov = clean(payload.get("aprovador"), 160)
+            condpag = clean(payload.get("condicao_pagamento"), 120)
+            prazoent = clean(payload.get("prazo_entrega"), 20)
+            numcot = clean(payload.get("numero_cotacoes"), 20) or "0"
+            catlabel = str(cat.get("label", ""))
+            planned = []
+            for idx, itp in enumerate(itensp):
+                if not isinstance(itp, dict): raise ValueError("Item " + str(idx + 1) + " inválido")
+                nm = clean(itp.get("item"), 250)
+                qtd = parse_decimal(itp.get("quantidade"), "Quantidade do item " + str(idx + 1))
+                val = parse_decimal(itp.get("valor_estimado"), "Valor estimado do item " + str(idx + 1))
+                un = norm_unidade(itp.get("unidade"))
+                cod = clean(itp.get("codigo_item"), 80)
+                # Fase Master Data (2026-09-10): item escolhido do catalogo traz sua
+                # propria categoria (deterministico, sem IA); item "sem cadastro"
+                # (o comprador nao achou no catalogo) vem sem isso e continua pela
+                # validacao por IA como antes, so que agora com um marcador visivel
+                # de atencao (Campo56) pro comprador na alcada.
+                cat_item = clean(itp.get("categoria_item"), 80)
+                sem_cadastro = not cat_item
+                if not nm or qtd <= 0 or not un: raise ValueError("Preencha item, quantidade e unidade do item " + str(idx + 1))
+                if val <= 0: raise ValueError("Informe o valor estimado do item " + str(idx + 1) + " (maior que zero)")
+                suf = str(idx + 1).zfill(2)
+                rc = "RC-" + bc + "-" + suf
+                existing = [x for x in table_list(rc) if str(x.get("Campo26", "")) == rc]
+                if existing:
+                    prev = existing[0]
+                    mesmo = (clean(prev.get("Campo27", ""), 250) == nm and str(prev.get("Campo28", "")).strip() == format(qtd, "f") and str(prev.get("Campo30", "")).strip() == format(val, "f"))
+                    if not mesmo:
+                        letra = 2; cand = rc
+                        while letra < 20:
+                            cand = rc + chr(96 + letra)
+                            if not [x for x in table_list(cand) if str(x.get("Campo26", "")) == cand]: break
+                            letra += 1
+                        rc = cand; existing = []
+                if existing:
+                    row = existing[0]; key = str(row.get("Chave", ""))
+                    row["Campo49"] = obs; row["Campo53"] = escopo
+                    ja_existe = True
+                else:
+                    uval = (val / qtd).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP) if qtd else Decimal("0")
+                   

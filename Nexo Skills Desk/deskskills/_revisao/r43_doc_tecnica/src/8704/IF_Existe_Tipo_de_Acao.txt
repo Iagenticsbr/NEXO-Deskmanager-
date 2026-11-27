@@ -1,0 +1,4 @@
+{
+ "name": "IF_Existe_Tipo_de_Acao",
+ "statement": "$exists({{BEGIN_init.acao}})"
+}

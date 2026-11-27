@@ -1,0 +1,275 @@
+#python,response!
+import requests, json, uuid, random, string, datetime
+
+auth = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+begin = memoria.get("BEGIN_init", {})
+cfg = memoria.get("PARSE_Config_Sourcing", {})
+headers_json = {"Authorization": auth, "Content-Type": "application/json"}
+
+tipo = begin.get("tipo", "mercado")
+hard_fail = False
+chave_cliente = begin.get("chave_cliente", "")
+nome = begin.get("nome", "Fornecedor")
+email = begin.get("email", "")
+motivo = begin.get("motivo", "")
+chave_rfq = begin.get("chaveRFQ", "")
+chave_rc = begin.get("chaveRC", "")
+item = begin.get("item", "")
+
+clientes_url = cfg.get("clientes_url", "https://api.desk.ms/Clientes")
+usuarios_url = cfg.get("usuarios_url", "https://api.desk.ms/Usuarios")
+table_fornecedores_url = "https://api.desk.ms/TablesMaestro6"
+table_email_config_url = "https://api.desk.ms/TablesMaestro4"
+
+def _chave_de(resp):
+    if resp is None or resp.status_code != 200:
+        return None
+    txt = (resp.text or "").strip()
+    if "erro" in txt.lower():
+        return None
+    try:
+        j = json.loads(txt)
+        if isinstance(j, dict):
+            for k in ("Chave", "chave", "key"):
+                if j.get(k):
+                    return "".join(ch for ch in str(j[k]) if ch.isdigit()) or None
+            return None
+    except Exception:
+        pass
+    dig = "".join(ch for ch in txt if ch.isdigit())
+    return dig or None
+
+erro = None
+if not email or "@" not in str(email):
+    erro = "email_invalido: convite requer um e-mail valido"
+    hard_fail = True
+chave_cliente_final = chave_cliente
+if not hard_fail:
+    try:
+        rdup = requests.post(table_fornecedores_url + "/lista", headers=headers_json, json={"Pesquisa": str(chave_rfq), "Ativo": "1"})
+        dups = [x for x in (rdup.json().get("root") or [])
+                if str(x.get("Campo26")) == str(chave_rfq) and str(x.get("Campo32", "")).strip().lower() == str(email).strip().lower()]
+        if dups:
+            erro = "convite_duplicado: este fornecedor ja foi convidado para a RFQ " + str(chave_rfq)
+            hard_fail = True
+    except Exception:
+        pass
+
+cliente_reaproveitado = False
+if not chave_cliente_final and not hard_fail:
+    try:
+        # OBS: Pesquisa em /Clientes/lista busca so por nome fantasia (nao por e-mail, diferente de /Usuarios/lista) -
+        # por isso listamos tudo (Ativo=1) e filtramos por e-mail no codigo, nao dá pra confiar em Pesquisa=email aqui.
+        rdc = requests.post(clientes_url + "/lista", headers=headers_json, json={"Pesquisa": "", "Ativo": "1"})
+        existentes_cli = (rdc.json() or {}).get("root") or []
+        achou_cli = None
+        for c in existentes_cli:
+            if str(c.get("Email", "")).strip().lower() == str(email).strip().lower():
+                achou_cli = c
+                break
+        if achou_cli:
+            chave_cliente_final = str(achou_cli.get("Chave") or "")
+            cliente_reaproveitado = True
+    except Exception:
+        pass
+if not chave_cliente_final and not hard_fail:
+    try:
+        r = requests.put(clientes_url, headers=headers_json, json={
+            "TCliente": {"Chave": "", "Juridico": "S", "Fornecedor": "on", "Fantasia": nome, "RazaoSocial": nome, "Email": email}
+        })
+        chave_cliente_final = _chave_de(r)
+        if not chave_cliente_final:
+            erro = "erro_criar_cliente: resposta invalida (HTTP " + str(r.status_code) + ")"
+            hard_fail = True
+    except Exception as e:
+        erro = "erro_criar_cliente: " + str(e)
+
+chave_solicitante = None
+try:
+    if hard_fail:
+        raise RuntimeError("pulado por email invalido")
+    r = requests.post(usuarios_url + "/lista", headers=headers_json, json={"Pesquisa": email, "Ativo": "S"})
+    existentes = r.json().get("root", [])
+    achou = None
+    for u in existentes:
+        if str(u.get("Email", "")).lower() == email.lower():
+            achou = u
+            break
+    if achou:
+        chave_solicitante = achou.get("Chave")
+    else:
+        dep_r = requests.post("https://api.desk.ms/Departamentos/lista", headers=headers_json, json={"Pesquisa": "", "Ativo": "S"})
+        deps = dep_r.json().get("root", [])
+        cod_dep = ""
+        for d in deps:
+            if "informado" in d.get("Nome", "").lower():
+                cod_dep = d["Chave"]
+                break
+        if not cod_dep and deps:
+            cod_dep = deps[0]["Chave"]
+
+        loc_r = requests.post("https://api.desk.ms/Locais/lista", headers=headers_json, json={"Pesquisa": "", "Ativo": "S"})
+        locs = loc_r.json().get("root", [])
+        cod_loc = ""
+        for l in locs:
+            if "informado" in l.get("Nome", "").lower():
+                cod_loc = l["Chave"]
+                break
+        if not cod_loc and locs:
+            cod_loc = locs[0]["Chave"]
+
+        senha_gerada = "".join(random.choices(string.ascii_letters + string.digits, k=10)) + "A1!"
+        partes_nome = nome.split(" ", 1)
+        primeiro = partes_nome[0] if partes_nome else nome
+        sobrenome = partes_nome[1] if len(partes_nome) > 1 else "Fornecedor"
+
+        r2 = requests.put(usuarios_url, headers=headers_json, json={
+            "TUsuario": {
+                "Chave": "", "CodCliente": str(chave_cliente_final), "Email": email,
+                "Senha": senha_gerada, "ConfirmaSenha": senha_gerada,
+                "Nome": primeiro, "Sobrenome": sobrenome,
+                "CodDepartamento": str(cod_dep), "CodLocal": str(cod_loc), "Idioma": "pt_br"
+            }
+        })
+        chave_solicitante = _chave_de(r2)
+        if not chave_solicitante:
+            erro = (erro or "") + " | erro_criar_solicitante: resposta invalida (HTTP " + str(r2.status_code) + ")"
+except Exception as e:
+    erro = (erro or "") + " | erro_criar_solicitante: " + str(e)
+
+sso_url = ""
+try:
+    r3 = requests.post(usuarios_url + "/sso", headers=headers_json, json={"Email": email})
+    sso_json = r3.json()
+    sso_url = sso_json.get("url", "")
+except Exception as e:
+    erro = (erro or "") + " | erro_sso: " + str(e)
+
+token_acesso = uuid.uuid4().hex
+chave_fornecedor_rfq = None
+try:
+    if hard_fail:
+        raise RuntimeError("pulado por email invalido")
+    r4 = requests.put(table_fornecedores_url, headers=headers_json, json={
+        "TTableMaestro": {
+            "Chave": "",
+            "Campo26": str(chave_rfq), "Campo27": str(chave_rc), "Campo28": tipo,
+            "Campo29": str(chave_cliente_final or ""), "Campo30": str(chave_solicitante or ""),
+            "Campo31": nome, "Campo32": email, "Campo33": motivo,
+            "Campo34": "Convidado", "Campo35": token_acesso, "Campo36": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "Campo37": ""
+        }
+    })
+    chave_fornecedor_rfq = _chave_de(r4)
+except Exception as e:
+    erro = (erro or "") + " | erro_gravar_fornecedor: " + str(e)
+
+smtp_servidor = ""
+smtp_senha = ""
+smtp_usuario = ""
+smtp_email_from = ""
+smtp_porta = "587"
+prazo_resposta = ""
+try:
+    cfg_rfq = {}
+    try:
+        if chave_rfq:
+            _sr = requests.post("https://api.desk.ms/TablesMaestro25/lista", headers=headers_json, json={"Pesquisa": "", "Ativo": "1"})
+            for _s in (_sr.json().get("root") or []):
+                if str(_s.get("Campo26")) == str(chave_rfq):
+                    _sn = json.loads(_s.get("Campo27") or "{}")
+                    cfg_rfq = {"Campo26": _sn.get("email_envio",""), "Campo1": _sn.get("prazo_resposta",""),
+                        "Campo9": _sn.get("prazo_max_entrega",""), "Campo30": _sn.get("prazos_pagamento_aceitos",""),
+                        "Campo31": _sn.get("regras_aceite","")}
+                    break
+    except Exception:
+        cfg_rfq = {}
+    if not cfg_rfq:
+        rc8 = requests.post("https://api.desk.ms/TablesMaestro8/lista", headers=headers_json, json={"Pesquisa": "", "Ativo": "1"})
+        cfg_rfq = (rc8.json().get("root") or [{}])[0]
+    id_uso = str(cfg_rfq.get("Campo26") or "").strip()
+    dias_prazo = int(float(cfg_rfq.get("Campo1") or 7))
+    prazo_resposta = (datetime.datetime.now() + datetime.timedelta(days=dias_prazo)).strftime("%d/%m/%Y")
+except Exception:
+    id_uso = ""
+    prazo_resposta = ""
+try:
+    r5 = requests.post(table_email_config_url + "/lista", headers=headers_json, json={"Pesquisa": "", "Ativo": "1"})
+    linhas = r5.json().get("root", [])
+    if linhas:
+        cfg_email = linhas[0]
+        for lin in linhas:
+            if id_uso and str(lin.get("Campo26") or "").strip() == id_uso:
+                cfg_email = lin
+                break
+        smtp_servidor = cfg_email.get("Campo27", "")
+        smtp_senha = cfg_email.get("Campo28", "")
+        smtp_usuario = cfg_email.get("Campo29", "")
+        smtp_email_from = cfg_email.get("Campo30", "")
+        smtp_porta = str(cfg_email.get("Campo1", "587"))
+except Exception as e:
+    erro = (erro or "") + " | erro_smtp_config: " + str(e)
+
+portal_url = "__MAESTRO_URL__" + token_acesso
+assunto_email = "Solicitacao de Cotacao [" + str(chave_rfq) + "] - " + str(item) + " | Central de Compras"
+corpo_meio = ("<p>Ola, <b>" + str(nome) + "</b>!</p><p>Voce foi convidado a apresentar cotacao para a requisicao <b>" +
+    str(chave_rfq) + "</b>: <b>" + str(item) + "</b>.</p><p>Responda ate <b>" + str(prazo_resposta) + "</b>.</p>")
+tpl_chave = str(begin.get("template", "") or "").strip()
+if tpl_chave:
+    try:
+        rt = requests.post("https://api.desk.ms/TablesMaestro9/lista", headers=headers_json, json={"Pesquisa": "", "Ativo": "1"})
+        tpls = [x for x in (rt.json().get("root") or []) if str(x.get("Chave")) == tpl_chave]
+        if tpls:
+            assunto_email = tpls[0].get("Campo28") or assunto_email
+            corpo_meio = tpls[0].get("Campo29") or corpo_meio
+    except Exception:
+        pass
+for kk, vv in [("{fornecedor}", str(nome)), ("{item}", str(item)), ("{qtd}", str(begin.get("qtd", ""))),
+               ("{rfq}", str(chave_rfq)), ("{prazo}", str(prazo_resposta)), ("{link}", portal_url)]:
+    assunto_email = assunto_email.replace(kk, vv)
+    corpo_meio = corpo_meio.replace(kk, vv)
+corpo_email = ("<!DOCTYPE html><html><body style='margin:0;background:#EEF2FB;font-family:Arial,sans-serif;padding:22px;'>"
+    "<div style='max-width:560px;margin:auto;background:#fff;border-radius:12px;overflow:hidden;'>"
+    "<div style='background:#060E28;padding:20px 28px;'><h2 style='color:#fff;margin:0;font-size:19px;'>Solicitacao de Cotacao</h2>"
+    "<p style='color:#0062FF;margin:4px 0 0;font-size:12px;'><b>Central de Compras - IAgentics</b></p></div>"
+    "<div style='padding:24px 28px;color:#333;font-size:14px;'>" + corpo_meio +
+    "<p>Registre sua proposta (preco, prazo, condicoes e anexo) no portal seguro abaixo. O link e pessoal e intransferivel.</p>"
+    "<p style='text-align:center;margin-top:22px;'><a href='" + portal_url + "' style='background:#0062FF;color:#fff;text-decoration:none;padding:12px 28px;border-radius:8px;font-weight:bold;font-size:14px;display:inline-block;'>Registrar Proposta</a></p>"
+    "<p style='font-size:12px;color:#888;'>Se o botao nao funcionar, copie e cole: " + portal_url + "</p>"
+    "<p style='margin-top:16px;padding:12px 14px;background:#F7F9FE;border-radius:8px;font-size:13px;color:#333;'>Para falar com o comprador, basta responder a este e-mail.</p>"
+    "</div></div></body></html>")
+if not chave_fornecedor_rfq:
+    hard_fail = True
+    erro = (erro or "") + " | convite_nao_registrado: envio de e-mail suprimido"
+if not hard_fail:
+    try:
+        requests.put("https://api.desk.ms/TablesMaestro10", headers=headers_json, json={"TTableMaestro": {"Chave": "",
+            "Campo26": str(chave_rfq), "Campo27": str(chave_fornecedor_rfq or ""), "Campo28": nome,
+            "Campo29": "convite", "Campo30": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "Campo31": "Convite enviado para " + email}}, timeout=30)
+    except Exception:
+        pass
+
+response = {
+    "assuntoEmail": assunto_email,
+    "corpoEmail": corpo_email,
+    "ok": "N" if hard_fail else "S",
+    "portalUrl": "" if hard_fail else portal_url,
+    "rfq": str(chave_rfq),
+    "prazoResposta": prazo_resposta,
+    "email": "" if hard_fail else email,
+    "nome": nome,
+    "item": item,
+    "ssoUrl": sso_url,
+    "tokenAcesso": token_acesso,
+    "chaveCliente": chave_cliente_final,
+    "clienteReaproveitado": "S" if cliente_reaproveitado else "N",
+    "chaveSolicitante": chave_solicitante,
+    "chaveFornecedorRFQ": chave_fornecedor_rfq,
+    "smtpServidor": smtp_servidor,
+    "smtpSenha": smtp_senha,
+    "smtpUsuario": smtp_usuario,
+    "smtpEmailFrom": smtp_email_from,
+    "smtpPorta": smtp_porta,
+    "replyTo": "__REPLYTO_TOKENEMAIL__",
+    "erro": erro
+}

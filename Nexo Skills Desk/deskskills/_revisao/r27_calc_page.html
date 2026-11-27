@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>(function(){try{window.localStorage.getItem('__ls_probe__');}catch(e){var _m={};Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:function(k){return Object.prototype.hasOwnProperty.call(_m,k)?_m[k]:null;},setItem:function(k,v){_m[k]=String(v);},removeItem:function(k){delete _m[k];},clear:function(){_m={};},key:function(i){return Object.keys(_m)[i]||null;},get length(){return Object.keys(_m).length;}}});}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora Maestro e IA</title>
+<style>
+:root{--az:#1f4fd8;--az2:#e8eefc;--tx:#14213d;--mut:#5b6b8c;--bd:#d9e1f2;--ok:#0a7d3e;--okb:#e6f6ec;--er:#b42318;--erb:#fdecea;--wa:#8a5a00;--wab:#fff4d6;--bg:#f4f6fb;--ia:#6b2bd9;--iab:#f1eafd}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 18px 60px}
+h1{font-size:1.35rem;margin:0 0 2px}h2{font-size:1.05rem;margin:0 0 8px}h3{font-size:.95rem;margin:14px 0 6px}.sub{color:var(--mut);margin:0 0 16px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid2>*,.grid3>*{min-width:0}@media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+.chart svg{max-width:100%;height:auto}
+label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:8px 0 3px}
+input[type=text],input[type=number],select{width:100%;padding:7px 9px;border:1px solid var(--bd);border-radius:8px;font:inherit;background:#fff}
+td input[type=number],td input[type=text],td select{padding:4px 6px;font-size:13px}td input[type=number]{width:90px}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #9db6f5;outline-offset:1px}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn.sec{background:#fff;color:var(--az);border:1px solid var(--az)}.btn.mini{padding:3px 9px;font-size:12px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.bar label{margin:0}.bar select,.bar input{width:auto}
+.msg{margin-top:10px;padding:9px 12px;border-radius:8px;display:none}.msg.ok{display:block;background:var(--okb);color:var(--ok)}.msg.er{display:block;background:var(--erb);color:var(--er)}.msg.wa{display:block;background:var(--wab);color:var(--wa)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--bd);vertical-align:middle}th{color:var(--mut);font-weight:600;background:#f8faff;position:sticky;top:0;z-index:1}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tfoot td{font-weight:700;background:#f8faff}
+.tw{max-height:560px;overflow:auto;border:1px solid var(--bd);border-radius:8px}
+.mtabs{display:flex;gap:4px;border-bottom:2px solid var(--bd);margin:0 0 16px;flex-wrap:wrap}.mtabs button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:9px 14px;font:inherit;font-weight:600;color:var(--mut);cursor:pointer}.mtabs button[aria-selected=true]{color:var(--az);border-bottom-color:var(--az)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tabs button{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:5px 12px;cursor:pointer;font:inherit;font-size:13px}.tabs button[aria-selected=true]{background:var(--az);color:#fff;border-color:var(--az)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:10px 0}.kpi{background:#f8faff;border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.kpi b{display:block;font-size:1.25rem;font-variant-numeric:tabular-nums}.kpi span{font-size:12px;color:var(--mut)}.kpi.ia{background:var(--iab);border-color:#d9c8f7}.kpi.ia b{color:var(--ia)}.kpi.er b{color:var(--er)}.kpi.ok b{color:var(--ok)}
+.small{font-size:12px;color:var(--mut)}.hide{display:none}
+.tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:12px;white-space:nowrap}.tag.nexo{background:var(--az2);color:var(--az)}.tag.out{background:#eef1f7;color:#4a5878}.tag.ia{background:var(--iab);color:var(--ia)}.tag.self{background:var(--wab);color:var(--wa)}.tag.er{background:var(--erb);color:var(--er)}
+.prog{height:10px;background:var(--az2);border-radius:8px;overflow:hidden;margin-top:6px}.prog>div{height:100%;background:var(--az)}.prog>div.er{background:var(--er)}
+.det{background:#fbfcff;border-left:4px solid var(--ia);padding:8px 12px;margin:4px 0 8px;border-radius:6px}
+.chart{border:1px solid var(--bd);border-radius:10px;background:#fbfcff;padding:8px;overflow:auto}
+svg text{font:11px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#4a5878}
+.nota{background:var(--wab);color:var(--wa);border-radius:8px;padding:8px 12px;font-size:12px;margin-top:10px}
+@media print{.mtabs,.noprint,#m_acesso{display:none!important}body{background:#fff}.card{border:0;padding:0}.tw{max-height:none!important;overflow:visible}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Calculadora Maestro e IA</h1>
+<p class="sub">Quanto cada Maestro deste ambiente está consumindo (cada início de fluxo é uma execução) e quantas chamadas de IA ele faz. Vale para qualquer Maestro do ambiente; o Nexo é o modelo de jornada pronto na simulação. Só leitura: nenhum Maestro é executado ou alterado.</p>
+<div id="m_acesso" class="msg" role="alert"></div>
+<nav class="mtabs" role="tablist" aria-label="Áreas da calculadora">
+<button type="button" role="tab" id="mt_tr" aria-selected="true" aria-controls="aba_tr" onclick="mtab('tr')">Tempo real</button>
+<button type="button" role="tab" id="mt_sim" aria-selected="false" aria-controls="aba_sim" onclick="mtab('sim')">Simulação</button>
+<button type="button" role="tab" id="mt_pre" aria-selected="false" aria-controls="aba_pre" onclick="mtab('pre')">Preços e plano</button>
+</nav>
+
+<div id="aba_tr" role="tabpanel" aria-labelledby="mt_tr">
+<section class="card" aria-labelledby="h_tr">
+<h2 id="h_tr">Consumo em tempo real</h2>
+<div class="bar noprint"><button class="btn" type="button" id="b_tr" onclick="tempoReal()">Atualizar agora</button>
+<label for="f_grp">Mostrar</label><select id="f_grp" onchange="renderTR()"><option value="">todos os Maestros</option><option value="Nexo">só Nexo</option><option value="Outros">só outros</option></select>
+<label for="f_auto">Atualizar sozinho</label><select id="f_auto" onchange="autoTR()"><option value="0">não</option><option value="5">a cada 5 min</option><option value="15">a cada 15 min</option></select>
+<button class="btn sec" type="button" onclick="csvTR()">Exportar CSV</button><button class="btn sec" type="button" onclick="window.print()">Imprimir / PDF</button>
+<span id="s_tr" class="small" aria-live="polite"></span></div>
+<div class="kpis" id="tr_kpis"></div>
+<div id="tr_plano"></div>
+<div class="tw" style="margin-top:10px"><table><caption class="small" style="text-align:left;padding:6px 8px">Por Maestro. Ritmo = execuções por dia; projeção = ritmo × 30 dias. Clique em "ver" para a IA por ação.</caption>
+<thead><tr><th scope="col">Maestro</th><th scope="col" class="n">Execuções (total)</th><th scope="col" class="n">Hoje</th><th scope="col" class="n">Ritmo/dia</th><th scope="col" class="n">Projeção 30 dias</th><th scope="col" class="n">% do total</th><th scope="col" class="n">IA por execução</th><th scope="col" class="n">IA/dia</th><th scope="col" class="n">Custo 30 dias</th><th scope="col">Base do ritmo</th><th scope="col"><span class="hide">Detalhe</span></th></tr></thead>
+<tbody id="tr_tb"><tr><td colspan="11" class="small">Carregando...</td></tr></tbody><tfoot id="tr_tf"></tfoot></table></div>
+<div class="grid2" style="margin-top:12px">
+<div><h3>Quem mais consome (execuções por dia)</h3><div class="chart" id="tr_bar"></div></div>
+<div><h3>Histórico medido (fotografias dos totais)</h3><div class="chart" id="tr_hist"></div></div>
+</div>
+</section>
+<section class="card" aria-labelledby="h_ia">
+<h2 id="h_ia">Uso de IA por Maestro</h2>
+<p class="small">Encontra no código de cada Maestro onde a IA é chamada (blocos HTTP e código python) e em quais ações; depois lê as últimas execuções para ver quais ações rodaram e quantas chamadas de IA elas fizeram. Leva perto de 1 minuto; o resultado fica guardado neste navegador.</p>
+<div class="bar noprint"><button class="btn" type="button" id="b_ia" onclick="iaResumo()">Analisar uso de IA</button><span id="s_ia" class="small" aria-live="polite"></span></div>
+<div id="ia_out"></div>
+</section>
+</div>
+
+<div id="aba_sim" role="tabpanel" aria-labelledby="mt_sim" class="hide">
+<section class="card" aria-labelledby="h_sim">
+<h2 id="h_sim">Simulação</h2>
+<p class="small">Monte um cenário e veja execuções, chamadas de IA e custo por mês. Os valores iniciais vêm do uso real (Tempo real) e da análise de IA; tudo é editável. Os cenários ficam salvos neste navegador.</p>
+<div class="tabs" role="tablist" aria-label="Tipo de simulação">
+<button type="button" role="tab" id="st_j" aria-selected="true" aria-controls="sim_j" onclick="stab('j')">Por jornada (modelo Nexo: por RC)</button>
+<button type="button" role="tab" id="st_m" aria-selected="false" aria-controls="sim_m" onclick="stab('m')">Por Maestro (qualquer fluxo)</button>
+</div>
+
+<div id="sim_j" role="tabpanel" aria-labelledby="st_j">
+<div class="grid3">
+<div><label for="j_rc">Requisições (RC) por mês</label><input id="j_rc" type="number" min="0" step="1" value="100" oninput="calcJ()"></div>
+<div><label for="j_forn">Fornecedores convidados por cotação</label><input id="j_forn" type="number" min="0" step="1" value="3" oninput="calcJ()"></div>
+<div><label for="j_resp">Fornecedores que respondem (%)</label><input id="j_resp" type="number" min="0" max="100" step="1" value="70" oninput="calcJ()"></div>
+<div><label for="j_cot">RCs que viram cotação (%)</label><input id="j_cot" type="number" min="0" max="100" step="1" value="80" oninput="calcJ()"></div>
+<div><label for="j_amb">Ambientes iguais (clientes)</label><input id="j_amb" type="number" min="1" step="1" value="1" oninput="calcJ()"></div>
+<div><label for="j_cres">Crescimento (%)</label><input id="j_cres" type="number" step="1" value="0" oninput="calcJ()"></div>
+</div>
+<div class="bar noprint"><button class="btn sec" type="button" onclick="jornadaPadrao()">Restaurar jornada padrão do Nexo</button><button class="btn sec" type="button" onclick="addPasso()">Adicionar etapa</button><button class="btn sec" type="button" onclick="csvJ()">Exportar CSV</button><span id="s_j" class="small"></span></div>
+<div class="tw" style="margin-top:10px"><table><caption class="small" style="text-align:left;padding:6px 8px">Etapas da jornada. "Vezes" multiplica pela unidade: por RC, por RC com cotação, por fornecedor convidado, por proposta recebida ou fixo por mês.</caption>
+<thead><tr><th scope="col">Etapa</th><th scope="col">Maestro</th><th scope="col">Ação</th><th scope="col" class="n">Vezes</th><th scope="col">Unidade</th><th scope="col" class="n">IA por execução</th><th scope="col" class="n">Execuções/mês</th><th scope="col" class="n">IA/mês</th><th scope="col"><span class="hide">Remover</span></th></tr></thead>
+<tbody id="j_tb"></tbody><tfoot id="j_tf"></tfoot></table></div>
+<div class="kpis" id="j_kpis"></div>
+</div>
+
+<div id="sim_m" role="tabpanel" aria-labelledby="st_m" class="hide">
+<div class="grid3">
+<div><label for="m_cres">Crescimento sobre o uso atual (%)</label><input id="m_cres" type="number" step="1" value="0" oninput="calcM()"></div>
+<div><label for="m_amb">Ambientes iguais (clientes)</label><input id="m_amb" type="number" min="1" step="1" value="1" oninput="calcM()"></div>
+<div><label for="m_grp">Maestros</label><select id="m_grp" onchange="simMaestros(true)"><option value="">todos</option><option value="Nexo">só Nexo</option><option value="Outros">só outros</option></select></div>
+</div>
+<div class="bar noprint"><button class="btn sec" type="button" onclick="simMaestros(true)">Recarregar do uso real</button><button class="btn sec" type="button" onclick="zerarM()">Zerar execuções</button><button class="btn sec" type="button" onclick="csvM()">Exportar CSV</button></div>
+<div class="tw" style="margin-top:10px"><table><caption class="small" style="text-align:left;padding:6px 8px">Execuções por mês e IA por execução de cada Maestro (editáveis).</caption>
+<thead><tr><th scope="col">Maestro</th><th scope="col" class="n">Execuções/mês</th><th scope="col" class="n">IA por execução</th><th scope="col" class="n">Execuções simuladas</th><th scope="col" class="n">IA/mês</th><th scope="col" class="n">Custo/mês</th></tr></thead>
+<tbody id="m_tb"></tbody><tfoot id="m_tf"></tfoot></table></div>
+<div class="kpis" id="m_kpis"></div>
+</div>
+<div class="nota" id="sim_nota"></div>
+</section>
+</div>
+
+<div id="aba_pre" role="tabpanel" aria-labelledby="mt_pre" class="hide">
+<section class="card" aria-labelledby="h_pre">
+<h2 id="h_pre">Preços e plano</h2>
+<p class="small">A plataforma informa só as execuções contratadas e o consumo do Maestro. Os preços vêm do seu contrato com a Desk Manager; preencha uma vez e todo cálculo usa estes valores (ficam gravados neste ambiente).</p>
+<div class="grid2">
+<div><label for="p_contr">Execuções de Maestro contratadas</label><input id="p_contr" type="number" min="0" step="1"><span class="small" id="p_contr_hint"></span></div>
+<div><label for="p_plano">Valor fixo do plano por mês (R$)</label><input id="p_plano" type="number" min="0" step="0.01"></div>
+<div><label for="p_modo">Como a execução de Maestro é cobrada</label><select id="p_modo"><option value="excedente">só o que passar do contratado</option><option value="todas">todas as execuções</option></select></div>
+<div><label for="p_exec">Preço por execução de Maestro (R$)</label><input id="p_exec" type="number" min="0" step="0.0001"></div>
+<div><label for="p_ia">Preço por chamada de IA (R$)</label><input id="p_ia" type="number" min="0" step="0.0001"></div>
+</div>
+<div class="bar"><button class="btn" type="button" id="b_pre" onclick="salvarPrecos()">Salvar preços</button><span id="s_pre" class="small"></span></div>
+<div id="m_pre" class="msg" role="status"></div>
+</section>
+<section class="card" aria-labelledby="h_como">
+<h2 id="h_como">Como os números são calculados</h2>
+<ul class="small">
+<li><b>Execução</b>: cada vez que um Maestro inicia (tela aberta, botão, webhook, cron) a plataforma registra uma execução. O total por Maestro vem do log de execuções.</li>
+<li><b>Ritmo por dia</b>: o melhor é o medido entre fotografias dos totais (a calculadora grava uma por hora quando é aberta). Sem fotografias, usa as últimas 15 execuções (janela mínima de 1 dia) e marca como estimativa.</li>
+<li><b>IA</b>: chamadas a deskmanager.ai.prompt. A calculadora acha no código onde a IA é chamada e em quais ações; nas últimas execuções lê a ação pedida e os blocos que rodaram. Mínimo = a IA rodou uma vez em cada bloco que a usa; máximo = todas as chamadas possíveis (laços contam 3).</li>
+<li><b>Custo</b>: Maestro = valor do plano + (execuções acima do contratado, ou todas) × preço; IA = chamadas × preço.</li>
+<li>A própria calculadora também gasta execuções quando é aberta ou atualizada (aparece na lista como "esta calculadora").</li>
+</ul>
+</section>
+</div>
+</div>
+<script>
+var API="__SELF_URL__";
+var TICKET="__TICKET__";
+var PREFIXO="__PREFIXO__";
+var CFG={},PLANO={},MAE=[],TR=null,IA={},IA_EM='',TIMER=null,SIMM={},JOR=null;
+function el(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function msg(id,t,cls){var m=el(id);m.className='msg '+(cls||'ok');m.textContent=t}
+function espera(ms){return new Promise(function(r){setTimeout(r,ms)})}
+var NF0=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0}),NF1=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1}),NF2=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+function n0(v){return v==null||isNaN(v)?'-':NF0.format(v)}function n1(v){return v==null||isNaN(v)?'-':NF1.format(v)}function n2(v){return v==null||isNaN(v)?'-':NF2.format(v)}
+function rs(v){return v==null||isNaN(v)?'-':'R$ '+(Math.abs(v)<1&&v!==0?new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:4}).format(v):NF2.format(v))}
+function num(id,d){var v=parseFloat(String(el(id).value).replace(',','.'));return isNaN(v)?(d||0):v}
+async function api(p,tent){p.ticket=TICKET;var esc_=p.acao==='salvar_config';tent=tent||(esc_?1:3);
+for(var t=0;t<tent;t++){var r=null;try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)})}catch(e){if(t===tent-1)return {ok:'N',erro:'Falha de rede: '+e.message};await espera(2000);continue}
+try{var j=await r.json();if(j&&j.resultado&&!j.ok)j=j.resultado;return j}catch(e){if(t===tent-1)return {ok:'N',erro:'Resposta inválida do servidor (HTTP '+r.status+')'};await espera(2000)}}}
+function mtab(a){['tr','sim','pre'].forEach(function(x){el('mt_'+x).setAttribute('aria-selected',x===a?'true':'false');el('aba_'+x).className=x===a?'':'hide'});if(a==='sim'){if(!JOR)jornadaPadrao(true);simMaestros(false);calcJ();calcM()}}
+function stab(a){['j','m'].forEach(function(x){el('st_'+x).setAttribute('aria-selected',x===a?'true':'false');el('sim_'+x).className=x===a?'':'hide'})}
+function grpTag(m){return m.self?'<span class="tag self">esta calculadora</span>':(m.grupo==='Nexo'?'<span class="tag nexo">Nexo</span>':'<span class="tag out">outro</span>')}
+
+// ---------------------------------------------------------------- precos e custo
+function contratado(){return CFG.contratado!=null&&CFG.contratado!==''?Number(CFG.contratado):(PLANO.contratado||0)}
+function temPreco(){return Number(CFG.preco_execucao||0)>0||Number(CFG.preco_ia||0)>0||Number(CFG.valor_plano||0)>0}
+function custo(execMes,iaMes){var pe=Number(CFG.preco_execucao||0),pi=Number(CFG.preco_ia||0),pl=Number(CFG.valor_plano||0);
+var cob=CFG.modo_maestro==='todas'?execMes:Math.max(0,execMes-contratado());var m=pl+cob*pe,i=iaMes*pi;return {cobradas:cob,maestro:m,ia:i,total:m+i}}
+function custoMarginal(execMes,iaMes){var pe=Number(CFG.preco_execucao||0),pi=Number(CFG.preco_ia||0);return execMes*pe+iaMes*pi}
+function preencherPrecos(){el('p_contr').value=CFG.contratado!=null?CFG.contratado:'';el('p_contr').placeholder=PLANO.contratado!=null?String(PLANO.contratado):'';
+el('p_contr_hint').textContent=PLANO.contratado!=null?'A plataforma informa '+n0(PLANO.contratado)+' contratadas. Deixe em branco para usar esse valor.':'';
+el('p_plano').value=CFG.valor_plano||0;el('p_modo').value=CFG.modo_maestro||'excedente';el('p_exec').value=CFG.preco_execucao||0;el('p_ia').value=CFG.preco_ia||0;
+el('s_pre').textContent=CFG.alterado_em?'Última alteração: '+CFG.alterado_em+(CFG.alterado_por?' (operador '+CFG.alterado_por+')':''):'Ainda sem preços gravados.'}
+async function salvarPrecos(){var b=el('b_pre');b.disabled=true;el('s_pre').textContent='salvando...';
+var c={contratado:el('p_contr').value.trim(),valor_plano:el('p_plano').value||0,modo_maestro:el('p_modo').value,preco_execucao:el('p_exec').value||0,preco_ia:el('p_ia').value||0};
+var r=await api({acao:'salvar_config',config:c});b.disabled=false;
+if(r.ok!=='S'){msg('m_pre',r.erro||'Falha ao salvar.','er');el('s_pre').textContent='';return}
+CFG=r.config||CFG;preencherPrecos();msg('m_pre','Preços salvos neste ambiente.','ok');renderTR();calcJ();calcM()}
+
+// ---------------------------------------------------------------- tempo real
+function iaExec(ch){var x=IA[ch];if(!x||!x.pontos)return x?{min:0,max:0,med:0,tem:false}:null;
+if(x.lidas){var a=Number(x.ia_por_execucao_min||0),b=Number(x.ia_por_execucao_max||0);return {min:a,max:b,med:(a+b)/2,tem:true}}return {min:null,max:null,med:null,tem:true}}
+function linhasTR(){if(!TR)return [];var g=el('f_grp').value;return TR.maestros.filter(function(m){return !g||m.grupo===g||(g==='Outros'&&m.self)})}
+function renderTR(){if(!TR)return;var L=linhasTR();var tot=0,rit=0,hoje=0,iad=0,iadMax=0,semIa=0;
+TR.maestros.forEach(function(m){tot+=m.total||0;rit+=m.ritmo_dia||0});
+var html='',sub={tot:0,rit:0,hoje:0,iad:0};
+L.slice().sort(function(a,b){return (b.ritmo_dia||0)-(a.ritmo_dia||0)}).forEach(function(m){var ie=iaExec(m.chave);var proj=(m.ritmo_dia||0)*30;
+var iaDia=ie&&ie.med!=null?(m.ritmo_dia||0)*ie.med:null;sub.tot+=m.total||0;sub.rit+=m.ritmo_dia||0;sub.hoje+=m.hoje||0;if(iaDia!=null){sub.iad+=iaDia;iadMax+=(m.ritmo_dia||0)*ie.max}
+var cm=temPreco()?custoMarginal(proj,iaDia!=null?iaDia*30:0):null;
+html+='<tr><td>'+esc(m.nome)+' <span class="small">('+esc(m.chave)+')</span> '+grpTag(m)+(ie&&ie.tem?' <span class="tag ia">IA</span>':'')+(m.falhas_amostra?' <span class="tag er" title="falhas nas últimas execuções">'+m.falhas_amostra+' falha(s)</span>':'')+'</td>'
++'<td class="n">'+(m.pendente?'...':n0(m.total))+'</td><td class="n">'+n0(m.hoje)+(m.hoje_mais?'+':'')+'</td><td class="n">'+n1(m.ritmo_dia)+'</td><td class="n">'+n0(proj)+'</td>'
++'<td class="n">'+(rit?n1(100*(m.ritmo_dia||0)/rit)+'%':'-')+'</td>'
++'<td class="n">'+(!ie?'<span class="small">não analisado</span>':(!ie.tem?'0':(ie.med==null?'<span class="small">sem amostra</span>':(ie.min===ie.max?n2(ie.min):n2(ie.min)+' a '+n2(ie.max)))))+'</td>'
++'<td class="n">'+(iaDia==null?'-':n1(iaDia))+'</td><td class="n">'+(cm==null?'<span class="small">sem preço</span>':rs(cm))+'</td>'
++'<td class="small">'+esc(m.fonte||'')+'</td><td>'+(IA[m.chave]&&IA[m.chave].pontos?'<button class="btn sec mini" type="button" aria-expanded="false" aria-controls="d_'+esc(m.chave)+'" onclick="verIA(this,\''+esc(m.chave)+'\')">ver</button>':'')+'</td></tr>'
++'<tr id="d_'+esc(m.chave)+'" class="hide"><td colspan="11"></td></tr>'});
+el('tr_tb').innerHTML=html||'<tr><td colspan="11" class="small">Nenhum Maestro.</td></tr>';
+el('tr_tf').innerHTML='<tr><td>Total ('+L.length+' Maestros)</td><td class="n">'+n0(sub.tot)+'</td><td class="n">'+n0(sub.hoje)+'</td><td class="n">'+n1(sub.rit)+'</td><td class="n">'+n0(sub.rit*30)+'</td><td class="n">'+(rit?n1(100*sub.rit/rit)+'%':'-')+'</td><td></td><td class="n">'+n1(sub.iad)+'</td><td class="n">'+(temPreco()?rs(custoMarginal(sub.rit*30,sub.iad*30)):'-')+'</td><td colspan="2"></td></tr>';
+// KPIs do ambiente inteiro
+var contr=contratado(),cons=PLANO.consumo,pct=contr&&cons!=null?100*cons/contr:null;var iaTot=0,iaMaxT=0,nIa=0;
+TR.maestros.forEach(function(m){var ie=iaExec(m.chave);if(ie&&ie.med!=null){iaTot+=(m.ritmo_dia||0)*ie.med;iaMaxT+=(m.ritmo_dia||0)*ie.max}if(ie&&ie.tem)nIa++});
+var c30=custo(rit*30,iaTot*30);
+var k='<div class="kpi"><span>Contratado</span><b>'+n0(contr)+'</b><span>execuções de Maestro</span></div>'
++'<div class="kpi '+(pct!=null&&pct>100?'er':'')+'"><span>Consumo informado pela plataforma</span><b>'+n0(cons)+'</b><span>'+(pct!=null?n1(pct)+'% do contratado':'')+'</span></div>'
++'<div class="kpi '+(cons>contr?'er':'ok')+'"><span>'+(cons>contr?'Acima do contratado':'Saldo')+'</span><b>'+n0(Math.abs((contr||0)-(cons||0)))+'</b><span>execuções</span></div>'
++'<div class="kpi"><span>Ritmo atual</span><b>'+n1(rit)+'/dia</b><span>'+n0(rit*30)+' em 30 dias</span></div>'
++'<div class="kpi"><span>Execuções acumuladas (logs)</span><b>'+n0(tot)+'</b><span>'+TR.maestros.length+' Maestros ativos</span></div>'
++'<div class="kpi ia"><span>Chamadas de IA</span><b>'+(Object.keys(IA).length?n1(iaTot)+'/dia':'-')+'</b><span>'+(Object.keys(IA).length?(iaMaxT>iaTot?'até '+n1(iaMaxT)+'/dia; ':'')+nIa+' Maestros usam IA':'clique em "Analisar uso de IA"')+'</span></div>'
++'<div class="kpi"><span>Custo projetado 30 dias</span><b>'+(temPreco()?rs(c30.total):'-')+'</b><span>'+(temPreco()?'Maestro '+rs(c30.maestro)+' + IA '+rs(c30.ia):'preencha em Preços e plano')+'</span></div>';
+el('tr_kpis').innerHTML=k;
+el('tr_plano').innerHTML=contr?'<div class="small">Consumo x contratado</div><div class="prog" role="img" aria-label="'+(pct!=null?n1(pct):'0')+'% do contratado"><div class="'+(pct>100?'er':'')+'" style="width:'+Math.min(100,pct||0)+'%"></div></div>'
++'<p class="small">Plataforma: "'+esc(PLANO.texto||'')+'". O consumo informado pela plataforma pode não bater com a soma dos logs (os logs somam desde a criação de cada Maestro).</p>':'';
+barras(L);hist()}
+function verIA(b,ch){var r=el('d_'+ch);var ab=r.className==='hide';r.className=ab?'':'hide';b.setAttribute('aria-expanded',ab?'true':'false');if(ab)r.firstChild.innerHTML=detIA(ch)}
+function detIA(ch){var x=IA[ch];if(!x)return '';var h='<div class="det"><b>Onde a IA é chamada</b><table><thead><tr><th scope="col">Bloco</th><th scope="col">Tipo</th><th scope="col">Ações</th><th scope="col">Como conta</th></tr></thead><tbody>';
+(x.blocos_ia||[]).forEach(function(bl){h+='<tr><td>'+esc(bl.bloco)+'</td><td>'+esc(bl.tipo)+(bl.laco?' (em laço)':'')+'</td><td>'+esc((bl.acoes||[]).join(', ')||'qualquer')+'</td><td class="small">'+esc(bl.metodo)+'</td></tr>'});
+h+='</tbody></table>';var pa=x.ia_por_acao||{};var ks=Object.keys(pa);
+if(ks.length){h+='<b>IA por execução, por ação</b><table><thead><tr><th scope="col">Ação</th><th scope="col" class="n">Mínimo</th><th scope="col" class="n">Máximo</th></tr></thead><tbody>';ks.forEach(function(a){h+='<tr><td>'+esc(a)+'</td><td class="n">'+pa[a].min+'</td><td class="n">'+pa[a].max+'</td></tr>'});h+='</tbody></table>'}
+if(x.por_acao&&x.por_acao.length){h+='<b>Últimas '+x.amostra+' execuções</b><table><thead><tr><th scope="col">Ação pedida</th><th scope="col" class="n">Execuções</th><th scope="col" class="n">IA (mín.)</th><th scope="col" class="n">IA (máx.)</th></tr></thead><tbody>';
+x.por_acao.forEach(function(p){h+='<tr><td>'+esc(p.acao)+'</td><td class="n">'+p.execucoes+'</td><td class="n">'+p.ia_min+'</td><td class="n">'+p.ia_max+'</td></tr>'});h+='</tbody></table>'}
+return h+'</div>'}
+function barras(L){var a=L.filter(function(m){return (m.ritmo_dia||0)>0}).sort(function(x,y){return y.ritmo_dia-x.ritmo_dia}).slice(0,12);
+if(!a.length){el('tr_bar').innerHTML='<p class="small">Sem execuções recentes.</p>';return}
+var mx=a[0].ritmo_dia,W=560,lw=230,h=22,H=a.length*h+10;var s='<svg width="'+W+'" height="'+H+'" role="img" aria-label="Execuções por dia dos Maestros que mais consomem">';
+a.forEach(function(m,i){var w=Math.max(2,(W-lw-60)*m.ritmo_dia/mx);var nm=String(m.nome||'');if(nm.length>34)nm=nm.slice(0,33)+'...';
+s+='<text x="'+(lw-6)+'" y="'+(i*h+16)+'" text-anchor="end">'+esc(nm)+'</text><rect x="'+lw+'" y="'+(i*h+4)+'" width="'+w+'" height="15" rx="3" fill="'+(m.self?'#c99a2e':(m.grupo==='Nexo'?'#1f4fd8':'#7d8bab'))+'"></rect><text x="'+(lw+w+4)+'" y="'+(i*h+16)+'">'+n1(m.ritmo_dia)+'</text>'});
+el('tr_bar').innerHTML=s+'</svg>'}
+function hist(){var S=(TR&&TR.serie)||[];if(S.length<2){el('tr_hist').innerHTML='<p class="small">'+(S.length?'1 fotografia gravada':'Nenhuma fotografia ainda')+'. A calculadora grava uma fotografia dos totais por hora quando é aberta; com duas ou mais, o ritmo passa a ser medido e aparece aqui.</p>';return}
+var W=560,H=180,p=34,t0=S[0].ts,t1=S[S.length-1].ts,v0=S[0].total,v1=S[S.length-1].total;if(t1===t0)t1=t0+1;if(v1===v0)v1=v0+1;
+function X(t){return p+(W-2*p)*(t-t0)/(t1-t0)}function Y(v){return H-p+(-(H-2*p))*(v-v0)/(v1-v0)}
+var d=S.map(function(s,i){return (i?'L':'M')+X(s.ts).toFixed(1)+' '+Y(s.total).toFixed(1)}).join(' ');
+var dia=(t1-t0)/86400,inc=S[S.length-1].total-S[0].total;
+el('tr_hist').innerHTML='<svg width="'+W+'" height="'+H+'" role="img" aria-label="Execuções acumuladas ao longo do tempo"><path d="'+d+'" fill="none" stroke="#1f4fd8" stroke-width="2"></path>'
++S.map(function(s){return '<circle cx="'+X(s.ts).toFixed(1)+'" cy="'+Y(s.total).toFixed(1)+'" r="3" fill="#1f4fd8"></circle>'}).join('')
++'<text x="'+p+'" y="'+(H-8)+'">'+new Date(t0*1000).toLocaleString('pt-BR')+'</text><text x="'+(W-p)+'" y="'+(H-8)+'" text-anchor="end">'+new Date(t1*1000).toLocaleString('pt-BR')+'</text><text x="'+p+'" y="14">'+n0(v1)+' execuções</text></svg>'
++'<p class="small">'+S.length+' fotografias; +'+n0(inc)+' execuções em '+n1(dia)+' dia(s) = '+n1(dia?inc/dia:0)+'/dia medido.</p>'}
+async function tempoReal(){var b=el('b_tr');b.disabled=true;el('s_tr').textContent='lendo as execuções de todos os Maestros...';
+var r=await api({acao:'tempo_real'});b.disabled=false;
+if(r.ok!=='S'){el('s_tr').textContent='';msg('m_acesso',r.erro||'Falha ao ler o consumo.','er');return}
+TR=r;PLANO=r.plano||PLANO;CFG=r.config||CFG;el('s_tr').textContent='Atualizado em '+r.gerado_em+(r.foto_gravada?' (fotografia gravada)':'');renderTR();if(!el('aba_sim').className)simMaestros(false)}
+function autoTR(){if(TIMER){clearInterval(TIMER);TIMER=null}var m=Number(el('f_auto').value);if(m)TIMER=setInterval(tempoReal,m*60000)}
+function csvLinhas(rows){return rows.map(function(r){return r.map(function(c){c=String(c==null?'':c);return /[";\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(';')}).join('\r\n')}
+function baixar(nome,txt){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+txt],{type:'text/csv;charset=utf-8'}));a.download=nome;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+function csvTR(){if(!TR)return;var R=[['chave','maestro','grupo','execucoes_total','hoje','ritmo_dia','projecao_30d','ia_por_exec_min','ia_por_exec_max','ia_dia','custo_30d','base']];
+linhasTR().forEach(function(m){var ie=iaExec(m.chave);var iaD=ie&&ie.med!=null?(m.ritmo_dia||0)*ie.med:'';R.push([m.chave,m.nome,m.grupo,m.total,m.hoje,n1(m.ritmo_dia),Math.round((m.ritmo_dia||0)*30),ie?ie.min:'',ie?ie.max:'',iaD===''?'':n1(iaD),temPreco()?n2(custoMarginal((m.ritmo_dia||0)*30,(iaD||0)*30)):'',m.fonte])});
+baixar('consumo_maestro_'+PREFIXO+'.csv',csvLinhas(R))}
+
+// ---------------------------------------------------------------- IA
+function guardarIA(){try{localStorage.setItem('calc_ia_'+PREFIXO,JSON.stringify({em:IA_EM,ia:IA}))}catch(e){}}
+function carregarIA(){try{var j=JSON.parse(localStorage.getItem('calc_ia_'+PREFIXO)||'null');if(j&&j.ia){IA=j.ia;IA_EM=j.em}}catch(e){}}
+async function iaResumo(){var b=el('b_ia');b.disabled=true;el('s_ia').textContent='analisando o código e as últimas execuções (perto de 1 minuto)...';
+var r=await api({acao:'ia_resumo'},1);b.disabled=false;
+if(r.ok!=='S'){el('s_ia').textContent=r.erro||'Falha na análise.';return}
+IA={};r.maestros.forEach(function(m){IA[m.chave]=m});IA_EM=r.gerado_em;guardarIA();renderIA();renderTR();if(!el('aba_sim').className){simMaestros(true);calcJ()}}
+function renderIA(){var ks=Object.keys(IA);if(!ks.length){el('ia_out').innerHTML='<p class="small">Ainda não analisado.</p>';return}
+el('s_ia').textContent='Análise de '+IA_EM+'.';var com=ks.map(function(k){return IA[k]}).filter(function(m){return m.pontos});
+var h='<p class="small">'+com.length+' de '+ks.length+' Maestros chamam IA ('+com.reduce(function(a,m){return a+m.pontos},0)+' pontos de chamada no código).</p><div class="tw"><table><thead><tr><th scope="col">Maestro</th><th scope="col" class="n">Pontos no código</th><th scope="col">Ações que usam IA</th><th scope="col" class="n">Execuções lidas</th><th scope="col" class="n">IA por execução</th><th scope="col">Ações mais recentes</th></tr></thead><tbody>';
+com.forEach(function(m){var acs=Object.keys(m.ia_por_acao||{}).filter(function(a){return a!=='(qualquer outra acao)'||m.ia_por_acao[a].max});
+h+='<tr><td>'+esc(m.nome)+' <span class="small">('+esc(m.chave)+')</span></td><td class="n">'+m.pontos+'</td><td class="small">'+esc(acs.join(', '))+'</td><td class="n">'+(m.pendente?'tempo esgotado':(m.lidas||0)+' de '+(m.amostra||0))+'</td>'
++'<td class="n">'+(m.lidas?(m.ia_por_execucao_min===m.ia_por_execucao_max?n2(m.ia_por_execucao_min):n2(m.ia_por_execucao_min)+' a '+n2(m.ia_por_execucao_max)):'-')+'</td>'
++'<td class="small">'+esc((m.por_acao||[]).slice(0,4).map(function(p){return p.acao+' ('+p.execucoes+'x, IA '+p.ia_min+')'}).join('; '))+'</td></tr>'});
+el('ia_out').innerHTML=h+'</tbody></table></div>'}
+
+// ---------------------------------------------------------------- simulacao por Maestro
+function simMaestros(forcar){if(!TR)return;var g=el('m_grp').value;var L=TR.maestros.filter(function(m){return (!g||m.grupo===g)&&!m.self});
+var html='';L.forEach(function(m){var ie=iaExec(m.chave);if(forcar||!SIMM[m.chave])SIMM[m.chave]={ex:Math.round((m.ritmo_dia||0)*30),ia:ie&&ie.med!=null?Math.round(ie.med*100)/100:0};
+var s=SIMM[m.chave];html+='<tr><td>'+esc(m.nome)+' <span class="small">('+esc(m.chave)+')</span> '+grpTag(m)+'</td>'
++'<td class="n"><label class="hide" for="se_'+m.chave+'">Execuções/mês de '+esc(m.nome)+'</label><input id="se_'+m.chave+'" type="number" min="0" step="1" value="'+s.ex+'" oninput="SIMM[\''+m.chave+'\'].ex=Number(this.value)||0;calcM()"></td>'
++'<td class="n"><label class="hide" for="si_'+m.chave+'">IA por execução de '+esc(m.nome)+'</label><input id="si_'+m.chave+'" type="number" min="0" step="0.01" value="'+s.ia+'" oninput="SIMM[\''+m.chave+'\'].ia=Number(String(this.value).replace(\',\',\'.\'))||0;calcM()"></td>'
++'<td class="n" id="sx_'+m.chave+'"></td><td class="n" id="sa_'+m.chave+'"></td><td class="n" id="sc_'+m.chave+'"></td></tr>'});
+el('m_tb').innerHTML=html||'<tr><td colspan="6" class="small">Atualize o Tempo real primeiro.</td></tr>';el('m_tb').dataset.ch=L.map(function(m){return m.chave}).join(',');calcM()}
+function zerarM(){Object.keys(SIMM).forEach(function(k){SIMM[k].ex=0;var i=el('se_'+k);if(i)i.value=0});calcM()}
+function calcM(){var ks=(el('m_tb').dataset.ch||'').split(',').filter(Boolean);var f=(1+num('m_cres')/100)*Math.max(1,num('m_amb',1));var te=0,ti=0;
+ks.forEach(function(k){var s=SIMM[k];if(!s)return;var e=s.ex*f,i=e*s.ia;te+=e;ti+=i;el('sx_'+k).textContent=n0(e);el('sa_'+k).textContent=n1(i);el('sc_'+k).textContent=temPreco()?rs(custoMarginal(e,i)):'-'});
+el('m_tf').innerHTML='<tr><td>Total</td><td></td><td></td><td class="n">'+n0(te)+'</td><td class="n">'+n1(ti)+'</td><td class="n">'+(temPreco()?rs(custoMarginal(te,ti)):'-')+'</td></tr>';kpisSim('m_kpis',te,ti,null)}
+function csvM(){var R=[['chave','execucoes_mes','ia_por_exec','execucoes_simuladas','ia_mes']];var f=(1+num('m_cres')/100)*Math.max(1,num('m_amb',1));
+(el('m_tb').dataset.ch||'').split(',').filter(Boolean).forEach(function(k){var s=SIMM[k];R.push([k,s.ex,s.ia,Math.round(s.ex*f),n1(s.ex*f*s.ia)])});baixar('simulacao_maestros_'+PREFIXO+'.csv',csvLinhas(R))}
+function kpisSim(id,te,ti,porRc){var amb=Math.max(1,num(id==='j_kpis'?'j_amb':'m_amb',1));var contrT=contratado()*amb;var c=custo(te/amb,ti/amb);var ct={maestro:c.maestro*amb,ia:c.ia*amb,total:c.total*amb,cob:c.cobradas*amb};
+var k='<div class="kpi"><span>Execuções de Maestro por mês</span><b>'+n0(te)+'</b><span>'+(contrT?n1(100*te/contrT)+'% do contratado':'')+'</span></div>'
++'<div class="kpi '+(te>contrT?'er':'ok')+'"><span>'+(te>contrT?'Passa do contratado em':'Cabe no contratado; sobra')+'</span><b>'+n0(Math.abs(contrT-te))+'</b><span>execuções'+(amb>1?' ('+amb+' ambientes)':'')+'</span></div>'
++'<div class="kpi ia"><span>Chamadas de IA por mês</span><b>'+n0(ti)+'</b><span>'+(te?n2(ti/te)+' por execução':'')+'</span></div>'
++'<div class="kpi"><span>Custo Maestro por mês</span><b>'+(temPreco()?rs(ct.maestro):'-')+'</b><span>'+(temPreco()?n0(ct.cob)+' execuções cobradas':'preencha em Preços e plano')+'</span></div>'
++'<div class="kpi ia"><span>Custo IA por mês</span><b>'+(temPreco()?rs(ct.ia):'-')+'</b><span></span></div>'
++'<div class="kpi"><span>Custo total por mês</span><b>'+(temPreco()?rs(ct.total):'-')+'</b><span>'+(porRc&&temPreco()?rs(ct.total/porRc)+' por RC':'')+'</span></div>';
+if(porRc)k+='<div class="kpi"><span>Por RC</span><b>'+n1(te/porRc)+'</b><span>execuções e '+n2(ti/porRc)+' chamadas de IA</span></div>';
+el(id).innerHTML=k;
+el('sim_nota').textContent='IA por execução vem da análise do código e das últimas execuções'+(IA_EM?' ('+IA_EM+')':' (ainda não feita: clique em "Analisar uso de IA" no Tempo real)')+'. '+(temPreco()?'':'Sem preços cadastrados os custos ficam em branco. ')+'Estimativa: a plataforma não informa o consumo de IA nem o preço.'}
+
+// ---------------------------------------------------------------- simulacao por jornada (Nexo por padrao)
+var UNID={rc:'por RC',cot:'por RC com cotação',forn:'por fornecedor convidado',prop:'por proposta recebida',mes:'fixo por mês'};
+var PADRAO=[['Abrir a RC (formulário, envio e validação pela IA)','NEXO','submit_rc',1,'rc'],['Telas e sessão durante a abertura','NEXO','renovar_sessao',2,'rc'],
+['Aprovação de alçada','Al\u00e7ada de Requisi\u00e7\u00f5es Agent','Aprovar',1,'rc'],['Central de compras e telas do comprador','Nexo - Central de Compradores','',3,'rc'],['Abrir a cotação (RFQ)','RFQ Agent','',2,'cot'],
+['Sugerir fornecedores (IA)','RFQ - Sourcing de Fornecedores (IA)','Sugerir Fornecedores',1,'cot'],['Convidar fornecedor','RFQ - Sourcing de Fornecedores (IA)','Convidar Fornecedor',1,'forn'],
+['Fornecedor abre o portal','RFQ - Portal do Fornecedor','',1,'forn'],['Fornecedor envia a proposta','RFQ - Portal do Fornecedor','enviar_proposta',1,'prop'],['Mapa comparativo (IA)','RFQ - Operacoes de Cotacao','MapaMatriz',1,'cot'],
+['Aprovar cotação e gerar OC','RFQ - Operacoes de Cotacao','',2,'cot'],['Torre de controle (gestão)','Nexo - Spend - Torre de Controle Geral','',30,'mes'],['Conversas com a MIA','Nexo - Central de Compradores','MiaAgente',20,'mes']];
+function porNome(nome){if(!TR)return null;var n=String(nome||'').toLowerCase();return TR.maestros.filter(function(m){return String(m.nome||'').toLowerCase()===n})[0]||null}
+function iaAcao(ch,acao){var x=IA[ch];if(!x)return null;if(!x.pontos)return 0;var pa=x.ia_por_acao||{};var p=pa[acao]||pa['(qualquer outra acao)'];return p?(p.min+p.max)/2:0}
+function jornadaPadrao(silencioso){var salvo=null;if(silencioso){try{salvo=JSON.parse(localStorage.getItem('calc_jor_'+PREFIXO)||'null')}catch(e){}}
+JOR=salvo&&salvo.passos?salvo.passos:PADRAO.map(function(p){return {etapa:p[0],maestro:p[1],acao:p[2],vezes:p[3],unid:p[4],ia:null}});
+if(salvo&&salvo.par)['j_rc','j_forn','j_resp','j_cot','j_amb','j_cres'].forEach(function(i){if(salvo.par[i]!=null)el(i).value=salvo.par[i]});renderJ()}
+function addPasso(){JOR.push({etapa:'Nova etapa',maestro:TR&&TR.maestros[0]?TR.maestros[0].nome:'',acao:'',vezes:1,unid:'rc',ia:null});renderJ()}
+function rmPasso(i){JOR.splice(i,1);renderJ()}
+function setP(i,k,v){JOR[i][k]=(k==='vezes'||k==='ia')?(v===''?null:Number(String(v).replace(',','.'))||0):v;if(k==='maestro'||k==='acao'){JOR[i].ia=null;renderJ();return}calcJ()}
+function renderJ(){var nomes=TR?TR.maestros.filter(function(m){return !m.self}).map(function(m){return m.nome}):[];var h='';
+JOR.forEach(function(p,i){var m=porNome(p.maestro);var opts=nomes.slice();if(p.maestro&&opts.indexOf(p.maestro)<0)opts.unshift(p.maestro);
+var acs=m&&IA[m.chave]?Object.keys(IA[m.chave].ia_por_acao||{}).concat(IA[m.chave].acoes_conhecidas||[]):[];acs=acs.filter(function(a,j){return acs.indexOf(a)===j&&a!=='(qualquer outra acao)'});
+h+='<tr><td><label class="hide" for="je_'+i+'">Etapa '+(i+1)+'</label><input id="je_'+i+'" type="text" value="'+esc(p.etapa)+'" oninput="setP('+i+',\'etapa\',this.value)"></td>'
++'<td><label class="hide" for="jm_'+i+'">Maestro da etapa '+(i+1)+'</label><select id="jm_'+i+'" onchange="setP('+i+',\'maestro\',this.value)">'+opts.map(function(o){return '<option'+(o===p.maestro?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>'+(m?'':'<span class="tag er">não existe neste ambiente</span>')+'</td>'
++'<td><label class="hide" for="ja_'+i+'">Ação da etapa '+(i+1)+'</label><input id="ja_'+i+'" type="text" list="jl_'+i+'" value="'+esc(p.acao)+'" placeholder="qualquer" onchange="setP('+i+',\'acao\',this.value)"><datalist id="jl_'+i+'">'+acs.map(function(a){return '<option value="'+esc(a)+'">'}).join('')+'</datalist></td>'
++'<td class="n"><label class="hide" for="jv_'+i+'">Vezes da etapa '+(i+1)+'</label><input id="jv_'+i+'" type="number" min="0" step="0.1" value="'+p.vezes+'" oninput="setP('+i+',\'vezes\',this.value)"></td>'
++'<td><label class="hide" for="ju_'+i+'">Unidade da etapa '+(i+1)+'</label><select id="ju_'+i+'" onchange="setP('+i+',\'unid\',this.value)">'+Object.keys(UNID).map(function(u){return '<option value="'+u+'"'+(u===p.unid?' selected':'')+'>'+UNID[u]+'</option>'}).join('')+'</select></td>'
++'<td class="n"><label class="hide" for="ji_'+i+'">IA por execução da etapa '+(i+1)+'</label><input id="ji_'+i+'" type="number" min="0" step="0.01" placeholder="auto" value="'+(p.ia==null?'':p.ia)+'" oninput="setP('+i+',\'ia\',this.value)"><div class="small" id="jia_'+i+'"></div></td>'
++'<td class="n" id="jx_'+i+'"></td><td class="n" id="jy_'+i+'"></td><td><button class="btn sec mini" type="button" onclick="rmPasso('+i+')" aria-label="Remover etapa '+(i+1)+'">remover</button></td></tr>'});
+el('j_tb').innerHTML=h;calcJ()}
+function calcJ(){if(!JOR)return;var rc=num('j_rc'),fo=num('j_forn'),rp=num('j_resp')/100,co=num('j_cot')/100,amb=Math.max(1,num('j_amb',1)),cr=1+num('j_cres')/100;
+var base={rc:rc,cot:rc*co,forn:rc*co*fo,prop:rc*co*fo*rp,mes:1};var te=0,ti=0,semIa=0;
+JOR.forEach(function(p,i){var m=porNome(p.maestro);var auto=m?iaAcao(m.chave,p.acao):null;var ia=p.ia!=null?p.ia:(auto==null?0:auto);if(p.ia==null&&auto==null&&m&&!IA[m.chave])semIa++;
+var e=(p.vezes||0)*(base[p.unid]||0)*cr*amb,a=e*ia;te+=e;ti+=a;
+var x=el('jx_'+i);if(x){x.textContent=n0(e);el('jy_'+i).textContent=n1(a);el('jia_'+i).textContent=p.ia!=null?'manual':(auto==null?(m?'sem análise':''):'auto: '+n2(auto))}});
+el('j_tf').innerHTML='<tr><td colspan="6">Total por mês'+(amb>1?' ('+amb+' ambientes)':'')+'</td><td class="n">'+n0(te)+'</td><td class="n">'+n1(ti)+'</td><td></td></tr>';
+el('s_j').textContent=semIa?semIa+' etapa(s) sem análise de IA: clique em "Analisar uso de IA" no Tempo real.':'';
+kpisSim('j_kpis',te,ti,rc*cr*amb||null);
+try{var par={};['j_rc','j_forn','j_resp','j_cot','j_amb','j_cres'].forEach(function(i){par[i]=el(i).value});localStorage.setItem('calc_jor_'+PREFIXO,JSON.stringify({passos:JOR,par:par}))}catch(e){}}
+function csvJ(){var R=[['etapa','maestro','acao','vezes','unidade','ia_por_exec','execucoes_mes','ia_mes']];JOR.forEach(function(p,i){R.push([p.etapa,p.maestro,p.acao,p.vezes,UNID[p.unid],p.ia==null?'auto':p.ia,(el('jx_'+i)||{}).textContent,(el('jy_'+i)||{}).textContent])});baixar('simulacao_jornada_'+PREFIXO+'.csv',csvLinhas(R))}
+
+// ---------------------------------------------------------------- inicio
+async function iniciar(){
+if(!TICKET){msg('m_acesso','Acesso restrito: abra a Calculadora pelo menu do Painel, com um operador autorizado.','er');el('tr_tb').innerHTML='<tr><td colspan="11" class="small">Sem acesso.</td></tr>';return}
+carregarIA();renderIA();
+var r=await api({acao:'inicio'});
+if(r.ok!=='S'){msg('m_acesso',r.erro||'Falha ao abrir a calculadora.','er');return}
+CFG=r.config||{};PLANO=r.plano||{};MAE=r.maestros||[];preencherPrecos();
+await tempoReal()}
+iniciar();
+</script>
+</body>
+</html>

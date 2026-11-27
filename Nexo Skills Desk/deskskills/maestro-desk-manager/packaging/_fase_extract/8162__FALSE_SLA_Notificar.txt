@@ -1,0 +1,9 @@
+{
+  "return": {
+    "ok": "S",
+    "erro": "{{PARSE_SLA_Escalonar.erro}}",
+    "verificadas": "{{PARSE_SLA_Escalonar.verificadas}}",
+    "escaladas": "{{PARSE_SLA_Escalonar.escaladas}}",
+    "notificado": "N"
+  }
+}

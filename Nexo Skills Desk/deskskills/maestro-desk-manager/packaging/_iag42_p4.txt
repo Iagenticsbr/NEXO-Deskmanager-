@@ -1,0 +1,7 @@
+BACKUP backups\IAG-42-P4-8495-20260928T180114\maestro-8495.json
+Substituicoes: 10 em blocos: ['PARSE_FUP', 'PARSE_FUPAuto', 'PARSE_Mapa', 'PARSE_AprovarCotacao', 'PARSE_EmpacotarOC', 'PARSE_EnviarERP', 'PARSE_SalvarTemplate', 'PARSE_EnviarNegociacao', 'PARSE_AcompanharOC', 'PARSE_EnviarPdfOC']
+TRAVAS_OK: so os 10 blocos de _cfg mudaram
+FLUXO_B64 238036 ROUNDTRIP_OK
+TENTATIVA 1 -> HTTP-413
+TENTATIVA 2 -> 200 (resp=8495)
+VERIFICACAO: blocos com nova _cfg = 0 (esperado 10)

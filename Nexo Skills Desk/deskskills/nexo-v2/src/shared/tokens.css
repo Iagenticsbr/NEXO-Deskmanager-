@@ -1,0 +1,80 @@
+/* ==========================================================================
+   NEXO v2 — Design tokens
+   Única fonte de verdade de cor, tipografia, espaço, raio, sombra e movimento.
+   REGRA: telas só usam var(--token). Nada de hex solto fora deste arquivo.
+   Modo escuro: automático (prefers-color-scheme) ou forçado com data-theme="dark|light".
+   ========================================================================== */
+:root{
+  /* marca IAgentics (brand kit oficial): #55AFED #6693F8 #6C66F3 #6020EE #8426EA #7607E8 | escuro #131723 | claro #F8F8F8 | fonte Manrope */
+  --brand:#6020EE; --brand-ink:#4B14C4; --brand-2:#6693F8; --sky:#55AFED; --violet:#8426EA; --indigo:#6C66F3;
+  --brand-soft:rgba(96,32,238,.08); --brand-softer:rgba(96,32,238,.04);
+  /* IA: assinatura de tudo que é gerado por IA = gradiente da marca + ícone sparkle */
+  --ai:#6C66F3; --ai-2:#5A54E0; --ai-soft:#EFEEFE; --ai-line:#D6D4FA;
+  --ai-grad:linear-gradient(120deg,#55AFED 0%,#6C66F3 46%,#8426EA 100%);
+  /* superfícies e texto */
+  --bg:#F8F8F8; --surface:#FFFFFF; --surface-2:#F4F4F7; --surface-3:#ECECF2;
+  --ink:#131723; --ink-2:#4B5162; --ink-3:#6B7080; --ink-inv:#FFFFFF;
+  --night:#131723;
+  --line:rgba(19,23,35,.09); --line-2:rgba(19,23,35,.05); --line-strong:rgba(19,23,35,.20);
+  --overlay:rgba(19,23,35,.50);
+  /* estados: pastéis dessaturados (fundo suave + texto escuro do mesmo matiz) */
+  --ok:#2A6B3B;   --ok-soft:#EAF3EC;   --ok-line:#C6DECB;
+  --warn:#8A5A00; --warn-soft:#FBF3DB; --warn-line:#EBD9A0;
+  --err:#B42318;  --err-soft:#FDEBEC;  --err-line:#F3C4C0;
+  --info:#3556C8; --info-soft:#E8EEFD; --info-line:#C3D1F8;
+  /* tipografia */
+  --font:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace;
+  --fs-2xs:11px; --fs-xs:12px; --fs-sm:13px; --fs-md:14px; --fs-base:15px; --fs-lg:17px; --fs-xl:20px; --fs-2xl:24px; --fs-3xl:32px;
+  --lh-tight:1.2; --lh:1.5; --lh-loose:1.65;
+  /* espaço (base 4) */
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px; --s-8:32px; --s-10:40px; --s-12:48px;
+  /* raio */
+  --r-xs:4px; --r-sm:6px; --r-md:8px; --r-lg:12px; --r-xl:16px; --r-full:999px;
+  /* sombra */
+  --sh-sm:0 1px 1px rgba(19,23,35,.03);
+  --sh-md:0 1px 2px rgba(19,23,35,.03);
+  --sh-lg:0 16px 48px rgba(19,23,35,.10);
+  --ring:0 0 0 3px rgba(96,32,238,.20);
+  /* movimento */
+  --t-fast:.12s; --t:.18s; --t-slow:.28s; --ease:cubic-bezier(.32,.72,0,1); --ease-out:cubic-bezier(.16,1,.3,1);
+  /* camadas */
+  --z-sticky:20; --z-drawer:40; --z-modal:60; --z-toast:90;
+  /* layout */
+  --sidebar-w:264px; --topbar-h:56px; --content-max:1180px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --brand:#8B5CF6; --brand-ink:#A78BFA; --brand-2:#7FA3FF; --sky:#55AFED;
+  --brand-soft:rgba(139,92,246,.18); --brand-softer:rgba(139,92,246,.09);
+  --ai:#8F8AF7; --ai-2:#A6A2FA; --ai-soft:#1D1B3D; --ai-line:#3A3778;
+  --bg:#0E111B; --surface:#161A27; --surface-2:#121623; --surface-3:#1E2334;
+  --ink:#EDEFF6; --ink-2:#B3B8CA; --ink-3:#8A90A6; --ink-inv:#131723; --night:#0A0D15;
+  --line:rgba(200,206,230,.12); --line-2:rgba(200,206,230,.07); --line-strong:rgba(200,206,230,.28);
+  --overlay:rgba(4,6,12,.72);
+  --ok:#6FD08A;   --ok-soft:#12261A;   --ok-line:#245B36;
+  --warn:#F0B84A; --warn-soft:#2A2109; --warn-line:#5A4517;
+  --err:#FF8A80;  --err-soft:#2E1212;  --err-line:#6A2A26;
+  --info:#8FB0FF; --info-soft:#141D3D; --info-line:#2B418F;
+  --sh-md:0 1px 2px rgba(0,0,0,.3); --sh-lg:0 16px 48px rgba(0,0,0,.55);
+  --ring:0 0 0 3px rgba(167,139,250,.38);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --brand:#8B5CF6; --brand-ink:#A78BFA; --brand-2:#7FA3FF; --sky:#55AFED;
+  --brand-soft:rgba(139,92,246,.18); --brand-softer:rgba(139,92,246,.09);
+  --ai:#8F8AF7; --ai-2:#A6A2FA; --ai-soft:#1D1B3D; --ai-line:#3A3778;
+  --bg:#0E111B; --surface:#161A27; --surface-2:#121623; --surface-3:#1E2334;
+  --ink:#EDEFF6; --ink-2:#B3B8CA; --ink-3:#8A90A6; --ink-inv:#131723; --night:#0A0D15;
+  --line:rgba(200,206,230,.12); --line-2:rgba(200,206,230,.07); --line-strong:rgba(200,206,230,.28);
+  --overlay:rgba(4,6,12,.72);
+  --ok:#6FD08A;   --ok-soft:#12261A;   --ok-line:#245B36;
+  --warn:#F0B84A; --warn-soft:#2A2109; --warn-line:#5A4517;
+  --err:#FF8A80;  --err-soft:#2E1212;  --err-line:#6A2A26;
+  --info:#8FB0FF; --info-soft:#141D3D; --info-line:#2B418F;
+  --sh-md:0 1px 2px rgba(0,0,0,.3); --sh-lg:0 16px 48px rgba(0,0,0,.55);
+  --ring:0 0 0 3px rgba(167,139,250,.38);
+  color-scheme:dark;
+}

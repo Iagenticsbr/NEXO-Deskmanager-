@@ -1,0 +1,19 @@
+﻿categorias (8): ['Administrativo e Escritorio', 'Compras - Material - Brinde/Doa├º├úo', 'Facilities e Infraestrutura', 'LOG-EMBALAGEM', 'MRO-FIXACAO', 'Marketing e Eventos', 'TI e Tecnologia', 'TI-HARDWARE']
+
+## Notebook corporativo HP EliteBook i7 32GB
+V1 ids + nenhum (atual)                  {"response": "{\"ids\":[7,6],\"nenhum\":false}"} || NULL || {"response": "{\"ids\":[7,6],\"nenhum\":false}"}
+V2 nomes das categorias                  {"response": "{\"categorias\":[\"TI-HARDWARE\",\"TI e Tecnologia\"],\"nenhum\":false}"} || {"response": "{\"categorias\":[\"TI-HARDWARE\",\"TI e Tecnologia\"],\"nenhum\":false}"} || {"response": "{\"categorias\":[\"TI-HARDWARE\",\"TI e Tecnologia\",\"Administrativo e Escritorio\"],\"nenhum\":false}"}
+V3 melhor categoria (1)                  NULL || NULL || NULL
+V4 texto livre (sem exigir JSON)         {"response": "TI-HARDWARE, TI e Tecnologia"} || {"response": "TI-HARDWARE e TI e Tecnologia"} || {"response": "TI-HARDWARE, TI e Tecnologia"}
+
+## Caixas de papel├úo para expedi├º├úo
+V1 ids + nenhum (atual)                  {"response": "{\"ids\":[3],\"nenhum\":false}"} || {"response": "{\"ids\":[3],\"nenhum\":false}"} || {"response": "{\"ids\":[3],\"nenhum\":false}"}
+V2 nomes das categorias                  {"response": "{\"categorias\":[\"LOG-EMBALAGEM\"],\"nenhum\":false}"} || {"response": "{\"categorias\":[\"LOG-EMBALAGEM\"],\"nenhum\":false}"} || {"response": "{\"categorias\":[\"LOG-EMBALAGEM\"],\"nenhum\":false}"}
+V3 melhor categoria (1)                  {"response": "{\"categoria\":\"LOG-EMBALAGEM\"}"} || {"response": "{\"categoria\":\"LOG-EMBALAGEM\"}"} || {"response": "{\"categoria\":\"LOG-EMBALAGEM\"}"}
+V4 texto livre (sem exigir JSON)         {"response": "LOG-EMBALAGEM"} || NULL || NULL
+
+## Helic├│ptero para resgate
+V1 ids + nenhum (atual)                  NULL || NULL || NULL
+V2 nomes das categorias                  NULL || NULL || NULL
+V3 melhor categoria (1)                  NULL || NULL || NULL
+V4 texto livre (sem exigir JSON)         NULL || NULL || NULL

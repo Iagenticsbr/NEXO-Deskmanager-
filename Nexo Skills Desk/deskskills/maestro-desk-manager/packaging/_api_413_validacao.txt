@@ -1,0 +1,15 @@
+chave | b64_len | body_len | status | nome
+8557 |     240 |      412 | OK-200   | RFQ - Negociacao Automatica (IA)
+8704 |   12876 |    13050 | OK-200   | Nexo - Spend - Torre de Controle Geral
+8657 |   30616 |    30788 | OK-200   | Nexo - RC - Validacao de Requisicoes (IA)
+8653 |   32308 |    32480 | OK-200   | Nexo - RC - Catalogo de Materiais e Servicos
+8286 |   42672 |    42844 | OK-200   | Formulario_Compras_Abertura_RC
+8684 |   43876 |    44052 | OK-200   | Nexo - MasterData - Conector ERP
+8451 |   65676 |    65848 | OK-200   | RFQ - Sourcing de Fornecedores (IA)
+8474 |  100612 |   100788 | OK-200   | RFQ - Portal do Fornecedor
+8197 |  100832 |   101006 | OK-200   | Spend Analysis Agent
+8195 |  161780 |   161956 | OK-200   | RFQ Agent
+8276 |  187924 |   188098 | HTTP-413 | Configurações RC
+8162 |  190744 |   190922 | OK-200   | Alçada de Requisições Agent
+8495 |  195320 |   195496 | HTTP-413 | RFQ - Operacoes de Cotacao
+8238 |  254424 |   254600 | HTTP-413 | NEXO

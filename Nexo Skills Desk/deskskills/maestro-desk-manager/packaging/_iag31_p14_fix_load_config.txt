@@ -1,0 +1,40 @@
+BACKUP salvo em backups\IAG-31-P14-8238-20261002T082709
+Corpo atual de load_alcada_config:
+        try:
+            data = api_request("POST", "https://api.desk.ms/TablesMaestro5/lista", {"Pesquisa": "", "Ativo": "1"})
+            rows = data.get("root", []) if isinstance(data, dict) else []
+            return rows[0] if rows else {}
+        except Exception:
+            return {}
+PASSO OK: load_alcada_config() agora usa rota singular (Table5) + Table28 (toggle)
+Tamanho do PARSE_App: antes=67869 depois=68315
+TRAVA_OK: nenhum bloco adicionado/removido
+TRAVA_OK: unico bloco alterado foi PARSE_App
+TRAVA_OK: sintaxe Python valida
+TRAVA_OK: round-trip confere. len_b64=261624
+TENTATIVA 1 -> HTTP-413
+TENTATIVA 2 -> HTTP-413
+TENTATIVA 3 -> HTTP-413
+TENTATIVA 4 -> HTTP-413
+TENTATIVA 5 -> HTTP-413
+TENTATIVA 6 -> HTTP-413
+TENTATIVA 7 -> HTTP-413
+TENTATIVA 8 -> HTTP-413
+TENTATIVA 9 -> HTTP-413
+TENTATIVA 10 -> HTTP-413
+TENTATIVA 11 -> HTTP-413
+TENTATIVA 12 -> HTTP-413
+TENTATIVA 13 -> HTTP-413
+TENTATIVA 14 -> HTTP-413
+TENTATIVA 15 -> HTTP-413
+TENTATIVA 16 -> HTTP-413
+TENTATIVA 17 -> HTTP-413
+TENTATIVA 18 -> ERRO CONEXAO
+TENTATIVA 19 -> ERRO CONEXAO
+TENTATIVA 20 -> ERRO CONEXAO
+TENTATIVA 21 -> ERRO CONEXAO
+TENTATIVA 22 -> ERRO CONEXAO
+TENTATIVA 23 -> ERRO CONEXAO
+TENTATIVA 24 -> ERRO CONEXAO
+TENTATIVA 25 -> 200
+VERIFICACAO: fix_ok=True

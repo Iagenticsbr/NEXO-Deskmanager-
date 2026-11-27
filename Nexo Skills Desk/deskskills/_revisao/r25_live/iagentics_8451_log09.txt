@@ -1,0 +1,1 @@
+Inicio Maestro... BEGIN_init Iniciando... PARSE_Authorization Iniciando... PARSE_Authorization200-Conclu√≠do! IF_Existe_Tipo_de_Acao Iniciando... IF_Existe_Tipo_de_Acao 500-FALSE FALSE_Existe_Tipo_de_Acao Iniciando... FALSE_Existe_Tipo_de_Acao 500-FALSE

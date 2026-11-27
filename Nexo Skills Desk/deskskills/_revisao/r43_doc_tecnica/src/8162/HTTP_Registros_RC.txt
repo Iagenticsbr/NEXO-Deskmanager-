@@ -1,0 +1,21 @@
+{
+ "name": "HTTP_Registros_RC",
+ "request": {
+  "method": "POST",
+  "header": [
+   {
+    "key": "Authorization",
+    "value": "{{PARSE_Authorization.Authorization}}"
+   }
+  ],
+  "body": {
+   "Pesquisa": "{{BEGIN_init.chave}}",
+   "Ativo": "1"
+  },
+  "url": "https://api.desk.ms/TablesMaestro1/lista"
+ },
+ "response_model": {
+  "root": [],
+  "total": ""
+ }
+}

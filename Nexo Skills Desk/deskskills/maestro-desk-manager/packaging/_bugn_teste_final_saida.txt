@@ -1,0 +1,33 @@
+== 1. Criando RC com 2 itens no pacote PAC-TESTEBUGNFINAL1790793380 ==
+ Criado: RC-TESTEBUGNFINAL1790793380-01 chave=1004
+ Criado: RC-TESTEBUGNFINAL1790793380-02 chave=1005
+
+== 2. Aprovando (8162, so item -01) ==
+Resp: {"success": "true"}
+
+== 3. Convidando fornecedor (usando RFQ do item -01) ==
+Resp: {"success": "true"}
+
+== 4. Fornecedor envia proposta (via 8474, enviar_proposta) ==
+Resp: {"ok": "S", "erro": "", "chave_proposta": "1013", "atualizada": "N", "anexo": "N", "anexo_tipo": "", "anexo_analisado": "N"}
+
+== 5. Mapa Comparativo (8495, MapaComparativo) usando RFQ do item -01 ==
+ok=S propostas=1 recomendada=Fornecedor Teste BUGNFINAL
+
+== 6. Aprovar Cotacao (8495) usando RFQ do item -01 ==
+Resp: {"ok": "S", "erro": "", "vencedora": "1013", "fornecedor": "Fornecedor Teste BUGNFINAL", "precoOriginal": 2500, "valorNegociado": 2500, "economia": 0, "economiaPct": 0}
+
+== 7. Verificando status das RFQs (tabela 26) apos AprovarCotacao ==
+ RFQ=RFQ-TESTEBUGNFINAL1790793380-01 Status=Cotacao Aprovada
+ RFQ=RFQ-TESTEBUGNFINAL1790793380-02 Status=Cotacao Aprovada
+Todas 'Cotacao Aprovada'? True
+
+== 8. Empacotar OC (8495) usando RFQ do item -01 ==
+Resp: {"ok": "S", "erro": "", "oc": "OC-TESTEBUGNFINAL1790793380-01", "chaveOC": "1016", "status": "OC Gerada", "ocs_pacote": "OC-TESTEBUGNFINAL1790793380-01,OC-TESTEBUGNFINAL1790793380-02"}
+
+== 9. Verificando OCs geradas (tabela 11) ==
+ OC=OC-TESTEBUGNFINAL1790793380-01 RFQ=RFQ-TESTEBUGNFINAL1790793380-01 Item=[TESTE BUGNFINAL] Impressora laser Status=OC Gerada
+ OC=OC-TESTEBUGNFINAL1790793380-02 RFQ=RFQ-TESTEBUGNFINAL1790793380-02 Item=[TESTE BUGNFINAL] Toner adicional Status=OC Gerada
+2 OCs geradas (1 por item)? True
+
+=== RESULTADO FINAL: True ===

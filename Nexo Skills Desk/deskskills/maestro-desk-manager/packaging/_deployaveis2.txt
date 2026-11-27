@@ -1,0 +1,13 @@
+chave | nome | json | b64 | deployavel(<150k)
+8162 | Alçada de Requisições Agent            |   90328 |  188632 | NAO
+8657 | Nexo - RC - Validacao de Requisicoes (IA) |   13082 |   30640 | SIM
+8195 | RFQ Agent                              |   76411 |  161408 | NAO
+8495 | RFQ - Operacoes de Cotacao             |   83755 |  192940 | NAO
+8474 | RFQ - Portal do Fornecedor             |   44244 |   99888 | SIM
+8451 | RFQ - Sourcing de Fornecedores (IA)    |   28437 |   64968 | SIM
+8276 | Configurações RC                       |   89225 |  186648 | NAO
+8197 | Spend Analysis Agent                   |   46572 |  100240 | SIM
+8653 | Nexo - RC - Catalogo de Materiais e Servicos |   13355 |   32380 | SIM
+8704 | Nexo - Spend - Torre de Controle Geral |    5656 |   12636 | SIM
+8557 | RFQ - Negociacao Automatica (IA)       |      90 |     208 | SIM
+8684 | Nexo - MasterData - Conector ERP       |   17505 |   43812 | SIM

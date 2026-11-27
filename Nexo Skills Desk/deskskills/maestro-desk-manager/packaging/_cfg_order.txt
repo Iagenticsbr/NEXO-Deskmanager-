@@ -1,0 +1,10 @@
+PARSE_Mapa: _cfg@764 | rfq-assigns antes: NENHUM
+PARSE_FUP: _cfg@764 | rfq-assigns antes: NENHUM
+PARSE_EnviarNegociacao: _cfg@460 | rfq-assigns antes: NENHUM
+PARSE_AprovarCotacao: _cfg@764 | rfq-assigns antes: NENHUM
+PARSE_FUPAuto: _cfg@764 | rfq-assigns antes: NENHUM
+PARSE_EmpacotarOC: _cfg@764 | rfq-assigns antes: NENHUM
+PARSE_EnviarERP: _cfg@764 | rfq-assigns antes: NENHUM
+PARSE_AcompanharOC: _cfg@764 | rfq-assigns antes: NENHUM
+PARSE_EnviarPdfOC: _cfg@460 | rfq-assigns antes: NENHUM
+PARSE_SalvarTemplate: _cfg@764 | rfq-assigns antes: NENHUM

@@ -1,0 +1,15 @@
+{
+  "capturado_em": "2026-08-12",
+  "ambiente": "iagentics",
+  "motivo": "backup pre-rename do Cron CRON_access_token_Ronaldo -> CRON_comprai_auth (encapsulamento comprAI)",
+  "maestros": {
+    "008238": { "nome": "NEXO (comprAI Master)", "versao": 46 },
+    "008195": { "nome": "RFQ Agent", "versao": 79 },
+    "008451": { "nome": "RFQ - Sourcing de Fornecedores IA", "versao": 29 },
+    "008495": { "nome": "RFQ - Operacoes de Cotacao", "versao": 10 },
+    "008474": { "nome": "RFQ - Portal do Fornecedor", "versao": 7 },
+    "008162": { "nome": "Alcada de Requisicoes Agent", "versao": 150 },
+    "008197": { "nome": "Spend Analysis Agent", "versao": 15 },
+    "008276": { "nome": "Configuracoes RC", "versao": 16 }
+  }
+}

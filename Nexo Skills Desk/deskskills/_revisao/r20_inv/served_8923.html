@@ -1,0 +1,221 @@
+<!DOCTYPE htm>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Migrador de Ambiente - Nexo</title>
+<style>
+:root{--az:#1f4fd8;--az2:#e8eefc;--tx:#14213d;--mut:#5b6b8c;--bd:#d9e1f2;--ok:#0a7d3e;--okb:#e6f6ec;--er:#b42318;--erb:#fdecea;--wa:#8a5a00;--wab:#fff4d6;--bg:#f4f6fb}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 60px}
+h1{font-size:1.35rem;margin:0 0 2px}h2{font-size:1.05rem;margin:0 0 10px}.sub{color:var(--mut);margin:0 0 16px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:8px 0 3px}
+input[type=text],input[type=password]{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;font:inherit}
+input:focus-visible,button:focus-visible{outline:3px solid #9db6f5;outline-offset:1px}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn.sec{background:#fff;color:var(--az);border:1px solid var(--az)}.btn.dang{background:#b42318}.btn:disabled{opacity:.5;cursor:not-allowed}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.st{font-size:12px;padding:3px 8px;border-radius:20px;display:inline-block}.st.ok{background:var(--okb);color:var(--ok)}.st.er{background:var(--erb);color:var(--er)}.st.wa{background:var(--wab);color:var(--wa)}.st.neu{background:var(--az2);color:var(--az)}
+.msg{margin-top:10px;padding:9px 12px;border-radius:8px;display:none}.msg.ok{display:block;background:var(--okb);color:var(--ok)}.msg.er{display:block;background:var(--erb);color:var(--er)}.msg.wa{display:block;background:var(--wab);color:var(--wa)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--bd);vertical-align:top}th{color:var(--mut);font-weight:600;background:#f8faff;position:sticky;top:0}
+.tw{max-height:340px;overflow:auto;border:1px solid var(--bd);border-radius:8px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.tabs button{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:5px 12px;cursor:pointer;font:inherit;font-size:13px}.tabs button[aria-selected=true]{background:var(--az);color:#fff;border-color:var(--az)}
+.log{background:#0e1b3d;color:#d6e0ff;border-radius:8px;padding:10px 12px;font:12px/1.5 ui-monospace,Consolas,monospace;max-height:320px;overflow:auto;white-space:pre-wrap}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;padding:0;list-style:none}.steps li{font-size:12px;padding:4px 10px;border-radius:20px;background:#fff;border:1px solid var(--bd);color:var(--mut)}.steps li.on{background:var(--az);color:#fff;border-color:var(--az)}.steps li.done{background:var(--okb);color:var(--ok);border-color:#b7e3c7}
+.small{font-size:12px;color:var(--mut)}.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.prog{height:8px;background:var(--az2);border-radius:8px;overflow:hidden;margin-top:8px}.prog>div{height:100%;background:var(--az);width:0;transition:width .3s}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Migrador de Ambiente - Nexo</h1>
+<p class="sub">Copia a estrutura do Nexo (Tables sem registros, Maestros, Crons e Embeds) para outro ambiente Desk Manager. A origem &eacute; somente leitura: nada &eacute; alterado nem exclu&iacute;do nela.</p>
+<ol class="steps" aria-label="Etapas">
+<li id="pa1" class="on">1. Origem</li><li id="pa2">2. Destino</li><li id="pa3">3. Invent&aacute;rio</li><li id="pa4">4. Op&ccedil;&otilde;es e simula&ccedil;&atilde;o</li><li id="pa5">5. Migra&ccedil;&atilde;o</li><li id="pa6">6. Verifica&ccedil;&atilde;o</li>
+</ol>
+
+<div class="grid2">
+<section class="card" aria-labelledby="h_or">
+<h2 id="h_or">Ambiente de origem (somente leitura)</h2>
+<label for="o_pref">Prefixo do ambiente</label><input id="o_pref" type="text" value="Iagentics" autocomplete="off">
+<label for="o_op">Chave de API do Operador</label><input id="o_op" type="password" autocomplete="off">
+<label for="o_amb">Chave de API do Ambiente</label><input id="o_amb" type="password" autocomplete="off">
+<div class="bar"><button class="btn" type="button" id="b_or" onclick="conectar('origem')">Conectar origem</button><span id="s_or" class="st neu">n&atilde;o conectado</span></div>
+<div id="m_or" class="msg" role="status"></div>
+</section>
+<section class="card" aria-labelledby="h_de">
+<h2 id="h_de">Ambiente de destino</h2>
+<label for="d_pref">Prefixo do ambiente</label><input id="d_pref" type="text" autocomplete="off" placeholder="ex.: minhaempresa">
+<label for="d_op">Chave de API do Operador</label><input id="d_op" type="password" autocomplete="off">
+<label for="d_amb">Chave de API do Ambiente</label><input id="d_amb" type="password" autocomplete="off">
+<div class="bar"><button class="btn" type="button" id="b_de" onclick="conectar('destino')" disabled>Conectar destino</button><span id="s_de" class="st neu">n&atilde;o conectado</span></div>
+<div id="m_de" class="msg" role="status"></div>
+</section>
+</div>
+<p class="small">As chaves ficam s&oacute; nesta tela, enquanto ela estiver aberta: n&atilde;o s&atilde;o gravadas em lugar nenhum. Onde encontrar: Painel > Cadastros > Operadores > seu operador > aba API.</p>
+
+<section class="card hide" id="c_inv" aria-labelledby="h_inv">
+<h2 id="h_inv">Invent&aacute;rio da origem</h2>
+<p class="small" id="inv_res">Carregando...</p>
+<div class="tabs" role="tablist" aria-label="Tipos">
+<button type="button" role="tab" aria-selected="true" id="tb_m" onclick="aba('m')">Maestros</button>
+<button type="button" role="tab" aria-selected="false" id="tb_t" onclick="aba('t')">Tables</button>
+<button type="button" role="tab" aria-selected="false" id="tb_c" onclick="aba('c')">Crons</button>
+<button type="button" role="tab" aria-selected="false" id="tb_e" onclick="aba('e')">Embeds</button>
+<button type="button" role="tab" aria-selected="false" id="tb_k" onclick="aba('k')">Constantes a revisar</button>
+</div>
+<div class="tw" id="v_m" role="tabpanel"></div>
+<div class="tw hide" id="v_t" role="tabpanel"></div>
+<div class="tw hide" id="v_c" role="tabpanel"></div>
+<div class="tw hide" id="v_e" role="tabpanel"></div>
+<div class="tw hide" id="v_k" role="tabpanel"></div>
+</section>
+
+<section class="card hide" id="c_opt" aria-labelledby="h_opt">
+<h2 id="h_opt">Op&ccedil;&otilde;es</h2>
+<div id="numinfo" class="msg wa" style="display:block"></div>
+<label style="display:flex;gap:8px;align-items:center;font-weight:500;color:var(--tx)"><input type="checkbox" id="op_seg" checked> Gerar segredos novos no destino (CST_*_SECRET). Recomendado: as sess&otilde;es do destino n&atilde;o valem na origem e vice-versa.</label>
+<label style="display:flex;gap:8px;align-items:center;font-weight:500;color:var(--tx)"><input type="checkbox" id="op_cron"> Ativar no destino os crons de rotina (FUP, SLA). Deixe desligado at&eacute; configurar SMTP e as regras no destino. O cron de autentica&ccedil;&atilde;o &eacute; sempre ativado.</label>
+<label style="display:flex;gap:8px;align-items:center;font-weight:500;color:var(--tx)"><input type="checkbox" id="op_reuso"> Reaproveitar objetos com o mesmo nome que j&aacute; existam no destino (sobrescreve o fluxo deles).</label>
+<div class="bar"><button class="btn sec" type="button" id="b_sim" onclick="simular()">Simular (n&atilde;o grava nada)</button><button class="btn" type="button" id="b_mig" onclick="migrar()" disabled>Migrar para o destino</button><span id="s_sim" class="small"></span></div>
+<div id="m_sim" class="msg" role="status"></div>
+</section>
+
+<section class="card hide" id="c_run" aria-labelledby="h_run">
+<h2 id="h_run">Execu&ccedil;&atilde;o</h2>
+<div class="prog" aria-hidden="true"><div id="pg"></div></div>
+<p class="small" id="pg_txt" aria-live="polite"></p>
+<div class="log" id="log" tabindex="0" aria-label="Registro da migra&ccedil;&atilde;o"></div>
+<div class="bar"><button class="btn sec" type="button" onclick="verificar()" id="b_ver" disabled>Verificar destino</button><button class="btn sec" type="button" onclick="baixar()">Baixar relat&oacute;rio (JSON)</button><button class="btn sec" type="button" onclick="limparEstado()">Esquecer progresso salvo</button></div>
+<div id="m_run" class="msg" role="status"></div>
+<div id="pend" class="hide" style="margin-top:12px"></div>
+</section>
+</div>
+<script>
+var API="https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8923.zS8OLsnUqHXfNDEZHRTI5aNQvsmq1FWIbXPFkt2tA8VCQvy7jkzlyr1xBGlwL3W9";
+var S={origem:null,destino:null},INV=null,AN={},DEST=null,ST=null,LOGL=[];
+function el(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[\x26<>"']/g,function(c){return {'\x26':'\x26amp;','<':'\x26lt;','>':'\x26gt;','"':'\x26quot;',"'":'\x26#39;'}[c]})}
+function msg(id,t,cls){var m=el(id);m.className='msg '+(cls||'ok');m.textContent=t}
+function passo(n){for(var i=1;i<=6;i++){var p=el('pa'+i);p.className=i<n?'done':(i===n?'on':'')}}
+async function api(p){p.origem=S.origem?{prefixo:S.origem.prefixo,token:S.origem.token}:undefined;p.destino=S.destino?{prefixo:S.destino.prefixo,token:S.destino.token}:undefined;
+for(var t=0;t<3;t++){try{var r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});var j=await r.json();if(j&&j.resultado&&!j.ok)j=j.resultado;return j}catch(e){if(t===2)return {ok:'N',erro:'Falha de rede: '+e.message};await new Promise(function(r){setTimeout(r,2000)})}}}
+function log(t){var d=new Date().toLocaleTimeString('pt-BR');LOGL.push(d+'  '+t);var l=el('log');l.textContent=LOGL.join('\n');l.scrollTop=l.scrollHeight}
+function prog(i,n,t){el('pg').style.width=(n?Math.round(100*i/n):0)+'%';el('pg_txt').textContent=t||''}
+
+async function conectar(lado){var px=lado==='origem'?'o':'d';var b=el(px==='o'?'b_or':'b_de');var pref=el(px+'_pref').value.trim().toLowerCase();
+if(!pref||!el(px+'_op').value.trim()||!el(px+'_amb').value.trim()){msg('m_'+(px==='o'?'or':'de'),'Preencha prefixo e as duas chaves.','er');return}
+b.disabled=true;el('s_'+(px==='o'?'or':'de')).textContent='conectando...';
+var r=await api({acao:'conectar',lado:lado,prefixo:pref,chave_operador:el(px+'_op').value.trim(),chave_ambiente:el(px+'_amb').value.trim()});b.disabled=false;
+var mid='m_'+(px==='o'?'or':'de'),sid='s_'+(px==='o'?'or':'de');
+if(r.ok!=='S'){el(sid).className='st er';el(sid).textContent='erro';msg(mid,r.erro||'Falha ao conectar.','er');return}
+S[lado]={prefixo:r.prefixo,token:r.token};el(sid).className='st ok';el(sid).textContent='conectado: '+r.prefixo;
+msg(mid,r.maestros+' Maestro(s) e '+r.tables+' Table(s) no ambiente.'+(r.prefixo_confirmado?' Ambiente confirmado pelo token.':''),'ok');
+if(lado==='origem'){el('b_de').disabled=false;el('o_pref').disabled=true;passo(2)}
+else{DEST=r.existentes||{maestros:[],tables:[],embeds:[],crons:[]};el('d_pref').disabled=true;passo(3);carregarInventario()}}
+
+function chaveEstado(){return 'nxmig:'+S.origem.prefixo+'>'+S.destino.prefixo}
+function carregarEstado(){try{ST=JSON.parse(localStorage.getItem(chaveEstado())||'null')}catch(e){ST=null}if(!ST)ST={tables:{},maestros:{},crons:{},embeds:{},publicados:{},segredos:{},modo:'',log:[]};return ST}
+function salvarEstado(){try{localStorage.setItem(chaveEstado(),JSON.stringify(ST))}catch(e){}}
+function limparEstado(){if(!S.destino)return;if(!confirm('Esquecer o progresso salvo desta migra\u00e7\u00e3o? Nada \u00e9 apagado no destino; s\u00f3 o registro deste navegador.'))return;localStorage.removeItem(chaveEstado());ST=null;carregarEstado();msg('m_run','Progresso esquecido.','ok')}
+
+async function carregarInventario(){el('c_inv').classList.remove('hide');var r=await api({acao:'inventario'});
+if(r.ok!=='S'){el('inv_res').textContent=r.erro||'Falha';return}INV=r;carregarEstado();
+INV.maestros.forEach(function(m){m.sel=true});INV.tables.forEach(function(t){t.sel=!/^teste_/i.test(t.titulo||'')});
+INV.embeds.forEach(function(e){e.sel=true});
+el('inv_res').textContent='Analisando os Maestros (refer\u00eancias a Tables, outros Maestros, crons e constantes)...';render();
+var toks={};for(var i=0;i<INV.maestros.length;i++){var m=INV.maestros[i];var a=await api({acao:'analisar',chave:m.chave});if(a.ok==='S'){AN[m.chave]=a;var t=(a.tokens.token.split('token=')[1]||'').split('\x26')[0];toks[m.chave]=t}el('inv_res').textContent='Analisando '+(i+1)+' de '+INV.maestros.length+'...'}
+for(var j=0;j<INV.maestros.length;j++){var mm=INV.maestros[j];var a2=await api({acao:'analisar',chave:mm.chave,tokens_origem:toks});if(a2.ok==='S')AN[mm.chave]=a2}
+var usados={};Object.keys(AN).forEach(function(k){AN[k].crons.forEach(function(c){usados[c]=1})});
+INV.crons.forEach(function(c){c.sel=!!usados[c.nome]||(c.requisicao==='webhook'&&INV.maestros.some(function(m){return m.chave===c.maestro_alvo}))});
+autoTables();render();
+el('inv_res').textContent=INV.maestros.length+' Maestros, '+INV.tables.length+' Tables, '+INV.crons.length+' Crons e '+INV.embeds.length+' Embeds. Marque o que vai para o destino. Os registros das Tables N\u00c3O s\u00e3o copiados.';
+el('c_opt').classList.remove('hide');passo(4);infoNumeracao()}
+
+function refsTables(){var s={};INV.maestros.forEach(function(m){if(m.sel&&AN[m.chave])AN[m.chave].tables.forEach(function(n){s[n]=1})});return s}
+function autoTables(){var r=refsTables();INV.tables.forEach(function(t){if(r[t.numero])t.sel=true})}
+function aba(x){['m','t','c','e','k'].forEach(function(k){el('v_'+k).classList.toggle('hide',k!==x);el('tb_'+k).setAttribute('aria-selected',k===x?'true':'false')})}
+function marcar(tipo,ch,v){var l=INV[tipo];l.forEach(function(o){if((o.chave)===ch)o.sel=v});if(tipo==='maestros'){autoTables()}render();infoNumeracao()}
+function existeDest(tipo,nome){var l=(DEST&&DEST[tipo])||[];var f=l.filter(function(x){return (x.nome||x.titulo)===nome});return f.length?f[0].chave:''}
+function render(){if(!INV)return;var refs=refsTables();
+el('v_m').innerHTML='<table><thead><tr><th scope="col">Migrar</th><th scope="col">Maestro</th><th scope="col">Usa Tables</th><th scope="col">Chama Maestros</th><th scope="col">Destino</th></tr></thead><tbody>'+INV.maestros.map(function(m){var a=AN[m.chave];var ex=existeDest('maestros',m.nome);return '<tr><td><input type="checkbox" aria-label="Migrar '+esc(m.nome)+'" '+(m.sel?'checked':'')+' onchange="marcar(\'maestros\',\''+m.chave+'\',this.checked)"></td><td><b>'+esc(m.nome)+'</b><div class="small">'+m.chave+'</div></td><td class="mono">'+(a?esc(a.tables.join(', ')):'...')+'</td><td class="mono">'+(a?esc(a.maestros_ref.join(', ')):'')+'</td><td>'+(ST&&ST.maestros[m.chave]?'<span class="st ok">criado '+esc(ST.maestros[m.chave].chave_destino)+'</span>':(ex?'<span class="st wa">j\u00e1 existe ('+esc(ex)+')</span>':'<span class="st neu">novo</span>'))+'</td></tr>'}).join('')+'</tbody></table>';
+el('v_t').innerHTML='<table><thead><tr><th scope="col">Migrar</th><th scope="col">N\u00ba</th><th scope="col">Table</th><th scope="col">Usada por Maestro?</th><th scope="col">Destino</th></tr></thead><tbody>'+INV.tables.map(function(t){var ex=existeDest('tables',t.titulo);return '<tr><td><input type="checkbox" aria-label="Migrar '+esc(t.titulo)+'" '+(t.sel?'checked':'')+' onchange="marcar(\'tables\',\''+t.chave+'\',this.checked)"></td><td>'+t.numero+'</td><td>'+esc(t.titulo)+'</td><td>'+(refs[t.numero]?'<span class="st neu">sim</span>':'<span class="small">n\u00e3o</span>')+(refs[t.numero]&&!t.sel?' <span class="st er">desmarcada, mas usada</span>':'')+'</td><td>'+(ST&&ST.tables[t.chave]?'<span class="st ok">n\u00ba '+ST.tables[t.chave].numero_destino+'</span>':(ex?'<span class="st wa">j\u00e1 existe ('+esc(ex)+')</span>':''))+'</td></tr>'}).join('')+'</tbody></table>';
+el('v_c').innerHTML='<table><thead><tr><th scope="col">Migrar</th><th scope="col">Cron</th><th scope="col">Tipo</th><th scope="col">Agenda</th></tr></thead><tbody>'+INV.crons.map(function(c){return '<tr><td><input type="checkbox" aria-label="Migrar '+esc(c.nome)+'" '+(c.sel?'checked':'')+' onchange="marcar(\'crons\',\''+c.chave+'\',this.checked)"></td><td><b>'+esc(c.nome)+'</b></td><td>'+(c.requisicao==='autenticacao'?'Autentica\u00e7\u00e3o (recebe as chaves do destino)':(c.requisicao==='webhook'?'Chama o Maestro '+esc(c.maestro_alvo):'HTTP'))+'</td><td class="mono">'+esc(c.timer)+'</td></tr>'}).join('')+'</tbody></table>';
+el('v_e').innerHTML='<table><thead><tr><th scope="col">Migrar</th><th scope="col">Embed</th><th scope="col">Maestro</th><th scope="col">Menu</th></tr></thead><tbody>'+INV.embeds.map(function(e){return '<tr><td><input type="checkbox" aria-label="Migrar '+esc(e.titulo)+'" '+(e.sel?'checked':'')+' onchange="marcar(\'embeds\',\''+e.chave+'\',this.checked)"></td><td>'+esc(e.titulo)+'</td><td>'+esc(e.maestro)+'</td><td>'+esc(e.menu)+'</td></tr>'}).join('')+'</tbody></table>';
+var linhas=[];INV.maestros.forEach(function(m){var a=AN[m.chave];if(!a||!m.sel)return;a.constantes.forEach(function(c){if(c.tipo==='revisar'||c.tipo==='segredo')linhas.push({m:m,c:c})})});
+el('v_k').innerHTML='<p class="small" style="padding:8px 10px;margin:0">IDs e e-mails abaixo s\u00e3o do ambiente de origem. Deixe em branco para copiar como est\u00e1, ou informe o valor do destino. Segredos s\u00e3o gerados novos se a op\u00e7\u00e3o estiver marcada.</p><table><thead><tr><th scope="col">Maestro</th><th scope="col">Constante</th><th scope="col">Valor na origem</th><th scope="col">Valor no destino</th></tr></thead><tbody>'+linhas.map(function(x){var id='ov_'+x.m.chave+'_'+x.c.key;return '<tr><td>'+esc(x.m.nome)+'</td><td class="mono">'+esc(x.c.key)+'</td><td class="mono">'+(x.c.tipo==='segredo'?'(segredo)':esc(x.c.valor))+'</td><td>'+(x.c.tipo==='segredo'?'<span class="small">autom\u00e1tico</span>':'<input type="text" id="'+esc(id)+'" aria-label="Valor no destino para '+esc(x.c.key)+'">')+'</td></tr>'}).join('')+'</tbody></table>'}
+
+function sel(t){return INV[t].filter(function(o){return o.sel})}
+function modoNumeracao(){return (DEST&&DEST.tables&&DEST.tables.length===0)?'preservar':'remapear'}
+function infoNumeracao(){var md=modoNumeracao();var ts=sel('tables');var mx=ts.reduce(function(a,t){return Math.max(a,t.numero)},0);var res=0;for(var n=1;n<=mx;n++){if(!ts.some(function(t){return t.numero===n}))res++}
+el('numinfo').innerHTML=md==='preservar'?('<b>Numera\u00e7\u00e3o das Tables preservada.</b> O destino n\u00e3o tem Tables, ent\u00e3o elas ser\u00e3o criadas na mesma numera\u00e7\u00e3o da origem (1 a '+mx+'). Para manter a sequ\u00eancia, '+res+' Table(s) reservada(s) e desativada(s) ocupam os n\u00fameros que n\u00e3o ser\u00e3o migrados. Assim o c\u00f3digo dos Maestros n\u00e3o precisa ser alterado.'):('<b>Numera\u00e7\u00e3o remapeada.</b> O destino j\u00e1 tem '+DEST.tables.length+' Table(s): as Tables migradas ganham n\u00fameros novos e o migrador reescreve as refer\u00eancias no c\u00f3digo dos Maestros. Rode a simula\u00e7\u00e3o e confira os res\u00edduos.')}
+
+function overrides(){var o={};INV.maestros.forEach(function(m){if(!AN[m.chave])return;AN[m.chave].constantes.forEach(function(c){var i=el('ov_'+m.chave+'_'+c.key);if(i&&i.value.trim())o[c.key]=i.value.trim()})});return o}
+function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return Array.prototype.map.call(a,function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
+function segredos(){if(!el('op_seg').checked)return {};if(!ST.segredos||!Object.keys(ST.segredos).length){var s={};INV.maestros.forEach(function(m){if(!AN[m.chave])return;AN[m.chave].constantes.forEach(function(c){if(c.tipo==='segredo'&&!s[c.key])s[c.key]=(c.key.indexOf('NX_')>-1?'nxk_':'')+rnd(28)})});ST.segredos=s;salvarEstado()}return ST.segredos}
+function mapaAtual(fake){var m={tables:{},maestros:{}};INV.tables.forEach(function(t){var x=ST.tables[t.chave];if(x)m.tables[t.numero]=x.numero_destino;else if(fake)m.tables[t.numero]=t.numero});
+INV.maestros.forEach(function(mm){var a=AN[mm.chave];if(!a)return;var x=ST.maestros[mm.chave];if(x)m.maestros[mm.chave]={chave_destino:x.chave_destino,origem:a.tokens,destino:x.destino};else if(fake&&mm.sel){var f='simulado.'+mm.chave+'.'+rnd(20);m.maestros[mm.chave]={chave_destino:'0',origem:a.tokens,destino:{token:'https://simulado/?token='+f,token_get:'https://simulado/?token='+f+'\x26get=true',token_email:'simulado.'+mm.chave+'.e@desk.ms',token_email_furl:'simulado.'+mm.chave+'.f.furl@desk.ms'}}}});return m}
+
+async function simular(){var b=el('b_sim');b.disabled=true;var ms=sel('maestros');var problemas=[],tot={webhooks:0,tables:0,prefixo:0};
+for(var i=0;i<ms.length;i++){el('s_sim').textContent='Simulando '+(i+1)+' de '+ms.length+'...';var r=await api({acao:'simular',chave:ms[i].chave,prefixo_destino:S.destino.prefixo,mapa:mapaAtual(true),segredos:segredos(),overrides:overrides()});
+if(r.ok!=='S'){problemas.push(ms[i].nome+': '+(r.erro||'falha'));continue}Object.keys(tot).forEach(function(k){tot[k]+=r.estatisticas[k]||0});(r.residuos||[]).forEach(function(x){problemas.push(ms[i].nome+': '+x)})}
+var refs=refsTables();var faltam=Object.keys(refs).filter(function(n){return !INV.tables.some(function(t){return String(t.numero)===n&&t.sel})});
+if(faltam.length)problemas.push('Tables usadas pelos Maestros e desmarcadas: '+faltam.join(', '));
+var conf=[];INV.maestros.forEach(function(m){if(m.sel&&existeDest('maestros',m.nome)&&!ST.maestros[m.chave])conf.push(m.nome)});
+if(conf.length&&!el('op_reuso').checked)problemas.push('J\u00e1 existem no destino com o mesmo nome (marque "Reaproveitar" ou renomeie no destino): '+conf.join(', '));
+b.disabled=false;el('s_sim').textContent='';
+if(problemas.length){msg('m_sim','Simula\u00e7\u00e3o com pend\u00eancias:\n- '+problemas.join('\n- '),'er');el('m_sim').style.whiteSpace='pre-wrap';el('b_mig').disabled=true}
+else{msg('m_sim','Simula\u00e7\u00e3o ok: '+ms.length+' Maestros sem res\u00edduo da origem. Refer\u00eancias reescritas: '+tot.webhooks+' webhooks, '+tot.tables+' Tables, '+tot.prefixo+' prefixos.','ok');el('b_mig').disabled=false}}
+
+async function migrar(){var ts=sel('tables'),ms=sel('maestros'),cs=sel('crons'),es=sel('embeds');
+if(!confirm('Criar no destino ('+S.destino.prefixo+'): '+ts.length+' Tables, '+ms.length+' Maestros, '+cs.length+' Crons e '+es.length+' Embeds?\n\nA origem ('+S.origem.prefixo+') n\u00e3o \u00e9 alterada.'))return;
+el('b_mig').disabled=true;el('b_sim').disabled=true;el('c_run').classList.remove('hide');passo(5);var erros=0;var reuso=el('op_reuso').checked;
+var md=ST.modo||modoNumeracao();ST.modo=md;salvarEstado();log('Modo de numera\u00e7\u00e3o: '+md);
+var tarefas=[];
+if(md==='preservar'){var mx=ts.reduce(function(a,t){return Math.max(a,t.numero)},0);for(var n=1;n<=mx;n++){(function(n){var t=ts.filter(function(x){return x.numero===n})[0];tarefas.push({tipo:'table',n:n,t:t})})(n)}}
+else ts.forEach(function(t){tarefas.push({tipo:'table',n:t.numero,t:t})});
+ms.forEach(function(m){tarefas.push({tipo:'casca',m:m})});cs.forEach(function(c){tarefas.push({tipo:'cron',c:c})});ms.forEach(function(m){tarefas.push({tipo:'fluxo',m:m})});es.forEach(function(e){tarefas.push({tipo:'embed',e:e})});
+for(var i=0;i<tarefas.length;i++){var tf=tarefas[i];prog(i,tarefas.length,'Etapa '+(i+1)+' de '+tarefas.length);var r=null;
+try{
+if(tf.tipo==='table'){var ck=tf.t?tf.t.chave:('R'+tf.n);if(ST.tables[ck]){continue}
+var ex=tf.t&&reuso?existeDest('tables',tf.t.titulo):'';
+r=await api({acao:'criar_table',chave:tf.t?tf.t.chave:String(tf.n),reservada:tf.t?'N':'S',chave_destino_existente:ex});
+if(r.ok!=='S')throw new Error(r.erro);ST.tables[ck]=r;salvarEstado();
+log('Table '+(tf.t?tf.t.titulo:'(reservada)')+' -> n\u00ba '+r.numero_destino+(r.divergencias.length?' | DIVERG\u00caNCIAS: '+r.divergencias.join('; '):'')+(r.avisos.length?' | '+r.avisos.join('; '):''));
+if(r.divergencias.length)erros++;
+if(md==='preservar'&&r.numero_destino!==tf.n){log('ATEN\u00c7\u00c3O: a numera\u00e7\u00e3o do destino saiu da sequ\u00eancia (esperado '+tf.n+', recebido '+r.numero_destino+'). O restante ser\u00e1 remapeado.');ST.modo='remapear';md='remapear';salvarEstado()}}
+else if(tf.tipo==='casca'){if(ST.maestros[tf.m.chave])continue;var exm=reuso?existeDest('maestros',tf.m.nome):'';if(exm===''&&existeDest('maestros',tf.m.nome)){throw new Error('j\u00e1 existe um Maestro "'+tf.m.nome+'" no destino')}
+r=await api({acao:'criar_maestro',chave:tf.m.chave,chave_destino_existente:exm});if(r.ok!=='S')throw new Error(r.erro);ST.maestros[tf.m.chave]={chave_destino:r.chave_destino,destino:r.destino};salvarEstado();log('Maestro '+tf.m.nome+' -> casca '+r.chave_destino)}
+else if(tf.tipo==='cron'){if(ST.crons[tf.c.chave])continue;var exc=reuso?existeDest('crons',tf.c.nome):'';
+r=await api({acao:'criar_cron',chave:tf.c.chave,chave_destino_existente:exc,mapa:mapaAtual(false),ativar:el('op_cron').checked?'S':'N',chave_operador_destino:tf.c.requisicao==='autenticacao'?el('d_op').value.trim():'',chave_ambiente_destino:tf.c.requisicao==='autenticacao'?el('d_amb').value.trim():''});
+if(r.ok!=='S')throw new Error(r.erro);ST.crons[tf.c.chave]=r;salvarEstado();log('Cron '+tf.c.nome+' -> '+(r.chave_destino||'criado')+' (ativo: '+r.ativo+')'+(r.avisos.length?' | '+r.avisos.join('; '):''))}
+else if(tf.tipo==='fluxo'){if(ST.publicados[tf.m.chave])continue;var x=ST.maestros[tf.m.chave];if(!x)throw new Error('casca n\u00e3o criada');
+log('Publicando fluxo de '+tf.m.nome+'...');r=await api({acao:'publicar',chave:tf.m.chave,chave_destino:x.chave_destino,mapa:mapaAtual(false),segredos:segredos(),overrides:overrides()});
+if(r.ok!=='S')throw new Error(r.erro||'falha');ST.publicados[tf.m.chave]={bytes:r.bytes,est:r.estatisticas,residuos:r.residuos};salvarEstado();
+log('  ok: '+r.estatisticas.webhooks+' webhooks, '+r.estatisticas.tables+' refs de Tables, '+r.estatisticas.constantes+' constantes'+(r.residuos.length?' | RES\u00cdDUOS: '+r.residuos.join('; '):''));if(r.residuos.length)erros++}
+else if(tf.tipo==='embed'){if(ST.embeds[tf.e.chave])continue;var exe=reuso?existeDest('embeds',tf.e.titulo):'';
+r=await api({acao:'criar_embed',chave:tf.e.chave,chave_destino_existente:exe,mapa:mapaAtual(false)});if(r.ok!=='S')throw new Error(r.erro);ST.embeds[tf.e.chave]=r;salvarEstado();log('Embed '+tf.e.titulo+' -> '+(r.chave_destino||'criado')+(r.avisos.length?' | '+r.avisos.join('; '):''))}
+}catch(e){erros++;log('ERRO em '+tf.tipo+' '+((tf.m&&tf.m.nome)||(tf.t&&tf.t.titulo)||(tf.c&&tf.c.nome)||(tf.e&&tf.e.titulo)||tf.n)+': '+e.message);
+if(tf.tipo==='table'||tf.tipo==='casca'){log('Migra\u00e7\u00e3o interrompida: corrija e clique em "Migrar" de novo; o que j\u00e1 foi criado n\u00e3o \u00e9 refeito.');el('b_mig').disabled=false;msg('m_run','Migra\u00e7\u00e3o interrompida. Veja o registro.','er');return}}}
+prog(1,1,'Conclu\u00eddo');el('b_ver').disabled=false;el('b_mig').disabled=false;
+msg('m_run',erros?('Migra\u00e7\u00e3o conclu\u00edda com '+erros+' ponto(s) de aten\u00e7\u00e3o. Veja o registro.'):'Migra\u00e7\u00e3o conclu\u00edda sem erros. Clique em "Verificar destino".',erros?'wa':'ok');pendencias();verificar()}
+
+async function verificar(){passo(6);log('Verificando o destino...');var r=await api({acao:'verificar',mapa:mapaAtual(false)});if(r.ok!=='S'){log('Falha na verifica\u00e7\u00e3o: '+r.erro);return}
+var ruins=0;r.maestros.forEach(function(m){if(m.erro){ruins++;log('  '+m.chave_origem+': '+m.erro)}else if(m.residuos&&m.residuos.length){ruins++;log('  '+m.nome+': '+m.residuos.join('; '))}else if(m.nome)log('  '+m.nome+' ('+m.chave_destino+'): '+m.blocos+' blocos, sem res\u00edduo da origem')});
+log('Tables no destino: '+r.tables_destino);msg('m_run',ruins?ruins+' Maestro(s) com pend\u00eancia na verifica\u00e7\u00e3o.':'Verifica\u00e7\u00e3o ok: nenhum Maestro do destino aponta para a origem.',ruins?'wa':'ok')}
+
+function pendencias(){var p=el('pend');p.classList.remove('hide');p.innerHTML='<h2>Depois da migra\u00e7\u00e3o (manual, no destino)</h2><ul>'+
+'<li>Configura\u00e7\u00f5es que ficavam em registros das Tables n\u00e3o v\u00eam junto (sem dados): al\u00e7ada (Table 5), RFQ (Table 8), valida\u00e7\u00e3o por IA (Table 18), SMTP (Table 4). Configure pelas telas do Nexo no destino. O NEXO l\u00ea a al\u00e7ada pela chave fixa 70 da Table 5: crie o registro e ajuste essa chave no c\u00f3digo, se necess\u00e1rio.</li>'+
+'<li>Perfis de acesso (master, comprador, gestor) e v\u00ednculos comprador x categoria: cadastre na Central de Compradores do destino.</li>'+
+'<li>Constantes com IDs do ambiente (solicita\u00e7\u00e3o, urg\u00eancias, impacto, auto-categorias, cliente padr\u00e3o): revise na aba "Constantes a revisar" ou no construtor do Maestro.</li>'+
+'<li>Crons de rotina foram criados '+(el('op_cron').checked?'ativos':'desativados')+'. Ative depois de configurar o SMTP.</li>'+
+'<li>Embeds: confira posi\u00e7\u00e3o no menu e permiss\u00f5es (departamentos, perfis) no destino.</li>'+
+'<li>Por seguran\u00e7a, depois de terminar, gere chaves de API novas para os operadores usados aqui.</li></ul>'}
+function baixar(){var rel={origem:S.origem&&S.origem.prefixo,destino:S.destino&&S.destino.prefixo,gerado_em:new Date().toISOString(),modo:ST&&ST.modo,tables:ST&&ST.tables,maestros:ST&&Object.keys(ST.maestros||{}).reduce(function(a,k){a[k]={chave_destino:ST.maestros[k].chave_destino};return a},{}),crons:ST&&ST.crons,embeds:ST&&ST.embeds,publicados:ST&&ST.publicados,log:LOGL};
+var bl=new Blob([JSON.stringify(rel,null,1)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='migracao_nexo_'+(rel.origem||'')+'_para_'+(rel.destino||'')+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},300)}
+</script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE htm>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spend Analysis · Nexo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!--@css tokens components-->
+<style>
+.kpis{margin-bottom:var(--s-5)}
+.flt{display:grid;grid-template-columns:minmax(200px,2fr) repeat(2,minmax(150px,1fr)) auto;gap:var(--s-3);align-items:end;margin:var(--s-4) 0}
+.tb td,.tb th{padding:11px 10px}
+.sec{margin-top:var(--s-6)}
+.sec .nx-section-title{margin:0 0 var(--s-3)}
+.cr{display:grid;grid-template-columns:minmax(120px,220px) 1fr minmax(120px,auto);gap:var(--s-3);align-items:center;width:100%;background:none;border:0;border-radius:var(--r-md);padding:8px 10px;text-align:left;color:var(--ink)}
+button.cr:hover{background:var(--brand-softer)}
+.cr .n{font-weight:600;font-size:var(--fs-md);min-width:0}
+.cr .v{text-align:right;font-size:var(--fs-sm);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.cr .v b{color:var(--ink)}
+.cr svg{height:10px;width:100%;border-radius:5px;overflow:hidden}
+.ls{display:flex;flex-direction:column;gap:8px}
+.ls li{position:relative;padding-left:16px;font-size:var(--fs-md)}
+.ls li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.ls.risk li::before{background:var(--err)}
+.ls.risk li{color:var(--err)}.ls.opp li{color:var(--ok)}
+.rel{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s-4);white-space:pre-wrap;color:var(--ink-2);line-height:var(--lh-loose)}
+.ml{display:flex;justify-content:space-between;font-size:var(--fs-xs);color:var(--ink-3);margin-top:4px}
+.ml span{text-align:center;flex:1}
+.ch{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s-4)}
+.ch svg{height:120px}
+.scrim{position:fixed;inset:0;z-index:calc(var(--z-modal) - 1);background:var(--overlay)}
+#drw{width:min(640px,100vw)}
+.ld{display:flex;align-items:center;gap:8px;color:var(--ink-2);font-size:var(--fs-sm)}
+.nx-badge .nx-i{width:12px;height:12px}
+@media (max-width:1000px){.flt{grid-template-columns:1fr 1fr}.flt .nx-search-f{grid-column:1/-1}}
+@media (max-width:820px){.tb td,.tb th{padding:4px 0}.cr{grid-template-columns:1fr auto}.cr svg{grid-column:1/-1;grid-row:2}.nx-table.stack tr.is-click{padding:var(--s-3) var(--s-4)}.nx-table.stack td.chev{display:none}}
+@media (max-width:560px){.flt,.nx-kpis{grid-template-columns:1fr 1fr}.nx-kpi{padding:var(--s-4)}.nx-kpi .v{font-size:24px}}
+</style>
+</head>
+<body>
+<!--@icons-->
+<svg hidden aria-hidden="true"><use href="#i-check-circle"/><use href="#i-alert"/></svg>
+<header class="nx-topbar"><span class="nx-brand"><svg viewBox="0 0 330 243"><use href="#nx-mark"/></svg>IAgentics<span class="sep"></span><span class="prod">Nexo</span></span><span class="title">Spend Analysis</span><span class="spacer"></span></header>
+<main class="nx-page">
+<div class="nx-head"><div class="nx-eyebrow">Análise</div><h1>Spend Analysis</h1><p>Gasto por categoria, concentração por fornecedor e leitura de oportunidades e riscos para a próxima negociação.</p></div>
+<div id="aviso"></div>
+<div class="nx-kpis kpis" id="kpis"></div>
+<section class="nx-card" style="margin-bottom:var(--s-5)" aria-labelledby="h-an">
+<div class="nx-card-head"><h2 id="h-an">Análise de gastos</h2><span class="count" id="per"></span></div>
+<div class="nx-row"><button class="nx-btn ai" id="bsp" type="button">Gerar Spend Analysis</button><span class="ld" id="ld" hidden><span class="nx-spinner"></span>Analisando gastos e concentração…</span></div>
+<div id="out" aria-live="polite"></div>
+</section>
+<section class="nx-card" aria-labelledby="h-pd">
+<div class="nx-card-head"><h2 id="h-pd">Pedidos de compra</h2><span class="count" id="cnt"></span></div>
+<div class="nx-hint">Clique em um pedido para abrir o detalhamento.</div>
+<div class="flt">
+<div class="nx-field nx-search-f"><label for="f_b">Buscar</label><div class="nx-search"><svg class="nx-i" aria-hidden="true"><use href="#i-search"/></svg><input id="f_b" class="nx-input" type="search" placeholder="Pedido, fornecedor, categoria…" autocomplete="off"></div></div>
+<div class="nx-field"><label for="f_c">Categoria</label><select id="f_c" class="nx-select"><option value="">Todas</option></select></div>
+<div class="nx-field"><label for="f_f">Fornecedor</label><select id="f_f" class="nx-select"><option value="">Todos</option></select></div>
+<button class="nx-btn ghost" id="lmp" type="button">Limpar</button>
+</div>
+<div id="tw"></div>
+</section>
+</main>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="nx-drawer" id="drw" role="dialog" aria-modal="true" aria-labelledby="dt">
+<div class="nx-dialog-head"><div class="nx-grow"><div class="nx-eyebrow" id="de">Detalhamento</div><h2 id="dt">Registro</h2></div><button class="nx-btn ghost icon sm close" data-close aria-label="Fechar"><svg class="nx-i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+<div class="nx-dialog-body" id="dbody"></div>
+</aside>
+<!--@js core-->
+<!--DEV--><script src="/src/dev/mock-store.js"></script><script src="/src/dev/mock-spend.js"></script><!--/DEV-->
+<script>
+var URL_8197='__URL_8197__';
+var P=[],FONTE='pedidos',E=NX.esc,ID=function(i){return document.getElementById(i)},IA=null;
+var DEMO=[
+['PC-4101','2026-02-05','TI e Tecnologia','Dell Brasil',187500],['PC-4102','2026-02-11','Administrativo e Escritório','Kalunga Comércio',8420.5],
+['PC-4103','2026-02-18','Facilities e Infraestrutura','Prime Facilities',32900],['PC-4104','2026-02-24','TI e Tecnologia','Dell Brasil',64300],
+['PC-4105','2026-03-03','Operações e Logística','TransLog Cargas',21750],['PC-4106','2026-03-09','Serviços Profissionais','Consultoria Vértice',95000],
+['PC-4107','2026-03-16','TI e Tecnologia','Dell Brasil',43800],['PC-4108','2026-03-23','Administrativo e Escritório','Kalunga Comércio',6180],
+['PC-4109','2026-03-30','Facilities e Infraestrutura','Prime Facilities',28400],['PC-4110','2026-04-07','TI e Tecnologia','Compugraf Soluções',112600],
+['PC-4111','2026-04-14','Operações e Logística','TransLog Cargas',18900],['PC-4112','2026-04-21','Serviços Profissionais','Consultoria Vértice',47500],
+['PC-4113','2026-04-28','Administrativo e Escritório','Suprimais',12300],['PC-4114','2026-05-05','TI e Tecnologia','Dell Brasil',76200]
+].map(function(r){return {pedido:r[0],data:r[1],categoria:r[2],fornecedor:r[3],valor:r[4]}});
+function norm(r){
+var ia=r.Campo54?NX.parseJSON(r.Campo54,{}):{};
+if(r.Campo26!==undefined)return {pedido:r.Campo26,data:r.Campo55||r.Campo34||'',categoria:ia.categoria||r.Campo37||'Não classificado',fornecedor:r.fornecedor||'Não informado',valor:NX.num(r.Campo30),rc:1,st:r.Campo33};
+return {pedido:r.pedido||r.Pedido||r.chave||'',data:r.data||r.Data||'',categoria:r.categoria||r.Categoria||'Não classificado',fornecedor:r.fornecedor||r.Fornecedor||'Não informado',valor:NX.num(r.valor||r.Valor)};
+}
+function carregar(){
+var raw=/*@MAESTRO:HTTP_Lista_Registros.RESPONSE_BODY*/ (window.NX_DB&&/state=rc/.test(location.search)?NX_DB.rcListBody():null) /*@END*/,L=[];
+try{if(typeof raw==='string')raw=JSON.parse(raw);L=(raw&&(raw.linhas||raw.root))||(Array.isArray(raw)?raw:[])}catch(e){L=[]}
+P=L.map(norm).filter(function(p){return p.valor>0&&!/reprov|devolv/i.test(p.st||'')});
+if(L.length&&L[0].Campo26!==undefined)FONTE='rc';
+if(!P.length){FONTE='demo';P=DEMO.slice()}
+}
+function grp(list,k){
+var m={},t=tot(list);
+list.forEach(function(p){var x=p[k]||'Não informado';(m[x]=m[x]||{n:x,v:0,q:0});m[x].v+=p.valor;m[x].q++});
+return Object.keys(m).map(function(x){var o=m[x];o.pc=t>0?o.v/t*100:0;return o}).sort(function(a,b){return b.v-a.v});
+}
+function tot(l){return l.reduce(function(s,p){return s+p.valor},0)}
+function mes(l){var d=NX.toDate(l.data);return d?d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2):''}
+function periodo(){var m=P.map(function(p){return mes(p)}).filter(Boolean).sort();if(!m.length)return '';var f=function(x){return x.slice(5)+'/'+x.slice(0,4)};return m[0]===m[m.length-1]?f(m[0]):f(m[0])+' — '+f(m[m.length-1])}
+function semForn(){return FONTE==='rc'}
+function kpis(){
+var t=tot(P),c=grp(P,'categoria'),f=grp(P,'fornecedor'),top=f[0],k=function(a,b,c2,h){return '<div class="nx-kpi"><div class="k">'+a+'</div><div class="v '+(h||'')+'">'+b+'</div><div class="s">'+c2+'</div></div>'};
+ID('kpis').innerHTML=k('Gasto total',NX.moneyShort(t),NX.plural(P.length,'pedido','pedidos')+' no período','hl')+k('Ticket médio',NX.moneyShort(P.length?t/P.length:0),'por pedido de compra')+k('Categorias',c.length,'maior: '+E(c[0]?c[0].n:'—'))+k('Concentração',semForn()?'—':NX.pct(top?top.pc:0),semForn()?'fornecedor não informado':E(top?top.n:'—'));
+ID('per').textContent=periodo();
+ID('aviso').innerHTML=FONTE==='demo'?'<div class="nx-callout warn nx-mb-4">'+NX.icon('info')+'<div><b>Dados de exemplo.</b> Os números abaixo são fictícios; os pedidos reais aparecem aqui quando estiverem disponíveis.</div></div>':(FONTE==='rc'?'<div class="nx-callout nx-mb-4">'+NX.icon('info')+'<div>Valores estimados das requisições de compra, sem fornecedor definido.</div></div>':'');
+}
+function rows(a,click){
+var mx=a[0]?a[0].v:1;
+return a.map(function(x){
+var svg='<svg viewBox="0 0 100 10" preserveAspectRatio="none" role="img" aria-label="'+E(x.n)+': '+NX.pct(x.pc)+'"><rect width="100" height="10" fill="var(--surface-3)"/><rect width="'+Math.max(1,x.v/mx*100).toFixed(1)+'" height="10" fill="var(--brand)"/></svg>';
+var inner='<span class="n">'+E(x.n)+(!click&&x.pc>=40?' <span class="nx-badge warn sm">concentração</span>':'')+'</span>'+svg+'<span class="v"><b>'+NX.money(x.v)+'</b> · '+NX.pct(x.pc)+'</span>';
+return click?'<button type="button" class="cr" data-c="'+E(x.n)+'">'+inner+'</button>':'<div class="cr">'+inner+'</div>';
+}).join('');
+}
+function sec(t,h,ai){return '<div class="sec"><div class="nx-section-title">'+t+(ai?'<span class="nx-badge ai sm nx-right">'+NX.icon('sparkles')+'IA</span>':'')+'</div>'+h+'</div>'}
+function ul(a,c){return '<ul class="ls '+c+'">'+a.map(function(x){return '<li>'+E(x)+'</li>'}).join('')+'</ul>'}
+function opp(c,f){var r=[];if(c[0]&&c[0].pc>=35)r.push('A categoria "'+c[0].n+'" concentra '+NX.pct(c[0].pc)+' do gasto: candidata a acordo de preço ou contrato guarda-chuva.');
+if(!semForn())f.forEach(function(x){if(x.q>=3)r.push('"'+x.n+'" teve '+x.q+' pedidos somando '+NX.money(x.v)+': consolidar em um contrato tende a render desconto por volume.')});
+var fr=c.filter(function(x){return x.q>=3&&x.v/x.q<15000});if(fr.length)r.push('Compras pulverizadas em '+fr.map(function(x){return '"'+x.n+'"'}).join(', ')+': agrupar pedidos reduz o custo de processo.');return r}
+function risk(c,f){var r=[];if(semForn())return r;if(f[0]&&f[0].pc>=40)r.push('Dependência de fornecedor: "'+f[0].n+'" responde por '+NX.pct(f[0].pc)+' do gasto total.');
+c.forEach(function(x){if(x.q>=2&&grp(P.filter(function(p){return p.categoria===x.n}),'fornecedor').length===1)r.push('A categoria "'+x.n+'" tem fornecedor único, sem base comparativa de preço.')});
+if(f.length<4)r.push('Base de fornecedores enxuta ('+f.length+'): pouca alternativa em caso de ruptura.');return r}
+function evol(){
+var m={};P.forEach(function(p){var k=mes(p);if(k)m[k]=(m[k]||0)+p.valor});
+var ks=Object.keys(m).sort();if(ks.length<2)return '';
+var nm=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+return sec('Evolução mensal','<div class="ch">'+NX.svgLine(ks.map(function(k){return m[k]}),{label:'Gasto por mês: '+ks.map(function(k){return nm[+k.slice(5)-1]+' '+NX.moneyShort(m[k])}).join(', ')})+'<div class="ml">'+ks.map(function(k){return '<span>'+nm[+k.slice(5)-1]+'<br><b>'+NX.moneyShort(m[k])+'</b></span>'}).join('')+'</div></div>');
+}
+function gerar(){
+var b=ID('bsp');b.disabled=true;ID('ld').hidden=false;
+var c=grp(P,'categoria'),f=grp(P,'fornecedor');
+var call=(FONTE==='demo'&&!window.NX_MOCK)?Promise.resolve(null):NX.api(URL_8197,{acao:'SpendAnalysis',periodo:periodo(),total:tot(P),pedidos:P.length,categorias:c.slice(0,10).map(function(x){return {categoria:x.n,valor:x.v,pedidos:x.q,percentual:+x.pc.toFixed(1)}}),fornecedores:f.slice(0,10).map(function(x){return {fornecedor:x.n,valor:x.v,pedidos:x.q,percentual:+x.pc.toFixed(1)}})});
+call.then(function(r){
+b.disabled=false;ID('ld').hidden=true;
+IA=(r&&!NX.failed(r)&&(r.oportunidades_economia||r.riscos_identificados||r.relatorio_executivo))?r:null;
+saida(c,f);
+if(!IA)NX.toast('Análise gerada com os números da base. A IA não respondeu.','warn');
+});
+}
+function saida(c,f){
+var t=tot(P),o=(IA&&IA.oportunidades_economia)||opp(c,f),k=(IA&&IA.riscos_identificados)||risk(c,f),ai=!!IA;
+var h='<dl class="nx-kv nx-mt-4"><div><dt>Gasto total</dt><dd class="tnum">'+NX.money(t)+'</dd></div><div><dt>Pedidos</dt><dd>'+P.length+'</dd></div><div><dt>Período</dt><dd>'+E(periodo()||'—')+'</dd></div><div><dt>Fornecedores</dt><dd>'+(semForn()?'—':f.length)+'</dd></div></dl>';
+h+=sec('Gasto por categoria','<div role="list">'+rows(c,1)+'</div>');
+h+=evol();
+if(!semForn())h+=sec('Top fornecedores','<div>'+rows(f.slice(0,6),0)+'</div>');
+if(o.length)h+=sec('Oportunidades de economia',ul(o,'opp'),ai);
+if(k.length)h+=sec('Riscos identificados',ul(k,'risk'),ai);
+h+=sec('Relatório executivo',ai&&IA.relatorio_executivo?'<div class="rel">'+E(IA.relatorio_executivo)+'</div>':'<div class="nx-empty">Sem texto da IA nesta análise. Os números e as leituras acima foram calculados a partir dos pedidos.</div>',ai&&!!IA.relatorio_executivo);
+ID('out').innerHTML=h;
+}
+function filtrados(){var b=ID('f_b').value.trim().toLowerCase(),c=ID('f_c').value,f=ID('f_f').value;return P.filter(function(p){return(!c||p.categoria===c)&&(!f||p.fornecedor===f)&&(!b||[p.pedido,p.categoria,p.fornecedor].join(' ').toLowerCase().indexOf(b)>-1)}).sort(function(a,b){return (NX.toDate(b.data)||0)-(NX.toDate(a.data)||0)})}
+function tabela(){
+var L=filtrados();
+ID('cnt').textContent=L.length===P.length?NX.plural(P.length,'pedido','pedidos'):L.length+' de '+P.length+' pedidos';
+if(!L.length){ID('tw').innerHTML=NX.empty('Nenhum pedido encontrado para os filtros aplicados.','Ajuste a busca ou clique em Limpar.','search');return}
+ID('tw').innerHTML='<div class="nx-table-wrap"><table class="nx-table stack tb"><thead><tr><th>Pedido</th><th>Data</th><th>Categoria</th><th>Fornecedor</th><th class="num">Valor</th><th></th></tr></thead><tbody>'+L.map(function(p){return '<tr class="is-click" tabindex="0" data-p="'+E(p.pedido)+'"><td data-l="Pedido"><span class="key nx-mono">'+E(p.pedido)+'</span></td><td data-l="Data">'+NX.date(p.data)+'</td><td data-l="Categoria">'+E(p.categoria)+'</td><td data-l="Fornecedor">'+E(p.fornecedor)+'</td><td class="num" data-l="Valor"><b style="color:var(--ink)">'+NX.money(p.valor)+'</b></td><td class="chev">'+NX.icon('chevron-right')+'</td></tr>'}).join('')+'</tbody><tfoot><tr><td colspan="4">Subtotal ('+L.length+')</td><td class="num">'+NX.money(tot(L))+'</td><td></td></tr></tfoot></table></div>';
+}
+function popular(){function pre(i,k,t){var a=grp(P,k).map(function(x){return x.n}).sort(function(x,y){return x.localeCompare(y,'pt-BR')});ID(i).innerHTML='<option value="">'+t+'</option>'+a.map(function(v){return '<option value="'+E(v)+'">'+E(v)+'</option>'}).join('')}pre('f_c','categoria','Todas');pre('f_f','fornecedor','Todos')}
+function abrir(ey,ti,h){ID('de').textContent=ey;ID('dt').textContent=ti;ID('dbody').innerHTML=h;ID('dbody').scrollTop=0;ID('scrim').hidden=false;NX.open('drw')}
+function mini(l,cols){return '<div class="nx-table-wrap"><table class="nx-table"><thead><tr>'+cols.map(function(c){return '<th'+(c==='Valor'?' class="num"':'')+'>'+c+'</th>'}).join('')+'</tr></thead><tbody>'+l+'</tbody></table></div>'}
+function pedido(id){
+var p=P.filter(function(x){return x.pedido===id})[0];if(!p)return;
+var t=tot(P),df=P.filter(function(x){return x.fornecedor===p.fornecedor}),tf=tot(df),dc=P.filter(function(x){return x.categoria===p.categoria});
+var h='<dl class="nx-kv"><div><dt>Data</dt><dd>'+NX.date(p.data)+'</dd></div><div><dt>Categoria</dt><dd>'+E(p.categoria)+'</dd></div><div><dt>Fornecedor</dt><dd>'+E(p.fornecedor)+'</dd></div><div><dt>Valor</dt><dd>'+NX.money(p.valor)+'</dd></div><div><dt>Peso no gasto total</dt><dd>'+NX.pct(t?p.valor/t*100:0)+'</dd></div></dl>';
+if(!semForn())h+=sec('Contexto do fornecedor',ul([p.fornecedor+' soma '+NX.money(tf)+' em '+NX.plural(df.length,'pedido','pedidos')+', '+NX.pct(t?tf/t*100:0)+' do gasto total.','A categoria '+p.categoria+' concentra '+NX.money(tot(dc))+' em '+NX.plural(dc.length,'pedido','pedidos')+'.'],''))+sec('Demais pedidos deste fornecedor',mini(df.map(function(x){return '<tr'+(x.pedido===id?' style="background:var(--brand-soft)"':'')+'><td class="key nx-mono">'+E(x.pedido)+'</td><td>'+NX.date(x.data)+'</td><td>'+E(x.categoria)+'</td><td class="num">'+NX.money(x.valor)+'</td></tr>'}).join(''),['Pedido','Data','Categoria','Valor']));
+abrir('Pedido de compra',p.pedido+' · '+p.fornecedor,h);
+}
+function categoria(n){
+var l=P.filter(function(p){return p.categoria===n}).sort(function(a,b){return b.valor-a.valor}),s=tot(l),t=tot(P),f=grp(l,'fornecedor');
+var h='<dl class="nx-kv"><div><dt>Gasto na categoria</dt><dd>'+NX.money(s)+'</dd></div><div><dt>Participação</dt><dd>'+NX.pct(t?s/t*100:0)+'</dd></div><div><dt>Pedidos</dt><dd>'+l.length+'</dd></div><div><dt>Fornecedores</dt><dd>'+(semForn()?'—':f.length)+'</dd></div></dl>';
+if(!semForn()&&f.length===1)h+='<div class="nx-callout warn nx-mt-4">'+NX.icon('alert')+'<div>Fornecedor único nesta categoria ('+E(f[0].n)+'): sem base comparativa de preço.</div></div>';
+h+=sec('Pedidos da categoria',mini(l.map(function(x){return '<tr><td class="key nx-mono">'+E(x.pedido)+'</td><td>'+NX.date(x.data)+'</td><td>'+E(x.fornecedor)+'</td><td class="num">'+NX.money(x.valor)+'</td></tr>'}).join(''),['Pedido','Data','Fornecedor','Valor']));
+abrir('Categoria',n,h);
+}
+NX.ready(function(){
+carregar();popular();kpis();tabela();
+ID('bsp').onclick=gerar;
+['f_b','f_c','f_f'].forEach(function(i){ID(i).addEventListener(i==='f_b'?'input':'change',tabela)});
+ID('lmp').onclick=function(){['f_b','f_c','f_f'].forEach(function(i){ID(i).value=''});tabela()};
+ID('tw').onclick=function(e){var r=e.target.closest('[data-p]');if(r)pedido(r.dataset.p)};
+ID('tw').onkeydown=function(e){if(e.key==='Enter'||e.key===' '){var r=e.target.closest('[data-p]');if(r){e.preventDefault();pedido(r.dataset.p)}}};
+ID('out').onclick=function(e){var b=e.target.closest('[data-c]');if(b)categoria(b.dataset.c)};
+ID('scrim').onclick=function(){NX.close('drw')};
+ID('drw').onclosed=function(){ID('scrim').hidden=true};
+});
+</script>
+<!--DEV--><script>
+/* estados: ?state=analise | cat | pedido | rc | noia */
+NX.ready(function(){var s=new URLSearchParams(location.search).get('state')||'';
+if(s==='analise'||s==='cat'||s==='noia')ID('bsp').click();
+if(s==='cat')setTimeout(function(){categoria('TI e Tecnologia')},900);
+if(s==='pedido')pedido('PC-4106');});
+</script><!--/DEV-->
+</body></html>

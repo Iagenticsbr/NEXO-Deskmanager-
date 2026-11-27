@@ -1,0 +1,102 @@
+#python,resultado!
+def logica(memoria):
+ import requests, json as _j, datetime, time as _t
+ b = memoria.get("BEGIN_init", {}) or {}
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ def _negar(m):
+  return {"ok": "N", "erro": m, "dados_json": ""}
+ def _guard():
+  import base64, hmac, hashlib
+  cfg = memoria.get("PARSE_ConfigNX", {}) or {}
+  sec = str(cfg.get("nx_secret") or "")
+  masters = [x.strip().lower() for x in str(cfg.get("nx_masters") or "").split(",") if x.strip()]
+  ctx = str(b.get("ctx") or "")
+  if not sec or "." not in ctx:
+   return None
+  part, sig = ctx.rsplit(".", 1)
+  esp = base64.urlsafe_b64encode(hmac.new(sec.encode(), ("nx1." + part).encode(), hashlib.sha256).digest()).decode().rstrip("=")
+  if not hmac.compare_digest(esp, sig):
+   return None
+  try:
+   dd = _j.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)).decode())
+  except Exception:
+   return None
+  if int(dd.get("x", 0)) < _t.time():
+   return None
+  email = str(dd.get("e", "")).strip().lower()
+  if email and email in masters:
+   return email
+  if email:
+   try:
+    rr = requests.post("https://api.desk.ms/TablesMaestro21/lista", headers=H, json={"Pesquisa": "PERFIL:" + email, "Ativo": "1"}, timeout=30)
+    linhas = [x for x in ((rr.json() or {}).get("root") or []) if x.get("Campo27") == "PerfilAcesso" and str(x.get("Campo26", "")) == "PERFIL:" + email]
+    linhas.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+    if linhas:
+     pf = _j.loads(linhas[-1].get("Campo31") or "{}")
+     if str(pf.get("ativo", "S")).upper() != "N" and "master" in (pf.get("perfis") or []):
+      return email
+   except Exception:
+    pass
+  return None
+ quem = _guard()
+ if not quem:
+  return {"ok": "N", "erro": "Voce nao tem permissao para esta acao."}
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid):
+  import requests
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": "", "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+
+ import datetime
+ b = memoria.get("BEGIN_init", {})
+ H = _api(memoria)
+ out = {"ok": "N", "erro": "", "rc": {}, "rfq": {}, "oc": {}, "criticos": []}
+ try:
+  rcs = _rows(H, 1)
+  rfqs = _rows(H, 26)
+  ocs = _rows(H, 11)
+
+  def contagem(rows, campo):
+   c = {}
+   for r in rows:
+    v = str(r.get(campo, "") or "(vazio)")
+    c[v] = c.get(v, 0) + 1
+   return c
+
+  out["rc"] = {"total": len(rcs), "por_status": contagem(rcs, "Campo33")}
+  out["rfq"] = {"total": len(rfqs), "por_status": contagem(rfqs, "Campo33")}
+  out["oc"] = {"total": len(ocs), "por_status": contagem(ocs, "Campo35")}
+
+  criticos = []
+  agora = datetime.datetime.now()
+  for r in rcs:
+   status = str(r.get("Campo33", "")).strip().lower()
+   if status == "aberto":
+    dt_txt = str(r.get("Campo34", ""))
+    dias = None
+    try:
+     dt = datetime.datetime.strptime(dt_txt, "%Y-%m-%d %H:%M:%S")
+     dias = (agora - dt).days
+    except Exception:
+     pass
+    if dias is not None and dias >= 5:
+     criticos.append({"tipo": "RC parada", "chave": r.get("Campo26", ""), "dias": dias, "detalhe": (r.get("Campo32", "") or "") + " - " + str(dias) + " dias"})
+  for o in ocs:
+   status = str(o.get("Campo35", "")).strip()
+   if status == "Erro ERP":
+    criticos.append({"tipo": "OC com erro no ERP", "chave": o.get("Campo26", ""), "dias": 0, "detalhe": str(o.get("Campo40", ""))[:200]})
+
+  criticos.sort(key=lambda x: -(x.get("dias") or 0))
+  out["criticos"] = criticos[:20]
+  out["ok"] = "S"
+  out["gerado_em"] = agora.strftime("%Y-%m-%d %H:%M:%S")
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

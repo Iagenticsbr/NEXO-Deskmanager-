@@ -1,0 +1,9 @@
+{
+  "pagina_tem_botao": true,
+  "pagina_tem_funcao": true,
+  "pagina_tem_timestamp": true,
+  "listar_registros_funciona": true,
+  "listar_registros_traz_dados_reais": true,
+  "residuos": 0,
+  "resultado_geral": true
+}

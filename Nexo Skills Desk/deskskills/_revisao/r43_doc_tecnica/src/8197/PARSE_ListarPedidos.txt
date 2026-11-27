@@ -1,0 +1,26 @@
+#python,resultado!
+def logica(memoria):
+ import requests, json as _j
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ out = {"ok": "N", "erro": "", "pedidos_json": "[]"}
+ try:
+  ocs = (requests.post("https://api.desk.ms/TablesMaestro11/lista", headers=H, json={"Pesquisa": "", "Ativo": "1"}, timeout=40).json() or {}).get("root") or []
+  rfqs = (requests.post("https://api.desk.ms/TablesMaestro26/lista", headers=H, json={"Pesquisa": "", "Ativo": "1"}, timeout=40).json() or {}).get("root") or []
+  cat_por_rfq = dict((str(q.get("Campo27", "")), str(q.get("Campo38", "") or "")) for q in rfqs)
+  pedidos = []
+  for o in ocs:
+   try:
+    v = float(str(o.get("Campo41") or "0").replace(",", "."))
+   except Exception:
+    v = 0.0
+   d = str(o.get("Campo37") or "")[:10]
+   dbr = (d[8:10] + "/" + d[5:7] + "/" + d[0:4]) if len(d) == 10 else ""
+   pedidos.append({"pedido": o.get("Campo26", ""), "data": dbr, "categoria": cat_por_rfq.get(str(o.get("Campo27", "")), "") or "Nao classificado",
+    "fornecedor": o.get("Campo31", "") or "Nao informado", "valor": v})
+  out["pedidos_json"] = _j.dumps(pedidos, ensure_ascii=False)
+  out["ok"] = "S"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

@@ -1,0 +1,46 @@
+#python,resultado!
+def logica(memoria):
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid):
+  import requests
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": "", "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+
+ import json
+ H = _api(memoria)
+ out = {"ok": "S", "erro": "", "cfg_json": "{}", "senha_definida": "N"}
+ try:
+  rows5 = _rows(H, 5)
+  cfg = dict(rows5[0]) if rows5 else {}
+  rows4 = _rows(H, 4)
+  smtp = None
+  for x in rows4:
+   if str(x.get("Campo26") or "").strip() == "RC_SMTP":
+    smtp = x
+    break
+  if smtp is None and rows4:
+   smtp = rows4[0]
+  if smtp:
+   cfg["Campo35"] = smtp.get("Campo27", "")
+   cfg["Campo4"] = smtp.get("Campo1", "") or "587"
+   cfg["Campo37"] = smtp.get("Campo29", "")
+   cfg["Campo39"] = smtp.get("Campo30", "")
+   if str(smtp.get("Campo28") or "").strip():
+    out["senha_definida"] = "S"
+  else:
+   cfg["Campo35"] = ""
+   cfg["Campo4"] = "587"
+   cfg["Campo37"] = ""
+   cfg["Campo39"] = ""
+  cfg["Campo38"] = ""
+  out["cfg_json"] = json.dumps(cfg, ensure_ascii=False)
+ except Exception as e:
+  out["ok"] = "N"
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

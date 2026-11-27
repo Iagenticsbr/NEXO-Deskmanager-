@@ -1,0 +1,93 @@
+12:37:21  Modo de numeração: remapear
+12:37:22  Table Nexo_RC_Compras -> nº 4
+12:37:23  Table Nexo_MasterData_FornecedoresERP -> nº 5 | perfil 'Operador - Basico' nao existe no destino; permissao ignorada
+12:37:24  Table Nexo_RFQ_Compras -> nº 6
+12:37:25  Table Nexo_Config_EmailSMTP -> nº 7
+12:37:25  Table Nexo_Alcada_Config -> nº 8 | perfil 'Operador - Basico' nao existe no destino; permissao ignorada
+12:37:26  Table Nexo_RFQ_Fornecedores -> nº 9
+12:37:27  Table Nexo_RFQ_Propostas -> nº 10 | perfil 'Operador - Basico' nao existe no destino; permissao ignorada
+12:37:28  Table Nexo_RFQ_Config -> nº 11 | perfil 'Operador - Basico' nao existe no destino; permissao ignorada
+12:37:28  Table Nexo_RFQ_Templates -> nº 12 | perfil 'Operador - Basico' nao existe no destino; permissao ignorada
+12:37:29  Table Nexo_RFQ_Timeline -> nº 13 | perfil 'Operador - Basico' nao existe no destino; permissao ignorada
+12:37:30  Table Nexo_OC_Compras -> nº 14 | perfil 'Operador - Basico' nao existe no destino; permissao ignorada
+12:37:31  Table Nexo_RFQ_NegociacaoAuto -> nº 15 | perfil 'Operador - Basico' nao existe no destino; permissao ignorada
+12:37:32  Table Nexo_Catalogo -> nº 16 | perfil 'Operador - Basico' nao existe no destino; permissao ignorada
+12:37:32  Table Nexo_Config_Validacao -> nº 17 | perfil 'Operador - Basico' nao existe no destino; permissao ignorada
+12:37:33  Table Nexo_RC_Rascunhos -> nº 18 | perfil 'Operador - Basico' nao existe no destino; permissao ignorada
+12:37:34  Table Nexo_Alcada_Auditoria -> nº 19 | perfil 'Operador - Basico' nao existe no destino; permissao ignorada
+12:37:35  Table Nexo_MasterData_LogSync -> nº 20 | perfil 'Operador - Basico' nao existe no destino; permissao ignorada
+12:37:36  Table Nexo_MasterData_Financeiro -> nº 21 | perfil 'Operador - Basico' nao existe no destino; permissao ignorada
+12:37:36  Table Nexo_RFQ_ConfigSnapshot -> nº 22
+12:37:37  Table Nexo_RFQ_Compras_v2 -> nº 23
+12:37:38  Table Nexo_RFQ_SetupTemplates -> nº 24
+12:37:39  Table Nexo_Compradores_Config -> nº 25
+12:37:39  Maestro Alçada de Requisições Agent -> casca 9001
+12:37:39  Maestro RFQ Agent -> casca 9002
+12:37:39  Maestro Spend Analysis Agent -> casca 9003
+12:37:39  Maestro NEXO -> casca 9000
+12:37:39  Maestro Configurações RC -> casca 9004
+12:37:39  Maestro Formulario_Compras_Abertura_RC -> casca 9005
+12:37:39  Maestro RFQ - Sourcing de Fornecedores (IA) -> casca 9006
+12:37:39  Maestro RFQ - Portal do Fornecedor -> casca 9007
+12:37:39  Maestro RFQ - Operacoes de Cotacao -> casca 9008
+12:37:39  Maestro RFQ - Negociacao Automatica (IA) -> casca 9009
+12:37:39  Maestro Nexo - RC - Catalogo de Materiais e Servicos -> casca 9010
+12:37:39  Maestro Nexo - RC - Validacao de Requisicoes (IA) -> casca 9011
+12:37:39  Maestro Nexo - MasterData - Conector ERP -> casca 9012
+12:37:39  Maestro Nexo - Spend - Torre de Controle Geral -> casca 9013
+12:37:39  Maestro Nexo - Central de Compradores -> casca 9014
+12:37:39  Cron CRON_SLA_Alcada -> 101 (ativo: N)
+12:37:39  Cron CRON_comprai_auth -> 102 (ativo: S)
+12:37:39  Cron CRON_FUP_RFQ -> 103 (ativo: N)
+12:37:39  Publicando fluxo de Alçada de Requisições Agent...
+12:37:41    ok: 2 webhooks, 24 refs de Tables, 0 constantes
+12:37:41  Publicando fluxo de RFQ Agent...
+12:37:42    ok: 5 webhooks, 31 refs de Tables, 1 constantes
+12:37:42  Publicando fluxo de Spend Analysis Agent...
+12:37:44    ok: 1 webhooks, 4 refs de Tables, 0 constantes
+12:37:44  Publicando fluxo de NEXO...
+12:37:45    ok: 13 webhooks, 13 refs de Tables, 2 constantes
+12:37:45  Publicando fluxo de Configurações RC...
+12:37:47    ok: 2 webhooks, 15 refs de Tables, 0 constantes
+12:37:47  Publicando fluxo de Formulario_Compras_Abertura_RC...
+12:37:48    ok: 0 webhooks, 0 refs de Tables, 0 constantes
+12:37:48  Publicando fluxo de RFQ - Sourcing de Fornecedores (IA)...
+12:37:50    ok: 3 webhooks, 8 refs de Tables, 0 constantes
+12:37:50  Publicando fluxo de RFQ - Portal do Fornecedor...
+12:37:52    ok: 2 webhooks, 27 refs de Tables, 1 constantes
+12:37:52  Publicando fluxo de RFQ - Operacoes de Cotacao...
+12:37:53    ok: 6 webhooks, 156 refs de Tables, 0 constantes
+12:37:53  Publicando fluxo de RFQ - Negociacao Automatica (IA)...
+12:37:55    ok: 0 webhooks, 0 refs de Tables, 0 constantes
+12:37:55  Publicando fluxo de Nexo - RC - Catalogo de Materiais e Servicos...
+12:37:56    ok: 0 webhooks, 2 refs de Tables, 0 constantes
+12:37:56  Publicando fluxo de Nexo - RC - Validacao de Requisicoes (IA)...
+12:37:58    ok: 0 webhooks, 2 refs de Tables, 0 constantes
+12:37:58  Publicando fluxo de Nexo - MasterData - Conector ERP...
+12:37:59    ok: 0 webhooks, 6 refs de Tables, 0 constantes
+12:37:59  Publicando fluxo de Nexo - Spend - Torre de Controle Geral...
+12:38:01    ok: 1 webhooks, 16 refs de Tables, 1 constantes
+12:38:01  Publicando fluxo de Nexo - Central de Compradores...
+12:38:02    ok: 1 webhooks, 137 refs de Tables, 1 constantes
+12:38:02  Embed Nexo - Torre de Controle Geral -> 201
+12:38:02  Embed Nexo - Catalogo de Materiais -> 202
+12:38:02  Embed Minhas Cotacoes - Portal -> 203
+12:38:03  Embed Solicitação de Compras - Portal -> 204
+12:38:03  Embed Nexo -> 205
+12:38:03  Verificando o destino...
+12:38:03    Alçada de Requisições Agent (9001): 42 blocos, sem resíduo da origem
+12:38:03    RFQ Agent (9002): 19 blocos, sem resíduo da origem
+12:38:03    Spend Analysis Agent (9003): 13 blocos, sem resíduo da origem
+12:38:03    NEXO (9000): 8 blocos, sem resíduo da origem
+12:38:03    Configurações RC (9004): 28 blocos, sem resíduo da origem
+12:38:03    Formulario_Compras_Abertura_RC (9005): 2 blocos, sem resíduo da origem
+12:38:03    RFQ - Sourcing de Fornecedores (IA) (9006): 21 blocos, sem resíduo da origem
+12:38:03    RFQ - Portal do Fornecedor (9007): 16 blocos, sem resíduo da origem
+12:38:03    RFQ - Operacoes de Cotacao (9008): 69 blocos, sem resíduo da origem
+12:38:03    RFQ - Negociacao Automatica (IA) (9009): 1 blocos, sem resíduo da origem
+12:38:03    Nexo - RC - Catalogo de Materiais e Servicos (9010): 2 blocos, sem resíduo da origem
+12:38:03    Nexo - RC - Validacao de Requisicoes (IA) (9011): 2 blocos, sem resíduo da origem
+12:38:03    Nexo - MasterData - Conector ERP (9012): 2 blocos, sem resíduo da origem
+12:38:03    Nexo - Spend - Torre de Controle Geral (9013): 13 blocos, sem resíduo da origem
+12:38:03    Nexo - Central de Compradores (9014): 79 blocos, sem resíduo da origem
+12:38:03  Tables no destino: 25

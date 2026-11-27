@@ -1,0 +1,9 @@
+BACKUP salvo em backups\IAG-34-P13-8238-20261002T094211
+PASSO OK: status 'Aguardando Aprovador Indicado' + registro na auditoria quando ha aprovador indicado
+Tamanho PARSE_App: antes=68160 depois=68633
+TRAVA_OK: nenhum bloco adicionado/removido
+TRAVA_OK: unico bloco alterado foi PARSE_App
+TRAVA_OK: sintaxe Python valida
+TRAVA_OK: round-trip confere. len_b64=262572
+TENTATIVA 1 -> 200
+VERIFICACAO: fix_ok=True

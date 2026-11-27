@@ -1,0 +1,31 @@
+{
+ "chave": "8952",
+ "nome": "NexoSpend NF - Motor de Recomendacoes",
+ "descricao": "Calcula cadencia, detecta oportunidades de sourcing, score, manchete e economia estimada.",
+ "papel": "motor",
+ "fluxo": {
+  "config": [
+   {
+    "name": "BEGIN_init",
+    "response_model": []
+   },
+   {
+    "name": "PARSE_Authorization",
+    "jsonata": "{\n  \"Authorization\":{{CRON_nexospend_auth.access_token}}\n}",
+    "response_model": {
+     "Authorization": ""
+    }
+   },
+   {
+    "name": "PARSE_Motor",
+    "jsonata": "<codigo montado por tools/deploy.py a partir de maestros/motor.py (45595 bytes)>",
+    "response_model": {}
+   }
+  ],
+  "tree": "BEGIN_init;BEGIN_init.PARSE_Authorization;BEGIN_init.PARSE_Authorization.PARSE_Motor;",
+  "constants": [],
+  "cron": [
+   "CRON_nexospend_auth"
+  ]
+ }
+}

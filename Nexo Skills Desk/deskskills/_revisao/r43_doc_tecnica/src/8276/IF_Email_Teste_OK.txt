@@ -1,0 +1,4 @@
+{
+ "name": "IF_Email_Teste_OK",
+ "statement": "{{PARSE_Email_Teste.erro}}=\"\""
+}

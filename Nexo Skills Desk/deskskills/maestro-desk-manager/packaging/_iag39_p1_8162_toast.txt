@@ -1,0 +1,27 @@
+BACKUP salvo em backups\IAG-39-P1-8162-20261002T055046
+PASSO 1 OK: MSG_RC + toastMsg() adicionados
+PASSO 2 OK: decidir() exibe toast com titulo certo (+ motivo quando reprovado)
+Tamanho do PARSE_Page_Html: antes=32443 depois=33394 (delta=951)
+TRAVA_OK: nenhum bloco adicionado/removido
+TRAVA_OK: unico bloco alterado foi PARSE_Page_Html
+TRAVA_OK: elementos novos presentes exatamente 1x cada
+TRAVA_OK: node --check no JS final OK
+TRAVA_OK: round-trip base64(urlencode(json)) confere. len_b64=201020
+TENTATIVA 1 -> HTTP-413
+TENTATIVA 2 -> HTTP-413
+TENTATIVA 3 -> HTTP-413
+TENTATIVA 4 -> HTTP-413
+TENTATIVA 5 -> HTTP-413
+TENTATIVA 6 -> HTTP-413
+TENTATIVA 7 -> HTTP-413
+TENTATIVA 8 -> HTTP-413
+TENTATIVA 9 -> HTTP-413
+TENTATIVA 10 -> HTTP-413
+TENTATIVA 11 -> HTTP-413
+TENTATIVA 12 -> HTTP-413
+TENTATIVA 13 -> HTTP-413
+TENTATIVA 14 -> HTTP-413
+TENTATIVA 15 -> HTTP-413
+TENTATIVA 16 -> HTTP-413
+TENTATIVA 17 -> 200 (resp=8162)
+VERIFICACAO: msg_rc_ok=True toast_fn_ok=True chamada_ok=True

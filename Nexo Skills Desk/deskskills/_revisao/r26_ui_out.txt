@@ -1,0 +1,19 @@
+TELA (passo 1, origem): 51 Maestro(s) e 71 Table(s) neste ambiente. Ambiente confirmado pelo token.
+INVENTARIO (o que o Migrador oferece para migrar): 15 Maestros
+   8162 | Alçada de Requisições Agent
+   8195 | RFQ Agent
+   8197 | Spend Analysis Agent
+   8238 | NEXO
+   8276 | Configurações RC
+   8286 | Formulario_Compras_Abertura_RC
+   8451 | RFQ - Sourcing de Fornecedores (IA)
+   8474 | RFQ - Portal do Fornecedor
+   8495 | RFQ - Operacoes de Cotacao
+   8557 | RFQ - Negociacao Automatica (IA)
+   8653 | Nexo - RC - Catalogo de Materiais e Servicos
+   8657 | Nexo - RC - Validacao de Requisicoes (IA)
+   8684 | Nexo - MasterData - Conector ERP
+   8704 | Nexo - Spend - Torre de Controle Geral
+   8784 | Nexo - Central de Compradores
+Tables: 28 | Embeds: 5 | Crons: 3
+escritas disparadas: [] | erros JS: []

@@ -1,0 +1,7 @@
+Snapshots encontrados: 2
+ Chave=977 RFQ=RFQ-TESTEBUGN21790792688-01
+ Chave=975 RFQ=RFQ-TESTEBUGN21790792688-02
+
+Convidar Fornecedor resposta: {"success": "true"}
+Convites encontrados: 1
+ Chave=979 Campo26(deve ser pacote RFQ-TESTEBUGN21790792688)=RFQ-TESTEBUGN21790792688 bate=True

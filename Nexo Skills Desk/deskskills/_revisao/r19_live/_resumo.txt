@@ -1,0 +1,10 @@
+8784 | PARSE_Page_Html | 69134 bytes | Baixar modelo, FileReader, ImportarCentrosCusto, ImportarFornecedores, download=, importarCentros, importarFornecedores, modelo-fornecedores.csv, readAsText, text/csv, type="file
+8731 | PARSE_Page_Html | 61161 bytes | FileReader, type="file
+8704 | PARSE_Page_Html | 42319 bytes | download=, text/csv
+8653 | PARSE_Router | 12369 bytes | FileReader, readAsText, text/csv, type='file
+8474 | PARSE_Page_Html | 16038 bytes | FileReader, type="file
+8474 | PARSE_Portal | 10801 bytes | FileReader, type='file
+8286 | PARSE_Html | 18043 bytes | download=
+8276 | PARSE_Page_Html | 51769 bytes | Baixar modelo, FileReader, UploadInfo, download=, text/csv, type="file, uploads, xlsx.
+8276 | PARSE_MasterData | 9313 bytes | xlsx.
+8195 | PARSE_Page_Html | 127524 bytes | FileReader, download=, text/csv, type="file

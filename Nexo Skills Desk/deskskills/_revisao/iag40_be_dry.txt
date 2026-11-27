@@ -1,0 +1,4 @@
+﻿adicionado CASE_ListarMinhasRequisicoes + PARSE_ListarMinhasRequisicoes
+adicionado CASE_EditarRC + PARSE_EditarRC
+blocos: 37 -> 41
+DRY-RUN (use --apply)

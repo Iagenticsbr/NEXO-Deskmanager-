@@ -1,0 +1,8 @@
+{
+  "estado_inicial_desligado": true,
+  "etapa_liga_e_reflete_imediatamente": false,
+  "pagina_tem_datalist": false,
+  "pagina_tem_funcao_carregar": false,
+  "etapa_desliga_e_reflete_imediatamente": true,
+  "resultado_geral": false
+}

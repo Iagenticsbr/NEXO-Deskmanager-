@@ -1,0 +1,5 @@
+qbyjR2590tnOzYC88UhoBjuNK\",OPS=\"https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8495.EHY65WzBa5iMJRYuTgpdE4sAZcUsj3ihntQlI0bNSDpFck9qhyx6ujVLy4G8QbU7\";var D={rfqs:[],rcs_sem_rfq:[],templates:[],confi
+
+=== referencias a webhook/lambda/token no 8195 ===
+[lambda-url] n<script>var W95=\"https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8195.2g9PNn8d35woBLgVPfYyej7VAfOuaw3mGczBY4qECDpl71Xx2H
+[8495] cbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8495.EHY65WzBa5iMJRYuTgpdE4sAZcUsj3ihntQlI0bNSDpFck9qhyx6ujVLy4G8QbU7\";var D={rfqs:[],rcs_sem_rfq:[

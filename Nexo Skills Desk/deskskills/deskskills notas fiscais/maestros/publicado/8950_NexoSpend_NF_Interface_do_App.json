@@ -1,0 +1,31 @@
+{
+ "chave": "8950",
+ "nome": "NexoSpend NF - Interface do App",
+ "descricao": "Serve a pagina do NexoSpend NF (embed do Painel) e entrega o ticket de acesso do operador.",
+ "papel": "interface",
+ "fluxo": {
+  "config": [
+   {
+    "name": "BEGIN_init",
+    "response_model": []
+   },
+   {
+    "name": "PARSE_Authorization",
+    "jsonata": "{\n  \"Authorization\":{{CRON_nexospend_auth.access_token}}\n}",
+    "response_model": {
+     "Authorization": ""
+    }
+   },
+   {
+    "name": "PARSE_Interface",
+    "jsonata": "<codigo montado por tools/deploy.py a partir de maestros/interface.py (47569 bytes)>",
+    "response_model": {}
+   }
+  ],
+  "tree": "BEGIN_init;BEGIN_init.PARSE_Authorization;BEGIN_init.PARSE_Authorization.PARSE_Interface;",
+  "constants": [],
+  "cron": [
+   "CRON_nexospend_auth"
+  ]
+ }
+}

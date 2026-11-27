@@ -1,0 +1,20 @@
+<div id="aba_tkt" role="tabpanel" aria-labelledby="mt_tkt" class="hide">
+<section class="card" aria-labelledby="h_tkt">
+<h2 id="h_tkt">Tickets de suporte do Nexo</h2>
+<p class="small noprint">Chamados abertos pelo botão Suporte de cada Nexo. Eles são chamados nativos deste Desk: o cliente e os responsáveis recebem e-mail a cada atualização. O agente diagnostica o ambiente e o Auto Fix propõe a correção, que só é aplicada com a sua aprovação.</p>
+<div class="bar noprint"><button class="btn" type="button" id="k_atu" onclick="tkCarregar()">Atualizar</button>
+<label for="k_amb" style="margin:0">Ambiente</label><select id="k_amb" onchange="tkRender()"><option value="">todos</option></select>
+<label for="k_tipo" style="margin:0">Tipo</label><select id="k_tipo" onchange="tkRender()"><option value="">todos</option></select>
+<label for="k_resp" style="margin:0">Responsável</label><select id="k_resp" onchange="tkRender()"><option value="">todos</option><option value="-">sem responsável</option></select>
+<label for="k_bus" style="margin:0">Buscar</label><input id="k_bus" type="text" autocomplete="off" placeholder="código, título, e-mail" oninput="tkRender()" style="width:190px">
+<label style="display:flex;gap:6px;align-items:center;margin:0;font-weight:500;color:var(--tx)"><input type="checkbox" id="k_fech" onchange="tkRender()"> mostrar resolvidos e cancelados</label></div>
+<div class="bar noprint"><div class="tabs" role="group" aria-label="Visualização" style="margin:0"><button type="button" id="k_vk" aria-pressed="true" onclick="tkVisao('k')">Pipeline</button><button type="button" id="k_vl" aria-pressed="false" onclick="tkVisao('l')">Lista</button></div>
+<button class="btn sec" type="button" onclick="tkCsv()">Exportar CSV</button><button class="btn sec" type="button" onclick="tkCfgAbrir()">Equipe e SLA</button><span id="k_s" class="small" aria-live="polite"></span></div>
+<div id="k_m" class="msg" role="status"></div>
+<div class="kpis" id="k_kpis"></div>
+<div class="grid2" id="k_graf"></div>
+<div id="k_out" style="margin-top:12px"></div>
+</section>
+<section class="card hide" id="k_det" aria-labelledby="k_det_t" tabindex="-1"></section>
+<section class="card hide" id="k_cfg" aria-labelledby="k_cfg_t"></section>
+</div>

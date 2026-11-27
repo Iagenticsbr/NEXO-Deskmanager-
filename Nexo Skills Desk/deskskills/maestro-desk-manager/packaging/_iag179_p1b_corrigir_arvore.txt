@@ -1,0 +1,18 @@
+BACKUP salvo em backups\IAG-179-P1b-8162-20261002T061406
+Tree corrigida: removido BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_ListarRegistros e BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_ListarRegistros.PARSE_ListarRegistros; adicionado BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_ListarRegistros e BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_ListarRegistros.PARSE_ListarRegistros
+TRAVA_OK: lista de blocos de config inalterada (so a tree mudou)
+TRAVA_OK: nenhum bloco de config foi alterado (apenas a arvore de execucao)
+TRAVA_OK: tree final confere com o esperado
+TRAVA_OK: round-trip base64(urlencode(json)) confere. len_b64=205880
+TENTATIVA 1 -> HTTP-413
+TENTATIVA 2 -> HTTP-413
+TENTATIVA 3 -> HTTP-413
+TENTATIVA 4 -> HTTP-413
+TENTATIVA 5 -> HTTP-413
+TENTATIVA 6 -> HTTP-413
+TENTATIVA 7 -> HTTP-413
+TENTATIVA 8 -> HTTP-413
+TENTATIVA 9 -> HTTP-413
+TENTATIVA 10 -> HTTP-413
+TENTATIVA 11 -> 200 (resp=8162)
+VERIFICACAO: caminho_certo_presente=True/True caminho_errado_removido=True

@@ -1,0 +1,11 @@
+== VOLUME DE LINHAS por RC | prod (https://iagentics.desk.ms) | 1 usuario | Ns=[150, 200] ==
+backup config global: aprovacao_gestor=N | faixas_alcada=0
+IAG-31 (liga/desliga flag, 1x): OK off(ativo=False,obrig=False) on(ativo=True,obrig=True)
+   [linhas=150] 1 usuarios simultaneos | 150 linhas/RC | email=real | chegada em 0s | tag=90DAC
+      U0001 FAL 1428.2s | etapas 16/17 -> 2b. Gestor indicado aprova -> todas as linhas 'Aberto' (linhas_lidas=150/150 status=['Aberto', 'Aguardando Aprovador Indicado']) | concluidos 1/1
+   => 0/1 fluxos 100% | nucleo 0/1 | fluxo media 1428.2s p95 1428.2s | parede 1428.2s | HTTP 996 req, 0.00% erro, 0.7 req/s
+      etapas mais lentas: 3. Alcada + RFQ gerada (GerarRFQ) -> N l=378.8s; 9. Aprovacao por alcada de VALOR: nivel =176.0s; 1b. RC criada (N linhas) com aprovador i=161.8s
+   parada: nucleo falhou ou fluxo > 40 min com 150 linhas
+gravado linhas_prod_20261018T103329.json
+config global restaurada: OK (flag=N, faixas=0)
+residuo [TESTE REG]: 0 

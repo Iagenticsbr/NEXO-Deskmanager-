@@ -1,0 +1,4 @@
+{
+ "name": "CASE_LerConfigNexo",
+ "statement": "{{BEGIN_init.acao}}=\"LerConfigNexo\""
+}

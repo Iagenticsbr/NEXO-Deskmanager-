@@ -1,0 +1,180 @@
+<!DOCTYPE htm>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal do Fornecedor · Cotação RFQ | Desk Manager</title>
+<style>
+:root{--escuro:#060E28;--azul:#0062FF;--cinza:#EEF2FB;--muted:#4A5565;--line:rgba(6,14,40,.12);--ok:#009B3A;--err:#E5484D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--cinza);color:var(--escuro);min-height:100vh}
+.topbar{background:#fff;border-bottom:1px solid var(--line);padding:14px 22px;display:flex;align-items:center;gap:10px}
+.logo{width:26px;height:26px;border-radius:7px;background:var(--azul)}
+.topbar b{font-size:15px}
+.wrap{max-width:680px;margin:26px auto;padding:0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px}
+h1{font-size:21px;margin-bottom:4px}
+.sub{color:var(--muted);font-size:13.5px;margin-bottom:6px}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--cinza)}
+.badge.ok{background:#E4F3EA;color:var(--ok)}
+.badge.warn{background:#FAF0D6;color:#C98A00}
+dl{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:8px 12px;font-size:14px;margin-top:14px}
+dt{color:var(--muted)}dd{font-weight:600;word-break:break-word}
+label{display:block;font-size:13px;color:var(--muted);margin:14px 0 5px;font-weight:600}
+input,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:14.5px;font-family:inherit;background:#fff}
+input:focus,textarea:focus{outline:2px solid var(--azul);border-color:transparent}
+textarea{min-height:74px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:540px){.grid2{grid-template-columns:1fr}}
+button{background:var(--azul);color:#fff;border:0;border-radius:9px;padding:12px 26px;font-size:15px;font-weight:700;cursor:pointer;margin-top:18px;width:100%}
+button:disabled{opacity:.55;cursor:default}
+.msg{margin-top:14px;padding:12px 14px;border-radius:9px;font-size:14px;display:none}
+.msg.err{display:block;background:#FDEBEC;color:var(--err)}
+.msg.ok{display:block;background:#E4F3EA;color:var(--ok)}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.center{text-align:center;padding:40px 18px}
+.spin{color:var(--muted);font-size:14px}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin:22px 0}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="logo"></div><b>Central de Compras · Portal do Fornecedor</b></div>
+<div class="wrap">
+  <div id="loading" class="card center"><div class="spin">Carregando seu convite de cotação…</div></div>
+  <div id="erro_view" class="card center" style="display:none">
+    <h1>Não foi possível abrir o convite</h1>
+    <p class="sub" id="erro_txt" style="margin-top:8px"></p>
+  </div>
+  <div id="app" style="display:none">
+    <div class="card">
+      <h1>Cotação <span id="v_rfq"></span></h1>
+      <p class="sub">Olá, <b id="v_fornecedor"></b>. Você foi convidado a apresentar proposta para o item abaixo.</p>
+      <span class="badge" id="v_status"></span>
+      <dl>
+        <dt>Item</dt><dd id="v_item"></dd>
+        <dt>Quantidade</dt><dd id="v_qtd"></dd>
+        <dt>Urgência</dt><dd id="v_urg"></dd>
+        <dt>Necessário até</dt><dd id="v_dtnec"></dd>
+        <dt>Responder até</dt><dd id="v_prazo"></dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h1 style="font-size:17px" id="form_titulo">Enviar proposta</h1>
+      <p class="sub" id="form_sub">Preencha os dados da sua cotação. Você pode atualizar a proposta até o encerramento.</p>
+      <form id="form" novalidate>
+        <div class="grid2">
+          <div><label for="f_preco">Preço cheio, com impostos (R$)</label><input id="f_preco" type="number" min="0.01" step="0.01" inputmode="decimal" required></div>
+          <div><label for="f_preco_net">Preço net, sem impostos (R$) — opcional</label><input id="f_preco_net" type="number" min="0" step="0.01" inputmode="decimal"></div>
+        </div>
+        <div class="grid2">
+          <div><label for="f_moeda">Moeda</label><select id="f_moeda"><option value="BRL">R$ Real (BRL)</option><option value="USD">US$ Dólar (USD)</option><option value="EUR">€ Euro (EUR)</option></select></div>
+          <div><label for="f_prazo">Prazo de entrega (dias)</label><input id="f_prazo" type="number" min="1" step="1" inputmode="numeric" required></div>
+        </div>
+        <label for="f_unidade">Unidade cotada</label>
+        <select id="f_unidade"><option value="UN">UN</option><option value="Serviço">Serviço</option><option value="Licença">Licença</option><option value="Mensalidade">Mensalidade</option><option value="Diária">Diária</option><option value="Hora">Hora</option><option value="Kg">Kg</option><option value="Caixa">Caixa</option><option value="Outro">Outro</option></select>
+        <label for="f_condicao">Condição de pagamento</label>
+        <input id="f_condicao" type="text" maxlength="120" placeholder="Ex.: 30 dias após entrega" required>
+        <label for="f_obs">Observações (opcional)</label>
+        <textarea id="f_obs" maxlength="800" placeholder="Garantia, frete, validade da proposta…"></textarea>
+        <div id="extras_wrap"></div>
+        <label for="f_anexo">Anexo da cotação (opcional — PDF ou imagem, até 3 MB)</label>
+        <input id="f_anexo" type="file" accept=".pdf,.png,.jpg,.jpeg,.xlsx,.xls,.doc,.docx">
+        <div class="hint" id="anexo_hint"></div>
+        <button id="btn_enviar" type="submit">Enviar proposta</button>
+        <div class="msg" id="m"></div>
+      </form>
+    </div>
+  </div>
+  <div class="foot">Central de Compras · IAgentics — powered by Desk Manager</div>
+</div>
+<script>
+var MAESTRO_URL="https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8474.St5e7xQ2PvihMaMcXGsuZEWIzZwtd6ghPJjs9BSHRFUcb6zad3KyyXNl7qvRrWTA";
+var T=new URLSearchParams(location.search).get('t')||'';
+function el(i){return document.getElementById(i)}
+function msg(txt,ok){var m=el('m');m.className='msg '+(ok?'ok':'err');m.textContent=txt;m.style.display='block'}
+async function api(payload){
+  var r=await fetch(MAESTRO_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  return r.json();
+}
+function mostrarErro(t){el('loading').style.display='none';el('app').style.display='none';el('erro_view').style.display='block';el('erro_txt').textContent=t}
+var EXTRAS_CFG=[];
+function renderExtras(valoresPrevios){
+  var wrap=el('extras_wrap');wrap.innerHTML='';
+  EXTRAS_CFG.forEach(function(c,i){
+    var tipo=c.tipo==='numero'?'number':(c.tipo==='data'?'date':'text');
+    var val=(valoresPrevios&&valoresPrevios[c.label])?valoresPrevios[c.label]:'';
+    var lbl=document.createElement('label');lbl.setAttribute('for','extra_'+i);lbl.textContent=c.label+(c.obrigatorio?' *':' (opcional)');
+    var inp=document.createElement('input');inp.type=tipo;inp.id='extra_'+i;inp.dataset.label=c.label;inp.value=val;
+    if(c.obrigatorio)inp.required=true;
+    wrap.appendChild(lbl);wrap.appendChild(inp);
+  });
+}
+function coletarExtras(){
+  var out={};
+  EXTRAS_CFG.forEach(function(c,i){out[c.label]=(el('extra_'+i)||{}).value||''});
+  return out;
+}
+async function carregar(){
+  if(!T){mostrarErro('Link inválido: token de acesso ausente. Use o link recebido por e-mail.');return}
+  try{
+    var d=await api({acao:'carregar',t:T});
+    if(d.ok!=='S'){mostrarErro(d.erro||'Convite não encontrado.');return}
+    el('v_rfq').textContent=d.rfq;
+    el('v_fornecedor').textContent=d.fornecedor;
+    el('v_item').textContent=d.item||'—';
+    el('v_qtd').textContent=d.qtd||'—';
+    el('v_urg').textContent=d.urgencia||'—';
+    el('v_dtnec').textContent=d.data_necessidade||'—';
+    el('v_prazo').textContent=d.prazo_resposta||'—';
+    try{EXTRAS_CFG=JSON.parse(d.campos_extras_config||'[]')}catch(e){EXTRAS_CFG=[]}
+    var extrasPrevios={};
+    try{extrasPrevios=JSON.parse(d.p_campos_extras||'{}')}catch(e){extrasPrevios={}}
+    renderExtras(extrasPrevios);
+    var st=el('v_status');
+    if(d.proposta_existente==='S'){
+      st.textContent='Proposta enviada em '+(d.p_data||'').substring(0,16);st.className='badge ok';
+      el('form_titulo').textContent='Atualizar proposta';
+      el('form_sub').textContent='Sua proposta já foi registrada. Se precisar, ajuste os dados e reenvie.';
+      el('f_preco').value=d.p_preco;el('f_prazo').value=d.p_prazo;el('f_condicao').value=d.p_condicao;el('f_obs').value=d.p_obs;
+      if(d.p_preco_net)el('f_preco_net').value=d.p_preco_net;
+      if(d.p_moeda)el('f_moeda').value=d.p_moeda;
+      if(d.p_unidade)el('f_unidade').value=d.p_unidade;
+      el('btn_enviar').textContent='Atualizar proposta';
+    }else{st.textContent='Aguardando sua proposta';st.className='badge warn'}
+    el('loading').style.display='none';el('app').style.display='block';
+  }catch(e){mostrarErro('Erro ao carregar: '+e.message)}
+}
+function lerAnexo(){
+  return new Promise(function(res){
+    var f=el('f_anexo').files[0];
+    if(!f){res({b64:'',nome:'',tipo:''});return}
+    if(f.size>3*1024*1024){res({erro:'Anexo acima de 3 MB.'});return}
+    var rd=new FileReader();
+    rd.onload=function(){res({b64:String(rd.result).split(',')[1]||'',nome:f.name,tipo:f.type||'application/octet-stream'})};
+    rd.onerror=function(){res({erro:'Falha ao ler o anexo.'})};
+    rd.readAsDataURL(f);
+  });
+}
+el('form').addEventListener('submit',async function(ev){
+  ev.preventDefault();
+  var preco=el('f_preco').value,prazo=el('f_prazo').value,cond=el('f_condicao').value.trim();
+  if(!preco||Number(preco)<=0){msg('Informe um preço válido.');return}
+  if(!prazo||Number(prazo)<1){msg('Informe o prazo de entrega em dias.');return}
+  if(!cond){msg('Informe a condição de pagamento.');return}
+  for(var i=0;i<EXTRAS_CFG.length;i++){if(EXTRAS_CFG[i].obrigatorio&&!(el('extra_'+i)||{}).value){msg('Preencha o campo: '+EXTRAS_CFG[i].label);return}}
+  var ax=await lerAnexo();
+  if(ax.erro){msg(ax.erro);return}
+  var btn=el('btn_enviar');btn.disabled=true;msg('Enviando proposta…',true);
+  try{
+    var d=await api({acao:'enviar_proposta',t:T,preco:preco,prazo:prazo,condicao:cond,obs:el('f_obs').value.trim(),preco_net:el('f_preco_net').value,moeda:el('f_moeda').value,unidade:el('f_unidade').value,campos_extras:coletarExtras(),anexo_b64:ax.b64,anexo_nome:ax.nome,anexo_tipo:ax.tipo});
+    if(d.ok==='S'){
+      msg((d.atualizada==='S'?'Proposta atualizada':'Proposta enviada')+' com sucesso!'+(d.anexo==='S'?' Anexo recebido.':(d.anexo==='ERRO'?' (falha no anexo — reenvie se necessário)':'')),true);
+      carregar();
+    }else{msg(d.erro||'Falha ao enviar. Tente novamente.')}
+  }catch(e){msg('Erro: '+e.message)}
+  finally{btn.disabled=false}
+});
+carregar();
+</script>
+</body>
+</html>

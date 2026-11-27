@@ -1,0 +1,2 @@
+RCs com Campo50 preenchido: 16 de 20
+{"Chave": 875, "Campo26": "RC-7995F1FA62F64704-01", "Campo27": "Monitor LED - Versão Compacta 7", "Campo28": "10", "Campo29": "media", "Campo30": "1347.09", "Campo31": "12345", "Campo33": "Aprovado", "Campo32": "Rodrigo Bueno", "Campo34": "2026-09-29 13:13:29", "Campo35": "2026-10-09", "Campo36": "M

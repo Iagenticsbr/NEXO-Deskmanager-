@@ -1,0 +1,19 @@
+{
+ "name": "BEGIN_init",
+ "response_model": {
+  "acao": "Ping",
+  "t": "",
+  "preco": "",
+  "prazo": "",
+  "condicao": "",
+  "obs": "",
+  "anexo_b64": "",
+  "anexo_nome": "",
+  "anexo_tipo": "",
+  "usuario_cod": "",
+  "cliente_cod": "",
+  "s": "",
+  "cf": "",
+  "itens_json": ""
+ }
+}

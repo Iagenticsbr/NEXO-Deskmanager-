@@ -1,0 +1,37 @@
+#python,resultado!
+def logica(memoria):
+ import requests, json, datetime
+ out = {"response": "", "persistido": "N", "erro": ""}
+ try:
+  resp = memoria.get("HTTP_Prompt_IA", {})
+  texto = (resp.get("response") if isinstance(resp, dict) else None) or json.dumps(resp)
+  out["response"] = texto
+  ini = texto.find("{"); fim = texto.rfind("}")
+  ia = json.loads(texto[ini:fim+1]) if ini > -1 and fim > -1 else {}
+  rows = memoria.get("HTTP_Registros_RC", {}).get("root") or []
+  chave = str(memoria.get("BEGIN_init", {}).get("chave", ""))
+  row = None
+  for r in rows:
+   if str(r.get("Campo26")) == chave or str(r.get("Chave")) == chave:
+    row = r; break
+  if row is None and rows:
+   row = rows[0]
+  if row and ia:
+   token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+   upd = {("Campo%d" % i): (row.get("Campo%d" % i) if row.get("Campo%d" % i) is not None else "") for i in range(26, 56)}
+   upd["Chave"] = row.get("Chave", "")
+   cat = str(ia.get("categoria") or "").strip()
+   if cat and cat.lower() not in ("nao classificado", "não classificado"):
+    upd["Campo37"] = cat
+   upd["Campo54"] = json.dumps(ia, ensure_ascii=False)[:9000]
+   upd["Campo55"] = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+   r2 = requests.put("https://api.desk.ms/TablesMaestro1",
+       headers={"Authorization": token, "Content-Type": "application/json"},
+       json={"TTableMaestro": upd}, timeout=30)
+   out["persistido"] = "S" if r2.status_code == 200 else "N"
+   if r2.status_code != 200:
+    out["erro"] = "Classificacao gerada, mas nao foi possivel gravar a categoria na RC (HTTP %d)" % r2.status_code
+ except Exception as e:
+  out["erro"] = str(e)[:300]
+ return out
+resultado = logica(memoria)

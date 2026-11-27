@@ -1,0 +1,10 @@
+BACKUP salvo em backups\IAG-34-P10-008784-20261002T093637
+PASSO B OK: PARSE_SalvarComprador se auto-atualiza (adiciona chave nova ao indice)
+Tamanho PARSE_SalvarComprador: antes=3195 depois=4624
+TRAVA_OK: nenhum bloco original removido
+TRAVA_OK: sintaxe Python de 'PARSE_ListarCompradoresConfig' valida
+TRAVA_OK: sintaxe Python de 'PARSE_SalvarComprador' valida
+TRAVA_OK: sintaxe Python de 'PARSE_RemoverComprador' valida
+TRAVA_OK: round-trip confere. len_b64=63068
+TENTATIVA 1 -> 200
+VERIFICACAO: listar_usa_indice=False salvar_autoatualiza=True

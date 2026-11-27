@@ -1,0 +1,19 @@
+#python,resultado!
+def logica(memoria):
+ import requests, json as _j
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ out = {"ok": "N", "erro": "", "operadores_json": "[]"}
+ try:
+  r = requests.post("https://api.desk.ms/Operadores/lista", headers=H, json={
+   "Pesquisa": "", "Ativo": "S",
+   "Colunas": {"Chave": "on", "Nome": "on", "Sobrenome": "on", "Email": "on", "GrupoPrincipal": "on"}}, timeout=30)
+  linhas = (r.json() or {}).get("root") or []
+  ops = [{"chave": str(x.get("Chave")), "nome": (str(x.get("Nome", "")) + " " + str(x.get("Sobrenome", ""))).strip(),
+   "email": x.get("Email", ""), "grupo_principal": x.get("GrupoPrincipal", "")} for x in linhas]
+  out["operadores_json"] = _j.dumps(ops, ensure_ascii=False)
+  out["ok"] = "S"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

@@ -1,0 +1,22 @@
+== 1. Criando RC 'guarda-chuva' com 1 item real (limite pratico do 8238 e 30/solicitacao) ==
+ RC criada: RC-TESTE100ITENS1790793876-01 chave=1018
+
+== 2. Aprovando ==
+Resp: {"success": "true"}
+
+== 3. Convidando fornecedor ==
+Resp: {"success": "true"}
+
+== 4. Montando payload com 100 itens simulados (itens_json) ==
+Tamanho do itens_json: 23078 bytes
+Tamanho do payload HTTP completo (JSON): 25628 bytes
+
+== 5. Enviando a proposta com 100 itens via 8474 (enviar_proposta) ==
+Resposta: {"ok": "S", "erro": "", "chave_proposta": "1024", "atualizada": "N", "anexo": "N", "anexo_tipo": "", "anexo_analisado": "N"}
+
+Envio com 100 itens teve sucesso (sem erro de payload)? True
+
+== 6. Confirmando gravacao lendo a proposta de volta (tabela 7) ==
+Campo45 gravado, tamanho: 322 bytes
+Itens gravados dentro de Campo45: 1 (esperado ate 100, pode ter chaves duplicadas por causa do modulo % 99)
+Status gravado (Campo33): Enviada

@@ -1,0 +1,6 @@
+--- assunto linha ---
+'assunto_email = "Solicitacao de Cotacao " + str(chave_rfq) + " - " + str(item) + " | Central de Compras"\ncorpo_meio = ("<p>Ola, <b>" + str(n'
+--- response tail ---
+'"smtpPorta": smtp_porta,\n    "erro": erro\n}\n'
+--- request convite ---
+{"method": "SMTP", "user": "{{PARSE_Provisionar_Fornecedor.smtpUsuario}}", "pwd": "{{PARSE_Provisionar_Fornecedor.smtpSenha}}", "server": "{{PARSE_Provisionar_Fornecedor.smtpServidor}}", "port": "{{PARSE_Provisionar_Fornecedor.smtpPorta}}", "tls": "1", "from": {"email": "{{PARSE_Provisionar_Fornecedor.smtpEmailFrom}}"}, "to": [{"email": "{{PARSE_Provisionar_Fornecedor.email}}"}], "subject": "{{PARSE_Provisionar_Fornecedor.assuntoEmail}}", "body": "{{PARSE_Provisionar_Fornecedor.corpoEmail}}"}

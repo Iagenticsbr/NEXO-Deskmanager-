@@ -1,0 +1,4522 @@
+{
+ "8162": {
+  "nome": "Alçada de Requisições Agent",
+  "geral": {
+   "le": [
+    1,
+    4,
+    5,
+    8,
+    21,
+    25,
+    26
+   ],
+   "grava": [
+    1,
+    21,
+    25,
+    26
+   ],
+   "eventos": [
+    "Aprovacao",
+    "Escalonamento_SLA",
+    "Reprovacao"
+   ],
+   "prefixos": [],
+   "guard": [],
+   "apis": [
+    "Clientes",
+    "Notificacoes",
+    "Usuarios"
+   ],
+   "ia": true,
+   "email": true,
+   "chama": [
+    8162,
+    8784
+   ],
+   "campos": [
+    10,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    37,
+    39,
+    40,
+    42,
+    43,
+    44,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55
+   ]
+  },
+  "acoes": {
+   "Aprovar": {
+    "le": [
+     1,
+     4,
+     5,
+     8,
+     21,
+     25,
+     26
+    ],
+    "grava": [
+     1,
+     21,
+     25,
+     26
+    ],
+    "eventos": [
+     "Aprovacao"
+    ],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     10,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     42,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55
+    ],
+    "blocos": [
+     "CASE_Aprovar",
+     "FALSE_Aprovar_OK",
+     "IF_Aprovar_OK",
+     "PARSE_Aprovar_RC",
+     "TRUE_Aprovar_OK"
+    ]
+   },
+   "Classificar": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "CASE_Classificar"
+    ]
+   },
+   "ListarRegistros": {
+    "le": [
+     1
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "CASE_ListarRegistros",
+     "PARSE_ListarRegistros"
+    ]
+   },
+   "Reprovar": {
+    "le": [
+     1,
+     4,
+     5,
+     21
+    ],
+    "grava": [
+     1,
+     21
+    ],
+    "eventos": [
+     "Reprovacao"
+    ],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     42,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55
+    ],
+    "blocos": [
+     "CASE_Reprovar",
+     "FALSE_Reprovar_OK",
+     "IF_Reprovar_OK",
+     "PARSE_Reprovar_RC",
+     "TRUE_Reprovar_OK"
+    ]
+   },
+   "SLAEscalonar": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "CASE_SLAEscalonar"
+    ]
+   }
+  },
+  "blocos": [
+   "BEGIN_init",
+   "CASE_Aprovar",
+   "CASE_Classificar",
+   "CASE_ListarRegistros",
+   "CASE_Reprovar",
+   "CASE_SLAEscalonar",
+   "FALSE_Aprovar_OK",
+   "FALSE_Existe_Tipo_de_Acao",
+   "FALSE_Notif_Interno_Aprovado",
+   "FALSE_Notif_Interno_Reprovado",
+   "FALSE_Reprovar_OK",
+   "FALSE_SLA_Notificar",
+   "HTTP_Aviso_SLA",
+   "HTTP_Aviso_de_Aprovado",
+   "HTTP_Aviso_de_reprovado",
+   "HTTP_Carregar_Config_Alcada",
+   "HTTP_Carregar_Fornecedores",
+   "HTTP_Lista_Registros",
+   "HTTP_Prompt_IA",
+   "HTTP_Registros_RC",
+   "IF_Aprovar_OK",
+   "IF_Existe_Tipo_de_Acao",
+   "IF_Notif_Interno_Aprovado",
+   "IF_Notif_Interno_Reprovado",
+   "IF_Reprovar_OK",
+   "IF_SLA_Notificar",
+   "PARSE_Aprovar_RC",
+   "PARSE_Authorization",
+   "PARSE_ListarRegistros",
+   "PARSE_Montar_Prompt_Alcada",
+   "PARSE_Notificar_Interno_Aprovado",
+   "PARSE_Notificar_Interno_Reprovado",
+   "PARSE_Page_Html",
+   "PARSE_Persistir_Classificacao",
+   "PARSE_Reprovar_RC",
+   "PARSE_SLA_Escalonar",
+   "TRUE_Aprovar_OK",
+   "TRUE_Existe_Tipo_de_Acao",
+   "TRUE_Notif_Interno_Aprovado",
+   "TRUE_Notif_Interno_Reprovado",
+   "TRUE_Reprovar_OK",
+   "TRUE_SLA_Notificar"
+  ]
+ },
+ "8195": {
+  "nome": "RFQ Agent",
+  "geral": {
+   "le": [
+    1,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    21,
+    25,
+    26,
+    27,
+    28
+   ],
+   "grava": [
+    25,
+    26,
+    27
+   ],
+   "eventos": [],
+   "prefixos": [
+    "PERFIL:"
+   ],
+   "guard": [],
+   "apis": [],
+   "ia": false,
+   "email": false,
+   "chama": [
+    8195,
+    8451,
+    8495,
+    8784
+   ],
+   "campos": [
+    10,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    50,
+    51,
+    52,
+    53
+   ]
+  },
+  "acoes": {
+   "Dossie": {
+    "le": [
+     6,
+     7,
+     10,
+     11,
+     21,
+     26,
+     28
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [
+     "PERFIL:"
+    ],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     50,
+     51
+    ],
+    "blocos": [
+     "CASE_Dossie",
+     "PARSE_Dossie"
+    ]
+   },
+   "GerarRFQ": {
+    "le": [
+     1,
+     8,
+     26
+    ],
+    "grava": [
+     25,
+     26
+    ],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     10,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     37,
+     38,
+     42,
+     50,
+     51,
+     52,
+     53
+    ],
+    "blocos": [
+     "CASE_GerarRFQ",
+     "PARSE_GerarRFQ"
+    ]
+   },
+   "Listar": {
+    "le": [
+     1,
+     4,
+     6,
+     7,
+     8,
+     9,
+     11,
+     21,
+     25,
+     26,
+     27,
+     28
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [
+     "PERFIL:"
+    ],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     37,
+     38
+    ],
+    "blocos": [
+     "CASE_Listar",
+     "CASE_ListarTemplatesSetup",
+     "PARSE_Listar",
+     "PARSE_ListarTemplatesSetup"
+    ]
+   },
+   "ListarTemplatesSetup": {
+    "le": [
+     27
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30
+    ],
+    "blocos": [
+     "CASE_ListarTemplatesSetup",
+     "PARSE_ListarTemplatesSetup"
+    ]
+   },
+   "SalvarSetupRFQ": {
+    "le": [
+     25
+    ],
+    "grava": [
+     25
+    ],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28
+    ],
+    "blocos": [
+     "CASE_SalvarSetupRFQ",
+     "PARSE_SalvarSetupRFQ"
+    ]
+   },
+   "SalvarTemplateSetup": {
+    "le": [],
+    "grava": [
+     27
+    ],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30
+    ],
+    "blocos": [
+     "CASE_SalvarTemplateSetup",
+     "PARSE_SalvarTemplateSetup"
+    ]
+   }
+  },
+  "blocos": [
+   "BEGIN_init",
+   "CASE_Dossie",
+   "CASE_GerarRFQ",
+   "CASE_Listar",
+   "CASE_ListarTemplatesSetup",
+   "CASE_SalvarSetupRFQ",
+   "CASE_SalvarTemplateSetup",
+   "FALSE_Existe_Tipo_de_Acao",
+   "IF_Existe_Tipo_de_Acao",
+   "PARSE_Authorization",
+   "PARSE_ConfigNX",
+   "PARSE_Dossie",
+   "PARSE_GerarRFQ",
+   "PARSE_Listar",
+   "PARSE_ListarTemplatesSetup",
+   "PARSE_Page_Html",
+   "PARSE_SalvarSetupRFQ",
+   "PARSE_SalvarTemplateSetup",
+   "TRUE_Existe_Tipo_de_Acao"
+  ]
+ },
+ "8197": {
+  "nome": "Spend Analysis Agent",
+  "geral": {
+   "le": [
+    1,
+    11,
+    26
+   ],
+   "grava": [],
+   "eventos": [],
+   "prefixos": [],
+   "guard": [],
+   "apis": [],
+   "ia": true,
+   "email": false,
+   "chama": [
+    8197
+   ],
+   "campos": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    37,
+    38,
+    40,
+    41,
+    42,
+    43,
+    44
+   ]
+  },
+  "acoes": {
+   "Classificar": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "CASE_Classificar"
+    ]
+   },
+   "ListarPedidos": {
+    "le": [
+     11,
+     26
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     31,
+     37,
+     38,
+     41
+    ],
+    "blocos": [
+     "CASE_ListarPedidos",
+     "PARSE_ListarPedidos"
+    ]
+   }
+  },
+  "blocos": [
+   "BEGIN_init",
+   "CASE_Classificar",
+   "CASE_ListarPedidos",
+   "FALSE_Existe_Tipo_de_Acao",
+   "HTTP_Lista_Registros",
+   "HTTP_Prompt_IA",
+   "HTTP_Registros_RC",
+   "IF_Existe_Tipo_de_Acao",
+   "PARSE_Authorization",
+   "PARSE_ListarPedidos",
+   "PARSE_Page_Html",
+   "PARSE_Tipo_da_acao",
+   "TRUE_Existe_Tipo_de_Acao"
+  ]
+ },
+ "8238": {
+  "nome": "NEXO",
+  "geral": {
+   "le": [
+    1,
+    5,
+    17,
+    20,
+    21
+   ],
+   "grava": [
+    1,
+    20,
+    21
+   ],
+   "eventos": [],
+   "prefixos": [
+    "PERFIL:"
+   ],
+   "guard": [],
+   "apis": [
+    "CentroCusto",
+    "ChamadosSuporte",
+    "Clientes",
+    "Operadores",
+    "Usuarios"
+   ],
+   "ia": true,
+   "email": false,
+   "chama": [
+    8936
+   ],
+   "campos": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58
+   ]
+  },
+  "acoes": {
+   "listar_aprovadores": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     58
+    ],
+    "blocos": [
+     "listar_aprovadores"
+    ]
+   },
+   "submit_rc": {
+    "le": [],
+    "grava": [
+     1
+    ],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     58
+    ],
+    "blocos": [
+     "process_submit"
+    ]
+   },
+   "consultar_cnpj": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [
+     "Clientes"
+    ],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "consultar_cnpj"
+    ]
+   },
+   "mia_chat": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": true,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "mia_chat"
+    ]
+   },
+   "listar_centros_custo": {
+    "le": [
+     21
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     30,
+     31
+    ],
+    "blocos": [
+     "listar_centros_custo"
+    ]
+   },
+   "renovar_sessao": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "renovar_sessao"
+    ]
+   },
+   "buscar_catalogo": {
+    "le": [
+     17,
+     20,
+     21
+    ],
+    "grava": [
+     20
+    ],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": true,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     34,
+     36,
+     38,
+     39,
+     43
+    ],
+    "blocos": [
+     "buscar_catalogo"
+    ]
+   },
+   "historico_item": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     30,
+     34,
+     38,
+     39,
+     43
+    ],
+    "blocos": [
+     "historico_item"
+    ]
+   },
+   "salvar_rascunho": {
+    "le": [],
+    "grava": [
+     20
+    ],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30
+    ],
+    "blocos": [
+     "salvar_rascunho"
+    ]
+   },
+   "listar_rascunhos": {
+    "le": [
+     20
+    ],
+    "grava": [
+     20
+    ],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     29,
+     30
+    ],
+    "blocos": [
+     "listar_rascunhos"
+    ]
+   },
+   "retomar_rascunho": {
+    "le": [
+     20
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28
+    ],
+    "blocos": [
+     "retomar_rascunho"
+    ]
+   },
+   "excluir_rascunho": {
+    "le": [
+     20
+    ],
+    "grava": [
+     20
+    ],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26
+    ],
+    "blocos": [
+     "excluir_rascunho"
+    ]
+   }
+  },
+  "blocos": [
+   "BEGIN_init",
+   "FALSE_MiniApp",
+   "IF_MiniApp",
+   "PARSE_App",
+   "PARSE_Config",
+   "PARSE_External_MiniApp",
+   "PARSE_MiniApp",
+   "TRUE_MiniApp"
+  ]
+ },
+ "8276": {
+  "nome": "Configurações RC",
+  "geral": {
+   "le": [
+    1,
+    4,
+    5,
+    8
+   ],
+   "grava": [
+    4,
+    5,
+    8
+   ],
+   "eventos": [],
+   "prefixos": [],
+   "guard": [],
+   "apis": [],
+   "ia": true,
+   "email": true,
+   "chama": [
+    8276,
+    8684
+   ],
+   "campos": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    42,
+    43,
+    44
+   ]
+  },
+  "acoes": {
+   "CarregarConfigAlcada": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "CASE_CarregarConfigAlcada"
+    ]
+   },
+   "CarregarConfigRFQ": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "CASE_CarregarConfigRFQ"
+    ]
+   },
+   "Classificar": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "CASE_Classificar"
+    ]
+   },
+   "EnviarEmailTeste": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "CASE_EnviarEmailTeste"
+    ]
+   },
+   "MasterData": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [
+     8684
+    ],
+    "campos": [
+     26,
+     27,
+     30,
+     31,
+     34,
+     35,
+     36
+    ],
+    "blocos": [
+     "CASE_MasterData",
+     "PARSE_MasterData"
+    ]
+   },
+   "SalvarConfigAlcada": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "CASE_SalvarConfigAlcada"
+    ]
+   },
+   "SalvarConfigRFQ": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "CASE_SalvarConfigRFQ"
+    ]
+   }
+  },
+  "blocos": [
+   "BEGIN_init",
+   "CASE_CarregarConfigAlcada",
+   "CASE_CarregarConfigRFQ",
+   "CASE_Classificar",
+   "CASE_EnviarEmailTeste",
+   "CASE_MasterData",
+   "CASE_SalvarConfigAlcada",
+   "CASE_SalvarConfigRFQ",
+   "FALSE_Email_Teste_OK",
+   "FALSE_Existe_Tipo_de_Acao",
+   "HTTP_Carregar_Config_Alcada",
+   "HTTP_Email_Teste",
+   "HTTP_Lista_Registros",
+   "HTTP_Prompt_IA",
+   "HTTP_Registros_RC",
+   "IF_Email_Teste_OK",
+   "IF_Existe_Tipo_de_Acao",
+   "PARSE_Authorization",
+   "PARSE_Carregar_Config",
+   "PARSE_Carregar_Config_RFQ",
+   "PARSE_Email_Teste",
+   "PARSE_MasterData",
+   "PARSE_Montar_Prompt_Alcada",
+   "PARSE_Page_Html",
+   "PARSE_Salvar_Config",
+   "PARSE_Salvar_Config_RFQ",
+   "TRUE_Email_Teste_OK",
+   "TRUE_Existe_Tipo_de_Acao"
+  ]
+ },
+ "8286": {
+  "nome": "Formulario_Compras_Abertura_RC",
+  "geral": {
+   "le": [],
+   "grava": [],
+   "eventos": [],
+   "prefixos": [],
+   "guard": [],
+   "apis": [],
+   "ia": false,
+   "email": false,
+   "chama": [],
+   "campos": []
+  },
+  "acoes": {},
+  "blocos": [
+   "BEGIN_init",
+   "PARSE_Html"
+  ]
+ },
+ "8451": {
+  "nome": "RFQ - Sourcing de Fornecedores (IA)",
+  "geral": {
+   "le": [
+    4,
+    6,
+    8,
+    9,
+    10,
+    25,
+    26
+   ],
+   "grava": [
+    6,
+    10
+   ],
+   "eventos": [],
+   "prefixos": [],
+   "guard": [],
+   "apis": [
+    "Clientes",
+    "Departamentos",
+    "Locais",
+    "Usuarios"
+   ],
+   "ia": true,
+   "email": true,
+   "chama": [
+    8474
+   ],
+   "campos": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+   ]
+  },
+  "acoes": {
+   "Buscar Fornecedor Cadastro": {
+    "le": [
+     6
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [
+     "Clientes"
+    ],
+    "ia": true,
+    "email": false,
+    "chama": [],
+    "campos": [
+     29,
+     36
+    ],
+    "blocos": [
+     "CASE_Buscar_Fornecedor_Cadastro",
+     "PARSE_Buscar_Fornecedor_Cadastro"
+    ]
+   },
+   "Buscar Fornecedor IA": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [
+     "Clientes"
+    ],
+    "ia": true,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "CASE_Buscar_Fornecedor_IA",
+     "PARSE_Buscar_Fornecedor_IA"
+    ]
+   },
+   "Consultar CNPJ Cadastro": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [
+     "Clientes"
+    ],
+    "ia": true,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "CASE_Consultar_CNPJ_Cadastro",
+     "PARSE_Consultar_CNPJ_Cadastro"
+    ]
+   },
+   "Convidar Fornecedor": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "CASE_Convidar_Fornecedor"
+    ]
+   },
+   "Sugerir Fornecedores": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [
+     "Clientes"
+    ],
+    "ia": true,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "CASE_Sugerir_Fornecedores",
+     "PARSE_Sugerir_Fornecedores"
+    ]
+   }
+  },
+  "blocos": [
+   "BEGIN_init",
+   "CASE_Buscar_Fornecedor_Cadastro",
+   "CASE_Buscar_Fornecedor_IA",
+   "CASE_Consultar_CNPJ_Cadastro",
+   "CASE_Convidar_Fornecedor",
+   "CASE_Sugerir_Fornecedores",
+   "FALSE_Convite_OK",
+   "FALSE_Existe_Tipo_de_Acao",
+   "HTTP_Enviar_Convite_RFQ",
+   "HTTP_Enviar_Copia_Rastreio",
+   "IF_Convite_OK",
+   "IF_Existe_Tipo_de_Acao",
+   "PARSE_Authorization",
+   "PARSE_Buscar_Fornecedor_Cadastro",
+   "PARSE_Buscar_Fornecedor_IA",
+   "PARSE_Config_Sourcing",
+   "PARSE_Consultar_CNPJ_Cadastro",
+   "PARSE_Provisionar_Fornecedor",
+   "PARSE_Sugerir_Fornecedores",
+   "TRUE_Convite_OK",
+   "TRUE_Existe_Tipo_de_Acao"
+  ]
+ },
+ "8474": {
+  "nome": "RFQ - Portal do Fornecedor",
+  "geral": {
+   "le": [
+    6,
+    7,
+    8,
+    10,
+    25,
+    26
+   ],
+   "grava": [
+    6,
+    7,
+    10
+   ],
+   "eventos": [],
+   "prefixos": [],
+   "guard": [],
+   "apis": [
+    "Usuarios"
+   ],
+   "ia": true,
+   "email": false,
+   "chama": [
+    8474
+   ],
+   "campos": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45
+   ]
+  },
+  "acoes": {
+   "carregar": {
+    "le": [
+     6,
+     7,
+     8,
+     25,
+     26
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     39,
+     40,
+     41,
+     45
+    ],
+    "blocos": [
+     "CASE_Carregar",
+     "PARSE_Carregar"
+    ]
+   },
+   "enviar_proposta": {
+    "le": [
+     6,
+     7,
+     8,
+     10,
+     26
+    ],
+    "grava": [
+     6,
+     7,
+     10
+    ],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": true,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45
+    ],
+    "blocos": [
+     "CASE_Enviar",
+     "PARSE_Enviar"
+    ]
+   },
+   "portal_proposta": {
+    "le": [
+     6,
+     7,
+     10,
+     26
+    ],
+    "grava": [
+     6,
+     7,
+     10
+    ],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [
+     "Usuarios"
+    ],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     37
+    ],
+    "blocos": [
+     "CASE_Portal_Proposta",
+     "PARSE_Portal_Proposta"
+    ]
+   }
+  },
+  "blocos": [
+   "BEGIN_init",
+   "CASE_Carregar",
+   "CASE_Enviar",
+   "CASE_Portal_Proposta",
+   "FALSE_Existe_Tipo_de_Acao",
+   "FALSE_Portal",
+   "IF_Existe_Tipo_de_Acao",
+   "IF_Portal",
+   "PARSE_Authorization",
+   "PARSE_Carregar",
+   "PARSE_Enviar",
+   "PARSE_Page_Html",
+   "PARSE_Portal",
+   "PARSE_Portal_Proposta",
+   "TRUE_Existe_Tipo_de_Acao",
+   "TRUE_Portal"
+  ]
+ },
+ "8495": {
+  "nome": "RFQ - Operacoes de Cotacao",
+  "geral": {
+   "le": [
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    21,
+    25,
+    26
+   ],
+   "grava": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    21,
+    26
+   ],
+   "eventos": [
+    "AjustePrecoSolicitado",
+    "ResultadoNotificado"
+   ],
+   "prefixos": [
+    "AJUSTEPRECO:",
+    "APROVSEL:",
+    "RESULTADO:",
+    "SELECAO:"
+   ],
+   "guard": [],
+   "apis": [],
+   "ia": true,
+   "email": true,
+   "chama": [
+    8474,
+    8495
+   ],
+   "campos": [
+    10,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    51
+   ]
+  },
+  "acoes": {
+   "AcompanharOC": {
+    "le": [
+     6,
+     8,
+     11,
+     25
+    ],
+    "grava": [
+     11
+    ],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     10,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     35,
+     37,
+     38,
+     40
+    ],
+    "blocos": [
+     "CASE_AcompanharOC",
+     "PARSE_AcompanharOC"
+    ]
+   },
+   "AprovarCotacao": {
+    "le": [
+     6,
+     7,
+     8,
+     11,
+     25,
+     26
+    ],
+    "grava": [
+     7,
+     10,
+     26
+    ],
+    "eventos": [],
+    "prefixos": [
+     "APROVSEL:",
+     "SELECAO:"
+    ],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     10,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     43
+    ],
+    "blocos": [
+     "CASE_AprovarCotacao",
+     "PARSE_AprovarCotacao"
+    ]
+   },
+   "AvancarRodadaNegociacao": {
+    "le": [
+     7,
+     12
+    ],
+    "grava": [
+     10,
+     12
+    ],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     37
+    ],
+    "blocos": [
+     "CASE_AvancarRodadaNegociacao",
+     "PARSE_AvancarRodadaNegociacao"
+    ]
+   },
+   "ConfirmarAceite": {
+    "le": [
+     11
+    ],
+    "grava": [
+     11
+    ],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     35,
+     42,
+     43
+    ],
+    "blocos": [
+     "CASE_ConfirmarAceite",
+     "PARSE_ConfirmarAceite"
+    ]
+   },
+   "EmpacotarOC": {
+    "le": [
+     4,
+     6,
+     7,
+     8,
+     11,
+     21,
+     25,
+     26
+    ],
+    "grava": [
+     11
+    ],
+    "eventos": [],
+    "prefixos": [
+     "APROVSEL:",
+     "SELECAO:"
+    ],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     10,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     51
+    ],
+    "blocos": [
+     "CASE_EmpacotarOC",
+     "PARSE_EmpacotarOC"
+    ]
+   },
+   "EnviarERP": {
+    "le": [
+     4,
+     6,
+     8,
+     11,
+     25
+    ],
+    "grava": [
+     11
+    ],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     10,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     35,
+     37,
+     38,
+     39,
+     40
+    ],
+    "blocos": [
+     "CASE_EnviarERP",
+     "PARSE_EnviarERP"
+    ]
+   },
+   "EnviarNegociacao": {
+    "le": [
+     4,
+     6,
+     7,
+     8,
+     11,
+     25
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [
+     8474
+    ],
+    "campos": [
+     10,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     35,
+     37,
+     38
+    ],
+    "blocos": [
+     "CASE_EnviarNegociacao",
+     "PARSE_EnviarNegociacao"
+    ]
+   },
+   "EnviarPdfOC": {
+    "le": [
+     4,
+     6,
+     8,
+     11,
+     25
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [
+     8495
+    ],
+    "campos": [
+     10,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     37,
+     38,
+     39,
+     41
+    ],
+    "blocos": [
+     "CASE_EnviarPdfOC",
+     "PARSE_EnviarPdfOC"
+    ]
+   },
+   "FUP": {
+    "le": [
+     4,
+     6,
+     8,
+     9,
+     10,
+     11,
+     25,
+     26
+    ],
+    "grava": [
+     10
+    ],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": true,
+    "chama": [
+     8474,
+     8495
+    ],
+    "campos": [
+     10,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     34,
+     35,
+     36,
+     37,
+     38
+    ],
+    "blocos": [
+     "CASE_FUP",
+     "CASE_FUPAuto",
+     "FALSE_FUP_OK",
+     "HTTP_Email_FUP",
+     "IF_FUP_OK",
+     "PARSE_FUP",
+     "PARSE_FUPAuto",
+     "PARSE_Log_FUP",
+     "TRUE_FUP_OK"
+    ]
+   },
+   "FUPAutomatico": {
+    "le": [
+     4,
+     6,
+     8,
+     10,
+     11,
+     25
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [
+     8495
+    ],
+    "campos": [
+     10,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     34,
+     36,
+     37,
+     38
+    ],
+    "blocos": [
+     "CASE_FUPAuto",
+     "PARSE_FUPAuto"
+    ]
+   },
+   "GerarTemplateEmail": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": true,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "CASE_GerarTemplateEmail",
+     "PARSE_GerarTemplateEmail"
+    ]
+   },
+   "GetSelecao": {
+    "le": [
+     4,
+     6,
+     7,
+     8,
+     21,
+     25,
+     26
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [
+     "SELECAO:"
+    ],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     34
+    ],
+    "blocos": [
+     "CASE_GetSelecao",
+     "PARSE_GetSelecao"
+    ]
+   },
+   "HistoricoContrato": {
+    "le": [
+     11
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     29,
+     31,
+     35,
+     37,
+     41
+    ],
+    "blocos": [
+     "CASE_HistoricoContrato",
+     "PARSE_HistoricoContrato"
+    ]
+   },
+   "InsightsNegociacao": {
+    "le": [
+     7,
+     10
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": true,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     33,
+     34,
+     38
+    ],
+    "blocos": [
+     "CASE_InsightsNegociacao",
+     "PARSE_InsightsNegociacao"
+    ]
+   },
+   "MapaComparativo": {
+    "le": [
+     4,
+     6,
+     7,
+     8,
+     11,
+     21,
+     25,
+     26
+    ],
+    "grava": [
+     7
+    ],
+    "eventos": [],
+    "prefixos": [
+     "SELECAO:"
+    ],
+    "guard": [],
+    "apis": [],
+    "ia": true,
+    "email": false,
+    "chama": [],
+    "campos": [
+     10,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     45
+    ],
+    "blocos": [
+     "CASE_Mapa",
+     "CASE_MapaMatriz",
+     "PARSE_Mapa",
+     "PARSE_MapaMatriz"
+    ]
+   },
+   "MapaMatriz": {
+    "le": [
+     4,
+     6,
+     7,
+     8,
+     11,
+     21,
+     25,
+     26
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [
+     "SELECAO:"
+    ],
+    "guard": [],
+    "apis": [],
+    "ia": true,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     37,
+     41,
+     45
+    ],
+    "blocos": [
+     "CASE_MapaMatriz",
+     "PARSE_MapaMatriz"
+    ]
+   },
+   "NotificarResultado": {
+    "le": [
+     4,
+     6,
+     10,
+     11,
+     21,
+     25,
+     26
+    ],
+    "grava": [
+     10
+    ],
+    "eventos": [
+     "ResultadoNotificado"
+    ],
+    "prefixos": [
+     "APROVSEL:",
+     "RESULTADO:",
+     "SELECAO:"
+    ],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": true,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32
+    ],
+    "blocos": [
+     "CASE_NotificarResultado",
+     "PARSE_NotificarResultado"
+    ]
+   },
+   "PararAutoNegociacao": {
+    "le": [
+     12
+    ],
+    "grava": [
+     10,
+     12
+    ],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     33,
+     37
+    ],
+    "blocos": [
+     "CASE_PararAutoNegociacao",
+     "PARSE_PararAutoNegociacao"
+    ]
+   },
+   "SalvarConfigRFQ": {
+    "le": [
+     8
+    ],
+    "grava": [
+     8
+    ],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     10,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     37,
+     38
+    ],
+    "blocos": [
+     "CASE_SalvarConfigRFQ",
+     "PARSE_SalvarConfigRFQ"
+    ]
+   },
+   "SalvarRegrasNegociacao": {
+    "le": [
+     12
+    ],
+    "grava": [
+     10,
+     12
+    ],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37
+    ],
+    "blocos": [
+     "CASE_SalvarRegrasNegociacao",
+     "PARSE_SalvarRegrasNegociacao"
+    ]
+   },
+   "SalvarSelecao": {
+    "le": [
+     4,
+     6,
+     7,
+     8,
+     11,
+     21,
+     25,
+     26
+    ],
+    "grava": [
+     10,
+     21
+    ],
+    "eventos": [],
+    "prefixos": [
+     "SELECAO:"
+    ],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     34,
+     45
+    ],
+    "blocos": [
+     "CASE_SalvarSelecao",
+     "PARSE_SalvarSelecao"
+    ]
+   },
+   "SalvarTemplate": {
+    "le": [
+     4,
+     6,
+     8,
+     9,
+     11,
+     25
+    ],
+    "grava": [
+     9
+    ],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     10,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     37,
+     38
+    ],
+    "blocos": [
+     "CASE_SalvarTemplate",
+     "PARSE_SalvarTemplate"
+    ]
+   },
+   "SolicitarAjustePreco": {
+    "le": [
+     4,
+     6,
+     7,
+     8,
+     21,
+     25,
+     26
+    ],
+    "grava": [
+     10,
+     21
+    ],
+    "eventos": [
+     "AjustePrecoSolicitado"
+    ],
+    "prefixos": [
+     "AJUSTEPRECO:",
+     "SELECAO:"
+    ],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": true,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34
+    ],
+    "blocos": [
+     "CASE_SolicitarAjustePreco",
+     "PARSE_SolicitarAjustePreco"
+    ]
+   },
+   "ValidarTemplateEmail": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "CASE_ValidarTemplateEmail",
+     "PARSE_ValidarTemplateEmail"
+    ]
+   }
+  },
+  "blocos": [
+   "BEGIN_init",
+   "CASE_AcompanharOC",
+   "CASE_AprovarCotacao",
+   "CASE_AvancarRodadaNegociacao",
+   "CASE_ConfirmarAceite",
+   "CASE_EmpacotarOC",
+   "CASE_EnviarERP",
+   "CASE_EnviarNegociacao",
+   "CASE_EnviarPdfOC",
+   "CASE_FUP",
+   "CASE_FUPAuto",
+   "CASE_GerarTemplateEmail",
+   "CASE_GetSelecao",
+   "CASE_HistoricoContrato",
+   "CASE_InsightsNegociacao",
+   "CASE_Mapa",
+   "CASE_MapaMatriz",
+   "CASE_NotificarResultado",
+   "CASE_PararAutoNegociacao",
+   "CASE_SalvarConfigRFQ",
+   "CASE_SalvarRegrasNegociacao",
+   "CASE_SalvarSelecao",
+   "CASE_SalvarTemplate",
+   "CASE_SolicitarAjustePreco",
+   "CASE_ValidarTemplateEmail",
+   "FALSE_Existe_Tipo_de_Acao",
+   "FALSE_FUP_OK",
+   "FALSE_Negociacao_OK",
+   "FALSE_PdfOC_OK",
+   "HTTP_Email_FUP",
+   "HTTP_Email_Negociacao",
+   "HTTP_Email_PdfOC",
+   "IF_Existe_Tipo_de_Acao",
+   "IF_FUP_OK",
+   "IF_Negociacao_OK",
+   "IF_PdfOC_OK",
+   "PARSE_AcompanharOC",
+   "PARSE_AprovarCotacao",
+   "PARSE_Authorization",
+   "PARSE_AvancarRodadaNegociacao",
+   "PARSE_ConfirmarAceite",
+   "PARSE_EmailEntrada",
+   "PARSE_EmpacotarOC",
+   "PARSE_EnviarERP",
+   "PARSE_EnviarNegociacao",
+   "PARSE_EnviarPdfOC",
+   "PARSE_FUP",
+   "PARSE_FUPAuto",
+   "PARSE_GerarTemplateEmail",
+   "PARSE_GetSelecao",
+   "PARSE_HistoricoContrato",
+   "PARSE_InsightsNegociacao",
+   "PARSE_Log_FUP",
+   "PARSE_Log_Negociacao",
+   "PARSE_Log_PdfOC",
+   "PARSE_Mapa",
+   "PARSE_MapaMatriz",
+   "PARSE_NotificarResultado",
+   "PARSE_PararAutoNegociacao",
+   "PARSE_SalvarConfigRFQ",
+   "PARSE_SalvarRegrasNegociacao",
+   "PARSE_SalvarSelecao",
+   "PARSE_SalvarTemplate",
+   "PARSE_SolicitarAjustePreco",
+   "PARSE_ValidarTemplateEmail",
+   "TRUE_Existe_Tipo_de_Acao",
+   "TRUE_FUP_OK",
+   "TRUE_Negociacao_OK",
+   "TRUE_PdfOC_OK"
+  ]
+ },
+ "8557": {
+  "nome": "RFQ - Negociacao Automatica (IA)",
+  "geral": {
+   "le": [],
+   "grava": [],
+   "eventos": [],
+   "prefixos": [],
+   "guard": [],
+   "apis": [],
+   "ia": false,
+   "email": false,
+   "chama": [],
+   "campos": []
+  },
+  "acoes": {},
+  "blocos": [
+   "BEGIN_init"
+  ]
+ },
+ "8653": {
+  "nome": "Nexo - RC - Catalogo de Materiais e Servicos",
+  "geral": {
+   "le": [
+    17
+   ],
+   "grava": [
+    17
+   ],
+   "eventos": [],
+   "prefixos": [],
+   "guard": [],
+   "apis": [],
+   "ia": false,
+   "email": false,
+   "chama": [],
+   "campos": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+   ]
+  },
+  "acoes": {
+   "buscar": {
+    "le": [
+     17
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     28,
+     36
+    ],
+    "blocos": [
+     "a_buscar"
+    ]
+   },
+   "listar_categorias": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "a_listar_categorias"
+    ]
+   },
+   "contar": {
+    "le": [
+     17
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "a_contar"
+    ]
+   },
+   "importar_lote": {
+    "le": [
+     17
+    ],
+    "grava": [
+     17
+    ],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38
+    ],
+    "blocos": [
+     "a_importar_lote"
+    ]
+   }
+  },
+  "blocos": [
+   "BEGIN_init",
+   "PARSE_Router"
+  ]
+ },
+ "8657": {
+  "nome": "Nexo - RC - Validacao de Requisicoes (IA)",
+  "geral": {
+   "le": [
+    18
+   ],
+   "grava": [],
+   "eventos": [],
+   "prefixos": [],
+   "guard": [],
+   "apis": [],
+   "ia": true,
+   "email": false,
+   "chama": [],
+   "campos": [
+    26,
+    27
+   ]
+  },
+  "acoes": {
+   "validar": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": true,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "a_validar"
+    ]
+   },
+   "config": {
+    "blocos": [
+     "(roteador unico)"
+    ]
+   }
+  },
+  "blocos": [
+   "BEGIN_init",
+   "PARSE_Validador"
+  ]
+ },
+ "8684": {
+  "nome": "Nexo - MasterData - Conector ERP",
+  "geral": {
+   "le": [
+    8,
+    22
+   ],
+   "grava": [
+    22
+   ],
+   "eventos": [],
+   "prefixos": [],
+   "guard": [],
+   "apis": [],
+   "ia": false,
+   "email": false,
+   "chama": [],
+   "campos": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+   ]
+  },
+  "acoes": {
+   "sincronizar": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "a_sincronizar"
+    ]
+   },
+   "listar_logs": {
+    "le": [
+     22
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     35,
+     36
+    ],
+    "blocos": [
+     "a_listar_logs"
+    ]
+   },
+   "reprocessar": {
+    "le": [
+     22
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     34
+    ],
+    "blocos": [
+     "a_reprocessar"
+    ]
+   },
+   "enviar_documento": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "a_enviar_documento"
+    ]
+   },
+   "push_masterdata": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     34,
+     35,
+     36
+    ],
+    "blocos": [
+     "a_push_masterdata"
+    ]
+   }
+  },
+  "blocos": [
+   "BEGIN_init",
+   "PARSE_Router"
+  ]
+ },
+ "8704": {
+  "nome": "Nexo - Spend - Torre de Controle Geral",
+  "geral": {
+   "le": [
+    1,
+    6,
+    7,
+    11,
+    21,
+    26
+   ],
+   "grava": [],
+   "eventos": [],
+   "prefixos": [
+    "PERFIL:"
+   ],
+   "guard": [],
+   "apis": [],
+   "ia": false,
+   "email": false,
+   "chama": [
+    8704
+   ],
+   "campos": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    40,
+    41,
+    42,
+    52
+   ]
+  },
+  "acoes": {
+   "Dashboards": {
+    "le": [
+     1,
+     6,
+     7,
+     11,
+     21,
+     26
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [
+     "PERFIL:"
+    ],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     37,
+     38,
+     41
+    ],
+    "blocos": [
+     "CASE_Dashboards",
+     "PARSE_Dashboards"
+    ]
+   },
+   "Historicos": {
+    "le": [
+     1,
+     6,
+     7,
+     11,
+     21,
+     26
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [
+     "PERFIL:"
+    ],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     40,
+     41,
+     42,
+     52
+    ],
+    "blocos": [
+     "CASE_Historicos",
+     "PARSE_Historicos"
+    ]
+   },
+   "Resumo": {
+    "le": [
+     1,
+     11,
+     21,
+     26
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [
+     "PERFIL:"
+    ],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     29,
+     31,
+     32,
+     33,
+     34,
+     35,
+     40
+    ],
+    "blocos": [
+     "CASE_Resumo",
+     "PARSE_Resumo"
+    ]
+   }
+  },
+  "blocos": [
+   "BEGIN_init",
+   "CASE_Dashboards",
+   "CASE_Historicos",
+   "CASE_Resumo",
+   "FALSE_Existe_Tipo_de_Acao",
+   "IF_Existe_Tipo_de_Acao",
+   "PARSE_Authorization",
+   "PARSE_ConfigNX",
+   "PARSE_Dashboards",
+   "PARSE_Historicos",
+   "PARSE_Page_Html",
+   "PARSE_Resumo",
+   "TRUE_Existe_Tipo_de_Acao"
+  ]
+ },
+ "8784": {
+  "nome": "Nexo - Central de Compradores",
+  "geral": {
+   "le": [
+    1,
+    4,
+    5,
+    6,
+    10,
+    11,
+    20,
+    21,
+    26
+   ],
+   "grava": [
+    1,
+    10,
+    21
+   ],
+   "eventos": [
+    "AprovacaoSelecaoSolicitada",
+    "AprovadoPeloAprovadorIndicado",
+    "AprovadorIndicadoPendente",
+    "Ausencia",
+    "AvisoAprovadorEdicao",
+    "AvisoAusenciaTransferida",
+    "AvisoLembrete",
+    "AvisoSuperaprovador",
+    "CentrosCusto",
+    "CompradorConfig",
+    "ConfigNexo",
+    "Delegacao",
+    "LembreteFornecedorSolicitado",
+    "PerfilAcesso",
+    "RCDestravada",
+    "RCEditada",
+    "ReprovadoPeloAprovadorIndicado"
+   ],
+   "prefixos": [
+    "APROVSEL:",
+    "AUSENCIA:",
+    "CFG:",
+    "COMP:",
+    "FUP:",
+    "PERFIL:",
+    "SATISF:",
+    "SELECAO:"
+   ],
+   "guard": [
+    "gestor",
+    "master",
+    "qualquer",
+    "superaprovador"
+   ],
+   "apis": [
+    "Clientes",
+    "Operadores"
+   ],
+   "ia": true,
+   "email": true,
+   "chama": [
+    8784
+   ],
+   "campos": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    40,
+    41,
+    42,
+    45,
+    46,
+    48,
+    49,
+    51,
+    52,
+    70
+   ]
+  },
+  "acoes": {
+   "AprovarRCIndicada": {
+    "le": [
+     1,
+     21
+    ],
+    "grava": [
+     1,
+     21
+    ],
+    "eventos": [
+     "AprovadoPeloAprovadorIndicado"
+    ],
+    "prefixos": [
+     "PERFIL:"
+    ],
+    "guard": [
+     "gestor"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     51,
+     52
+    ],
+    "blocos": [
+     "CASE_AprovarRCIndicada",
+     "PARSE_AprovarRCIndicada"
+    ]
+   },
+   "AtualizarDescricaoFornecedor": {
+    "le": [
+     21
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [
+     "PERFIL:"
+    ],
+    "guard": [
+     "master"
+    ],
+    "apis": [
+     "Clientes"
+    ],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     29,
+     31
+    ],
+    "blocos": [
+     "CASE_AtualizarDescricaoFornecedor",
+     "PARSE_AtualizarDescricaoFornecedor"
+    ]
+   },
+   "CadeiaAprovacaoRC": {
+    "le": [
+     1,
+     5,
+     21,
+     26
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [
+     "APROVSEL:",
+     "PERFIL:"
+    ],
+    "guard": [
+     "qualquer"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     37,
+     51,
+     52
+    ],
+    "blocos": [
+     "CASE_CadeiaAprovacaoRC",
+     "PARSE_CadeiaAprovacaoRC"
+    ]
+   },
+   "CancelarAusencia": {
+    "le": [
+     21
+    ],
+    "grava": [
+     21
+    ],
+    "eventos": [
+     "Ausencia"
+    ],
+    "prefixos": [
+     "AUSENCIA:",
+     "PERFIL:"
+    ],
+    "guard": [
+     "gestor"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ],
+    "blocos": [
+     "CASE_CancelarAusencia",
+     "PARSE_CancelarAusencia"
+    ]
+   },
+   "DecidirAprovacaoSelecao": {
+    "le": [
+     10,
+     21
+    ],
+    "grava": [
+     10,
+     21
+    ],
+    "eventos": [],
+    "prefixos": [
+     "APROVSEL:",
+     "PERFIL:",
+     "SELECAO:"
+    ],
+    "guard": [
+     "qualquer"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ],
+    "blocos": [
+     "CASE_DecidirAprovacaoSelecao",
+     "PARSE_DecidirAprovacaoSelecao"
+    ]
+   },
+   "DelegarAprovacaoIndicada": {
+    "le": [
+     21
+    ],
+    "grava": [
+     21
+    ],
+    "eventos": [
+     "Delegacao"
+    ],
+    "prefixos": [
+     "PERFIL:"
+    ],
+    "guard": [
+     "gestor"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ],
+    "blocos": [
+     "CASE_DelegarAprovacaoIndicada",
+     "PARSE_DelegarAprovacaoIndicada"
+    ]
+   },
+   "DestravarRC": {
+    "le": [
+     1,
+     4,
+     21
+    ],
+    "grava": [
+     1,
+     21
+    ],
+    "eventos": [
+     "AprovadorIndicadoPendente",
+     "AvisoSuperaprovador",
+     "RCDestravada"
+    ],
+    "prefixos": [
+     "PERFIL:"
+    ],
+    "guard": [
+     "superaprovador"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": true,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     49,
+     51,
+     52
+    ],
+    "blocos": [
+     "CASE_DestravarRC",
+     "PARSE_DestravarRC"
+    ]
+   },
+   "EditarRC": {
+    "le": [
+     1,
+     5,
+     21
+    ],
+    "grava": [
+     1,
+     21
+    ],
+    "eventos": [
+     "AvisoAprovadorEdicao",
+     "RCEditada"
+    ],
+    "prefixos": [
+     "PERFIL:"
+    ],
+    "guard": [
+     "qualquer"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     33,
+     34,
+     35,
+     42,
+     45,
+     46,
+     48,
+     51,
+     52,
+     70
+    ],
+    "blocos": [
+     "CASE_EditarRC",
+     "PARSE_EditarRC"
+    ]
+   },
+   "HomePerfil": {
+    "le": [
+     1,
+     6,
+     11,
+     20,
+     21,
+     26
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [
+     "PERFIL:"
+    ],
+    "guard": [
+     "qualquer"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     36,
+     37,
+     38,
+     51,
+     52
+    ],
+    "blocos": [
+     "CASE_HomePerfil",
+     "PARSE_HomePerfil"
+    ]
+   },
+   "ImportarCentrosCusto": {
+    "le": [
+     21
+    ],
+    "grava": [
+     21
+    ],
+    "eventos": [
+     "CentrosCusto"
+    ],
+    "prefixos": [
+     "PERFIL:"
+    ],
+    "guard": [
+     "master"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ],
+    "blocos": [
+     "CASE_ImportarCentrosCusto",
+     "PARSE_ImportarCentrosCusto"
+    ]
+   },
+   "ImportarFornecedores": {
+    "le": [
+     21
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [
+     "PERFIL:"
+    ],
+    "guard": [
+     "master"
+    ],
+    "apis": [
+     "Clientes"
+    ],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     29,
+     31
+    ],
+    "blocos": [
+     "CASE_ImportarFornecedores",
+     "PARSE_ImportarFornecedores"
+    ]
+   },
+   "LerConfigNexo": {
+    "le": [
+     21
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [
+     "PERFIL:"
+    ],
+    "guard": [
+     "master"
+    ],
+    "apis": [
+     "Clientes"
+    ],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     29,
+     31
+    ],
+    "blocos": [
+     "CASE_LerConfigNexo",
+     "PARSE_LerConfigNexo"
+    ]
+   },
+   "ListarAlcadaCompra": {
+    "le": [
+     21
+    ],
+    "grava": [
+     21
+    ],
+    "eventos": [],
+    "prefixos": [
+     "APROVSEL:",
+     "PERFIL:",
+     "SELECAO:"
+    ],
+    "guard": [
+     "qualquer"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     29,
+     31
+    ],
+    "blocos": [
+     "CASE_ListarAlcadaCompra",
+     "PARSE_ListarAlcadaCompra"
+    ]
+   },
+   "ListarAusencia": {
+    "le": [
+     21
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [
+     "AUSENCIA:",
+     "PERFIL:"
+    ],
+    "guard": [
+     "gestor"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     29,
+     31
+    ],
+    "blocos": [
+     "CASE_ListarAusencia",
+     "PARSE_ListarAusencia"
+    ]
+   },
+   "ListarCentrosCusto": {
+    "le": [
+     21
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [
+     "PERFIL:"
+    ],
+    "guard": [
+     "qualquer"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     29,
+     30,
+     31
+    ],
+    "blocos": [
+     "CASE_ListarCentrosCusto",
+     "PARSE_ListarCentrosCusto"
+    ]
+   },
+   "ListarCompradoresConfig": {
+    "le": [
+     1,
+     21
+    ],
+    "grava": [
+     21
+    ],
+    "eventos": [
+     "CompradorConfig"
+    ],
+    "prefixos": [
+     "COMP:"
+    ],
+    "guard": [],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     37
+    ],
+    "blocos": [
+     "CASE_ListarCompradoresConfig",
+     "PARSE_ListarCompradoresConfig"
+    ]
+   },
+   "ListarFornecedores": {
+    "le": [
+     21
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [
+     "PERFIL:"
+    ],
+    "guard": [
+     "master"
+    ],
+    "apis": [
+     "Clientes"
+    ],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     29,
+     31
+    ],
+    "blocos": [
+     "CASE_ListarFornecedores",
+     "PARSE_ListarFornecedores"
+    ]
+   },
+   "ListarMinhasRequisicoes": {
+    "le": [
+     1,
+     21
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [
+     "PERFIL:"
+    ],
+    "guard": [
+     "qualquer"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     38,
+     42,
+     48,
+     49,
+     51,
+     52
+    ],
+    "blocos": [
+     "CASE_ListarMinhasRequisicoes",
+     "PARSE_ListarMinhasRequisicoes"
+    ]
+   },
+   "ListarOperadoresDisponiveis": {
+    "le": [],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [],
+    "guard": [],
+    "apis": [
+     "Operadores"
+    ],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [],
+    "blocos": [
+     "CASE_ListarOperadoresDisponiveis",
+     "PARSE_ListarOperadoresDisponiveis"
+    ]
+   },
+   "ListarPendenciasAprovadorIndicado": {
+    "le": [
+     1,
+     21
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [
+     "PERFIL:"
+    ],
+    "guard": [
+     "gestor"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     51,
+     52
+    ],
+    "blocos": [
+     "CASE_ListarPendenciasAprovadorIndicado",
+     "PARSE_ListarPendenciasAprovadorIndicado"
+    ]
+   },
+   "ListarPerfis": {
+    "le": [
+     21
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [
+     "PERFIL:"
+    ],
+    "guard": [
+     "master"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     31
+    ],
+    "blocos": [
+     "CASE_ListarPerfis",
+     "PARSE_ListarPerfis"
+    ]
+   },
+   "ListarRCsTravadas": {
+    "le": [
+     1,
+     21
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [
+     "PERFIL:"
+    ],
+    "guard": [
+     "superaprovador"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     37,
+     51,
+     52
+    ],
+    "blocos": [
+     "CASE_ListarRCsTravadas",
+     "PARSE_ListarRCsTravadas"
+    ]
+   },
+   "ListarSelecoesParaAprovar": {
+    "le": [
+     21
+    ],
+    "grava": [
+     21
+    ],
+    "eventos": [],
+    "prefixos": [
+     "APROVSEL:",
+     "PERFIL:",
+     "SELECAO:"
+    ],
+    "guard": [
+     "qualquer"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     29,
+     31
+    ],
+    "blocos": [
+     "CASE_ListarSelecoesParaAprovar",
+     "PARSE_ListarSelecoesParaAprovar"
+    ]
+   },
+   "MiaAgente": {
+    "le": [
+     1,
+     4,
+     10,
+     21,
+     26
+    ],
+    "grava": [
+     10,
+     21
+    ],
+    "eventos": [
+     "AvisoLembrete",
+     "LembreteFornecedorSolicitado"
+    ],
+    "prefixos": [
+     "APROVSEL:",
+     "FUP:",
+     "PERFIL:",
+     "SELECAO:"
+    ],
+    "guard": [
+     "qualquer"
+    ],
+    "apis": [],
+    "ia": true,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     37,
+     38,
+     41,
+     42,
+     51,
+     52
+    ],
+    "blocos": [
+     "CASE_MiaAgente",
+     "PARSE_MiaAgente"
+    ]
+   },
+   "MiaComando": {
+    "le": [
+     1,
+     4,
+     10,
+     21,
+     26
+    ],
+    "grava": [
+     10,
+     21
+    ],
+    "eventos": [
+     "AvisoLembrete",
+     "LembreteFornecedorSolicitado"
+    ],
+    "prefixos": [
+     "APROVSEL:",
+     "FUP:",
+     "PERFIL:",
+     "SELECAO:"
+    ],
+    "guard": [
+     "qualquer"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     37,
+     38,
+     41,
+     42,
+     51,
+     52
+    ],
+    "blocos": [
+     "CASE_MiaComando",
+     "PARSE_MiaComando"
+    ]
+   },
+   "MiaHome": {
+    "le": [
+     21
+    ],
+    "grava": [],
+    "eventos": [],
+    "prefixos": [
+     "PERFIL:"
+    ],
+    "guard": [
+     "qualquer"
+    ],
+    "apis": [],
+    "ia": true,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     40,
+     41,
+     51,
+     52
+    ],
+    "blocos": [
+     "CASE_MiaHome",
+     "PARSE_MiaHome"
+    ]
+   },
+   "PesquisaSatisfacao": {
+    "le": [
+     21
+    ],
+    "grava": [
+     21
+    ],
+    "eventos": [],
+    "prefixos": [
+     "PERFIL:",
+     "SATISF:"
+    ],
+    "guard": [
+     "qualquer"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ],
+    "blocos": [
+     "CASE_PesquisaSatisfacao",
+     "PARSE_PesquisaSatisfacao"
+    ]
+   },
+   "RemoverComprador": {
+    "le": [
+     21
+    ],
+    "grava": [
+     21
+    ],
+    "eventos": [
+     "CompradorConfig"
+    ],
+    "prefixos": [
+     "COMP:",
+     "PERFIL:"
+    ],
+    "guard": [
+     "master"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32
+    ],
+    "blocos": [
+     "CASE_RemoverComprador",
+     "PARSE_RemoverComprador"
+    ]
+   },
+   "ReprovarRCIndicada": {
+    "le": [
+     1,
+     21
+    ],
+    "grava": [
+     1,
+     21
+    ],
+    "eventos": [
+     "ReprovadoPeloAprovadorIndicado"
+    ],
+    "prefixos": [
+     "PERFIL:"
+    ],
+    "guard": [
+     "gestor"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     33,
+     49,
+     52
+    ],
+    "blocos": [
+     "CASE_ReprovarRCIndicada",
+     "PARSE_ReprovarRCIndicada"
+    ]
+   },
+   "SalvarAlcadaCompra": {
+    "le": [
+     21
+    ],
+    "grava": [
+     21
+    ],
+    "eventos": [
+     "ConfigNexo"
+    ],
+    "prefixos": [
+     "APROVSEL:",
+     "PERFIL:",
+     "SELECAO:"
+    ],
+    "guard": [
+     "master"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ],
+    "blocos": [
+     "CASE_SalvarAlcadaCompra",
+     "PARSE_SalvarAlcadaCompra"
+    ]
+   },
+   "SalvarAusencia": {
+    "le": [
+     1,
+     21
+    ],
+    "grava": [
+     21
+    ],
+    "eventos": [
+     "Ausencia",
+     "AvisoAusenciaTransferida"
+    ],
+    "prefixos": [
+     "AUSENCIA:",
+     "PERFIL:"
+    ],
+    "guard": [
+     "gestor"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     51,
+     52
+    ],
+    "blocos": [
+     "CASE_SalvarAusencia",
+     "PARSE_SalvarAusencia"
+    ]
+   },
+   "SalvarComprador": {
+    "le": [
+     21
+    ],
+    "grava": [
+     21
+    ],
+    "eventos": [
+     "CompradorConfig"
+    ],
+    "prefixos": [
+     "COMP:",
+     "PERFIL:"
+    ],
+    "guard": [
+     "master"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32
+    ],
+    "blocos": [
+     "CASE_SalvarComprador",
+     "PARSE_SalvarComprador"
+    ]
+   },
+   "SalvarConfigNexo": {
+    "le": [
+     21
+    ],
+    "grava": [
+     21
+    ],
+    "eventos": [
+     "ConfigNexo"
+    ],
+    "prefixos": [
+     "CFG:",
+     "PERFIL:"
+    ],
+    "guard": [
+     "master"
+    ],
+    "apis": [
+     "Clientes"
+    ],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ],
+    "blocos": [
+     "CASE_SalvarConfigNexo",
+     "PARSE_SalvarConfigNexo"
+    ]
+   },
+   "SalvarPerfil": {
+    "le": [
+     21
+    ],
+    "grava": [
+     21
+    ],
+    "eventos": [
+     "PerfilAcesso"
+    ],
+    "prefixos": [
+     "PERFIL:"
+    ],
+    "guard": [
+     "master"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ],
+    "blocos": [
+     "CASE_SalvarPerfil",
+     "PARSE_SalvarPerfil"
+    ]
+   },
+   "SolicitarAprovacaoSelecao": {
+    "le": [
+     10,
+     21
+    ],
+    "grava": [
+     10,
+     21
+    ],
+    "eventos": [
+     "AprovacaoSelecaoSolicitada"
+    ],
+    "prefixos": [
+     "APROVSEL:",
+     "PERFIL:",
+     "SELECAO:"
+    ],
+    "guard": [
+     "qualquer"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ],
+    "blocos": [
+     "CASE_SolicitarAprovacaoSelecao",
+     "PARSE_SolicitarAprovacaoSelecao"
+    ]
+   },
+   "SugerirAprovadorSelecao": {
+    "le": [
+     21
+    ],
+    "grava": [
+     21
+    ],
+    "eventos": [],
+    "prefixos": [
+     "APROVSEL:",
+     "PERFIL:",
+     "SELECAO:"
+    ],
+    "guard": [
+     "qualquer"
+    ],
+    "apis": [],
+    "ia": false,
+    "email": false,
+    "chama": [],
+    "campos": [
+     26,
+     27,
+     29,
+     31
+    ],
+    "blocos": [
+     "CASE_SugerirAprovadorSelecao",
+     "PARSE_SugerirAprovadorSelecao"
+    ]
+   }
+  },
+  "blocos": [
+   "BEGIN_init",
+   "CASE_AprovarRCIndicada",
+   "CASE_AtualizarDescricaoFornecedor",
+   "CASE_CadeiaAprovacaoRC",
+   "CASE_CancelarAusencia",
+   "CASE_DecidirAprovacaoSelecao",
+   "CASE_DelegarAprovacaoIndicada",
+   "CASE_DestravarRC",
+   "CASE_EditarRC",
+   "CASE_HomePerfil",
+   "CASE_ImportarCentrosCusto",
+   "CASE_ImportarFornecedores",
+   "CASE_LerConfigNexo",
+   "CASE_ListarAlcadaCompra",
+   "CASE_ListarAusencia",
+   "CASE_ListarCentrosCusto",
+   "CASE_ListarCompradoresConfig",
+   "CASE_ListarFornecedores",
+   "CASE_ListarMinhasRequisicoes",
+   "CASE_ListarOperadoresDisponiveis",
+   "CASE_ListarPendenciasAprovadorIndicado",
+   "CASE_ListarPerfis",
+   "CASE_ListarRCsTravadas",
+   "CASE_ListarSelecoesParaAprovar",
+   "CASE_MiaAgente",
+   "CASE_MiaComando",
+   "CASE_MiaHome",
+   "CASE_PesquisaSatisfacao",
+   "CASE_RemoverComprador",
+   "CASE_ReprovarRCIndicada",
+   "CASE_SalvarAlcadaCompra",
+   "CASE_SalvarAusencia",
+   "CASE_SalvarComprador",
+   "CASE_SalvarConfigNexo",
+   "CASE_SalvarPerfil",
+   "CASE_SolicitarAprovacaoSelecao",
+   "CASE_SugerirAprovadorSelecao",
+   "FALSE_Existe_Tipo_de_Acao",
+   "IF_Existe_Tipo_de_Acao",
+   "PARSE_AprovarRCIndicada",
+   "PARSE_AtualizarDescricaoFornecedor",
+   "PARSE_Authorization",
+   "PARSE_CadeiaAprovacaoRC",
+   "PARSE_CancelarAusencia",
+   "PARSE_Config28",
+   "PARSE_DecidirAprovacaoSelecao",
+   "PARSE_DelegarAprovacaoIndicada",
+   "PARSE_DestravarRC",
+   "PARSE_EditarRC",
+   "PARSE_HomePerfil",
+   "PARSE_ImportarCentrosCusto",
+   "PARSE_ImportarFornecedores",
+   "PARSE_LerConfigNexo",
+   "PARSE_ListarAlcadaCompra",
+   "PARSE_ListarAusencia",
+   "PARSE_ListarCentrosCusto",
+   "PARSE_ListarCompradoresConfig",
+   "PARSE_ListarFornecedores",
+   "PARSE_ListarMinhasRequisicoes",
+   "PARSE_ListarOperadoresDisponiveis",
+   "PARSE_ListarPendenciasAprovadorIndicado",
+   "PARSE_ListarPerfis",
+   "PARSE_ListarRCsTravadas",
+   "PARSE_ListarSelecoesParaAprovar",
+   "PARSE_MiaAgente",
+   "PARSE_MiaComando",
+   "PARSE_MiaHome",
+   "PARSE_Page_Html",
+   "PARSE_PesquisaSatisfacao",
+   "PARSE_RemoverComprador",
+   "PARSE_ReprovarRCIndicada",
+   "PARSE_SalvarAlcadaCompra",
+   "PARSE_SalvarAusencia",
+   "PARSE_SalvarComprador",
+   "PARSE_SalvarConfigNexo",
+   "PARSE_SalvarPerfil",
+   "PARSE_SolicitarAprovacaoSelecao",
+   "PARSE_SugerirAprovadorSelecao",
+   "TRUE_Existe_Tipo_de_Acao"
+  ]
+ }
+}

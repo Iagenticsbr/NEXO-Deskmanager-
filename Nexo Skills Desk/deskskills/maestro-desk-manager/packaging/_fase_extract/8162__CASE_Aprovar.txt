@@ -1,0 +1,3 @@
+{
+  "statement": "{{BEGIN_init.acao}}=\"Aprovar\""
+}

@@ -1,0 +1,4 @@
+{
+ "name": "CASE_ListarMinhasRequisicoes",
+ "statement": "{{BEGIN_init.acao}}=\"ListarMinhasRequisicoes\""
+}

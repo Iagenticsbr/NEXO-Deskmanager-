@@ -1,0 +1,312 @@
+<!DOCTYPE htm>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abertura de Chamado de Compras</title>
+<style>
+  :root{
+    --azul:#1657d0; --azul-esc:#0f3f9c; --azul-claro:#eaf1ff;
+    --cinza:#6b7280; --borda:#d3d8e0; --bg:#f4f6fa; --erro:#d92d20;
+    --ok:#0a8a4a; --texto:#1f2733;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--texto);font-size:14px}
+  .wrap{max-width:1040px;margin:0 auto;padding:24px 16px 60px}
+  header.top{background:linear-gradient(90deg,var(--azul),var(--azul-esc));color:#fff;border-radius:12px;padding:22px 26px;margin-bottom:18px;box-shadow:0 4px 14px rgba(22,87,208,.18)}
+  header.top h1{margin:0;font-size:20px;font-weight:600}
+  header.top p{margin:6px 0 0;opacity:.92;font-size:13px}
+  .card{background:#fff;border:1px solid var(--borda);border-radius:12px;padding:22px 24px;margin-bottom:18px}
+  .card h2{margin:0 0 4px;font-size:15px;color:var(--azul-esc)}
+  .card .hint{color:var(--cinza);font-size:12px;margin:0 0 8px}
+
+  /* ---- Seções de cards ---- */
+  .secao{margin-top:18px}
+  .secao-head{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+  .secao-head .tag{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--azul);border-radius:6px;padding:3px 9px}
+  .secao-head .desc{font-size:12px;color:var(--cinza)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+  .opt{position:relative;border:1.5px solid var(--azul);color:var(--azul-esc);background:#fff;border-radius:10px;padding:18px 12px;text-align:center;cursor:pointer;transition:.14s;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+  .opt:hover{background:var(--azul-claro);transform:translateY(-1px);box-shadow:0 4px 12px rgba(22,87,208,.14)}
+  .opt .ico{font-size:22px;line-height:1}
+  .opt .nome{font-weight:600;font-size:13.5px}
+  .opt .star{position:absolute;top:7px;right:9px;font-size:11px;color:#f0a500}
+  .opt.sel{background:var(--azul);color:#fff}
+  .opt.sel .nome{color:#fff}
+
+  /* ---- Form ---- */
+  .selecionado{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--azul-claro);border:1px solid #cfe0ff;border-radius:10px;padding:12px 16px;margin-bottom:18px}
+  .selecionado .lbl{font-size:12px;color:var(--cinza)}
+  .selecionado .val{font-size:15px;font-weight:700;color:var(--azul-esc)}
+  .linkbtn{background:none;border:none;color:var(--azul);cursor:pointer;font-size:12.5px;font-weight:600;white-space:nowrap}
+  .linkbtn:hover{text-decoration:underline}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
+  .field{display:flex;flex-direction:column;gap:5px}
+  .field.full{grid-column:1 / -1}
+  label{font-size:12.5px;font-weight:600;color:#374151}
+  label .req{color:var(--erro)}
+  input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--borda);border-radius:8px;font-size:14px;font-family:inherit;background:#fff;color:var(--texto)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px rgba(22,87,208,.12)}
+  textarea{resize:vertical;min-height:110px}
+  .field small{color:var(--cinza);font-size:11.5px}
+  .chk{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#374151;cursor:pointer}
+  .chk input{width:auto}
+  .invalid{border-color:var(--erro)!important;box-shadow:0 0 0 3px rgba(217,45,32,.12)!important}
+  .errmsg{color:var(--erro);font-size:11.5px;display:none}
+  .field.err .errmsg{display:block}
+  .section-title{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--azul-esc);border-top:1px dashed var(--borda);padding-top:14px;margin-top:4px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+  .btn{border:none;border-radius:8px;padding:11px 22px;font-size:14px;font-weight:600;cursor:pointer}
+  .btn-primary{background:var(--azul);color:#fff}
+  .btn-primary:hover{background:var(--azul-esc)}
+  .btn-ghost{background:#fff;border:1px solid var(--borda);color:#374151}
+  .btn-ghost:hover{background:#f0f2f6}
+  .hidden{display:none!important}
+  #saida{margin-top:18px}
+  pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow:auto;font-size:12.5px;line-height:1.5;max-height:320px}
+  .banner{padding:12px 16px;border-radius:8px;font-size:13.5px;margin-bottom:14px}
+  .banner.ok{background:#e7f7ee;color:var(--ok);border:1px solid #b7e6ca}
+  .banner.warn{background:#fdecea;color:var(--erro);border:1px solid #f5c2bd}
+  .req-legend{font-size:11.5px;color:var(--cinza);margin-top:14px}
+  .legenda-star{font-size:11.5px;color:var(--cinza);margin-top:14px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Abertura de Chamado &middot; Compras</h1>
+    <p>Escolha o tipo de solicitação e preencha só o necessário — tudo em uma tela.</p>
+  </header>
+
+  <!-- PASSO ÚNICO: cards agrupados -->
+  <div class="card" id="cardCat">
+    <h2>1. Selecione o tipo de solicitação</h2>
+    <p class="hint">Clique na opção desejada. O formulário certo abre logo abaixo.</p>
+    <div id="secoes"></div>
+    <p class="legenda-star">&#9733; = solicitações mais frequentes</p>
+  </div>
+
+  <!-- Formulário (inline, mesmo passo) -->
+  <form id="form" class="card hidden" novalidate>
+    <div class="selecionado">
+      <div>
+        <div class="lbl">Solicitação selecionada</div>
+        <div class="val" id="selVal"></div>
+      </div>
+      <button type="button" class="linkbtn" id="btnTrocar">&larr; Trocar</button>
+    </div>
+
+    <div class="grid">
+      <div class="field full">
+        <label for="descricao">Descrição detalhada da necessidade <span class="req">*</span></label>
+        <textarea id="descricao" data-req="1" placeholder="O que precisa ser comprado, justificativa, especificações, quantidades..."></textarea>
+        <span class="errmsg">Descreva a necessidade.</span>
+      </div>
+
+      <div class="section-title">Informações da solicitação</div>
+      <div id="extras" style="display:contents"></div>
+
+      <div class="section-title">Opções</div>
+      <div class="field"><label class="chk"><input type="checkbox" id="enviarEmail" checked> Enviar e-mail para o cliente</label></div>
+      <div class="field"><label class="chk"><input type="checkbox" id="manterGrupo"> Manter grupo atual do chamado</label></div>
+    </div>
+
+    <p class="req-legend"><span class="req" style="color:var(--erro)">*</span> Campos obrigatórios.</p>
+    <div class="actions">
+      <button type="submit" class="btn btn-primary">Abrir chamado</button>
+      <button type="button" class="btn btn-ghost" id="btnLimpar">Limpar</button>
+    </div>
+    <div id="saida"></div>
+  </form>
+
+  <p style="text-align:center;color:var(--cinza);font-size:11.5px;margin-top:8px">
+    Fluxo: abertura &rarr; triagem &rarr; cotação &rarr; aprovação &rarr; compra &rarr; recebimento &rarr; fechamento.
+  </p>
+</div>
+
+<script>
+/* ================= CATÁLOGO DE CAMPOS ================= */
+const CAMPOS = {
+  data_necessidade:   {label:"Informe a data da necessidade", type:"date"},
+  data_expiracao:     {label:"Informe a data da expiração", type:"date"},
+  periodo_locacao:    {label:"Informe o período de locação (dias)", type:"number", min:1},
+  prazo_execucao:     {label:"Prazo de execução (dias)", type:"number", min:1},
+  local:              {label:"Selecione o local", type:"select", opts:["Matriz","Filial","Centro de Distribuição","Obra/Campo","Outro"]},
+  tipo_servico:       {label:"Selecione o tipo de serviço", type:"select", opts:["Mídia impressa","Mídia digital","Rádio/TV","Eventos","Brindes promocionais","Outro"]},
+  plano_investimentos:{label:"Está no plano anual de investimentos?", type:"select", opts:["Sim","Não"]},
+  demanda_essencial:  {label:"Demanda essencial?", type:"select", opts:["Sim","Não"]},
+  valor_orcamento:    {label:"Qual o valor aprovado em orçamento?", type:"text", hint:"Valor previsto/aprovado (ex: R$ 10.000,00)."},
+  cnpj_fornecedor:    {label:"Informe o CNPJ do fornecedor", type:"text", placeholder:"00.000.000/0000-00", mask:"cnpj"},
+  numero_requisicao:  {label:"Informe o número da requisição (se houver)", type:"text"},
+  razao_social:       {label:"Informe a razão social do fornecedor", type:"text"},
+  natureza_essencial: {label:"Fornecedor de natureza essencial", type:"select", opts:["Sim","Não"]}
+};
+const OPCIONAIS = new Set(["numero_requisicao"]);
+
+/* ================= SEÇÕES + ITENS (achatado, 1 clique) ================= */
+const SECOES = [
+  {tag:"Cadastro", desc:"Novo fornecedor", itens:[
+    {rotulo:"Cadastro de Fornecedor", ico:"????", caminho:"Compras » Cadastro de Fornecedor", comum:true,
+      campos:["razao_social","cnpj_fornecedor","natureza_essencial"]}
+  ]},
+  {tag:"Material", desc:"Compra de bens e materiais", itens:[
+    {rotulo:"Ativo", ico:"?????", caminho:"Compras » Material » Ativo", comum:true,
+      campos:["data_necessidade","local","plano_investimentos","cnpj_fornecedor","numero_requisicao"]},
+    {rotulo:"Uso e Consumo", ico:"????", caminho:"Compras » Material » Uso e Consumo", comum:true,
+      campos:["data_necessidade","local","valor_orcamento","cnpj_fornecedor","numero_requisicao"]},
+    {rotulo:"Brinde / Doação", ico:"????", caminho:"Compras » Material » Brinde/Doação", comum:false,
+      campos:["data_necessidade","local","valor_orcamento","cnpj_fornecedor","numero_requisicao"]},
+    {rotulo:"Obra (material)", ico:"????", caminho:"Compras » Material » Obra", comum:false,
+      campos:["data_necessidade","local","valor_orcamento","cnpj_fornecedor","numero_requisicao"]}
+  ]},
+  {tag:"Serviço", desc:"Contratação de serviços", itens:[
+    {rotulo:"Licença — Aquisição", ico:"????", caminho:"Compras » Serviço » Licença » Aquisição", comum:true,
+      campos:["data_necessidade","local","valor_orcamento","cnpj_fornecedor","numero_requisicao"]},
+    {rotulo:"Licença — Renovação", ico:"????", caminho:"Compras » Serviço » Licença » Renovação", comum:true,
+      campos:["data_necessidade","data_expiracao","local","valor_orcamento","cnpj_fornecedor","numero_requisicao"]},
+    {rotulo:"Manutenção", ico:"????", caminho:"Compras » Serviço » Manutenção", comum:true,
+      campos:["data_necessidade","prazo_execucao","local","valor_orcamento","cnpj_fornecedor","numero_requisicao"]},
+    {rotulo:"Frete", ico:"????", caminho:"Compras » Serviço » Frete", comum:true,
+      campos:["data_necessidade","prazo_execucao","local","valor_orcamento","cnpj_fornecedor","numero_requisicao"]},
+    {rotulo:"Consultoria e Treinamento", ico:"????", caminho:"Compras » Serviço » Consultoria e Treinamento", comum:false,
+      campos:["data_necessidade","local","valor_orcamento","cnpj_fornecedor","numero_requisicao"]},
+    {rotulo:"Locação", ico:"????", caminho:"Compras » Serviço » Locação", comum:false,
+      campos:["data_necessidade","periodo_locacao","local","valor_orcamento","cnpj_fornecedor","demanda_essencial","numero_requisicao"]},
+    {rotulo:"Obra (serviço)", ico:"????", caminho:"Compras » Serviço » Obra", comum:false,
+      campos:["data_necessidade","prazo_execucao","local","valor_orcamento","cnpj_fornecedor","numero_requisicao"]},
+    {rotulo:"Hospedagem", ico:"????", caminho:"Compras » Serviço » Hospedagem", comum:false,
+      campos:["data_necessidade","demanda_essencial","local","valor_orcamento","cnpj_fornecedor","numero_requisicao"]},
+    {rotulo:"Feira & Evento", ico:"????", caminho:"Compras » Serviço » Feira & Evento", comum:false,
+      campos:["data_necessidade","local","valor_orcamento","cnpj_fornecedor","numero_requisicao"]},
+    {rotulo:"Publicidade e Propaganda", ico:"????", caminho:"Compras » Serviço » Publicidade e Propaganda", comum:false,
+      campos:["data_necessidade","tipo_servico","local","valor_orcamento","cnpj_fornecedor","numero_requisicao"]}
+  ]}
+];
+
+const $ = s=>document.querySelector(s);
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;};
+let selecionado=null;
+
+/* ---------- render das seções de cards ---------- */
+function montarSecoes(){
+  const box=$("#secoes"); box.innerHTML="";
+  SECOES.forEach(sec=>{
+    const wrap=el("div","secao");
+    const head=el("div","secao-head");
+    head.appendChild(el("span","tag",sec.tag));
+    head.appendChild(el("span","desc",sec.desc));
+    wrap.appendChild(head);
+    const cards=el("div","cards");
+    sec.itens.forEach(it=>{
+      const c=el("div","opt"); c.dataset.rot=it.rotulo;
+      if(it.comum) c.appendChild(el("span","star","?"));
+      c.appendChild(el("span","ico",it.ico));
+      c.appendChild(el("span","nome",it.rotulo));
+      c.onclick=()=>escolher(it,c);
+      cards.appendChild(c);
+    });
+    wrap.appendChild(cards);
+    box.appendChild(wrap);
+  });
+}
+
+/* ---------- escolher item ? monta formulário ---------- */
+function escolher(it,cardEl){
+  selecionado=it;
+  document.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel"));
+  if(cardEl) cardEl.classList.add("sel");
+  $("#selVal").textContent=it.caminho;
+  const extras=$("#extras"); extras.innerHTML="";
+  it.campos.forEach(id=>{
+    const cfg=CAMPOS[id], req=!OPCIONAIS.has(id);
+    const w=el("div","field"); w.dataset.campo=id;
+    const lab=el("label"); lab.setAttribute("for","f_"+id);
+    lab.innerHTML=cfg.label+(req?' <span class="req">*</span>':' <small>(opcional)</small>');
+    w.appendChild(lab);
+    let input;
+    if(cfg.type==="select"){ input=el("select"); input.appendChild(new Option("Selecione...","")); cfg.opts.forEach(o=>input.appendChild(new Option(o,o))); }
+    else{ input=el("input"); input.type=cfg.type||"text"; if(cfg.min!=null)input.min=cfg.min; if(cfg.placeholder)input.placeholder=cfg.placeholder; }
+    input.id="f_"+id; if(req)input.dataset.req="1"; if(cfg.mask)input.dataset.mask=cfg.mask;
+    w.appendChild(input);
+    if(cfg.hint)w.appendChild(el("small",null,cfg.hint));
+    w.appendChild(el("span","errmsg","Campo obrigatório."));
+    extras.appendChild(w);
+  });
+  aplicarMascaras();
+  $("#form").classList.remove("hidden");
+  $("#saida").innerHTML="";
+  $("#form").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function aplicarMascaras(){
+  document.querySelectorAll('[data-mask="cnpj"]').forEach(inp=>{
+    inp.oninput=()=>{ let v=inp.value.replace(/\D/g,"").slice(0,14);
+      v=v.replace(/^(\d{2})(\d)/,"$1.$2").replace(/^(\d{2})\.(\d{3})(\d)/,"$1.$2.$3")
+         .replace(/\.(\d{3})(\d)/,".$1/$2").replace(/(\d{4})(\d)/,"$1-$2"); inp.value=v; };
+  });
+}
+
+$("#btnTrocar").onclick=()=>{ selecionado=null; $("#form").classList.add("hidden"); document.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel")); $("#cardCat").scrollIntoView({behavior:"smooth"}); };
+
+/* ================= VALIDAÇÃO / PAYLOAD / INTEGRAÇÃO ================= */
+function coletar(){
+  const d={ tipo:"Compras", categoria:selecionado.caminho, rotulo:selecionado.rotulo,
+    descricao:$("#descricao").value.trim(),
+    enviar_email_cliente:$("#enviarEmail").checked, manter_grupo_atual:$("#manterGrupo").checked,
+    campos_extras:{} };
+  selecionado.campos.forEach(id=>{ d.campos_extras[id]={rotulo:CAMPOS[id].label, valor:($("#f_"+id).value||"").trim()}; });
+  d.gerado_em=new Date().toISOString();
+  return d;
+}
+function validar(){
+  let ok=true;
+  document.querySelectorAll(".field").forEach(f=>f.classList.remove("err"));
+  document.querySelectorAll("#form [data-req]").forEach(inp=>{
+    if(!inp.value||!inp.value.trim()){ inp.classList.add("invalid"); const f=inp.closest(".field"); if(f)f.classList.add("err"); if(ok)inp.focus(); ok=false; }
+    else inp.classList.remove("invalid");
+  });
+  return ok;
+}
+$("#form").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!validar()){ $("#saida").innerHTML='<div class="banner warn">? Preencha os campos obrigatórios destacados.</div>'; return; }
+  enviarChamado(coletar());
+});
+
+/* ---- Integração: preencha ENDPOINT para conectar à API/webhook do DeskManager.
+   Vazio = modo offline (gera payload em tela). ---- */
+const ENDPOINT = "";
+async function enviarChamado(payload){
+  const saida=$("#saida");
+  if(!ENDPOINT){
+    saida.innerHTML='<div class="banner ok">? Chamado validado. Payload pronto para envio/integração.</div>'+
+      '<div class="actions" style="margin:0 0 12px"><button type="button" class="btn btn-ghost" id="btnCopiar">Copiar JSON</button>'+
+      '<button type="button" class="btn btn-ghost" id="btnBaixar">Baixar JSON</button></div>'+
+      '<pre>'+JSON.stringify(payload,null,2)+'</pre>';
+    $("#btnCopiar").onclick=()=>{navigator.clipboard.writeText(JSON.stringify(payload,null,2));$("#btnCopiar").textContent="Copiado!";};
+    $("#btnBaixar").onclick=()=>{const b=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="chamado-compras.json";a.click();};
+    window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"}); return;
+  }
+  try{
+    saida.innerHTML='<div class="banner">Enviando...</div>';
+    const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"/*,"Authorization":"Bearer SEU_TOKEN"*/},body:JSON.stringify(payload)});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    const resp=await r.json().catch(()=>({}));
+    saida.innerHTML='<div class="banner ok">? Chamado aberto'+(resp.id?(" (nº "+resp.id+")"):"")+'.</div>';
+  }catch(err){ saida.innerHTML='<div class="banner warn">? Falha ao enviar: '+err.message+'.</div>'; }
+}
+
+$("#btnLimpar").onclick=()=>{
+  $("#descricao").value=""; $("#enviarEmail").checked=true; $("#manterGrupo").checked=false;
+  document.querySelectorAll("#extras input,#extras select").forEach(i=>i.value="");
+  document.querySelectorAll(".field").forEach(f=>f.classList.remove("err"));
+  document.querySelectorAll(".invalid").forEach(i=>i.classList.remove("invalid"));
+  $("#saida").innerHTML="";
+};
+
+/* start */
+montarSecoes();
+</script>
+</body>
+</html>

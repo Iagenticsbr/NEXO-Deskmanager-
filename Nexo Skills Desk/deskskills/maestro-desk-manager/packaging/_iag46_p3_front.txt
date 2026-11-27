@@ -1,0 +1,6 @@
+BACKUP salvo em backups\IAG46-P3-8474-20260930T163132
+HTML/JS do Portal do Fornecedor substituido totalmente (nova versao com planilha)
+TRAVA_OK: apenas PARSE_Page_Html mudou
+TRAVA_OK: round-trip base64(urlencode(json)) confere. len_b64=120928
+TENTATIVA 1 -> 200 (resp=8474)
+VERIFICACAO: sem_urgencia=True tem_planilha=True

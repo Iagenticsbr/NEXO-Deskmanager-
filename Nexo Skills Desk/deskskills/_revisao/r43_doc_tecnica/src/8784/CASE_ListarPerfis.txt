@@ -1,0 +1,4 @@
+{
+ "name": "CASE_ListarPerfis",
+ "statement": "{{BEGIN_init.acao}}=\"ListarPerfis\""
+}

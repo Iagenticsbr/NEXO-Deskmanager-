@@ -1,0 +1,4 @@
+{
+ "name": "CASE_ListarTemplatesSetup",
+ "statement": "{{BEGIN_init.acao}}=\"ListarTemplatesSetup\""
+}

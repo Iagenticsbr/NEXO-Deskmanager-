@@ -1,0 +1,8 @@
+{
+  "chave_cliente_teste": "23",
+  "achou_por_categoria": true,
+  "achou_por_nome": true,
+  "achou_por_cnpj": true,
+  "consultar_cnpj_preencheu_certo": true,
+  "erro_sem_filtro_ok": true
+}

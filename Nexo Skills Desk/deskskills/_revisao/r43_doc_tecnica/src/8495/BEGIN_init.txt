@@ -1,0 +1,33 @@
+{
+ "name": "BEGIN_init",
+ "response_model": {
+  "acao": "Ping",
+  "chaveRFQ": "",
+  "chaveProposta": "",
+  "chaveOC": "",
+  "chaveFornecedorRFQ": "",
+  "aprovador": "",
+  "nome": "",
+  "assunto": "",
+  "corpo": "",
+  "categoria": "",
+  "ativo": "",
+  "chave": "",
+  "excluir": "",
+  "email_envio": "",
+  "prazo_resposta": "",
+  "min_cotacoes": "",
+  "peso_preco": "",
+  "peso_prazo": "",
+  "peso_condicoes": "",
+  "fup_intervalo": "",
+  "fup_max": "",
+  "erp_endpoint": "",
+  "erp_auth": "",
+  "instrucoes_mapa": "",
+  "from": "",
+  "to": "",
+  "subject": "",
+  "body": ""
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "tid": 44,
+ "titulo": "NexoSpend NF - Configuracoes",
+ "colunas": [
+  {
+   "campo": "Campo26",
+   "rotulo": "chave",
+   "descricao": "nome da configuracao"
+  },
+  {
+   "campo": "Campo27",
+   "rotulo": "valor_json",
+   "descricao": "valor (JSON)"
+  },
+  {
+   "campo": "Campo28",
+   "rotulo": "alterado_por",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo29",
+   "rotulo": "alterado_em",
+   "descricao": ""
+  }
+ ],
+ "registros": 6
+}

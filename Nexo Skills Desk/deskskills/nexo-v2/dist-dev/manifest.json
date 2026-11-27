@@ -1,0 +1,35 @@
+{
+  "alcada": {
+    "kb": 56.1,
+    "b64_urlenc_kb": 111.4
+  },
+  "config": {
+    "kb": 65.6,
+    "b64_urlenc_kb": 131.6
+  },
+  "form-rc": {
+    "kb": 72.4,
+    "b64_urlenc_kb": 144.2,
+    "lzss_b64_kb": 40.2
+  },
+  "fornecedor": {
+    "kb": 47.8,
+    "b64_urlenc_kb": 92.8
+  },
+  "rfq": {
+    "kb": 82.0,
+    "b64_urlenc_kb": 168.7
+  },
+  "shell": {
+    "kb": 25.9,
+    "b64_urlenc_kb": 50.6
+  },
+  "spend": {
+    "kb": 54.4,
+    "b64_urlenc_kb": 108.3
+  },
+  "torre": {
+    "kb": 25.7,
+    "b64_urlenc_kb": 49.8
+  }
+}

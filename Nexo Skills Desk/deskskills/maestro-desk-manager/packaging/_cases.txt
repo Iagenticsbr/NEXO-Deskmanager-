@@ -1,0 +1,11 @@
+===== CASE_EnviarNegociacao =====
+  [name] CASE_EnviarNegociacao
+  [statement] {{BEGIN_init.acao}}="EnviarNegociacao"
+
+===== CASE_FUP =====
+  [name] CASE_FUP
+  [statement] {{BEGIN_init.acao}}="FUP"
+
+===== CASE_ConfirmarAceite =====
+  [name] CASE_ConfirmarAceite
+  [statement] {{BEGIN_init.acao}}="ConfirmarAceite"

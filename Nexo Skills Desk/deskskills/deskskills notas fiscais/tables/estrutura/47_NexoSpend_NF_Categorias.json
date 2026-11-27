@@ -1,0 +1,57 @@
+{
+ "tid": 47,
+ "titulo": "NexoSpend NF - Categorias",
+ "colunas": [
+  {
+   "campo": "Campo26",
+   "rotulo": "categoria",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo27",
+   "rotulo": "subcategoria",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo28",
+   "rotulo": "descricao",
+   "descricao": "uma linha"
+  },
+  {
+   "campo": "Campo29",
+   "rotulo": "exemplos",
+   "descricao": "exemplos de itens"
+  },
+  {
+   "campo": "Campo30",
+   "rotulo": "ncm_prefixos",
+   "descricao": "prefixos NCM separados por virgula"
+  },
+  {
+   "campo": "Campo31",
+   "rotulo": "servico_codigos",
+   "descricao": "codigos de servico (LC116/cTribNac) separados por virgula"
+  },
+  {
+   "campo": "Campo32",
+   "rotulo": "cnae_prefixos",
+   "descricao": "prefixos CNAE do fornecedor"
+  },
+  {
+   "campo": "Campo33",
+   "rotulo": "natureza",
+   "descricao": "servico | mercadoria"
+  },
+  {
+   "campo": "Campo34",
+   "rotulo": "ativa",
+   "descricao": "S/N"
+  },
+  {
+   "campo": "Campo35",
+   "rotulo": "palavras",
+   "descricao": "palavras-chave separadas por virgula"
+  }
+ ],
+ "registros": 40
+}

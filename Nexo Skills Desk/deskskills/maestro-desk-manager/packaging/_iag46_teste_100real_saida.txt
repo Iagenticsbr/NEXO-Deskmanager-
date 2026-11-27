@@ -1,0 +1,19 @@
+== 1. Criando 100 linhas de RFQ (tabela 26) direto, mesmo pacote RFQ-TESTE100REAL1790794294 ==
+Criadas 100 linhas de RFQ.
+
+== 2. Convidando fornecedor direto na tabela 6 (Campo26 = pacote, sem sufixo) ==
+Convite criado, chave=1233 token=teste100tokenacesso1790794294
+
+== 3. Montando itens_json com as 100 chaves REAIS do pacote ==
+Tamanho do itens_json: 22979 bytes
+Tamanho do payload HTTP completo: 25532 bytes
+
+== 4. Enviando a proposta com 100 itens reais via 8474 ==
+Resposta: {"ok": "S", "erro": "", "chave_proposta": "1234", "atualizada": "N", "anexo": "N", "anexo_tipo": "", "anexo_analisado": "N"}
+
+Envio com 100 itens reais teve sucesso? True
+
+== 5. Confirmando gravacao (tabela 7, Campo45) ==
+Campo45 gravado, tamanho: 24752 bytes (limite no codigo: 4000 bytes, truncado com [:4000])
+Itens realmente gravados dentro de Campo45: 100 de 100 enviados
+Status gravado (Campo33): Enviada

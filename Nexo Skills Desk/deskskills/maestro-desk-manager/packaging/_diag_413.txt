@@ -1,0 +1,20 @@
+== FASE A (detalhe do 413) ==
+chave=8276 b64=187924 status=200 server=None
+chave=8495 b64=195320 status=200 server=None
+chave=8238 b64=254424 status=200 server=None
+chave=8162 b64=190744 status=413 server=Apache
+   headers={"Cache-control": "no-cache=\"set-cookie\"", "Content-Type": "text/html; charset=iso-8859-1", "Date": "Mon, 28 Sep 2026 14:44:11 GMT", "Server": "Apache", "Set-Cookie": "AWSELBCORS=B53D4D870483A9254CB7E476CD25F6B9594C8285A2BBB8A6F7349A24FA985A2AFDE3BB3A4FF11924D797FB38F4BE421043BC068EBE1EF0E99370C8B6CFDA4328C830E31427;PATH=/;MAX-AGE=2592000;SECURE;SAMESITE=None", "Content-Length": "316", "Connection": "Close"}
+   errbody=<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<html><head>
+<title>413 Request Entity Too Large</title>
+</head><body>
+<h1>Request Entity Too Large</h1>
+The requested resource does not allow request data with POST requests, or the amount of data provided in
+the request exceeds the capacity limit.
+</body></html>
+
+
+== FASE B (repeticao / intermitencia) ==
+chave=8276 b64=187924  200=8 413=0  seq=[200, 200, 200, 200, 200, 200, 200, 200]
+chave=8495 b64=195320  200=3 413=5  seq=[413, 200, 200, 413, 413, 413, 413, 200]
+chave=8238 b64=254424  200=0 413=8  seq=[413, 413, 413, 413, 413, 413, 413, 413]

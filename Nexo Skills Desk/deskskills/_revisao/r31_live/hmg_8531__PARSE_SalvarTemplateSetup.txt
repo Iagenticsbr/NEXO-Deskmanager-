@@ -1,0 +1,50 @@
+#python,resultado!
+def logica(memoria):
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid, q=""):
+  import requests
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def _put(H, tid, row):
+  import requests
+  return requests.put("https://api.desk.ms/TablesMaestro%d" % tid, headers=H, json={"TTableMaestro": row}, timeout=30)
+
+ import json as _j, datetime
+ b = memoria.get("BEGIN_init", {})
+ H = _api(memoria)
+ out = {"ok": "N", "erro": ""}
+ try:
+  nome = str(b.get("nomeTemplate", "")).strip()
+  categoria = str(b.get("categoriaTemplate", "")).strip()
+  setup_json = str(b.get("setup", "")).strip()
+  chave_edicao = str(b.get("chaveTemplate", "")).strip()
+  if not nome:
+   out["erro"] = "nomeTemplate obrigatorio"
+   return out
+  if not setup_json:
+   out["erro"] = "setup obrigatorio (JSON)"
+   return out
+  try:
+   _j.loads(setup_json)
+  except Exception:
+   out["erro"] = "setup nao e um JSON valido"
+   return out
+  agora = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+  row = {"Chave": chave_edicao, "Campo26": nome, "Campo27": categoria, "Campo28": setup_json, "Campo29": "S"}
+  if not chave_edicao:
+   row["Campo30"] = agora
+  r = _put(H, 27, row)
+  out["ok"] = "S" if r.status_code == 200 else "N"
+  if r.status_code == 200 and not chave_edicao:
+   out["chave"] = r.text.strip().strip('"')
+  if r.status_code != 200:
+   out["erro"] = "Falha ao gravar template (%d)" % r.status_code
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

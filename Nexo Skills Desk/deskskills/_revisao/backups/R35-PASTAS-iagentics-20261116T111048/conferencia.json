@@ -1,0 +1,54 @@
+{
+ "falhas": [],
+ "pastas": [
+  {
+   "Chave": 3,
+   "Nome": "DeskMail",
+   "Caminho": "DeskMail",
+   "Nivel": 0,
+   "PastaPai": 0
+  },
+  {
+   "Chave": 1,
+   "Nome": "Ferramentas",
+   "Caminho": "Ferramentas",
+   "Nivel": 0,
+   "PastaPai": 0
+  },
+  {
+   "Chave": 4,
+   "Nome": "GA - Gestão de Ativos",
+   "Caminho": "GA - Gestão de Ativos",
+   "Nivel": 0,
+   "PastaPai": 0
+  },
+  {
+   "Chave": 5,
+   "Nome": "Nexo Compras",
+   "Caminho": "Nexo Compras",
+   "Nivel": 0,
+   "PastaPai": 0
+  },
+  {
+   "Chave": 6,
+   "Nome": "Nexo Manager",
+   "Caminho": "Nexo Manager",
+   "Nivel": 0,
+   "PastaPai": 0
+  },
+  {
+   "Chave": 7,
+   "Nome": "NexoSpend NF",
+   "Caminho": "NexoSpend NF",
+   "Nivel": 0,
+   "PastaPai": 0
+  },
+  {
+   "Chave": 2,
+   "Nome": "VOT - Nexo Gestão de Ativos",
+   "Caminho": "VOT - Nexo Gestão de Ativos",
+   "Nivel": 0,
+   "PastaPai": 0
+  }
+ ]
+}

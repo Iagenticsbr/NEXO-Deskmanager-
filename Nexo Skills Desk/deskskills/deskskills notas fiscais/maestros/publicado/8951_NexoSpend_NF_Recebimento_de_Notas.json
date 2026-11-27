@@ -1,0 +1,31 @@
+{
+ "chave": "8951",
+ "nome": "NexoSpend NF - Recebimento de Notas",
+ "descricao": "Le NF-e, NFS-e, invoice e PDF; confere, decide o que e gasto, cadastra fornecedor, converte moeda e classifica cada item.",
+ "papel": "recebimento",
+ "fluxo": {
+  "config": [
+   {
+    "name": "BEGIN_init",
+    "response_model": []
+   },
+   {
+    "name": "PARSE_Authorization",
+    "jsonata": "{\n  \"Authorization\":{{CRON_nexospend_auth.access_token}}\n}",
+    "response_model": {
+     "Authorization": ""
+    }
+   },
+   {
+    "name": "PARSE_Recebimento",
+    "jsonata": "<codigo montado por tools/deploy.py a partir de maestros/recebimento.py (57176 bytes)>",
+    "response_model": {}
+   }
+  ],
+  "tree": "BEGIN_init;BEGIN_init.PARSE_Authorization;BEGIN_init.PARSE_Authorization.PARSE_Recebimento;",
+  "constants": [],
+  "cron": [
+   "CRON_nexospend_auth"
+  ]
+ }
+}

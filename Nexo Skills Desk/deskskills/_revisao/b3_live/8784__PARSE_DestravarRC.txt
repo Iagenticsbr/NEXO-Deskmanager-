@@ -1,0 +1,188 @@
+#python,resultado!
+def logica(memoria):
+ def _nx_guard(memoria, nivel):
+  import base64, hmac, hashlib, json, time, requests
+  b = memoria.get("BEGIN_init", {}) or {}
+  cfg = memoria.get("PARSE_Config28", {}) or {}
+  sec = str(cfg.get("nx_secret") or "")
+  def negar(m):
+   return {"ok": "N", "erro": m}
+  ctx = str(b.get("ctx") or "")
+  if not sec or "." not in ctx:
+   return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+  part, sig = ctx.rsplit(".", 1)
+  esp = base64.urlsafe_b64encode(hmac.new(sec.encode(), ("nx1." + part).encode(), hashlib.sha256).digest()).decode().rstrip("=")
+  if not hmac.compare_digest(esp, sig):
+   return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+  try:
+   d = json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)).decode())
+  except Exception:
+   return negar("Sessao invalida. Abra esta tela pelo menu do Nexo.")
+  if int(d.get("x", 0)) < time.time():
+   return negar("Sessao expirada. Recarregue o Nexo (F5).")
+  email = str(d.get("e", "")).strip().lower()
+  perfis = set()
+  alias = ""
+  if email in [x.strip().lower() for x in str(cfg.get("nx_masters") or "").split(",") if x.strip()]:
+   perfis.add("master")
+  H = {"Authorization": memoria.get("PARSE_Authorization", {}).get("Authorization", ""), "Content-Type": "application/json"}
+  try:
+   r = requests.post("https://api.desk.ms/TablesMaestro21/lista", headers=H, json={"Pesquisa": "PERFIL:" + email, "Ativo": "1"}, timeout=30)
+   linhas = [x for x in ((r.json() or {}).get("root") or []) if x.get("Campo27") == "PerfilAcesso" and str(x.get("Campo26", "")) == "PERFIL:" + email]
+   linhas.sort(key=lambda x: (str(x.get("Campo29", "")), int(x.get("Chave") or 0)))
+   if linhas:
+    dd = json.loads(linhas[-1].get("Campo31") or "{}")
+    if str(dd.get("ativo", "S")).upper() != "N":
+     perfis.update([p for p in (dd.get("perfis") or []) if p in ("master", "comprador", "gestor", "superaprovador")])
+    alias = str(dd.get("alias") or "").strip()
+  except Exception:
+   pass
+  ok = (nivel == "qualquer") or (nivel in perfis) or ("master" in perfis and nivel == "superaprovador")
+  if not ok:
+   return negar("Voce nao tem permissao para esta acao.")
+  b["por"] = str(d.get("n", "")).strip()[:80]
+  b["_email"] = email
+  b["_nome"] = str(d.get("n", "")).strip()
+  b["_alias"] = alias
+  b["_perfis"] = sorted(perfis)
+  return True
+
+ r = _nx_guard(memoria, 'superaprovador')
+ if r is not True:
+  return r
+ import requests, json as _j, datetime
+ b = memoria.get("BEGIN_init", {})
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ T21 = "https://api.desk.ms/TablesMaestro21"
+ out = {"ok": "N", "erro": "", "notificacao": ""}
+ try:
+  pacote = str(b.get("rc_pacote") or b.get("pacote") or "").strip()
+  decisao = str(b.get("decisao") or "").strip().lower()
+  justificativa = str(b.get("justificativa") or "").strip()
+  reatribuir_para = str(b.get("reatribuir_para") or "").strip()
+  quem = str(b.get("_nome") or b.get("_alias") or b.get("por") or "").strip()
+  meu_email = str(b.get("_email") or "").strip().lower()
+  if not pacote:
+   out["erro"] = "Informe a RC/pacote."
+   return out
+  if decisao not in ("aprovar", "reprovar", "reatribuir"):
+   out["erro"] = "Decisao invalida (aprovar/reprovar/reatribuir)."
+   return out
+  if not justificativa:
+   out["erro"] = "A justificativa e obrigatoria."
+   return out
+  if decisao == "reatribuir" and not reatribuir_para:
+   out["erro"] = "Informe para quem reatribuir."
+   return out
+  r1 = requests.post("https://api.desk.ms/TablesMaestro1/lista", headers=H, json={"Pesquisa": pacote, "Ativo": "1"}, timeout=30)
+  rows = [x for x in ((r1.json() or {}).get("root") or []) if str(x.get("Campo52") or x.get("Campo26")) == pacote]
+  if not rows:
+   out["erro"] = "RC/pacote nao encontrado."
+   return out
+  sol_email = str(rows[0].get("Campo51", "")).strip().lower()
+  sol_nome = str(rows[0].get("Campo32", "")).strip().lower()
+  if meu_email and meu_email == sol_email:
+   out["erro"] = "O superaprovador nao pode aprovar a propria demanda."
+   return out
+  if quem and quem.strip().lower() == sol_nome:
+   out["erro"] = "O superaprovador nao pode aprovar a propria demanda."
+   return out
+  # aprovador original (efetivo) para notificar
+  r2 = requests.post(T21 + "/lista", headers=H, json={"Pesquisa": pacote, "Ativo": "1"}, timeout=30)
+  evs = sorted([x for x in ((r2.json() or {}).get("root") or []) if str(x.get("Campo26")) == pacote], key=lambda x: str(x.get("Campo29", "")))
+  original = ""
+  for a in evs:
+   if str(a.get("Campo27")) == "AprovadorIndicadoPendente":
+    original = a.get("Campo28", "")
+   elif str(a.get("Campo27")) == "Delegacao":
+    try:
+     original = _j.loads(a.get("Campo31") or "{}").get("delegado_para", original)
+    except Exception:
+     pass
+  agora = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+  if decisao == "reatribuir":
+   # novo aprovador indicado + mantem pendente
+   requests.put(T21, headers=H, json={"TTableMaestro": {"Chave": "", "Campo26": pacote, "Campo27": "AprovadorIndicadoPendente",
+    "Campo28": reatribuir_para, "Campo29": agora, "Campo30": "", "Campo31": _j.dumps({"reatribuido_por_superaprovador": quem}, ensure_ascii=False)}}, timeout=30)
+   novo_status = "Aguardando Aprovador Indicado"
+   det = {"decisao": "reatribuido", "reatribuido": reatribuir_para}
+  elif decisao == "aprovar":
+   novo_status = "Aberto"
+   det = {"decisao": "aprovado"}
+  else:
+   novo_status = "Reprovado pelo Aprovador Indicado"
+   det = {"decisao": "reprovado"}
+  for row in rows:
+   up = dict(row)
+   up["Campo33"] = novo_status
+   if decisao == "reprovar":
+    up["Campo49"] = (("Reprovado por superaprovador: " + justificativa + " | ") + str(row.get("Campo49") or ""))[:2000]
+   requests.put("https://api.desk.ms/TablesMaestro1", headers=H, json={"TTableMaestro": up}, timeout=30)
+  # trilha com destaque
+  requests.put(T21, headers=H, json={"TTableMaestro": {"Chave": "", "Campo26": pacote, "Campo27": "RCDestravada",
+   "Campo28": quem, "Campo29": agora, "Campo30": justificativa,
+   "Campo31": _j.dumps(dict(det, aprovador_original=original, destaque="aprovado por superaprovador" if decisao == "aprovar" else ("reatribuido por superaprovador" if decisao == "reatribuir" else "reprovado por superaprovador")), ensure_ascii=False)}}, timeout=30)
+  # notificar aprovador original: SMTP se existir, senao aviso na trilha
+  notif = "trilha"
+  smtp = None
+  try:
+   rs = requests.post("https://api.desk.ms/TablesMaestro4/lista", headers=H, json={"Pesquisa": "", "Ativo": "1"}, timeout=30)
+   contas = [x for x in ((rs.json() or {}).get("root") or [])]
+   if contas:
+    smtp = contas[0]
+  except Exception:
+   smtp = None
+  email_orig = ""
+  try:
+   rp = requests.post(T21 + "/lista", headers=H, json={"Pesquisa": "PERFIL:", "Ativo": "1"}, timeout=30)
+   for x in ((rp.json() or {}).get("root") or []):
+    if str(x.get("Campo27")) == "PerfilAcesso":
+     try:
+      dd = _j.loads(x.get("Campo31") or "{}")
+     except Exception:
+      dd = {}
+     if str(dd.get("nome", "")).strip().lower() == str(original).strip().lower() or str(dd.get("alias", "")).strip().lower() == str(original).strip().lower():
+      email_orig = str(x.get("Campo26", ""))[7:]
+      break
+  except Exception:
+   pass
+  enviado = False
+  if smtp and email_orig:
+   try:
+    import smtplib
+    from email.mime.text import MIMEText
+    srv = str(smtp.get("Campo27") or smtp.get("Campo1") or "")
+    porta = int(str(smtp.get("Campo28") or smtp.get("Campo2") or "587") or "587")
+    usr = str(smtp.get("Campo29") or smtp.get("Campo3") or "")
+    pwd = str(smtp.get("Campo30") or smtp.get("Campo4") or "")
+    frm = str(smtp.get("Campo31") or usr)
+    if srv and usr:
+     msg = MIMEText("A requisicao %s foi %s pelo superaprovador %s. Justificativa: %s" % (pacote, det.get("decisao"), quem, justificativa), "plain", "utf-8")
+     msg["Subject"] = "[Nexo] RC %s destravada pelo superaprovador" % pacote
+     msg["From"] = frm
+     msg["To"] = email_orig
+     s = smtplib.SMTP(srv, porta, timeout=20)
+     try:
+      s.starttls()
+     except Exception:
+      pass
+     if pwd:
+      s.login(usr, pwd)
+     s.sendmail(frm, [email_orig], msg.as_string())
+     s.quit()
+     enviado = True
+     notif = "email"
+   except Exception as e2:
+    enviado = False
+    notif = "trilha"
+  # aviso na trilha sempre (fallback e tambem registro)
+  requests.put(T21, headers=H, json={"TTableMaestro": {"Chave": "", "Campo26": pacote, "Campo27": "AvisoSuperaprovador",
+   "Campo28": quem, "Campo29": agora, "Campo30": ("notificado por e-mail" if enviado else "aviso registrado na trilha (sem SMTP)"),
+   "Campo31": _j.dumps({"aprovador_original": original, "email_original": email_orig, "decisao": det.get("decisao"), "via": notif}, ensure_ascii=False)}}, timeout=30)
+  out["notificacao"] = notif
+  out["ok"] = "S"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

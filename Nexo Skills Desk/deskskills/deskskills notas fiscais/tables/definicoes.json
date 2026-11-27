@@ -1,0 +1,570 @@
+{
+ "_padrao": "Titulo = 'NexoSpend NF - <o que guarda>'. Colunas sempre text (numeros gravados como texto com ponto decimal). Campos *_json longos sao gravados comprimidos (prefixo 'z:' + zlib/base64url).",
+ "tables": [
+  {
+   "id": "notas",
+   "titulo": "NexoSpend NF - Notas",
+   "anexo": "N",
+   "colunas": [
+    [
+     "chave_unica",
+     "chave de acesso (44) / id NFS-e / hash fornecedor+numero+data+valor"
+    ],
+    [
+     "tipo",
+     "NF-e | NFS-e | Invoice | PDF | ERP"
+    ],
+    [
+     "numero",
+     "numero da nota"
+    ],
+    [
+     "serie",
+     "serie"
+    ],
+    [
+     "data_emissao",
+     "AAAA-MM-DD"
+    ],
+    [
+     "fornecedor_doc",
+     "CNPJ/CPF/identificador estrangeiro (so digitos/letras)"
+    ],
+    [
+     "fornecedor_nome",
+     "razao social do fornecedor"
+    ],
+    [
+     "comprador_doc",
+     "CNPJ da entidade compradora"
+    ],
+    [
+     "pais_fornecedor",
+     "pais do fornecedor"
+    ],
+    [
+     "moeda",
+     "BRL, USD, EUR..."
+    ],
+    [
+     "valor_total",
+     "valor total na moeda original"
+    ],
+    [
+     "taxa_brl",
+     "taxa moeda->BRL (PTAX venda do dia util anterior)"
+    ],
+    [
+     "data_taxa",
+     "data da PTAX usada"
+    ],
+    [
+     "valor_brl",
+     "valor total em BRL"
+    ],
+    [
+     "status",
+     "no_gasto | fora | revisao | problema | cancelada | conferencia"
+    ],
+    [
+     "motivo",
+     "motivo (fora do gasto / problema)"
+    ],
+    [
+     "origens",
+     "lista JSON de origens (Upload, E-mail, ERP, Busca automatica)"
+    ],
+    [
+     "dados_json",
+     "itens, totais, impostos, pagamento (comprimido)"
+    ],
+    [
+     "historico_json",
+     "historico da nota (comprimido)"
+    ],
+    [
+     "recebida_em",
+     "AAAA-MM-DD HH:MM:SS"
+    ],
+    [
+     "situacao",
+     "autorizada | cancelada | denegada | sem_confirmacao"
+    ],
+    [
+     "alertas",
+     "lista JSON de alertas"
+    ],
+    [
+     "natureza",
+     "natureza da operacao"
+    ],
+    [
+     "valor_gasto_brl",
+     "parte da nota que entra no gasto, em BRL"
+    ],
+    [
+     "categoria_principal",
+     "categoria de maior valor"
+    ],
+    [
+     "arquivos_json",
+     "arquivos originais (XML/PDF) comprimidos, ate ~60 KB por nota"
+    ]
+   ]
+  },
+  {
+   "id": "fornecedores",
+   "titulo": "NexoSpend NF - Fornecedores",
+   "anexo": "N",
+   "colunas": [
+    [
+     "documento",
+     "CNPJ/CPF/identificador"
+    ],
+    [
+     "tipo_doc",
+     "CNPJ | CPF | EXT"
+    ],
+    [
+     "razao_social",
+     ""
+    ],
+    [
+     "nome_fantasia",
+     ""
+    ],
+    [
+     "cidade",
+     ""
+    ],
+    [
+     "uf",
+     ""
+    ],
+    [
+     "pais",
+     ""
+    ],
+    [
+     "atividade",
+     "atividade principal (CNAE)"
+    ],
+    [
+     "cnae",
+     "codigo CNAE"
+    ],
+    [
+     "porte",
+     ""
+    ],
+    [
+     "situacao_cadastral",
+     ""
+    ],
+    [
+     "tem_contrato",
+     "S/N"
+    ],
+    [
+     "contrato_vigencia",
+     "AAAA-MM-DD a AAAA-MM-DD"
+    ],
+    [
+     "estrategico",
+     "S/N (estrategico/fonte unica)"
+    ],
+    [
+     "enriquecido_em",
+     "data do enriquecimento com dados publicos"
+    ],
+    [
+     "observacao",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "categorias",
+   "titulo": "NexoSpend NF - Categorias",
+   "anexo": "N",
+   "colunas": [
+    [
+     "categoria",
+     ""
+    ],
+    [
+     "subcategoria",
+     ""
+    ],
+    [
+     "descricao",
+     "uma linha"
+    ],
+    [
+     "exemplos",
+     "exemplos de itens"
+    ],
+    [
+     "ncm_prefixos",
+     "prefixos NCM separados por virgula"
+    ],
+    [
+     "servico_codigos",
+     "codigos de servico (LC116/cTribNac) separados por virgula"
+    ],
+    [
+     "cnae_prefixos",
+     "prefixos CNAE do fornecedor"
+    ],
+    [
+     "natureza",
+     "servico | mercadoria"
+    ],
+    [
+     "ativa",
+     "S/N"
+    ],
+    [
+     "palavras",
+     "palavras-chave separadas por virgula"
+    ]
+   ]
+  },
+  {
+   "id": "regras",
+   "titulo": "NexoSpend NF - Regras de Classificacao",
+   "anexo": "N",
+   "colunas": [
+    [
+     "fornecedor_doc",
+     "documento do fornecedor (vazio = qualquer)"
+    ],
+    [
+     "item_norm",
+     "descricao padronizada do item (* = todos do fornecedor)"
+    ],
+    [
+     "categoria",
+     ""
+    ],
+    [
+     "subcategoria",
+     ""
+    ],
+    [
+     "criada_por",
+     ""
+    ],
+    [
+     "criada_em",
+     ""
+    ],
+    [
+     "ativa",
+     "S/N"
+    ],
+    [
+     "origem",
+     "correcao | manual"
+    ],
+    [
+     "aplicacoes",
+     "quantas vezes aplicada"
+    ]
+   ]
+  },
+  {
+   "id": "recomendacoes",
+   "titulo": "NexoSpend NF - Recomendacoes",
+   "anexo": "N",
+   "colunas": [
+    [
+     "escopo_id",
+     "tipo|fornecedor|subcategoria|item"
+    ],
+    [
+     "tipo",
+     "contrato | formalizar | tail | consolidar | preco | volume"
+    ],
+    [
+     "titulo",
+     ""
+    ],
+    [
+     "acao",
+     ""
+    ],
+    [
+     "porque",
+     ""
+    ],
+    [
+     "score",
+     "0-100"
+    ],
+    [
+     "prioridade",
+     "ALTA | MEDIA | BAIXA"
+    ],
+    [
+     "enderecavel_brl",
+     ""
+    ],
+    [
+     "economia_min_brl",
+     ""
+    ],
+    [
+     "economia_max_brl",
+     ""
+    ],
+    [
+     "premissa",
+     ""
+    ],
+    [
+     "status",
+     "nova | analise | aceita | execucao | concluida | adiada | descartada"
+    ],
+    [
+     "responsavel",
+     "operador_cod"
+    ],
+    [
+     "adiada_ate",
+     ""
+    ],
+    [
+     "motivo_descarte",
+     ""
+    ],
+    [
+     "notas_json",
+     "notas que sustentam (comprimido)"
+    ],
+    [
+     "fatores_json",
+     ""
+    ],
+    [
+     "escopo_json",
+     "fornecedores, itens, categoria"
+    ],
+    [
+     "historico_json",
+     "quem fez o que (comprimido)"
+    ],
+    [
+     "criada_em",
+     ""
+    ],
+    [
+     "atualizada_em",
+     ""
+    ],
+    [
+     "enderecavel_descarte_brl",
+     ""
+    ],
+    [
+     "aviso",
+     "ex.: voltou porque cresceu X%"
+    ],
+    [
+     "ativa",
+     "S/N"
+    ],
+    [
+     "economia_realizada_brl",
+     ""
+    ],
+    [
+     "resultado",
+     "condicao negociada informada"
+    ],
+    [
+     "proximo_passo",
+     "rfq | contrato | fora"
+    ]
+   ]
+  },
+  {
+   "id": "config",
+   "titulo": "NexoSpend NF - Configuracoes",
+   "anexo": "N",
+   "colunas": [
+    [
+     "chave",
+     "nome da configuracao"
+    ],
+    [
+     "valor_json",
+     "valor (JSON)"
+    ],
+    [
+     "alterado_por",
+     ""
+    ],
+    [
+     "alterado_em",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "usuarios",
+   "titulo": "NexoSpend NF - Usuarios e Perfis",
+   "anexo": "N",
+   "colunas": [
+    [
+     "operador_cod",
+     "codigo do operador no Desk"
+    ],
+    [
+     "nome",
+     ""
+    ],
+    [
+     "email",
+     ""
+    ],
+    [
+     "perfis",
+     "JSON: gestor, analista, comprador, fiscal, admin"
+    ],
+    [
+     "categorias",
+     "JSON: categorias do comprador"
+    ],
+    [
+     "ativo",
+     "S/N"
+    ],
+    [
+     "avisos_json",
+     "preferencias de aviso"
+    ],
+    [
+     "criado_em",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "auditoria",
+   "titulo": "NexoSpend NF - Auditoria",
+   "anexo": "N",
+   "colunas": [
+    [
+     "entidade",
+     "nota | recomendacao | config | regra | usuario | entrada"
+    ],
+    [
+     "referencia",
+     "chave do registro"
+    ],
+    [
+     "acao",
+     ""
+    ],
+    [
+     "ator",
+     "operador ou sistema"
+    ],
+    [
+     "data_hora",
+     ""
+    ],
+    [
+     "detalhe",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "cambio",
+   "titulo": "NexoSpend NF - Cambio PTAX",
+   "anexo": "N",
+   "colunas": [
+    [
+     "moeda",
+     ""
+    ],
+    [
+     "data_ref",
+     "data de emissao da nota"
+    ],
+    [
+     "taxa_venda",
+     "PTAX venda"
+    ],
+    [
+     "data_cotacao",
+     "dia util da cotacao"
+    ]
+   ]
+  },
+  {
+   "id": "avisos",
+   "titulo": "NexoSpend NF - Avisos",
+   "anexo": "N",
+   "colunas": [
+    [
+     "destino",
+     "operador_cod ou perfil:<nome>"
+    ],
+    [
+     "tipo",
+     ""
+    ],
+    [
+     "texto",
+     ""
+    ],
+    [
+     "link",
+     ""
+    ],
+    [
+     "data_hora",
+     ""
+    ],
+    [
+     "lido_por",
+     "JSON de operadores que leram"
+    ]
+   ]
+  },
+  {
+   "id": "arquivos",
+   "titulo": "NexoSpend NF - Arquivos das Notas",
+   "anexo": "N",
+   "colunas": [
+    [
+     "nota_chave",
+     "chave_unica da nota"
+    ],
+    [
+     "nome",
+     "nome do arquivo"
+    ],
+    [
+     "tipo",
+     "xml | pdf | imagem | csv"
+    ],
+    [
+     "origem",
+     "Upload | E-mail | ERP"
+    ],
+    [
+     "conteudo",
+     "conteudo comprimido (z:)"
+    ],
+    [
+     "recebido_em",
+     ""
+    ]
+   ]
+  }
+ ]
+}

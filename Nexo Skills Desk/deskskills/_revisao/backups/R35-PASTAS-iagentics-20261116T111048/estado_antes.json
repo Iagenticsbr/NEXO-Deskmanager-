@@ -1,0 +1,529 @@
+{
+ "antes": {
+  "8162": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8162.A7h0Y5TLseFdfD8KPR3IzpUGyKkeDfGLMFUromEZuBp2ag2nt6Irgx9nBP4RhCTZ",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8162.A7h0Y5TLseFdfD8KPR3IzpUGyKkeDfGLMFUromEZuBp2ag2nt6Irgx9nBP4RhCTZ&get=true",
+   "Versao": 169,
+   "Ativo": "S",
+   "fluxo_len": 106492,
+   "CodDir": 0,
+   "Nome": "Alçada de Requisições Agent"
+  },
+  "8195": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8195.2g9PNn8d35woBLgVPfYyej7VAfOuaw3mGczBY4qECDpl71Xx2HZz4i661nDvsMWb",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8195.2g9PNn8d35woBLgVPfYyej7VAfOuaw3mGczBY4qECDpl71Xx2HZz4i661nDvsMWb&get=true",
+   "Versao": 130,
+   "Ativo": "S",
+   "fluxo_len": 177578,
+   "CodDir": 0,
+   "Nome": "RFQ Agent"
+  },
+  "8197": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8197.tasXiwYkGM5E7lekf421mSQaR0HJnuPUIHcdfsFJVxTj0iL5oYVo3dmcDANWeE1n",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8197.tasXiwYkGM5E7lekf421mSQaR0HJnuPUIHcdfsFJVxTj0iL5oYVo3dmcDANWeE1n&get=true",
+   "Versao": 20,
+   "Ativo": "S",
+   "fluxo_len": 47868,
+   "CodDir": 0,
+   "Nome": "Spend Analysis Agent"
+  },
+  "8238": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8238.jb2RqbN5fk0DkzDFU9GoQmvCRcn43aheyJnddrqagTtSNKwx51jTQrsveEBG0IM9",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8238.jb2RqbN5fk0DkzDFU9GoQmvCRcn43aheyJnddrqagTtSNKwx51jTQrsveEBG0IM9&get=true",
+   "Versao": 97,
+   "Ativo": "S",
+   "fluxo_len": 238887,
+   "CodDir": 0,
+   "Nome": "NEXO"
+  },
+  "8276": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8276.xbmQICvfkbcqTcQZVY9OsCodazU93pSBpnwXr7GHmYiNBWXugRyL4qlF50de5tg1",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8276.xbmQICvfkbcqTcQZVY9OsCodazU93pSBpnwXr7GHmYiNBWXugRyL4qlF50de5tg1&get=true",
+   "Versao": 22,
+   "Ativo": "S",
+   "fluxo_len": 90940,
+   "CodDir": 0,
+   "Nome": "Configurações RC"
+  },
+  "8286": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8286.5dcLNnXcD7gekOeCiQzBDvjW2TNHh8ugSVErRZMHAmpBL8fPqXvW13pytSGIJbto",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8286.5dcLNnXcD7gekOeCiQzBDvjW2TNHh8ugSVErRZMHAmpBL8fPqXvW13pytSGIJbto&get=true",
+   "Versao": 4,
+   "Ativo": "S",
+   "fluxo_len": 19258,
+   "CodDir": 0,
+   "Nome": "Formulario_Compras_Abertura_RC"
+  },
+  "8451": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8451.wIWfqZPaOg0msZvQPzNS6xckGWMsVBwEpJtrlLJqbyjR2590tnOzYC88UhoBjuNK",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8451.wIWfqZPaOg0msZvQPzNS6xckGWMsVBwEpJtrlLJqbyjR2590tnOzYC88UhoBjuNK&get=true",
+   "Versao": 37,
+   "Ativo": "S",
+   "fluxo_len": 70293,
+   "CodDir": 0,
+   "Nome": "RFQ - Sourcing de Fornecedores (IA)"
+  },
+  "8474": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8474.St5e7xQ2PvihMaMcXGsuZEWIzZwtd6ghPJjs9BSHRFUcb6zad3KyyXNl7qvRrWTA",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8474.St5e7xQ2PvihMaMcXGsuZEWIzZwtd6ghPJjs9BSHRFUcb6zad3KyyXNl7qvRrWTA&get=true",
+   "Versao": 19,
+   "Ativo": "S",
+   "fluxo_len": 54165,
+   "CodDir": 0,
+   "Nome": "RFQ - Portal do Fornecedor"
+  },
+  "8495": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8495.EHY65WzBa5iMJRYuTgpdE4sAZcUsj3ihntQlI0bNSDpFck9qhyx6ujVLy4G8QbU7",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8495.EHY65WzBa5iMJRYuTgpdE4sAZcUsj3ihntQlI0bNSDpFck9qhyx6ujVLy4G8QbU7&get=true",
+   "Versao": 41,
+   "Ativo": "S",
+   "fluxo_len": 174019,
+   "CodDir": 0,
+   "Nome": "RFQ - Operacoes de Cotacao"
+  },
+  "8557": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8557.gc6Us3cpmwE4EaPOWhigYHZnWiSrDP0HJJ4RK0m1fGAGb7Y3b9LQ7CTOMjUkkZTx",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8557.gc6Us3cpmwE4EaPOWhigYHZnWiSrDP0HJJ4RK0m1fGAGb7Y3b9LQ7CTOMjUkkZTx&get=true",
+   "Versao": null,
+   "Ativo": "S",
+   "fluxo_len": 90,
+   "CodDir": 0,
+   "Nome": "RFQ - Negociacao Automatica (IA)"
+  },
+  "8653": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8653.DgDjLRf1hTUhi0TNlkPn69SOCaurpfVwUlv4qjGxz7uZdXnsFJtrCXByvwHQQm7a",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8653.DgDjLRf1hTUhi0TNlkPn69SOCaurpfVwUlv4qjGxz7uZdXnsFJtrCXByvwHQQm7a&get=true",
+   "Versao": 2,
+   "Ativo": "S",
+   "fluxo_len": 13355,
+   "CodDir": 0,
+   "Nome": "Nexo - RC - Catalogo de Materiais e Servicos"
+  },
+  "8657": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8657.4o5Wf83lRzhPQ7W1rbeZUXKo2jpcg3vryVsIOsY0bL2iCmJYxaJMlVxnzfF7Ok6R",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8657.4o5Wf83lRzhPQ7W1rbeZUXKo2jpcg3vryVsIOsY0bL2iCmJYxaJMlVxnzfF7Ok6R&get=true",
+   "Versao": 4,
+   "Ativo": "S",
+   "fluxo_len": 13082,
+   "CodDir": 0,
+   "Nome": "Nexo - RC - Validacao de Requisicoes (IA)"
+  },
+  "8684": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8684.AMUJ9YSnBDRgz46RPN5E7bYf8xdtQOilnEmIyvSFGTV7qVals6ODIct2BQvXTpUC",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8684.AMUJ9YSnBDRgz46RPN5E7bYf8xdtQOilnEmIyvSFGTV7qVals6ODIct2BQvXTpUC&get=true",
+   "Versao": 5,
+   "Ativo": "S",
+   "fluxo_len": 17505,
+   "CodDir": 0,
+   "Nome": "Nexo - MasterData - Conector ERP"
+  },
+  "8704": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8704.KYorlNXSRz9PTKmj2ZcdiL4veOXCJcIys3xWJZYVh966nCFTsGnUdpWENUMlASVQ",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8704.KYorlNXSRz9PTKmj2ZcdiL4veOXCJcIys3xWJZYVh966nCFTsGnUdpWENUMlASVQ&get=true",
+   "Versao": 13,
+   "Ativo": "S",
+   "fluxo_len": 80233,
+   "CodDir": 0,
+   "Nome": "Nexo - Spend - Torre de Controle Geral"
+  },
+  "8784": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8784.HO82uGCsE3WPlmIRloYjzDpfDZuiH7Ehq0cNZ6LtAQxTrkv5aVePJqxd4kBOACvF",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8784.HO82uGCsE3WPlmIRloYjzDpfDZuiH7Ehq0cNZ6LtAQxTrkv5aVePJqxd4kBOACvF&get=true",
+   "Versao": 46,
+   "Ativo": "S",
+   "fluxo_len": 438610,
+   "CodDir": 0,
+   "Nome": "Nexo - Central de Compradores"
+  },
+  "8923": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8923.zS8OLsnUqHXfNDEZHRTI5aNQvsmq1FWIbXPFkt2tA8VCQvy7jkzlyr1xBGlwL3W9",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8923.zS8OLsnUqHXfNDEZHRTI5aNQvsmq1FWIbXPFkt2tA8VCQvy7jkzlyr1xBGlwL3W9&get=true",
+   "Versao": 16,
+   "Ativo": "S",
+   "fluxo_len": 318460,
+   "CodDir": 0,
+   "Nome": "Nexo Manager"
+  },
+  "8936": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8936.q5L1lS8KKdvRo3X2u49sDHJJiFyZfZjA6BUNPzc0OiugmxTy7S8hgYe0kCkBbRze",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8936.q5L1lS8KKdvRo3X2u49sDHJJiFyZfZjA6BUNPzc0OiugmxTy7S8hgYe0kCkBbRze&get=true",
+   "Versao": 8,
+   "Ativo": "S",
+   "fluxo_len": 40357,
+   "CodDir": 0,
+   "Nome": "Nexo - Agente de Gestao"
+  },
+  "8950": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8950.giqPOdT6MDc7RXLfKPeaCE1f2ohkZ4v7xH3M0kosbyjD23QiaGwsI6F0gmGy1p9r",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8950.giqPOdT6MDc7RXLfKPeaCE1f2ohkZ4v7xH3M0kosbyjD23QiaGwsI6F0gmGy1p9r&get=true",
+   "Versao": 6,
+   "Ativo": "S",
+   "fluxo_len": 59076,
+   "CodDir": 0,
+   "Nome": "NexoSpend NF - Interface do App"
+  },
+  "8951": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8951.sgmXjzrC2fR7DFj3qOdDgUHAlXh0Ba5lNcKOtELqFVwksdAfu9ZZmrNnYMyxBiiv",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8951.sgmXjzrC2fR7DFj3qOdDgUHAlXh0Ba5lNcKOtELqFVwksdAfu9ZZmrNnYMyxBiiv&get=true",
+   "Versao": 10,
+   "Ativo": "S",
+   "fluxo_len": 59530,
+   "CodDir": 0,
+   "Nome": "NexoSpend NF - Recebimento de Notas"
+  },
+  "8952": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8952.AktOLVPLyjGxDBZC1uR0h3BA7nqYOQyqt5lH23sirS6pM2zMTbIb8aUKUSo58u4e",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8952.AktOLVPLyjGxDBZC1uR0h3BA7nqYOQyqt5lH23sirS6pM2zMTbIb8aUKUSo58u4e&get=true",
+   "Versao": 6,
+   "Ativo": "S",
+   "fluxo_len": 47347,
+   "CodDir": 0,
+   "Nome": "NexoSpend NF - Motor de Recomendacoes"
+  },
+  "8953": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8953.QXAoinGz08KEiePlttHW4DR0X33jg6E1ShfsVBgcZ2UHlpkONpc9Q6yId951m7N8",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8953.QXAoinGz08KEiePlttHW4DR0X33jg6E1ShfsVBgcZ2UHlpkONpc9Q6yId951m7N8&get=true",
+   "Versao": 7,
+   "Ativo": "S",
+   "fluxo_len": 63103,
+   "CodDir": 0,
+   "Nome": "NexoSpend NF - API do App"
+  },
+  "8969": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8969.gYaXoUwv50QsEwSHX6iWg82WmrGdBiRUaG3pMPl4PuMLjfEpkDTYv79qRIdZc8eD",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8969.gYaXoUwv50QsEwSHX6iWg82WmrGdBiRUaG3pMPl4PuMLjfEpkDTYv79qRIdZc8eD&get=true",
+   "Versao": 1,
+   "Ativo": "S",
+   "fluxo_len": 137693,
+   "CodDir": 1,
+   "Nome": "Calculadora Maestro e IA"
+  },
+  "8972": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8972.DFxL6Th2GwCRKvqmW0upBIHxJQOb3AKI8oaSwjelbyAq9XHBokPvzifYg1QiMhcU",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8972.DFxL6Th2GwCRKvqmW0upBIHxJQOb3AKI8oaSwjelbyAq9XHBokPvzifYg1QiMhcU&get=true",
+   "Versao": 8,
+   "Ativo": "S",
+   "fluxo_len": 2256,
+   "CodDir": 0,
+   "Nome": "NexoSpend NF - Leitura de PDF (OCR)"
+  },
+  "8973": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8973.f02n9McXgmGN8YWjxjbsJFCTOA7SE61eiKL9NhmV3wpGoHlu6UBzRXYgn4QtuWlK",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8973.f02n9McXgmGN8YWjxjbsJFCTOA7SE61eiKL9NhmV3wpGoHlu6UBzRXYgn4QtuWlK&get=true",
+   "Versao": 6,
+   "Ativo": "S",
+   "fluxo_len": 42486,
+   "CodDir": 0,
+   "Nome": "NexoSpend NF - Decisoes e Configuracoes"
+  },
+  "9007": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9007.EkGtX0o2cfryYspLCq7bN8AHiKV1SGTF3fMgzamE8QBLCnlReor3PBtDOSxqe5wX",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9007.EkGtX0o2cfryYspLCq7bN8AHiKV1SGTF3fMgzamE8QBLCnlReor3PBtDOSxqe5wX&get=true",
+   "Versao": 3,
+   "Ativo": "S",
+   "fluxo_len": 39490,
+   "CodDir": 0,
+   "Nome": "NexoSpend NF - Certificado e SEFAZ"
+  },
+  "9021": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9021.UcNAWnT8rtygXpLfOBYhCZqQH0t7N34kJaIdGypmJvRXds9jI0KLRSUo14A3a6KD",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9021.UcNAWnT8rtygXpLfOBYhCZqQH0t7N34kJaIdGypmJvRXds9jI0KLRSUo14A3a6KD&get=true",
+   "Versao": 2,
+   "Ativo": "S",
+   "fluxo_len": 59550,
+   "CodDir": 0,
+   "Nome": "NexoSpend NF - Aba do Space"
+  },
+  "9038": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9038.h03cgCuwrYZEMoEKz9BjjAJN2Wp3aH1UQvHIRSbIJs5t0ofODP7PwTnA2eF8SVWs",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9038.h03cgCuwrYZEMoEKz9BjjAJN2Wp3aH1UQvHIRSbIJs5t0ofODP7PwTnA2eF8SVWs&get=true",
+   "Versao": 4,
+   "Ativo": "S",
+   "fluxo_len": 51583,
+   "CodDir": 0,
+   "Nome": "Nexo Manager - Suporte"
+  },
+  "9052": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9052.dxwNMtALpTaWYJM0Kz6DySbSvOEFfoah6eIG430LJAHjsz31Gn2lXv7gcuQPqUec",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9052.dxwNMtALpTaWYJM0Kz6DySbSvOEFfoah6eIG430LJAHjsz31Gn2lXv7gcuQPqUec&get=true",
+   "Versao": 1,
+   "Ativo": "S",
+   "fluxo_len": 10483,
+   "CodDir": 0,
+   "Nome": "Nexo - Agente de Correcao"
+  },
+  "9058": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9058.rTgXBOhhF6kO5SyKxFXB5ui37mSACoVDqsn7EntdqL4dRiPGjrNHw03YcyUm2Kgz",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9058.rTgXBOhhF6kO5SyKxFXB5ui37mSACoVDqsn7EntdqL4dRiPGjrNHw03YcyUm2Kgz&get=true",
+   "Versao": 34,
+   "Ativo": "S",
+   "fluxo_len": 1197,
+   "CodDir": 0,
+   "Nome": "GA Diagnóstico Python"
+  },
+  "9070": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9070.wJQ6Blq2boe7fkMrc6DA4tx8PdXi0zPquFCrEuDNy3dCWEkjN05KRyAgZmsSO9wO",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9070.wJQ6Blq2boe7fkMrc6DA4tx8PdXi0zPquFCrEuDNy3dCWEkjN05KRyAgZmsSO9wO&get=true",
+   "Versao": 5,
+   "Ativo": "S",
+   "fluxo_len": 51661,
+   "CodDir": 0,
+   "Nome": "GA Gateway"
+  },
+  "9072": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9072.i05QCjbMJ5vrQnHELsgx1zGoml2tTljhcCeFwIiPFJZS0eysHD946XrS7BAcD3Oa",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9072.i05QCjbMJ5vrQnHELsgx1zGoml2tTljhcCeFwIiPFJZS0eysHD946XrS7BAcD3Oa&get=true",
+   "Versao": 4,
+   "Ativo": "S",
+   "fluxo_len": 47227,
+   "CodDir": 0,
+   "Nome": "GA Gateway ITAM"
+  },
+  "9106": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9106.OXyvTtTmSVo0fOYjilx7k5PRyxpYwpXiq0gGFaQeurzU6j6EnK5mZsdHcnHeVZh2",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9106.OXyvTtTmSVo0fOYjilx7k5PRyxpYwpXiq0gGFaQeurzU6j6EnK5mZsdHcnHeVZh2&get=true",
+   "Versao": 1,
+   "Ativo": "S",
+   "fluxo_len": 63198,
+   "CodDir": 0,
+   "Nome": "GA UI Ativos"
+  },
+  "9108": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9108.UdK3xEeBIV4pJEtQou6BDh957OMa04z9kFgnfRkINi2Zs2TTzYcWQ0PS8cmtydZP",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9108.UdK3xEeBIV4pJEtQou6BDh957OMa04z9kFgnfRkINi2Zs2TTzYcWQ0PS8cmtydZP&get=true",
+   "Versao": 1,
+   "Ativo": "S",
+   "fluxo_len": 58938,
+   "CodDir": 0,
+   "Nome": "GA UI Custódia"
+  },
+  "9110": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9110.IyYRAaQWXD3ibEpLom3098h6NJmr7hKl65C2apFt0NPnsUds4nFtDBTTJB2ZOPkx",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9110.IyYRAaQWXD3ibEpLom3098h6NJmr7hKl65C2apFt0NPnsUds4nFtDBTTJB2ZOPkx&get=true",
+   "Versao": 1,
+   "Ativo": "S",
+   "fluxo_len": 60298,
+   "CodDir": 0,
+   "Nome": "GA UI Ciclo de vida"
+  },
+  "9114": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9114.vgtb66nKKT0U3ZeOxLDkENqZ2Dzu3kJ4SJwYPoId9Rm0VVCNy9p5WMXcGbUY7lIe",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9114.vgtb66nKKT0U3ZeOxLDkENqZ2Dzu3kJ4SJwYPoId9Rm0VVCNy9p5WMXcGbUY7lIe&get=true",
+   "Versao": 1,
+   "Ativo": "S",
+   "fluxo_len": 57110,
+   "CodDir": 0,
+   "Nome": "GA UI Contratos"
+  },
+  "9116": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9116.rfLlNFYImItC3xhwpguRsyj8uVZgX9cvJin1HzOw8YN0eKBmcds4DVqATXGOkHtJ",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9116.rfLlNFYImItC3xhwpguRsyj8uVZgX9cvJin1HzOw8YN0eKBmcds4DVqATXGOkHtJ&get=true",
+   "Versao": 1,
+   "Ativo": "S",
+   "fluxo_len": 60450,
+   "CodDir": 0,
+   "Nome": "GA UI Licenças"
+  },
+  "9118": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9118.UedVHxi5Q0K9eUCDEMRAT67SNlHEkWqpcG8n6fyAXByhfPYOkb0zaWoG8zr72g3L",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9118.UedVHxi5Q0K9eUCDEMRAT67SNlHEkWqpcG8n6fyAXByhfPYOkb0zaWoG8zr72g3L&get=true",
+   "Versao": 7,
+   "Ativo": "S",
+   "fluxo_len": 39754,
+   "CodDir": 0,
+   "Nome": "GA UI Avisos"
+  },
+  "9145": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9145.IAE9kPje2gkcMswU6o7CyqrO4pTCLylxqWRz0FJFn7mlzRZHPxgdSuvMBsYDeAZb",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9145.IAE9kPje2gkcMswU6o7CyqrO4pTCLylxqWRz0FJFn7mlzRZHPxgdSuvMBsYDeAZb&get=true",
+   "Versao": 1,
+   "Ativo": "S",
+   "fluxo_len": 14159,
+   "CodDir": 0,
+   "Nome": "DeskMail - Interface do App"
+  },
+  "9146": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9146.OdRHweWJpjcuzCl3KyoxYH4NfiNYPkLlTkFKmO3LjqZpseTS0xd5WQw0rSbVsvoz",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9146.OdRHweWJpjcuzCl3KyoxYH4NfiNYPkLlTkFKmO3LjqZpseTS0xd5WQw0rSbVsvoz&get=true",
+   "Versao": 1,
+   "Ativo": "S",
+   "fluxo_len": 31293,
+   "CodDir": 0,
+   "Nome": "DeskMail - API do App"
+  },
+  "9147": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9147.uHPVKzeWocgOn6IrUxS9175vMimZQLWGeADlhJ4ql2j0Fs74n6QcRkbXw9FYOx3C",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9147.uHPVKzeWocgOn6IrUxS9175vMimZQLWGeADlhJ4ql2j0Fs74n6QcRkbXw9FYOx3C&get=true",
+   "Versao": 1,
+   "Ativo": "S",
+   "fluxo_len": 8775,
+   "CodDir": 0,
+   "Nome": "DeskMail - Rastreio"
+  },
+  "9166": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9166.9uFMAsJS5cTVQKdowuSjz5aptYkW8vNmE2q0VDzHj4WRf4hrrDfEgXgwboALQbXy",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9166.9uFMAsJS5cTVQKdowuSjz5aptYkW8vNmE2q0VDzHj4WRf4hrrDfEgXgwboALQbXy&get=true",
+   "Versao": 3,
+   "Ativo": "S",
+   "fluxo_len": 75632,
+   "CodDir": 0,
+   "Nome": "VOT - API Estrutura"
+  },
+  "9167": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9167.hldRWJwESE31sG2joUZlqthX9V7nAtxo47rvHCSpeZ5Mke12T6GHJfg4R5kKPW0N",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9167.hldRWJwESE31sG2joUZlqthX9V7nAtxo47rvHCSpeZ5Mke12T6GHJfg4R5kKPW0N&get=true",
+   "Versao": 4,
+   "Ativo": "S",
+   "fluxo_len": 71294,
+   "CodDir": 0,
+   "Nome": "VOT - API Ativos e Contratos"
+  },
+  "9168": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9168.f1UvI5FVirXUaKghQi4By3FD8ErdDWNXOyoLbCp2d3Zaq4b0TPkhzOsNHSlMTukY",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9168.f1UvI5FVirXUaKghQi4By3FD8ErdDWNXOyoLbCp2d3Zaq4b0TPkhzOsNHSlMTukY&get=true",
+   "Versao": 2,
+   "Ativo": "S",
+   "fluxo_len": 60247,
+   "CodDir": 0,
+   "Nome": "VOT - API Visao 360"
+  },
+  "9169": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9169.zR51FyUa5QOx4bQAgmPZesq7Btj4kma0EMSRuAOuVBNHU9cKjlXrlIp9vneLf2Pv",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9169.zR51FyUa5QOx4bQAgmPZesq7Btj4kma0EMSRuAOuVBNHU9cKjlXrlIp9vneLf2Pv&get=true",
+   "Versao": 3,
+   "Ativo": "S",
+   "fluxo_len": 57701,
+   "CodDir": 0,
+   "Nome": "VOT - API Integracoes"
+  },
+  "9170": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9170.ZdQJ2M9ZxyoXxMjtLgnTVlhNYAwlfS1XCCVqPD9v4mj6Ya7r0kyNoIIUEutKR2Q6",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9170.ZdQJ2M9ZxyoXxMjtLgnTVlhNYAwlfS1XCCVqPD9v4mj6Ya7r0kyNoIIUEutKR2Q6&get=true",
+   "Versao": 2,
+   "Ativo": "S",
+   "fluxo_len": 48942,
+   "CodDir": 0,
+   "Nome": "VOT - Fonte Demo (FIM, Laptop-Desktop, ADOTI, Assinatura)"
+  },
+  "9171": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9171.yhbCzutbmKVxUmGxatoyuvjOTML42gSs791fS5qR3CPo5ng0IrUkDlJXik6dRFiE",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9171.yhbCzutbmKVxUmGxatoyuvjOTML42gSs791fS5qR3CPo5ng0IrUkDlJXik6dRFiE&get=true",
+   "Versao": 3,
+   "Ativo": "S",
+   "fluxo_len": 30757,
+   "CodDir": 0,
+   "Nome": "VOT - Telas Visao 360"
+  },
+  "9172": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9172.eE858XFwrb66uDALMzFPfo0jxVg2SiaOTgplGnJCq19Rind2Q7hHXqPZQsIBfWDZ",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9172.eE858XFwrb66uDALMzFPfo0jxVg2SiaOTgplGnJCq19Rind2Q7hHXqPZQsIBfWDZ&get=true",
+   "Versao": 3,
+   "Ativo": "S",
+   "fluxo_len": 42219,
+   "CodDir": 0,
+   "Nome": "VOT - Telas Estrutura e Pessoas"
+  },
+  "9173": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9173.6YhQP8XiSpIrWG2eo9NBa1muz1ogt33Nralcv4nXqjqzE7yLMJfOlHW65mkVxYDk",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9173.6YhQP8XiSpIrWG2eo9NBa1muz1ogt33Nralcv4nXqjqzE7yLMJfOlHW65mkVxYDk&get=true",
+   "Versao": 5,
+   "Ativo": "S",
+   "fluxo_len": 42556,
+   "CodDir": 0,
+   "Nome": "VOT - Telas Ativos e Contratos"
+  },
+  "9174": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9174.k79tOkcDQSJNP9d6GanYCTcKL3YjmTQnREdo4ISDxFGCVW5zJwsyrReH3hyPj0Ou",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9174.k79tOkcDQSJNP9d6GanYCTcKL3YjmTQnREdo4ISDxFGCVW5zJwsyrReH3hyPj0Ou&get=true",
+   "Versao": 3,
+   "Ativo": "S",
+   "fluxo_len": 23506,
+   "CodDir": 0,
+   "Nome": "VOT - Telas Integracoes"
+  },
+  "9175": {
+   "Token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9175.VCDyLtMxx0aIF1lkvXlrHTkRqYT5JY2n9Csebq7HMuOno0JIKaySsm49KQphvRVz",
+   "TokenGet": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9175.VCDyLtMxx0aIF1lkvXlrHTkRqYT5JY2n9Csebq7HMuOno0JIKaySsm49KQphvRVz&get=true",
+   "Versao": 2,
+   "Ativo": "S",
+   "fluxo_len": 72867,
+   "CodDir": 0,
+   "Nome": "VOT - App Nexo Gestao de Ativos"
+  }
+ },
+ "pastas": [
+  {
+   "Chave": 1,
+   "Nome": "Ferramentas",
+   "Caminho": "Ferramentas",
+   "Nivel": 0,
+   "PastaPai": 0
+  }
+ ],
+ "plano": {
+  "VOT - Nexo Gestão de Ativos": [
+   "9175",
+   "9174",
+   "9173",
+   "9172",
+   "9171",
+   "9170",
+   "9169",
+   "9168",
+   "9167",
+   "9166"
+  ],
+  "DeskMail": [
+   "9147",
+   "9146",
+   "9145"
+  ],
+  "GA - Gestão de Ativos": [
+   "9118",
+   "9116",
+   "9058",
+   "9070",
+   "9072",
+   "9106",
+   "9110",
+   "9114",
+   "9108"
+  ],
+  "Nexo Compras": [
+   "8162",
+   "8195",
+   "8197",
+   "8238",
+   "8276",
+   "8286",
+   "8451",
+   "8474",
+   "8495",
+   "8557",
+   "8653",
+   "8657",
+   "8684",
+   "8704",
+   "8784"
+  ],
+  "Ferramentas": [
+   "8969"
+  ],
+  "Nexo Manager": [
+   "8923",
+   "8936",
+   "9052",
+   "9038"
+  ],
+  "NexoSpend NF": [
+   "9021",
+   "9007",
+   "8950",
+   "8951",
+   "8952",
+   "8953",
+   "8972",
+   "8973"
+  ]
+ }
+}

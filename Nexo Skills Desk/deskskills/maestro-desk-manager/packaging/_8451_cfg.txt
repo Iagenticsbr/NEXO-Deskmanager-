@@ -1,0 +1,1 @@
+PARSE_Provisionar_Fornecedor -> marks={'template', 'TablesMaestro8', 'prazo_resposta', 'TablesMaestro9'} cfg8refs=1

@@ -1,0 +1,14 @@
+Selecao concluida total=528000.0
+Notificar antes de aprovar => {"ok": "N", "erro": "A selecao ainda nao foi aprovada. A notificacao so dispara apos a aprovacao.", "enviados": 0, "ja_notificados": 0, "modo": "", "detalhe_json": "[]", "aprovacao_pendente": "S"}
+CRITERIO: notificacao so dispara apos aprovacao OK
+Notificar apos aprovar => {"ok": "S", "erro": "", "enviados": 3, "ja_notificados": 0, "modo": "SIMULADO", "detalhe_json": "[{\"fornecedor\": \"[TESTE REG] Forn A\", \"email\": \"forn.a177@teste.local\", \"tipo\": \"vencedor\", \"status\": \"SIMULADO\", \"linhas_ganhas\": 2, \"erro\": \"\"}, {\"fornecedor\": \"[TESTE REG] Forn B\", \"email\": \"forn.b177@teste.local\", \"tipo\": \"vencedor_parcial\", \"status\": \"SIMULADO\
+detalhe: [{"fornecedor": "[TESTE REG] Forn A", "email": "forn.a177@teste.local", "tipo": "vencedor", "status": "SIMULADO", "linhas_ganhas": 2, "erro": ""}, {"fornecedor": "[TESTE REG] Forn B", "email": "forn.b177@teste.local", "tipo": "vencedor_parcial", "status": "SIMULADO", "linhas_ganhas": 1, "erro": ""}, {"fornecedor": "[TESTE REG] Forn C", "email": "forn.c177@teste.local", "tipo": "nao_selecionado", "status": "SIMULADO", "linhas_ganhas": 0, "erro": ""}]
+CRITERIO: cada fornecedor convidado recebe EXATAMENTE 1 e-mail (3/3) OK
+CRITERIO: vencedor / vencedor parcial / nao selecionado OK
+CRITERIO: e-mail de perdedor sem preco OK
+Reexecutar => {"enviados": 0, "ja": 3}
+CRITERIO: idempotente — reexecucao nao reenvia (0 enviados, 3 ja_notificados) OK
+CRITERIO: envio registrado no historico (Table10 RESULTADO) OK
+
+==== TODOS OS CRITERIOS IAG-177 OK ====
+cleanup done

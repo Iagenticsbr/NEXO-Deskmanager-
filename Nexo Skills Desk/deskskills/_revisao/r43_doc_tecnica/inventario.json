@@ -1,0 +1,4732 @@
+{
+ "maestros": {
+  "8238": {
+   "nome": "NEXO",
+   "versao": 97,
+   "blocos": [
+    [
+     "BEGIN_init",
+     ""
+    ],
+    [
+     "PARSE_Config",
+     "jsonata"
+    ],
+    [
+     "IF_MiniApp",
+     ""
+    ],
+    [
+     "TRUE_MiniApp",
+     ""
+    ],
+    [
+     "FALSE_MiniApp",
+     ""
+    ],
+    [
+     "PARSE_MiniApp",
+     "python"
+    ],
+    [
+     "PARSE_External_MiniApp",
+     "jsonata"
+    ],
+    [
+     "PARSE_App",
+     "python"
+    ]
+   ],
+   "acoes": {
+    "validar": 1
+   },
+   "tables": {
+    "21": 6,
+    "20": 2,
+    "1": 3,
+    "5": 1,
+    "17": 1
+   },
+   "escrita": {},
+   "chama": {
+    "8936": 1,
+    "8657": 1
+   },
+   "apis": [
+    "/ChamadosSuporte",
+    "/ChamadosSuporte/lista",
+    "/Clientes",
+    "/Clientes/lista",
+    "/Operadores",
+    "/Usuarios",
+    "/Usuarios/lista",
+    "Clientes/lista",
+    "TablesMaestro"
+   ],
+   "constantes": [
+    "CST_API_BASE",
+    "CST_TABLE_RC_URL",
+    "CST_MAESTRO_URL",
+    "CST_SESSION_SECRET",
+    "CST_AUTOCAT_MAP_B64",
+    "CST_AUTOCAT_CAD_FORNECEDOR",
+    "CST_STATUS_PENDENTE",
+    "CST_STATUS_ABERTO",
+    "CST_STATUS_SEM_CHAMADO",
+    "CST_STATUS_ERRO_CHAMADO",
+    "CST_ENVIA_EMAIL",
+    "CST_SESSION_TTL",
+    "CST_PREFIXO_AMBIENTE",
+    "CST_SOLICITACAO_PORTAL",
+    "CST_IMPACTO_PADRAO",
+    "CST_URGENCIA_BAIXA",
+    "CST_URGENCIA_MEDIA",
+    "CST_URGENCIA_ALTA",
+    "CST_URGENCIA_CRITICA",
+    "CST_CLIENTE_FORNECEDOR_DEFAULTS_B64",
+    "CST_FORM_TEMPLATE_LZSS",
+    "CST_VALIDADOR_URL",
+    "CST_NX_SECRET",
+    "CST_NX_MASTERS",
+    "CST_NX_FRAMES_B64"
+   ],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "ia": 2,
+   "smtp": 2,
+   "tamanho": 230802,
+   "arvore": "BEGIN_init;BEGIN_init.PARSE_Config;BEGIN_init.PARSE_Config.IF_MiniApp;BEGIN_init.PARSE_Config.IF_MiniApp.TRUE_MiniApp;BEGIN_init.PARSE_Config.IF_MiniApp.TRUE_MiniApp.PARSE_MiniApp;BEGIN_init.PARSE_Config.IF_MiniApp.TRUE_MiniApp.PARSE_MiniApp.PARSE_External_MiniApp;BEGIN_init.PARSE_Config.IF_MiniApp.FALSE_MiniApp;BEGIN_init.PARSE_Config.IF_MiniApp.FALSE_MiniApp.PARSE_App;"
+  },
+  "8286": {
+   "nome": "Formulario_Compras_Abertura_RC",
+   "versao": 4,
+   "blocos": [
+    [
+     "BEGIN_init",
+     ""
+    ],
+    [
+     "PARSE_Html",
+     "jsonata"
+    ]
+   ],
+   "acoes": {},
+   "tables": {},
+   "escrita": {},
+   "chama": {},
+   "apis": [],
+   "constantes": [],
+   "crons": [],
+   "ia": 0,
+   "smtp": 0,
+   "tamanho": 18248,
+   "arvore": "BEGIN_init;BEGIN_init.PARSE_Html;"
+  },
+  "8276": {
+   "nome": "Configurações RC",
+   "versao": 22,
+   "blocos": [
+    [
+     "BEGIN_init",
+     ""
+    ],
+    [
+     "PARSE_Authorization",
+     "jsonata"
+    ],
+    [
+     "IF_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "FALSE_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "TRUE_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "HTTP_Registros_RC",
+     ""
+    ],
+    [
+     "CASE_Classificar",
+     ""
+    ],
+    [
+     "HTTP_Prompt_IA",
+     ""
+    ],
+    [
+     "HTTP_Lista_Registros",
+     ""
+    ],
+    [
+     "PARSE_Page_Html",
+     "jsonata"
+    ],
+    [
+     "HTTP_Carregar_Config_Alcada",
+     ""
+    ],
+    [
+     "PARSE_Montar_Prompt_Alcada",
+     "python"
+    ],
+    [
+     "CASE_CarregarConfigAlcada",
+     ""
+    ],
+    [
+     "CASE_SalvarConfigAlcada",
+     ""
+    ],
+    [
+     "CASE_EnviarEmailTeste",
+     ""
+    ],
+    [
+     "PARSE_Email_Teste",
+     "python"
+    ],
+    [
+     "HTTP_Email_Teste",
+     ""
+    ],
+    [
+     "IF_Email_Teste_OK",
+     ""
+    ],
+    [
+     "TRUE_Email_Teste_OK",
+     ""
+    ],
+    [
+     "FALSE_Email_Teste_OK",
+     ""
+    ],
+    [
+     "PARSE_Carregar_Config",
+     "python"
+    ],
+    [
+     "PARSE_Salvar_Config",
+     "python"
+    ],
+    [
+     "CASE_CarregarConfigRFQ",
+     ""
+    ],
+    [
+     "PARSE_Carregar_Config_RFQ",
+     "python"
+    ],
+    [
+     "CASE_SalvarConfigRFQ",
+     ""
+    ],
+    [
+     "PARSE_Salvar_Config_RFQ",
+     "python"
+    ],
+    [
+     "CASE_MasterData",
+     ""
+    ],
+    [
+     "PARSE_MasterData",
+     "python"
+    ]
+   ],
+   "acoes": {
+    "sincronizar": 2
+   },
+   "tables": {
+    "1": 2,
+    "5": 4,
+    "4": 4,
+    "8": 4,
+    "17": 1,
+    "22": 1
+   },
+   "escrita": {
+    "5": 1,
+    "4": 1,
+    "8": 1
+   },
+   "chama": {
+    "8684": 1
+   },
+   "apis": [
+    "TablesMaestro"
+   ],
+   "constantes": [],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "ia": 1,
+   "smtp": 97,
+   "tamanho": 87182,
+   "arvore": "BEGIN_init;BEGIN_init.PARSE_Authorization;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Classificar;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Classificar.HTTP_Carregar_Config_Alcada;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Classificar.HTTP_Carregar_Config_Alcada.PARSE_Montar_Prompt_Alcada;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Classificar.HTTP_Carregar_Config_Alcada.PARSE_Montar_Prompt_Alcada.HTTP_Prompt_IA;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_CarregarConfigAlcada;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_CarregarConfigAlcada.PARSE_Carregar_Config;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_SalvarConfigAlcada;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_SalvarConfigAlcada.PARSE_Salvar_Config;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.FALSE_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.FALSE_Existe_Tipo_de_Acao.HTTP_Lista_Registros;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.FALSE_Existe_Tipo_de_Acao.HTTP_Lista_Registros.PARSE_Page_Html;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_EnviarEmailTeste;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_EnviarEmailTeste.PARSE_Email_Teste;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_EnviarEmailTeste.PARSE_Email_Teste.IF_Email_Teste_OK;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_EnviarEmailTeste.PARSE_Email_Teste.IF_Email_Teste_OK.TRUE_Email_Teste_OK;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_EnviarEmailTeste.PARSE_Email_Teste.IF_Email_Teste_OK.TRUE_Email_Teste_OK.HTTP_Email_Teste;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_EnviarEmailTeste.PARSE_Email_Teste.IF_Email_Teste_OK.FALSE_Email_Teste_OK;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_CarregarConfigRFQ;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_CarregarConfigRFQ.PARSE_Carregar_Config_RFQ;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_SalvarConfigRFQ;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_SalvarConfigRFQ.PARSE_Salvar_Config_RFQ;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_MasterData;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_MasterData.PARSE_MasterData;"
+  },
+  "8162": {
+   "nome": "Alçada de Requisições Agent",
+   "versao": 169,
+   "blocos": [
+    [
+     "BEGIN_init",
+     ""
+    ],
+    [
+     "PARSE_Authorization",
+     "jsonata"
+    ],
+    [
+     "IF_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "FALSE_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "TRUE_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "HTTP_Registros_RC",
+     ""
+    ],
+    [
+     "CASE_Classificar",
+     ""
+    ],
+    [
+     "HTTP_Prompt_IA",
+     ""
+    ],
+    [
+     "HTTP_Lista_Registros",
+     ""
+    ],
+    [
+     "PARSE_Page_Html",
+     "jsonata"
+    ],
+    [
+     "CASE_Aprovar",
+     ""
+    ],
+    [
+     "CASE_Reprovar",
+     ""
+    ],
+    [
+     "HTTP_Aviso_de_reprovado",
+     ""
+    ],
+    [
+     "HTTP_Aviso_de_Aprovado",
+     ""
+    ],
+    [
+     "HTTP_Carregar_Config_Alcada",
+     ""
+    ],
+    [
+     "HTTP_Carregar_Fornecedores",
+     ""
+    ],
+    [
+     "PARSE_Montar_Prompt_Alcada",
+     "python"
+    ],
+    [
+     "PARSE_Persistir_Classificacao",
+     "python"
+    ],
+    [
+     "PARSE_Aprovar_RC",
+     "python"
+    ],
+    [
+     "PARSE_Reprovar_RC",
+     "python"
+    ],
+    [
+     "IF_Aprovar_OK",
+     ""
+    ],
+    [
+     "TRUE_Aprovar_OK",
+     ""
+    ],
+    [
+     "FALSE_Aprovar_OK",
+     ""
+    ],
+    [
+     "IF_Reprovar_OK",
+     ""
+    ],
+    [
+     "TRUE_Reprovar_OK",
+     ""
+    ],
+    [
+     "FALSE_Reprovar_OK",
+     ""
+    ],
+    [
+     "IF_Notif_Interno_Aprovado",
+     ""
+    ],
+    [
+     "TRUE_Notif_Interno_Aprovado",
+     ""
+    ],
+    [
+     "FALSE_Notif_Interno_Aprovado",
+     ""
+    ],
+    [
+     "PARSE_Notificar_Interno_Aprovado",
+     "python"
+    ],
+    [
+     "IF_Notif_Interno_Reprovado",
+     ""
+    ],
+    [
+     "TRUE_Notif_Interno_Reprovado",
+     ""
+    ],
+    [
+     "FALSE_Notif_Interno_Reprovado",
+     ""
+    ],
+    [
+     "PARSE_Notificar_Interno_Reprovado",
+     "python"
+    ],
+    [
+     "CASE_SLAEscalonar",
+     ""
+    ],
+    [
+     "PARSE_SLA_Escalonar",
+     "python"
+    ],
+    [
+     "IF_SLA_Notificar",
+     ""
+    ],
+    [
+     "TRUE_SLA_Notificar",
+     ""
+    ],
+    [
+     "FALSE_SLA_Notificar",
+     ""
+    ],
+    [
+     "HTTP_Aviso_SLA",
+     ""
+    ],
+    [
+     "CASE_ListarRegistros",
+     ""
+    ],
+    [
+     "PARSE_ListarRegistros",
+     "python"
+    ]
+   ],
+   "acoes": {
+    "Ping": 1
+   },
+   "tables": {
+    "1": 9,
+    "5": 4,
+    "26": 2,
+    "8": 1,
+    "25": 1,
+    "4": 3,
+    "21": 4
+   },
+   "escrita": {
+    "1": 3,
+    "26": 1,
+    "25": 1,
+    "21": 3
+   },
+   "chama": {
+    "8784": 1
+   },
+   "apis": [
+    "Clientes",
+    "Clientes/lista",
+    "Notificacoes",
+    "Notificacoes/enviaragora",
+    "TablesMaestro",
+    "Usuarios/lista"
+   ],
+   "constantes": [],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "ia": 1,
+   "smtp": 90,
+   "tamanho": 102521,
+   "arvore": "BEGIN_init;BEGIN_init.PARSE_Authorization;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Classificar;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Classificar.HTTP_Carregar_Config_Alcada;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Classificar.HTTP_Carregar_Config_Alcada.HTTP_Carregar_Fornecedores.PARSE_Montar_Prompt_Alcada;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Classificar.HTTP_Carregar_Config_Alcada.HTTP_Carregar_Fornecedores.PARSE_Montar_Prompt_Alcada.HTTP_Prompt_IA;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Classificar.HTTP_Carregar_Config_Alcada.HTTP_Carregar_Fornecedores.PARSE_Montar_Prompt_Alcada.HTTP_Prompt_IA.PARSE_Persistir_Classificacao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Aprovar;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Aprovar.PARSE_Aprovar_RC;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Aprovar.PARSE_Aprovar_RC.IF_Aprovar_OK;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Aprovar.PARSE_Aprovar_RC.IF_Aprovar_OK.TRUE_Aprovar_OK;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Aprovar.PARSE_Aprovar_RC.IF_Aprovar_OK.TRUE_Aprovar_OK.IF_Notif_Interno_Aprovado;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Aprovar.PARSE_Aprovar_RC.IF_Aprovar_OK.TRUE_Aprovar_OK.IF_Notif_Interno_Aprovado.TRUE_Notif_Interno_Aprovado;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Aprovar.PARSE_Aprovar_RC.IF_Aprovar_OK.TRUE_Aprovar_OK.IF_Notif_Interno_Aprovado.TRUE_Notif_Interno_Aprovado.PARSE_Notificar_Interno_Aprovado;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Aprovar.PARSE_Aprovar_RC.IF_Aprovar_OK.TRUE_Aprovar_OK.IF_Notif_Interno_Aprovado.FALSE_Notif_Interno_Aprovado;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Aprovar.PARSE_Aprovar_RC.IF_Aprovar_OK.TRUE_Aprovar_OK.IF_Notif_Interno_Aprovado.FALSE_Notif_Interno_Aprovado.HTTP_Aviso_de_Aprovado;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Aprovar.PARSE_Aprovar_RC.IF_Aprovar_OK.FALSE_Aprovar_OK;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Reprovar;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Reprovar.PARSE_Reprovar_RC;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Reprovar.PARSE_Reprovar_RC.IF_Reprovar_OK;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Reprovar.PARSE_Reprovar_RC.IF_Reprovar_OK.TRUE_Reprovar_OK;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Reprovar.PARSE_Reprovar_RC.IF_Reprovar_OK.TRUE_Reprovar_OK.IF_Notif_Interno_Reprovado;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC.CASE_Reprovar.PARSE_Reprovar_RC.IF_Reprovar_OK.TRUE_Reprovar_OK.IF_Notif_Interno_Reprovado.TRUE_Notif_Interno_Reprovado;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.HTTP_Registros_RC"
+  },
+  "8195": {
+   "nome": "RFQ Agent",
+   "versao": 130,
+   "blocos": [
+    [
+     "BEGIN_init",
+     ""
+    ],
+    [
+     "PARSE_Authorization",
+     "jsonata"
+    ],
+    [
+     "IF_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "TRUE_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "FALSE_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "CASE_Listar",
+     ""
+    ],
+    [
+     "PARSE_Listar",
+     "python"
+    ],
+    [
+     "CASE_Dossie",
+     ""
+    ],
+    [
+     "PARSE_Dossie",
+     "python"
+    ],
+    [
+     "CASE_GerarRFQ",
+     ""
+    ],
+    [
+     "PARSE_GerarRFQ",
+     "python"
+    ],
+    [
+     "PARSE_Page_Html",
+     "jsonata"
+    ],
+    [
+     "PARSE_SalvarSetupRFQ",
+     "python"
+    ],
+    [
+     "PARSE_SalvarTemplateSetup",
+     "python"
+    ],
+    [
+     "PARSE_ListarTemplatesSetup",
+     "python"
+    ],
+    [
+     "CASE_SalvarSetupRFQ",
+     ""
+    ],
+    [
+     "CASE_SalvarTemplateSetup",
+     ""
+    ],
+    [
+     "CASE_ListarTemplatesSetup",
+     ""
+    ],
+    [
+     "PARSE_ConfigNX",
+     "jsonata"
+    ]
+   ],
+   "acoes": {
+    "Ping": 1
+   },
+   "tables": {
+    "21": 4,
+    "7": 3,
+    "28": 2,
+    "1": 3,
+    "26": 4,
+    "6": 2,
+    "11": 2,
+    "25": 4,
+    "9": 1,
+    "8": 2,
+    "4": 1,
+    "10": 1,
+    "27": 2
+   },
+   "escrita": {
+    "26": 1,
+    "25": 2,
+    "27": 1
+   },
+   "chama": {
+    "8451": 1,
+    "8495": 1,
+    "8784": 2
+   },
+   "apis": [
+    "TablesMaestro"
+   ],
+   "constantes": [
+    "CST_NX_SECRET",
+    "CST_NX_MASTERS"
+   ],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "ia": 0,
+   "smtp": 3,
+   "tamanho": 171844,
+   "arvore": "BEGIN_init;BEGIN_init.PARSE_ConfigNX;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_Listar;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_Listar.PARSE_Listar;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_Dossie;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_Dossie.PARSE_Dossie;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_GerarRFQ;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_GerarRFQ.PARSE_GerarRFQ;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao.FALSE_Existe_Tipo_de_Acao;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao.FALSE_Existe_Tipo_de_Acao.PARSE_Page_Html;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_SalvarSetupRFQ;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_SalvarSetupRFQ.PARSE_SalvarSetupRFQ;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_SalvarTemplateSetup;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_SalvarTemplateSetup.PARSE_SalvarTemplateSetup;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_ListarTemplatesSetup;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_ListarTemplatesSetup.PARSE_ListarTemplatesSetup"
+  },
+  "8197": {
+   "nome": "Spend Analysis Agent",
+   "versao": 20,
+   "blocos": [
+    [
+     "BEGIN_init",
+     ""
+    ],
+    [
+     "PARSE_Authorization",
+     "jsonata"
+    ],
+    [
+     "IF_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "FALSE_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "TRUE_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "PARSE_Tipo_da_acao",
+     "jsonata"
+    ],
+    [
+     "HTTP_Registros_RC",
+     ""
+    ],
+    [
+     "CASE_Classificar",
+     ""
+    ],
+    [
+     "HTTP_Prompt_IA",
+     ""
+    ],
+    [
+     "HTTP_Lista_Registros",
+     ""
+    ],
+    [
+     "PARSE_Page_Html",
+     "jsonata"
+    ],
+    [
+     "CASE_ListarPedidos",
+     ""
+    ],
+    [
+     "PARSE_ListarPedidos",
+     "python"
+    ]
+   ],
+   "acoes": {},
+   "tables": {
+    "1": 2,
+    "11": 1,
+    "26": 1
+   },
+   "escrita": {},
+   "chama": {},
+   "apis": [
+    "TablesMaestro"
+   ],
+   "constantes": [],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "ia": 1,
+   "smtp": 0,
+   "tamanho": 46435,
+   "arvore": "BEGIN_init;BEGIN_init.PARSE_Authorization;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.FALSE_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.FALSE_Existe_Tipo_de_Acao.HTTP_Lista_Registros;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.FALSE_Existe_Tipo_de_Acao.HTTP_Lista_Registros.PARSE_Page_Html;;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_ListarPedidos;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_ListarPedidos.PARSE_ListarPedidos"
+  },
+  "8451": {
+   "nome": "RFQ - Sourcing de Fornecedores (IA)",
+   "versao": 37,
+   "blocos": [
+    [
+     "BEGIN_init",
+     ""
+    ],
+    [
+     "PARSE_Authorization",
+     "jsonata"
+    ],
+    [
+     "IF_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "TRUE_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "FALSE_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "PARSE_Config_Sourcing",
+     "jsonata"
+    ],
+    [
+     "CASE_Sugerir_Fornecedores",
+     ""
+    ],
+    [
+     "PARSE_Sugerir_Fornecedores",
+     "python"
+    ],
+    [
+     "CASE_Convidar_Fornecedor",
+     ""
+    ],
+    [
+     "PARSE_Provisionar_Fornecedor",
+     "python"
+    ],
+    [
+     "IF_Convite_OK",
+     ""
+    ],
+    [
+     "TRUE_Convite_OK",
+     ""
+    ],
+    [
+     "FALSE_Convite_OK",
+     ""
+    ],
+    [
+     "HTTP_Enviar_Convite_RFQ",
+     ""
+    ],
+    [
+     "HTTP_Enviar_Copia_Rastreio",
+     ""
+    ],
+    [
+     "CASE_Buscar_Fornecedor_IA",
+     ""
+    ],
+    [
+     "PARSE_Buscar_Fornecedor_IA",
+     "python"
+    ],
+    [
+     "CASE_Buscar_Fornecedor_Cadastro",
+     ""
+    ],
+    [
+     "PARSE_Buscar_Fornecedor_Cadastro",
+     "python"
+    ],
+    [
+     "CASE_Consultar_CNPJ_Cadastro",
+     ""
+    ],
+    [
+     "PARSE_Consultar_CNPJ_Cadastro",
+     "python"
+    ]
+   ],
+   "acoes": {},
+   "tables": {
+    "6": 2,
+    "4": 1,
+    "25": 1,
+    "8": 1,
+    "26": 1,
+    "9": 1,
+    "10": 1
+   },
+   "escrita": {
+    "10": 1
+   },
+   "chama": {
+    "8474": 1
+   },
+   "apis": [
+    "Clientes",
+    "Departamentos/lista",
+    "Locais/lista",
+    "TablesMaestro",
+    "Usuarios"
+   ],
+   "constantes": [],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "ia": 4,
+   "smtp": 38,
+   "tamanho": 66437,
+   "arvore": "BEGIN_init;BEGIN_init.PARSE_Authorization;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.PARSE_Config_Sourcing;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.PARSE_Config_Sourcing.CASE_Sugerir_Fornecedores;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.PARSE_Config_Sourcing.CASE_Sugerir_Fornecedores.PARSE_Sugerir_Fornecedores;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.PARSE_Config_Sourcing.CASE_Convidar_Fornecedor;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.PARSE_Config_Sourcing.CASE_Convidar_Fornecedor.PARSE_Provisionar_Fornecedor;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.PARSE_Config_Sourcing.CASE_Convidar_Fornecedor.PARSE_Provisionar_Fornecedor.IF_Convite_OK;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.PARSE_Config_Sourcing.CASE_Convidar_Fornecedor.PARSE_Provisionar_Fornecedor.IF_Convite_OK.TRUE_Convite_OK;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.PARSE_Config_Sourcing.CASE_Convidar_Fornecedor.PARSE_Provisionar_Fornecedor.IF_Convite_OK.FALSE_Convite_OK;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.PARSE_Config_Sourcing.CASE_Convidar_Fornecedor.PARSE_Provisionar_Fornecedor.IF_Convite_OK.TRUE_Convite_OK.HTTP_Enviar_Convite_RFQ;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.PARSE_Config_Sourcing.CASE_Convidar_Fornecedor.PARSE_Provisionar_Fornecedor.IF_Convite_OK.TRUE_Convite_OK.HTTP_Enviar_Convite_RFQ.HTTP_Enviar_Copia_Rastreio;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.FALSE_Existe_Tipo_de_Acao;;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.PARSE_Config_Sourcing.CASE_Buscar_Fornecedor_IA;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.PARSE_Config_Sourcing.CASE_Buscar_Fornecedor_IA.PARSE_Buscar_Fornecedor_IA;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.PARSE_Config_Sourcing.CASE_Buscar_Fornecedor_Cadastro;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.PARSE_Config_Sourcing.CASE_Buscar_Fornecedor_Cadastro.PARSE_Buscar_Fornecedor_Cadastro;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.PARSE_Config_Sourcing.CASE_Consultar_CNPJ_Cadastro;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.PARSE_Config_Sourcing.CASE_Consultar_CNPJ_Cadastro.PARSE_Consultar_CNPJ_Cadastro"
+  },
+  "8474": {
+   "nome": "RFQ - Portal do Fornecedor",
+   "versao": 19,
+   "blocos": [
+    [
+     "BEGIN_init",
+     ""
+    ],
+    [
+     "PARSE_Authorization",
+     "jsonata"
+    ],
+    [
+     "IF_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "TRUE_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "FALSE_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "CASE_Carregar",
+     ""
+    ],
+    [
+     "PARSE_Carregar",
+     "python"
+    ],
+    [
+     "CASE_Enviar",
+     ""
+    ],
+    [
+     "PARSE_Enviar",
+     "python"
+    ],
+    [
+     "PARSE_Page_Html",
+     "jsonata"
+    ],
+    [
+     "PARSE_Portal",
+     "python"
+    ],
+    [
+     "PARSE_Portal_Proposta",
+     "python"
+    ],
+    [
+     "CASE_Portal_Proposta",
+     ""
+    ],
+    [
+     "IF_Portal",
+     ""
+    ],
+    [
+     "TRUE_Portal",
+     ""
+    ],
+    [
+     "FALSE_Portal",
+     ""
+    ]
+   ],
+   "acoes": {
+    "Ping": 1
+   },
+   "tables": {
+    "6": 5,
+    "26": 4,
+    "8": 2,
+    "25": 1,
+    "7": 9,
+    "10": 2
+   },
+   "escrita": {
+    "7": 5,
+    "6": 2,
+    "10": 2
+   },
+   "chama": {},
+   "apis": [
+    "TablesMaestro",
+    "Usuarios"
+   ],
+   "constantes": [
+    "CST_PORTAL_SECRET"
+   ],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "ia": 1,
+   "smtp": 0,
+   "tamanho": 51331,
+   "arvore": "BEGIN_init;BEGIN_init.PARSE_Authorization;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_Carregar;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_Carregar.PARSE_Carregar;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_Enviar;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_Enviar.PARSE_Enviar;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_Portal_Proposta;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_Portal_Proposta.PARSE_Portal_Proposta;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.FALSE_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.FALSE_Existe_Tipo_de_Acao.IF_Portal;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.FALSE_Existe_Tipo_de_Acao.IF_Portal.TRUE_Portal;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.FALSE_Existe_Tipo_de_Acao.IF_Portal.TRUE_Portal.PARSE_Portal;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.FALSE_Existe_Tipo_de_Acao.IF_Portal.FALSE_Portal;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.FALSE_Existe_Tipo_de_Acao.IF_Portal.FALSE_Portal.PARSE_Page_Html"
+  },
+  "8495": {
+   "nome": "RFQ - Operacoes de Cotacao",
+   "versao": 41,
+   "blocos": [
+    [
+     "BEGIN_init",
+     ""
+    ],
+    [
+     "PARSE_Authorization",
+     "jsonata"
+    ],
+    [
+     "IF_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "TRUE_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "FALSE_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "CASE_FUP",
+     ""
+    ],
+    [
+     "PARSE_FUP",
+     "python"
+    ],
+    [
+     "HTTP_Email_FUP",
+     ""
+    ],
+    [
+     "CASE_FUPAuto",
+     ""
+    ],
+    [
+     "PARSE_FUPAuto",
+     "python"
+    ],
+    [
+     "CASE_Mapa",
+     ""
+    ],
+    [
+     "PARSE_Mapa",
+     "python"
+    ],
+    [
+     "CASE_AprovarCotacao",
+     ""
+    ],
+    [
+     "PARSE_AprovarCotacao",
+     "python"
+    ],
+    [
+     "CASE_EmpacotarOC",
+     ""
+    ],
+    [
+     "PARSE_EmpacotarOC",
+     "python"
+    ],
+    [
+     "CASE_EnviarERP",
+     ""
+    ],
+    [
+     "PARSE_EnviarERP",
+     "python"
+    ],
+    [
+     "CASE_SalvarTemplate",
+     ""
+    ],
+    [
+     "PARSE_SalvarTemplate",
+     "python"
+    ],
+    [
+     "PARSE_Log_FUP",
+     "python"
+    ],
+    [
+     "IF_FUP_OK",
+     ""
+    ],
+    [
+     "TRUE_FUP_OK",
+     ""
+    ],
+    [
+     "FALSE_FUP_OK",
+     ""
+    ],
+    [
+     "CASE_EnviarNegociacao",
+     ""
+    ],
+    [
+     "PARSE_EnviarNegociacao",
+     "python"
+    ],
+    [
+     "IF_Negociacao_OK",
+     ""
+    ],
+    [
+     "TRUE_Negociacao_OK",
+     ""
+    ],
+    [
+     "FALSE_Negociacao_OK",
+     ""
+    ],
+    [
+     "HTTP_Email_Negociacao",
+     ""
+    ],
+    [
+     "PARSE_Log_Negociacao",
+     "python"
+    ],
+    [
+     "CASE_SalvarRegrasNegociacao",
+     ""
+    ],
+    [
+     "PARSE_SalvarRegrasNegociacao",
+     "python"
+    ],
+    [
+     "CASE_PararAutoNegociacao",
+     ""
+    ],
+    [
+     "PARSE_PararAutoNegociacao",
+     "python"
+    ],
+    [
+     "CASE_AvancarRodadaNegociacao",
+     ""
+    ],
+    [
+     "PARSE_AvancarRodadaNegociacao",
+     "python"
+    ],
+    [
+     "CASE_InsightsNegociacao",
+     ""
+    ],
+    [
+     "PARSE_InsightsNegociacao",
+     "python"
+    ],
+    [
+     "CASE_AcompanharOC",
+     ""
+    ],
+    [
+     "PARSE_AcompanharOC",
+     "python"
+    ],
+    [
+     "CASE_EnviarPdfOC",
+     ""
+    ],
+    [
+     "PARSE_EnviarPdfOC",
+     "python"
+    ],
+    [
+     "IF_PdfOC_OK",
+     ""
+    ],
+    [
+     "TRUE_PdfOC_OK",
+     ""
+    ],
+    [
+     "FALSE_PdfOC_OK",
+     ""
+    ],
+    [
+     "HTTP_Email_PdfOC",
+     ""
+    ],
+    [
+     "PARSE_Log_PdfOC",
+     "python"
+    ],
+    [
+     "CASE_ConfirmarAceite",
+     ""
+    ],
+    [
+     "PARSE_ConfirmarAceite",
+     "python"
+    ],
+    [
+     "CASE_HistoricoContrato",
+     ""
+    ],
+    [
+     "PARSE_HistoricoContrato",
+     "python"
+    ],
+    [
+     "PARSE_EmailEntrada",
+     "python"
+    ],
+    [
+     "PARSE_SalvarConfigRFQ",
+     "python"
+    ],
+    [
+     "CASE_SalvarConfigRFQ",
+     ""
+    ],
+    [
+     "CASE_MapaMatriz",
+     ""
+    ],
+    [
+     "PARSE_MapaMatriz",
+     "python"
+    ],
+    [
+     "CASE_GetSelecao",
+     ""
+    ],
+    [
+     "PARSE_GetSelecao",
+     "python"
+    ],
+    [
+     "CASE_SalvarSelecao",
+     ""
+    ],
+    [
+     "PARSE_SalvarSelecao",
+     "python"
+    ],
+    [
+     "CASE_SolicitarAjustePreco",
+     ""
+    ],
+    [
+     "PARSE_SolicitarAjustePreco",
+     "python"
+    ],
+    [
+     "CASE_NotificarResultado",
+     ""
+    ],
+    [
+     "PARSE_NotificarResultado",
+     "python"
+    ],
+    [
+     "CASE_GerarTemplateEmail",
+     ""
+    ],
+    [
+     "PARSE_GerarTemplateEmail",
+     "python"
+    ],
+    [
+     "CASE_ValidarTemplateEmail",
+     ""
+    ],
+    [
+     "PARSE_ValidarTemplateEmail",
+     "python"
+    ]
+   ],
+   "acoes": {
+    "Ping": 1,
+    "FUP": 1
+   },
+   "tables": {
+    "7": 16,
+    "9": 3,
+    "10": 14,
+    "6": 21,
+    "8": 16,
+    "11": 29,
+    "25": 15,
+    "4": 13,
+    "26": 10,
+    "21": 9,
+    "12": 6
+   },
+   "escrita": {
+    "7": 3,
+    "26": 1,
+    "10": 10,
+    "11": 7,
+    "9": 1,
+    "12": 3,
+    "21": 2,
+    "8": 1
+   },
+   "chama": {
+    "8474": 2
+   },
+   "apis": [
+    "TablesMaestro"
+   ],
+   "constantes": [],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "ia": 4,
+   "smtp": 98,
+   "tamanho": 161692,
+   "arvore": "BEGIN_init;BEGIN_init.PARSE_Authorization;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.FALSE_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_FUP;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_FUP.PARSE_FUP;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_FUP.PARSE_FUP.IF_FUP_OK;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_FUP.PARSE_FUP.IF_FUP_OK.TRUE_FUP_OK;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_FUP.PARSE_FUP.IF_FUP_OK.TRUE_FUP_OK.HTTP_Email_FUP;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_FUP.PARSE_FUP.IF_FUP_OK.TRUE_FUP_OK.HTTP_Email_FUP.PARSE_Log_FUP;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_FUP.PARSE_FUP.IF_FUP_OK.FALSE_FUP_OK;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_FUPAuto;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_FUPAuto.PARSE_FUPAuto;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_Mapa;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_Mapa.PARSE_Mapa;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_AprovarCotacao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_AprovarCotacao.PARSE_AprovarCotacao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_EmpacotarOC;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_EmpacotarOC.PARSE_EmpacotarOC;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_EnviarERP;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_EnviarERP.PARSE_EnviarERP;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_SalvarTemplate;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_SalvarTemplate.PARSE_SalvarTemplate;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_EnviarNegociacao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_EnviarNegociacao.PARSE_EnviarNegociacao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_EnviarNegociacao.PARSE_EnviarNegociacao.IF_Negociacao_OK;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_EnviarNegociacao.PARSE_EnviarNegociacao.IF_Negociacao_OK.TRUE_Negociacao_OK;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_EnviarNegociacao.PARSE_EnviarNegociacao.IF_Negociacao_OK.TRUE_Negociacao_OK.HTTP_Email_Negociacao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_EnviarNegociacao.PARSE_EnviarNegociacao.IF_Negociacao_OK.TRUE_Negociacao_OK.HTTP_Email_Negociacao.PARSE_Log_Negociacao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_EnviarNegociacao.PARSE_EnviarNegociacao.IF_Negociacao_OK.FALSE_Negociacao_OK;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_SalvarRegrasNegociacao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_SalvarRegrasNegociacao.PARSE_SalvarRegrasNegociacao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_PararAutoNegociacao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_PararAutoNegociacao.PARSE_PararAutoNegociacao;BEGIN_init.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_AvancarRodadaNegociacao;BEGIN_init.PARSE_Authorization"
+  },
+  "8557": {
+   "nome": "RFQ - Negociacao Automatica (IA)",
+   "versao": null,
+   "blocos": [
+    [
+     "BEGIN_init",
+     ""
+    ]
+   ],
+   "acoes": {},
+   "tables": {},
+   "escrita": {},
+   "chama": {},
+   "apis": [],
+   "constantes": [],
+   "crons": [],
+   "ia": 0,
+   "smtp": 0,
+   "tamanho": 98,
+   "arvore": "BEGIN_init;"
+  },
+  "8653": {
+   "nome": "Nexo - RC - Catalogo de Materiais e Servicos",
+   "versao": 2,
+   "blocos": [
+    [
+     "BEGIN_init",
+     ""
+    ],
+    [
+     "PARSE_Router",
+     "python"
+    ]
+   ],
+   "acoes": {
+    "buscar": 1,
+    "listar_categorias": 1,
+    "contar": 1,
+    "importar_lote": 1
+   },
+   "tables": {
+    "17": 1
+   },
+   "escrita": {},
+   "chama": {},
+   "apis": [],
+   "constantes": [],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "ia": 0,
+   "smtp": 0,
+   "tamanho": 12620,
+   "arvore": "BEGIN_init;BEGIN_init.PARSE_Router;"
+  },
+  "8657": {
+   "nome": "Nexo - RC - Validacao de Requisicoes (IA)",
+   "versao": 4,
+   "blocos": [
+    [
+     "BEGIN_init",
+     ""
+    ],
+    [
+     "PARSE_Validador",
+     "python"
+    ]
+   ],
+   "acoes": {
+    "validar": 1,
+    "config": 1
+   },
+   "tables": {
+    "18": 2
+   },
+   "escrita": {},
+   "chama": {},
+   "apis": [],
+   "constantes": [],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "ia": 1,
+   "smtp": 0,
+   "tamanho": 12488,
+   "arvore": "BEGIN_init;BEGIN_init.PARSE_Validador;"
+  },
+  "8684": {
+   "nome": "Nexo - MasterData - Conector ERP",
+   "versao": 5,
+   "blocos": [
+    [
+     "BEGIN_init",
+     ""
+    ],
+    [
+     "PARSE_Router",
+     "python"
+    ]
+   ],
+   "acoes": {
+    "sincronizar": 1,
+    "listar_logs": 1,
+    "reprocessar": 1,
+    "enviar_documento": 1,
+    "push_masterdata": 1
+   },
+   "tables": {
+    "22": 2,
+    "8": 1,
+    "17": 1,
+    "2": 1,
+    "23": 1
+   },
+   "escrita": {},
+   "chama": {},
+   "apis": [],
+   "constantes": [],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "ia": 0,
+   "smtp": 0,
+   "tamanho": 16376,
+   "arvore": "BEGIN_init;BEGIN_init.PARSE_Router;"
+  },
+  "8704": {
+   "nome": "Nexo - Spend - Torre de Controle Geral",
+   "versao": 13,
+   "blocos": [
+    [
+     "BEGIN_init",
+     ""
+    ],
+    [
+     "PARSE_Authorization",
+     "jsonata"
+    ],
+    [
+     "IF_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "TRUE_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "FALSE_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "PARSE_Resumo",
+     "python"
+    ],
+    [
+     "PARSE_Page_Html",
+     "jsonata"
+    ],
+    [
+     "PARSE_ConfigNX",
+     "jsonata"
+    ],
+    [
+     "CASE_Dashboards",
+     ""
+    ],
+    [
+     "PARSE_Dashboards",
+     "python"
+    ],
+    [
+     "CASE_Resumo",
+     ""
+    ],
+    [
+     "CASE_Historicos",
+     ""
+    ],
+    [
+     "PARSE_Historicos",
+     "python"
+    ]
+   ],
+   "acoes": {},
+   "tables": {
+    "21": 3,
+    "1": 1,
+    "26": 1,
+    "11": 1
+   },
+   "escrita": {},
+   "chama": {},
+   "apis": [
+    "TablesMaestro"
+   ],
+   "constantes": [
+    "CST_NX_SECRET",
+    "CST_NX_MASTERS"
+   ],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "ia": 0,
+   "smtp": 0,
+   "tamanho": 76233,
+   "arvore": "BEGIN_init;BEGIN_init.PARSE_ConfigNX;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_Resumo;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_Resumo.PARSE_Resumo;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao.FALSE_Existe_Tipo_de_Acao;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao.FALSE_Existe_Tipo_de_Acao.PARSE_Page_Html;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_Dashboards;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_Dashboards.PARSE_Dashboards;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_Historicos;BEGIN_init.PARSE_ConfigNX.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_Historicos.PARSE_Historicos;"
+  },
+  "8784": {
+   "nome": "Nexo - Central de Compradores",
+   "versao": 46,
+   "blocos": [
+    [
+     "BEGIN_init",
+     ""
+    ],
+    [
+     "PARSE_Config28",
+     "jsonata"
+    ],
+    [
+     "PARSE_Authorization",
+     "jsonata"
+    ],
+    [
+     "IF_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "TRUE_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "FALSE_Existe_Tipo_de_Acao",
+     ""
+    ],
+    [
+     "CASE_ListarCompradoresConfig",
+     ""
+    ],
+    [
+     "PARSE_ListarCompradoresConfig",
+     "python"
+    ],
+    [
+     "CASE_ListarOperadoresDisponiveis",
+     ""
+    ],
+    [
+     "PARSE_ListarOperadoresDisponiveis",
+     "python"
+    ],
+    [
+     "CASE_SalvarComprador",
+     ""
+    ],
+    [
+     "PARSE_SalvarComprador",
+     "python"
+    ],
+    [
+     "CASE_RemoverComprador",
+     ""
+    ],
+    [
+     "PARSE_RemoverComprador",
+     "python"
+    ],
+    [
+     "PARSE_Page_Html",
+     "jsonata"
+    ],
+    [
+     "CASE_ListarPendenciasAprovadorIndicado",
+     ""
+    ],
+    [
+     "PARSE_ListarPendenciasAprovadorIndicado",
+     "python"
+    ],
+    [
+     "CASE_AprovarRCIndicada",
+     ""
+    ],
+    [
+     "PARSE_AprovarRCIndicada",
+     "python"
+    ],
+    [
+     "CASE_ReprovarRCIndicada",
+     ""
+    ],
+    [
+     "PARSE_ReprovarRCIndicada",
+     "python"
+    ],
+    [
+     "CASE_DelegarAprovacaoIndicada",
+     ""
+    ],
+    [
+     "PARSE_DelegarAprovacaoIndicada",
+     "python"
+    ],
+    [
+     "CASE_ListarPerfis",
+     ""
+    ],
+    [
+     "PARSE_ListarPerfis",
+     "python"
+    ],
+    [
+     "CASE_SalvarPerfil",
+     ""
+    ],
+    [
+     "PARSE_SalvarPerfil",
+     "python"
+    ],
+    [
+     "CASE_LerConfigNexo",
+     ""
+    ],
+    [
+     "PARSE_LerConfigNexo",
+     "python"
+    ],
+    [
+     "CASE_SalvarConfigNexo",
+     ""
+    ],
+    [
+     "PARSE_SalvarConfigNexo",
+     "python"
+    ],
+    [
+     "CASE_ListarFornecedores",
+     ""
+    ],
+    [
+     "PARSE_ListarFornecedores",
+     "python"
+    ],
+    [
+     "CASE_ImportarFornecedores",
+     ""
+    ],
+    [
+     "PARSE_ImportarFornecedores",
+     "python"
+    ],
+    [
+     "CASE_MiaHome",
+     ""
+    ],
+    [
+     "PARSE_MiaHome",
+     "python"
+    ],
+    [
+     "CASE_ListarMinhasRequisicoes",
+     ""
+    ],
+    [
+     "PARSE_ListarMinhasRequisicoes",
+     "python"
+    ],
+    [
+     "CASE_EditarRC",
+     ""
+    ],
+    [
+     "PARSE_EditarRC",
+     "python"
+    ],
+    [
+     "CASE_ImportarCentrosCusto",
+     ""
+    ],
+    [
+     "PARSE_ImportarCentrosCusto",
+     "python"
+    ],
+    [
+     "CASE_ListarCentrosCusto",
+     ""
+    ],
+    [
+     "PARSE_ListarCentrosCusto",
+     "python"
+    ],
+    [
+     "CASE_CadeiaAprovacaoRC",
+     ""
+    ],
+    [
+     "PARSE_CadeiaAprovacaoRC",
+     "python"
+    ],
+    [
+     "CASE_SalvarAusencia",
+     ""
+    ],
+    [
+     "PARSE_SalvarAusencia",
+     "python"
+    ],
+    [
+     "CASE_ListarAusencia",
+     ""
+    ],
+    [
+     "PARSE_ListarAusencia",
+     "python"
+    ],
+    [
+     "CASE_CancelarAusencia",
+     ""
+    ],
+    [
+     "PARSE_CancelarAusencia",
+     "python"
+    ],
+    [
+     "CASE_ListarRCsTravadas",
+     ""
+    ],
+    [
+     "PARSE_ListarRCsTravadas",
+     "python"
+    ],
+    [
+     "CASE_DestravarRC",
+     ""
+    ],
+    [
+     "PARSE_DestravarRC",
+     "python"
+    ],
+    [
+     "CASE_SalvarAlcadaCompra",
+     ""
+    ],
+    [
+     "PARSE_SalvarAlcadaCompra",
+     "python"
+    ],
+    [
+     "CASE_ListarAlcadaCompra",
+     ""
+    ],
+    [
+     "PARSE_ListarAlcadaCompra",
+     "python"
+    ],
+    [
+     "CASE_SugerirAprovadorSelecao",
+     ""
+    ],
+    [
+     "PARSE_SugerirAprovadorSelecao",
+     "python"
+    ],
+    [
+     "CASE_SolicitarAprovacaoSelecao",
+     ""
+    ],
+    [
+     "PARSE_SolicitarAprovacaoSelecao",
+     "python"
+    ],
+    [
+     "CASE_DecidirAprovacaoSelecao",
+     ""
+    ],
+    [
+     "PARSE_DecidirAprovacaoSelecao",
+     "python"
+    ],
+    [
+     "CASE_ListarSelecoesParaAprovar",
+     ""
+    ],
+    [
+     "PARSE_ListarSelecoesParaAprovar",
+     "python"
+    ],
+    [
+     "CASE_HomePerfil",
+     ""
+    ],
+    [
+     "PARSE_HomePerfil",
+     "python"
+    ],
+    [
+     "CASE_MiaComando",
+     ""
+    ],
+    [
+     "PARSE_MiaComando",
+     "python"
+    ],
+    [
+     "CASE_MiaAgente",
+     ""
+    ],
+    [
+     "PARSE_MiaAgente",
+     "python"
+    ],
+    [
+     "CASE_AtualizarDescricaoFornecedor",
+     ""
+    ],
+    [
+     "PARSE_AtualizarDescricaoFornecedor",
+     "python"
+    ],
+    [
+     "CASE_PesquisaSatisfacao",
+     ""
+    ],
+    [
+     "PARSE_PesquisaSatisfacao",
+     "python"
+    ]
+   ],
+   "acoes": {
+    "AprovadorIndicadoPendente": 3,
+    "Delegacao": 3,
+    "AprovadoPeloAprovadorIndicado": 2,
+    "ReprovadoPeloAprovadorIndicado": 2,
+    "RCDestravada": 1,
+    "Ping": 1,
+    "RCEditada": 1,
+    "AvisoAprovadorEdicao": 1
+   },
+   "tables": {
+    "21": 75,
+    "1": 14,
+    "5": 2,
+    "26": 1,
+    "4": 1,
+    "10": 4
+   },
+   "escrita": {
+    "21": 12,
+    "1": 4,
+    "10": 4
+   },
+   "chama": {},
+   "apis": [
+    "Clientes",
+    "Grupos/lista",
+    "Operadores/lista",
+    "TablesMaestro"
+   ],
+   "constantes": [
+    "CST_INDICE_CHAVES_28",
+    "CST_NX_SECRET",
+    "CST_NX_MASTERS"
+   ],
+   "crons": [
+    "CRON_comprai_auth"
+   ],
+   "ia": 2,
+   "smtp": 30,
+   "tamanho": 409830,
+   "arvore": "BEGIN_init;BEGIN_init.PARSE_Config28;BEGIN_init.PARSE_Config28.PARSE_Authorization;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.FALSE_Existe_Tipo_de_Acao;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_ListarCompradoresConfig;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_ListarCompradoresConfig.PARSE_ListarCompradoresConfig;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_ListarOperadoresDisponiveis;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_ListarOperadoresDisponiveis.PARSE_ListarOperadoresDisponiveis;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_SalvarComprador;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_SalvarComprador.PARSE_SalvarComprador;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_RemoverComprador;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_RemoverComprador.PARSE_RemoverComprador;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.FALSE_Existe_Tipo_de_Acao.PARSE_Page_Html;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_ListarPendenciasAprovadorIndicado;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_ListarPendenciasAprovadorIndicado.PARSE_ListarPendenciasAprovadorIndicado;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_AprovarRCIndicada;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_AprovarRCIndicada.PARSE_AprovarRCIndicada;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_ReprovarRCIndicada;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_ReprovarRCIndicada.PARSE_ReprovarRCIndicada;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_DelegarAprovacaoIndicada;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_DelegarAprovacaoIndicada.PARSE_DelegarAprovacaoIndicada;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_ListarPerfis;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_ListarPerfis.PARSE_ListarPerfis;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_SalvarPerfil;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_SalvarPerfil.PARSE_SalvarPerfil;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_LerConfigNexo;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_LerConfigNexo.PARSE_LerConfigNexo;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_SalvarConfigNexo;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_SalvarConfigNexo.PARSE_SalvarConfigNexo;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_ListarFornecedores;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_ListarFornecedores.PARSE_ListarFornecedores;BEGIN_init.PARSE_Config28.PARSE_Authorization.IF_Existe_Tipo_de_Acao.TRUE_Existe_Tipo_de_Acao.CASE_ImportarFornecedores;BEGIN"
+  }
+ },
+ "tables": {
+  "42": {
+   "titulo": "Nexo_Perfis",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "email",
+     "text",
+     ""
+    ],
+    [
+     "Campo27",
+     "nome",
+     "text",
+     ""
+    ],
+    [
+     "Campo28",
+     "chave_operador",
+     "text",
+     ""
+    ],
+    [
+     "Campo29",
+     "perfis_json",
+     "text",
+     "lista JSON: master, comprador, gestor"
+    ],
+    [
+     "Campo30",
+     "ativo",
+     "text",
+     "S/N"
+    ],
+    [
+     "Campo31",
+     "atualizado_em",
+     "text",
+     ""
+    ],
+    [
+     "Campo32",
+     "atualizado_por",
+     "text",
+     ""
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]"
+   ]
+  },
+  "40": {
+   "titulo": "Nexo_Compradores_Config_v2",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "ChaveOperador",
+     "text",
+     "Chave do Operador no Desk Manager"
+    ],
+    [
+     "Campo27",
+     "NomeComprador",
+     "text",
+     "Nome do comprador (cache)"
+    ],
+    [
+     "Campo28",
+     "EmailComprador",
+     "text",
+     "E-mail do comprador (cache)"
+    ],
+    [
+     "Campo29",
+     "Categorias",
+     "text",
+     "JSON: lista de categorias atendidas, com flag de padrao"
+    ],
+    [
+     "Campo30",
+     "Times",
+     "text",
+     "JSON: lista de times (Grupos) atendidos"
+    ],
+    [
+     "Campo31",
+     "Ativo",
+     "text",
+     "S ou N"
+    ],
+    [
+     "Campo32",
+     "AtualizadoEm",
+     "text",
+     "Data/hora da ultima atualizacao (texto)"
+    ],
+    [
+     "Campo33",
+     "TipoLinha",
+     "text",
+     "'comprador' (IAG-38) ou 'aprovacao_rc' (IAG-34) ou 'config' (IAG-31) -- discrimina o uso da linha"
+    ],
+    [
+     "Campo34",
+     "PacoteRC",
+     "text",
+     "Codigo do pacote da RC (chave logica da linha de aprovacao, IAG-34)"
+    ],
+    [
+     "Campo35",
+     "DadosAprovacaoRC",
+     "text",
+     "JSON com os dados da etapa de aprovador indicado (IAG-34)"
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]"
+   ]
+  },
+  "38": {
+   "titulo": "Nexo_Config_AprovadorObrigatorio",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "AprovadorObrigatorioAtivo",
+     "text",
+     ""
+    ],
+    [
+     "Campo27",
+     "AtualizadoEm",
+     "text",
+     ""
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]"
+   ]
+  },
+  "31": {
+   "titulo": "Nexo_Alcada_Config_v3",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "AlcadaCategoriaAtivo",
+     "text",
+     ""
+    ],
+    [
+     "Campo27",
+     "AlcadaCategoriaRegras",
+     "text",
+     ""
+    ],
+    [
+     "Campo28",
+     "AlcadaEquipeAtivo",
+     "text",
+     ""
+    ],
+    [
+     "Campo29",
+     "AlcadaEquipeRegras",
+     "text",
+     ""
+    ],
+    [
+     "Campo30",
+     "AutoAprovacaoAtivo",
+     "text",
+     ""
+    ],
+    [
+     "Campo31",
+     "AutoAprovacaoValorLimite",
+     "text",
+     ""
+    ],
+    [
+     "Campo32",
+     "AutoAprovacaoCategorias",
+     "text",
+     ""
+    ],
+    [
+     "Campo33",
+     "ResponsaveisAprovacao",
+     "text",
+     ""
+    ],
+    [
+     "Campo34",
+     "EscalonamentoValorAtivo",
+     "text",
+     ""
+    ],
+    [
+     "Campo35",
+     "EscalonamentoValorMinimo",
+     "text",
+     ""
+    ],
+    [
+     "Campo36",
+     "EscalonamentoValorMaximo",
+     "text",
+     ""
+    ],
+    [
+     "Campo37",
+     "NotificacaoEmailAtivo",
+     "text",
+     ""
+    ],
+    [
+     "Campo38",
+     "SmtpHost",
+     "text",
+     ""
+    ],
+    [
+     "Campo39",
+     "SmtpPorta",
+     "text",
+     ""
+    ],
+    [
+     "Campo40",
+     "SmtpSeguranca",
+     "text",
+     ""
+    ],
+    [
+     "Campo41",
+     "SmtpUsuario",
+     "text",
+     ""
+    ],
+    [
+     "Campo42",
+     "SmtpSenha",
+     "text",
+     ""
+    ],
+    [
+     "Campo43",
+     "SmtpRemetente",
+     "text",
+     ""
+    ],
+    [
+     "Campo44",
+     "NotificarRCCancelada",
+     "text",
+     ""
+    ],
+    [
+     "Campo45",
+     "NotificarRCDevolvida",
+     "text",
+     ""
+    ],
+    [
+     "Campo46",
+     "AutoAprovacaoValorLimiteR",
+     "text",
+     ""
+    ],
+    [
+     "Campo47",
+     "EscalonamentoValorMinimoR",
+     "text",
+     ""
+    ],
+    [
+     "Campo48",
+     "EscalonamentoValorMaximoR",
+     "text",
+     ""
+    ],
+    [
+     "Campo49",
+     "DuplicidadeRCAtivo",
+     "text",
+     ""
+    ],
+    [
+     "Campo50",
+     "DuplicidadeRCJanela",
+     "text",
+     ""
+    ],
+    [
+     "Campo51",
+     "SLAAprovacaoAtivo",
+     "text",
+     ""
+    ],
+    [
+     "Campo52",
+     "SLAAprovacaoDiasLimite",
+     "text",
+     ""
+    ],
+    [
+     "Campo53",
+     "DelegacaoAtivo",
+     "text",
+     ""
+    ],
+    [
+     "Campo54",
+     "DelegacaoRegras",
+     "text",
+     ""
+    ],
+    [
+     "Campo55",
+     "SLAAprovacaoEmail",
+     "text",
+     ""
+    ],
+    [
+     "Campo56",
+     "SlackWebhookUrl",
+     "text",
+     ""
+    ],
+    [
+     "Campo57",
+     "SlackEventosAtivos",
+     "text",
+     ""
+    ],
+    [
+     "Campo58",
+     "TeamsWebhookUrl",
+     "text",
+     ""
+    ],
+    [
+     "Campo59",
+     "TeamsEventosAtivos",
+     "text",
+     ""
+    ],
+    [
+     "Campo60",
+     "GestorRequisitanteAtivo",
+     "text",
+     ""
+    ],
+    [
+     "Campo61",
+     "MapaSolicitanteGestor",
+     "text",
+     ""
+    ],
+    [
+     "Campo62",
+     "AprovadorIndicadoObrigatorioAtivo",
+     "text",
+     ""
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]"
+   ]
+  },
+  "29": {
+   "titulo": "Nexo_Alcada_Config_v2",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "Aprovação por Categoria - Ativo",
+     "text",
+     "S ou N"
+    ],
+    [
+     "Campo27",
+     "Aprovação por Categoria - Regras (JSON)",
+     "text",
+     "Array de {categoria, limite, aprovador}"
+    ],
+    [
+     "Campo28",
+     "Aprovação por Equipe - Ativo",
+     "text",
+     "S ou N"
+    ],
+    [
+     "Campo29",
+     "Aprovação por Equipe - Regras (JSON)",
+     "text",
+     "Array de {equipe, aprovador}"
+    ],
+    [
+     "Campo30",
+     "Auto-aprovação - Ativo",
+     "text",
+     "S ou N"
+    ],
+    [
+     "Campo1",
+     "Auto-aprovação - Valor Limite",
+     "number",
+     ""
+    ],
+    [
+     "Campo31",
+     "Auto-aprovação - Categorias Elegíveis (JSON)",
+     "text",
+     "Array de strings"
+    ],
+    [
+     "Campo32",
+     "Responsáveis por Aprovação (JSON)",
+     "text",
+     "Array de {nome, cargo, vinculo, alcada, escalar}"
+    ],
+    [
+     "Campo33",
+     "Escalonamento por Valor - Ativo",
+     "text",
+     "S ou N"
+    ],
+    [
+     "Campo2",
+     "Escalonamento - Valor Mínimo",
+     "number",
+     ""
+    ],
+    [
+     "Campo3",
+     "Escalonamento - Valor Máximo",
+     "number",
+     ""
+    ],
+    [
+     "Campo34",
+     "Notificação por Email - Ativo",
+     "text",
+     "S ou N"
+    ],
+    [
+     "Campo35",
+     "SMTP Host",
+     "text",
+     ""
+    ],
+    [
+     "Campo4",
+     "SMTP Porta",
+     "number",
+     ""
+    ],
+    [
+     "Campo36",
+     "SMTP Segurança",
+     "text",
+     "TLS, SSL ou Nenhum"
+    ],
+    [
+     "Campo37",
+     "SMTP Usuário",
+     "text",
+     ""
+    ],
+    [
+     "Campo38",
+     "SMTP Senha",
+     "text",
+     ""
+    ],
+    [
+     "Campo39",
+     "SMTP Remetente",
+     "text",
+     ""
+    ],
+    [
+     "Campo40",
+     "Notificar RC Cancelada",
+     "text",
+     "S ou N"
+    ],
+    [
+     "Campo41",
+     "Notificar RC Devolvida",
+     "text",
+     "S ou N"
+    ],
+    [
+     "Campo42",
+     "Auto-aprovacao Valor Limite (R$)",
+     "text",
+     "valor em reais, formato 9999.99"
+    ],
+    [
+     "Campo43",
+     "Escalonamento Valor Minimo (R$)",
+     "text",
+     "valor em reais, formato 9999.99"
+    ],
+    [
+     "Campo44",
+     "Escalonamento Valor Maximo (R$)",
+     "text",
+     "valor em reais, formato 9999.99"
+    ],
+    [
+     "Campo45",
+     "Duplicidade RC - Ativo",
+     "text",
+     "teste"
+    ],
+    [
+     "Campo46",
+     "Duplicidade RC - Janela (dias)",
+     "text",
+     "Quantidade de dias considerada para avisar sobre RC parecida (ex: 30)"
+    ],
+    [
+     "Campo47",
+     "SLA Aprovacao - Ativo",
+     "text",
+     "S/N - liga o escalonamento automatico por tempo parado aguardando aprovacao"
+    ],
+    [
+     "Campo48",
+     "SLA Aprovacao - Dias Limite",
+     "text",
+     "Dias parado em aprovacao ate escalar/notificar o gestor (ex: 3)"
+    ],
+    [
+     "Campo49",
+     "Delegacao - Ativo",
+     "text",
+     "S/N - liga a checagem de delegacoes de aprovacao ativas"
+    ],
+    [
+     "Campo50",
+     "Delegacao - Regras (JSON)",
+     "text",
+     "Lista de delegacoes: aprovador_origem, aprovador_delegado, data_inicio, data_fim, motivo"
+    ],
+    [
+     "Campo51",
+     "SLA Aprovacao - Email Notificacao",
+     "text",
+     "Endereco de e-mail que recebe o aviso quando uma RC fica parada acima do limite de dias configurado"
+    ],
+    [
+     "Campo52",
+     "Slack - Webhook URL",
+     "text",
+     "URL do Incoming Webhook do Slack para notificacoes de alcada (vazio = desligado)"
+    ],
+    [
+     "Campo53",
+     "Slack - Eventos Ativos (JSON)",
+     "text",
+     "Array com os eventos que disparam Slack: aprovacao, reprovacao, sla. Ex: [\"aprovacao\",\"reprovacao\",\"sla\"]"
+    ],
+    [
+     "Campo54",
+     "Teams - Webhook URL",
+     "text",
+     "URL do Incoming Webhook/Connector do MS Teams para notificacoes de alcada (vazio = desligado)"
+    ],
+    [
+     "Campo55",
+     "Teams - Eventos Ativos (JSON)",
+     "text",
+     "Array com os eventos que disparam Teams: aprovacao, reprovacao, sla. Ex: [\"aprovacao\",\"reprovacao\",\"sla\"]"
+    ],
+    [
+     "Campo56",
+     "Gestor do Requisitante - Ativo",
+     "text",
+     "S/N - roteia aprovacao para o gestor direto do solicitante"
+    ],
+    [
+     "Campo57",
+     "Mapa Solicitante->Gestor (JSON)",
+     "text",
+     "{\"email_solicitante\": {\"nome\":\"...\",\"cargo\":\"...\"}}"
+    ],
+    [
+     "Campo58",
+     "Aprovador Indicado Obrigatorio - Ativo",
+     "text",
+     "S/N -- liga/desliga a exigencia de aprovador indicado na abertura da RC (IAG-31)"
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]",
+    "[{\"5\":\"Gerente\"}]",
+    "[{\"6\":\"Operador - Basico\"}]"
+   ]
+  },
+  "28": {
+   "titulo": "Nexo_Compradores_Config",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "ChaveOperador",
+     "text",
+     "Chave do Operador no Desk Manager"
+    ],
+    [
+     "Campo27",
+     "NomeComprador",
+     "text",
+     "Nome do comprador (cache)"
+    ],
+    [
+     "Campo28",
+     "EmailComprador",
+     "text",
+     "E-mail do comprador (cache)"
+    ],
+    [
+     "Campo29",
+     "Categorias",
+     "text",
+     "JSON: lista de categorias atendidas, com flag de padrao"
+    ],
+    [
+     "Campo30",
+     "Times",
+     "text",
+     "JSON: lista de times (Grupos) atendidos"
+    ],
+    [
+     "Campo31",
+     "Ativo",
+     "text",
+     "S ou N"
+    ],
+    [
+     "Campo32",
+     "AtualizadoEm",
+     "text",
+     "Data/hora da ultima atualizacao (texto)"
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]"
+   ]
+  },
+  "27": {
+   "titulo": "Nexo_RFQ_SetupTemplates",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "Nome",
+     "text",
+     "Nome do template de setup"
+    ],
+    [
+     "Campo27",
+     "Categoria",
+     "text",
+     "Categoria opcional para facilitar a busca"
+    ],
+    [
+     "Campo28",
+     "Setup (JSON)",
+     "text",
+     "Objeto {modelo_base, cabecalho, colunas, variar_por_fornecedor} serializado em JSON"
+    ],
+    [
+     "Campo29",
+     "Ativo",
+     "text",
+     "S ou N"
+    ],
+    [
+     "Campo30",
+     "CriadoEm",
+     "text",
+     "Data/hora de criacao (texto)"
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]"
+   ]
+  },
+  "26": {
+   "titulo": "Nexo_RFQ_Compras_v2",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "ChaveRC",
+     "text",
+     ""
+    ],
+    [
+     "Campo27",
+     "ChaveRFQ",
+     "text",
+     ""
+    ],
+    [
+     "Campo28",
+     "Item",
+     "text",
+     ""
+    ],
+    [
+     "Campo29",
+     "Qtd",
+     "text",
+     ""
+    ],
+    [
+     "Campo30",
+     "Urgencia",
+     "text",
+     ""
+    ],
+    [
+     "Campo31",
+     "Valor estimado",
+     "text",
+     ""
+    ],
+    [
+     "Campo32",
+     "Centro de custo",
+     "text",
+     ""
+    ],
+    [
+     "Campo33",
+     "Status",
+     "text",
+     ""
+    ],
+    [
+     "Campo34",
+     "Solicitante",
+     "text",
+     ""
+    ],
+    [
+     "Campo35",
+     "Data Solicitação",
+     "text",
+     ""
+    ],
+    [
+     "Campo36",
+     "Data Necessidade",
+     "text",
+     ""
+    ],
+    [
+     "Campo37",
+     "Código Item",
+     "text",
+     ""
+    ],
+    [
+     "Campo38",
+     "Categoria",
+     "text",
+     ""
+    ],
+    [
+     "Campo39",
+     "Unidade",
+     "text",
+     ""
+    ],
+    [
+     "Campo40",
+     "Valor Unit. (R$) — calculado (Valor Estimado ÷ Qtd)",
+     "text",
+     ""
+    ],
+    [
+     "Campo41",
+     "Moeda",
+     "text",
+     ""
+    ],
+    [
+     "Campo42",
+     "Conta Contábil",
+     "text",
+     ""
+    ],
+    [
+     "Campo43",
+     "Aprovador",
+     "text",
+     ""
+    ],
+    [
+     "Campo44",
+     "Fornecedor Sugerido",
+     "text",
+     ""
+    ],
+    [
+     "Campo45",
+     "CNPJ Fornecedor",
+     "text",
+     ""
+    ],
+    [
+     "Campo46",
+     "Cond. Pagamento",
+     "text",
+     ""
+    ],
+    [
+     "Campo47",
+     "Prazo Entrega (dias)",
+     "text",
+     ""
+    ],
+    [
+     "Campo48",
+     "Nº Cotações",
+     "text",
+     ""
+    ],
+    [
+     "Campo49",
+     "Justificativa",
+     "text",
+     ""
+    ],
+    [
+     "Campo50",
+     "Observações",
+     "text",
+     ""
+    ],
+    [
+     "Campo51",
+     "Aprovadorrc",
+     "text",
+     ""
+    ],
+    [
+     "Campo52",
+     "Email",
+     "text",
+     ""
+    ],
+    [
+     "Campo53",
+     "Comprador Responsavel",
+     "text",
+     "Comprador atribuido para conduzir esta RFQ, definido por categoria em Nexo_RFQ_Config"
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]"
+   ]
+  },
+  "25": {
+   "titulo": "Nexo_RFQ_ConfigSnapshot",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "ChaveRFQ",
+     "text",
+     "Chave da RFQ (Nexo_RFQ_Compras.Campo27) — vincula o snapshot ao evento"
+    ],
+    [
+     "Campo27",
+     "Config Snapshot (JSON)",
+     "text",
+     "Snapshot da config de RFQ no momento da abertura (IAG-42)"
+    ],
+    [
+     "Campo28",
+     "Data Snapshot",
+     "text",
+     "Timestamp da gravacao do snapshot"
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]"
+   ]
+  },
+  "23": {
+   "titulo": "Nexo_MasterData_Financeiro",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "tipo",
+     "text",
+     "centro_custo | unidade_negocio | conta_contabil"
+    ],
+    [
+     "Campo27",
+     "codigo",
+     "text",
+     "Codigo do ERP (chave de negocio, unico dentro do tipo)"
+    ],
+    [
+     "Campo28",
+     "descricao",
+     "text",
+     "Descricao/nome"
+    ],
+    [
+     "Campo29",
+     "ativo",
+     "text",
+     "S = disponivel para uso, N = inativo"
+    ],
+    [
+     "Campo30",
+     "origem_sync",
+     "text",
+     "Identificador do conector que trouxe este registro"
+    ],
+    [
+     "Campo31",
+     "atualizado_em",
+     "text",
+     "Data/hora da ultima atualizacao via sync"
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]",
+    "[{\"5\":\"Gerente\"}]",
+    "[{\"6\":\"Operador - Basico\"}]"
+   ]
+  },
+  "22": {
+   "titulo": "Nexo_MasterData_LogSync",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "tipo",
+     "text",
+     "materiais | fornecedores | masterdata_financeiro"
+    ],
+    [
+     "Campo27",
+     "fonte",
+     "text",
+     "Identificador do conector/ERP de origem (ex: csv_manual, rest_generico, sap_futuro)"
+    ],
+    [
+     "Campo28",
+     "formato",
+     "text",
+     "json ou csv"
+    ],
+    [
+     "Campo29",
+     "regra_conflito",
+     "text",
+     "erp_prevalece | nexo_prevalece | mais_recente"
+    ],
+    [
+     "Campo30",
+     "registros_processados",
+     "text",
+     "Quantidade de registros aplicados com sucesso"
+    ],
+    [
+     "Campo31",
+     "registros_falhos",
+     "text",
+     "Quantidade de registros que falharam"
+    ],
+    [
+     "Campo32",
+     "erro_geral",
+     "text",
+     "Erro que interrompeu a sincronizacao inteira (quando houver)"
+    ],
+    [
+     "Campo33",
+     "detalhes_falhas_json",
+     "text",
+     "Array JSON com o motivo de cada registro que falhou"
+    ],
+    [
+     "Campo34",
+     "payload_original_json",
+     "text",
+     "Payload original enviado (para reprocessar depois)"
+    ],
+    [
+     "Campo35",
+     "executado_em",
+     "text",
+     "Data/hora da execucao"
+    ],
+    [
+     "Campo36",
+     "executado_por",
+     "text",
+     "Quem/o que disparou (operador, cron, etc.)"
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]",
+    "[{\"5\":\"Gerente\"}]",
+    "[{\"6\":\"Operador - Basico\"}]"
+   ]
+  },
+  "21": {
+   "titulo": "Nexo_Alcada_Auditoria",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "rc_ou_pacote",
+     "text",
+     "Codigo da RC ou pacote (RC-... / PAC-...)"
+    ],
+    [
+     "Campo27",
+     "acao",
+     "text",
+     "Tipo de evento: Criacao / Aprovacao / Reprovacao / Delegacao / Escalonamento_SLA"
+    ],
+    [
+     "Campo28",
+     "ator",
+     "text",
+     "Quem executou (nome/email/uid do operador ou \"sistema\")"
+    ],
+    [
+     "Campo29",
+     "data_hora",
+     "text",
+     "Data/hora do evento (AAAA-MM-DD HH:MM:SS)"
+    ],
+    [
+     "Campo30",
+     "justificativa",
+     "text",
+     "Motivo/justificativa informado (quando houver)"
+    ],
+    [
+     "Campo31",
+     "detalhes_json",
+     "text",
+     "JSON com o estado antes/depois relevante ao evento"
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]",
+    "[{\"5\":\"Gerente\"}]",
+    "[{\"6\":\"Operador - Basico\"}]"
+   ]
+  },
+  "20": {
+   "titulo": "Nexo_RC_Rascunhos",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "uid_solicitante",
+     "text",
+     "Codigo do usuario/solicitante dono do rascunho"
+    ],
+    [
+     "Campo27",
+     "label",
+     "text",
+     "Rotulo do rascunho para exibir na lista (ex: 1o item ou data)"
+    ],
+    [
+     "Campo28",
+     "payload_json",
+     "text",
+     "JSON completo do formulario salvo (itens + cabecalho)"
+    ],
+    [
+     "Campo29",
+     "criado_em",
+     "text",
+     "Data/hora de criacao (AAAA-MM-DD HH:MM:SS)"
+    ],
+    [
+     "Campo30",
+     "atualizado_em",
+     "text",
+     "Data/hora da ultima atualizacao"
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]",
+    "[{\"5\":\"Gerente\"}]",
+    "[{\"6\":\"Operador - Basico\"}]"
+   ]
+  },
+  "19": {
+   "titulo": "Nexo_Assets",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "chave_asset",
+     "text",
+     "identificador do asset"
+    ],
+    [
+     "Campo27",
+     "conteudo",
+     "text",
+     "conteudo do asset (pode ser grande)"
+    ],
+    [
+     "Campo28",
+     "atualizado_em",
+     "text",
+     "timestamp"
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]",
+    "[{\"5\":\"Gerente\"}]",
+    "[{\"6\":\"Operador - Basico\"}]"
+   ]
+  },
+  "18": {
+   "titulo": "Nexo_Config_Validacao",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "modo",
+     "text",
+     "equilibrado | leniente | rigoroso | custom (vazio = equilibrado)"
+    ],
+    [
+     "Campo27",
+     "criterio_custom",
+     "text",
+     "Texto do criterio de item usado quando modo = custom"
+    ],
+    [
+     "Campo28",
+     "atualizado_em",
+     "text",
+     "Timestamp da ultima alteracao"
+    ],
+    [
+     "Campo29",
+     "atualizado_por",
+     "text",
+     "Operador que alterou"
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]",
+    "[{\"5\":\"Gerente\"}]",
+    "[{\"6\":\"Operador - Basico\"}]"
+   ]
+  },
+  "17": {
+   "titulo": "Nexo_Catalogo",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "codigo",
+     "text",
+     "Codigo do material (chave de negocio, unico)"
+    ],
+    [
+     "Campo27",
+     "descricao",
+     "text",
+     "Descricao / nome do material ou servico"
+    ],
+    [
+     "Campo28",
+     "categoria",
+     "text",
+     "Categoria de gasto (TI e Tecnologia, Facilities e Infraestrutura, Administrativo e Escritorio, Marketing e Eventos, RH e Treinamento, Operacoes e Logistica)"
+    ],
+    [
+     "Campo29",
+     "subcategoria",
+     "text",
+     "Subcategoria (opcional)"
+    ],
+    [
+     "Campo30",
+     "unidade",
+     "text",
+     "Unidade de medida (UN, Servico, Licenca, Mensalidade, Diaria, Hora, Kg, Caixa, Outro)"
+    ],
+    [
+     "Campo31",
+     "preco_referencia",
+     "text",
+     "Preco unitario de referencia (numero, ex.: 1250.90)"
+    ],
+    [
+     "Campo32",
+     "moeda",
+     "text",
+     "Moeda (BRL padrao)"
+    ],
+    [
+     "Campo33",
+     "fornecedor_padrao",
+     "text",
+     "Fornecedor homologado padrao (nome ou CNPJ, opcional)"
+    ],
+    [
+     "Campo34",
+     "ncm",
+     "text",
+     "NCM (opcional)"
+    ],
+    [
+     "Campo35",
+     "conta_contabil",
+     "text",
+     "Conta contabil (opcional)"
+    ],
+    [
+     "Campo36",
+     "ativo",
+     "text",
+     "S = disponivel para requisicao, N = inativo"
+    ],
+    [
+     "Campo37",
+     "palavras_chave",
+     "text",
+     "Sinonimos e termos alternativos de busca, separados por virgula (opcional)"
+    ],
+    [
+     "Campo38",
+     "busca",
+     "text",
+     "Campo gerado na importacao (codigo + descricao + categoria + palavras-chave) - nao editar"
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]",
+    "[{\"5\":\"Gerente\"}]",
+    "[{\"6\":\"Operador - Basico\"}]"
+   ]
+  },
+  "12": {
+   "titulo": "Nexo_RFQ_NegociacaoAuto",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "ChaveRFQ",
+     "text",
+     ""
+    ],
+    [
+     "Campo27",
+     "PrecoAlvo",
+     "text",
+     "Preco alvo da negociacao (opcional)"
+    ],
+    [
+     "Campo28",
+     "DescontoAlvoPct",
+     "text",
+     "Desconto alvo em % sobre o preco original (opcional, alternativa ao preco alvo)"
+    ],
+    [
+     "Campo29",
+     "Gatilho",
+     "text",
+     "Quando a rodada deve ser considerada: manual | periodico"
+    ],
+    [
+     "Campo30",
+     "CondicaoParada",
+     "text",
+     "rodadas | prazo | aceite"
+    ],
+    [
+     "Campo31",
+     "ValorParada",
+     "text",
+     "Numero de rodadas ou dias, conforme CondicaoParada"
+    ],
+    [
+     "Campo32",
+     "RodadaAtual",
+     "text",
+     ""
+    ],
+    [
+     "Campo33",
+     "Status",
+     "text",
+     "Ativa | Parada | Concluida"
+    ],
+    [
+     "Campo34",
+     "CriadoPor",
+     "text",
+     ""
+    ],
+    [
+     "Campo35",
+     "CriadoEm",
+     "text",
+     ""
+    ],
+    [
+     "Campo36",
+     "InstrucoesTom",
+     "text",
+     "Instrucoes de tom/estilo para a IA usar ao negociar (opcional)"
+    ],
+    [
+     "Campo37",
+     "AtualizadoEm",
+     "text",
+     ""
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]",
+    "[{\"5\":\"Gerente\"}]",
+    "[{\"6\":\"Operador - Basico\"}]"
+   ]
+  },
+  "11": {
+   "titulo": "Nexo_OC_Compras",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "ChaveOC",
+     "text",
+     ""
+    ],
+    [
+     "Campo27",
+     "ChaveRFQ",
+     "text",
+     ""
+    ],
+    [
+     "Campo28",
+     "ChaveRC",
+     "text",
+     ""
+    ],
+    [
+     "Campo29",
+     "Item",
+     "text",
+     ""
+    ],
+    [
+     "Campo30",
+     "Qtd",
+     "text",
+     ""
+    ],
+    [
+     "Campo31",
+     "Fornecedor",
+     "text",
+     ""
+    ],
+    [
+     "Campo32",
+     "EmailFornecedor",
+     "text",
+     ""
+    ],
+    [
+     "Campo1",
+     "ValorTotal",
+     "text",
+     ""
+    ],
+    [
+     "Campo33",
+     "CondPagamento",
+     "text",
+     ""
+    ],
+    [
+     "Campo34",
+     "PrazoEntrega",
+     "text",
+     ""
+    ],
+    [
+     "Campo35",
+     "Status",
+     "text",
+     "OC Gerada | Enviada ao ERP | Erro ERP | Aguardando integracao ERP"
+    ],
+    [
+     "Campo36",
+     "Aprovador",
+     "text",
+     ""
+    ],
+    [
+     "Campo37",
+     "DataGeracao",
+     "text",
+     ""
+    ],
+    [
+     "Campo38",
+     "DataEnvioERP",
+     "text",
+     ""
+    ],
+    [
+     "Campo39",
+     "PayloadERP",
+     "text",
+     ""
+    ],
+    [
+     "Campo40",
+     "RespostaERP",
+     "text",
+     ""
+    ],
+    [
+     "Campo41",
+     "Valor Total (R$)",
+     "text",
+     "Valor total da OC, formato 9999.99"
+    ],
+    [
+     "Campo42",
+     "TokenAceite",
+     "text",
+     "Token publico para o fornecedor confirmar aceite da OC (link enviado por e-mail junto do PDF)"
+    ],
+    [
+     "Campo43",
+     "DataConfirmacaoAceite",
+     "text",
+     "Data/hora em que o fornecedor confirmou o aceite da OC"
+    ],
+    [
+     "Campo44",
+     "DataPdfEnviado",
+     "text",
+     "Data/hora em que o PDF da OC foi enviado por e-mail ao fornecedor"
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]",
+    "[{\"5\":\"Gerente\"}]",
+    "[{\"6\":\"Operador - Basico\"}]"
+   ]
+  },
+  "10": {
+   "titulo": "Nexo_RFQ_Timeline",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "ChaveRFQ",
+     "text",
+     ""
+    ],
+    [
+     "Campo27",
+     "ChaveFornecedorRFQ",
+     "text",
+     ""
+    ],
+    [
+     "Campo28",
+     "Fornecedor",
+     "text",
+     ""
+    ],
+    [
+     "Campo29",
+     "Tipo",
+     "text",
+     "convite | lembrete | resposta"
+    ],
+    [
+     "Campo30",
+     "Data",
+     "text",
+     ""
+    ],
+    [
+     "Campo31",
+     "Detalhe",
+     "text",
+     ""
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]",
+    "[{\"5\":\"Gerente\"}]",
+    "[{\"6\":\"Operador - Basico\"}]"
+   ]
+  },
+  "9": {
+   "titulo": "Nexo_RFQ_Templates",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "Nome",
+     "text",
+     ""
+    ],
+    [
+     "Campo27",
+     "Categoria",
+     "text",
+     ""
+    ],
+    [
+     "Campo28",
+     "Assunto",
+     "text",
+     ""
+    ],
+    [
+     "Campo29",
+     "Corpo",
+     "text",
+     "HTML/texto. Placeholders: {fornecedor} {item} {qtd} {rfq} {prazo} {link}"
+    ],
+    [
+     "Campo30",
+     "Ativo",
+     "text",
+     ""
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]",
+    "[{\"5\":\"Gerente\"}]",
+    "[{\"6\":\"Operador - Basico\"}]"
+   ]
+  },
+  "8": {
+   "titulo": "Nexo_RFQ_Config",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "Email Envio (Id_uso)",
+     "text",
+     "Id_uso da linha em Email_Configuracoes usada nos envios de RFQ"
+    ],
+    [
+     "Campo1",
+     "Prazo Resposta (dias)",
+     "number",
+     ""
+    ],
+    [
+     "Campo2",
+     "Minimo de Cotacoes",
+     "number",
+     ""
+    ],
+    [
+     "Campo3",
+     "Peso Preco",
+     "number",
+     "Peso % do preco no mapa comparativo"
+    ],
+    [
+     "Campo4",
+     "Peso Prazo",
+     "number",
+     ""
+    ],
+    [
+     "Campo5",
+     "Peso Condicoes",
+     "number",
+     ""
+    ],
+    [
+     "Campo6",
+     "FUP Intervalo (dias)",
+     "number",
+     ""
+    ],
+    [
+     "Campo7",
+     "FUP Max Tentativas",
+     "number",
+     ""
+    ],
+    [
+     "Campo27",
+     "Endpoint ERP (URL)",
+     "text",
+     ""
+    ],
+    [
+     "Campo28",
+     "ERP Authorization (header)",
+     "text",
+     ""
+    ],
+    [
+     "Campo29",
+     "Instrucoes Mapa (IA)",
+     "text",
+     ""
+    ],
+    [
+     "Campo30",
+     "Prazos de Pagamento Aceitos (dias, separados por virgula)",
+     "text",
+     "Ex: 30,60,90"
+    ],
+    [
+     "Campo31",
+     "Regras de Aceite Adicionais",
+     "text",
+     "Texto livre com criterios adicionais que a IA deve considerar ao avaliar propostas"
+    ],
+    [
+     "Campo9",
+     "Prazo Máx. Entrega Aceitável (dias)",
+     "number",
+     "Propostas com prazo maior que este valor sao sinalizadas como fora da regra"
+    ],
+    [
+     "Campo32",
+     "Roteirizacao Compradores por Categoria (JSON)",
+     "text",
+     "Array [{categoria, comprador, email}] usado para atribuir um comprador responsavel ao gerar a RFQ a partir de uma RC aprovada"
+    ],
+    [
+     "Campo8",
+     "Peso Historico Fornecedor",
+     "number",
+     "Peso (0-100) do criterio historico do fornecedor no Mapa Comparativo (taxa de resposta/cumprimento de prazo em RFQs passadas)"
+    ],
+    [
+     "Campo10",
+     "Peso Qualidade",
+     "number",
+     "Peso (0-100) do criterio qualidade (nota manual/observacoes) no Mapa Comparativo"
+    ],
+    [
+     "Campo33",
+     "Campos Extras do Portal (JSON)",
+     "text",
+     "Array [{label,tipo,obrigatorio}] com campos extras exibidos no portal do fornecedor, alem dos 4 padrao (preco/prazo/condicao/anexo). tipo: texto, numero ou data."
+    ],
+    [
+     "Campo34",
+     "MasterData ERP - Endpoint URL",
+     "text",
+     "URL do endpoint REST do ERP que devolve a lista de materiais/servicos (GET, resposta em JSON array)"
+    ],
+    [
+     "Campo35",
+     "MasterData ERP - Authorization Header",
+     "text",
+     "Valor enviado no header Authorization ao chamar o endpoint acima (vazio = sem autenticacao)"
+    ],
+    [
+     "Campo36",
+     "MasterData ERP - Mapeamento (JSON)",
+     "text",
+     "Mapa {campo_origem: campo_nexo} para traduzir os nomes de campo do ERP para o formato interno do Nexo (vazio = assume que o ERP ja manda os nomes internos)"
+    ],
+    [
+     "Campo37",
+     "OC ERP - Endpoint de Status (URL, use {oc} p/ o codigo da OC)",
+     "text",
+     "Endpoint GET que devolve o status atual de uma OC no ERP. Use {oc} no lugar do codigo da OC (ex.: https://erp/api/oc/{oc}/status). Reutiliza a mesma Authorization do envio (Campo28)."
+    ],
+    [
+     "Campo38",
+     "OC ERP - Mapeamento de Status (JSON)",
+     "text",
+     "Mapa {valor_no_erp: status_no_nexo}. Valores aceitos no Nexo: Aprovacao Pendente no ERP, Aprovacao Concluida no ERP. Ex: {\"PENDING\":\"Aprovacao Pendente no ERP\",\"APPROVED\":\"Aprovacao Concluida no ERP\"}"
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]",
+    "[{\"5\":\"Gerente\"}]",
+    "[{\"6\":\"Operador - Basico\"}]"
+   ]
+  },
+  "7": {
+   "titulo": "Nexo_RFQ_Propostas",
+   "anexo": "S",
+   "colunas": [
+    [
+     "Campo26",
+     "ChaveRFQ",
+     "text",
+     "ChaveRFQ da tabela RFQ_Compras"
+    ],
+    [
+     "Campo27",
+     "ChaveFornecedorRFQ",
+     "text",
+     "Chave da linha em RFQ_Fornecedores"
+    ],
+    [
+     "Campo28",
+     "NomeFornecedor",
+     "text",
+     ""
+    ],
+    [
+     "Campo1",
+     "Preco",
+     "text",
+     "Preco total proposto"
+    ],
+    [
+     "Campo29",
+     "PrazoEntrega",
+     "text",
+     ""
+    ],
+    [
+     "Campo30",
+     "CondicaoPagamento",
+     "text",
+     ""
+    ],
+    [
+     "Campo31",
+     "Observacoes",
+     "text",
+     "Texto livre da proposta"
+    ],
+    [
+     "Campo32",
+     "DataEnvio",
+     "text",
+     ""
+    ],
+    [
+     "Campo33",
+     "Status",
+     "text",
+     "Recebida | Selecionada | Rejeitada"
+    ],
+    [
+     "Campo34",
+     "Preco (R$)",
+     "text",
+     "Valor total da proposta, formato 9999.99"
+    ],
+    [
+     "Campo35",
+     "ValorNegociado",
+     "text",
+     "Valor final negociado com o fornecedor na proposta vencedora"
+    ],
+    [
+     "Campo36",
+     "MotivoAprovacao",
+     "text",
+     "Justificativa informada pelo aprovador ao aceitar a proposta"
+    ],
+    [
+     "Campo37",
+     "Origem",
+     "text",
+     "portal | email (registrado manualmente pelo comprador)"
+    ],
+    [
+     "Campo38",
+     "Texto Extraido do Anexo (IA)",
+     "text",
+     "Conteudo extraido por OCR/Vision do anexo da proposta, usado nos Insights de negociacao"
+    ],
+    [
+     "Campo39",
+     "Moeda",
+     "text",
+     "Moeda da proposta (BRL, USD, EUR...). Default BRL."
+    ],
+    [
+     "Campo40",
+     "Preco Net (sem impostos)",
+     "text",
+     "Preco sem impostos, informado pelo fornecedor junto do preco cheio"
+    ],
+    [
+     "Campo41",
+     "Unidade Cotada pelo Fornecedor",
+     "text",
+     "Unidade de medida que o preco se refere (pode divergir da unidade pedida na RC -- ex: fornecedor cota por caixa)"
+    ],
+    [
+     "Campo42",
+     "Outlier Flag (calculado)",
+     "text",
+     "Preenchido pelo Mapa Comparativo: S se o preco desviar muito da mediana das propostas da mesma RFQ"
+    ],
+    [
+     "Campo43",
+     "Nota de Qualidade (manual, 0-100)",
+     "text",
+     "Nota atribuida pelo comprador apos avaliar a proposta/fornecedor -- usada como criterio no Mapa Comparativo"
+    ],
+    [
+     "Campo44",
+     "Historico de Versoes (JSON)",
+     "text",
+     "Snapshot das versoes anteriores desta proposta, cada vez que o fornecedor reenvia (append-only)"
+    ],
+    [
+     "Campo45",
+     "Campos Extras (respostas JSON)",
+     "text",
+     "Respostas do fornecedor aos campos extras configurados em Nexo_RFQ_Config"
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]",
+    "[{\"5\":\"Gerente\"}]",
+    "[{\"6\":\"Operador - Basico\"}]"
+   ]
+  },
+  "6": {
+   "titulo": "Nexo_RFQ_Fornecedores",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "ChaveRFQ",
+     "text",
+     "ChaveRFQ da tabela RFQ_Compras"
+    ],
+    [
+     "Campo27",
+     "ChaveRC",
+     "text",
+     "ChaveRC de origem"
+    ],
+    [
+     "Campo28",
+     "Tipo",
+     "text",
+     "Homologado ou Mercado"
+    ],
+    [
+     "Campo29",
+     "ChaveCliente",
+     "text",
+     "Chave do Cliente/Fornecedor no modulo Clientes (api.desk.ms)"
+    ],
+    [
+     "Campo30",
+     "ChaveSolicitante",
+     "text",
+     "Chave do Solicitante criado para login no portal"
+    ],
+    [
+     "Campo31",
+     "NomeFornecedor",
+     "text",
+     ""
+    ],
+    [
+     "Campo32",
+     "EmailFornecedor",
+     "text",
+     ""
+    ],
+    [
+     "Campo33",
+     "MotivoSugestao",
+     "text",
+     "Justificativa da IA para a sugestao deste fornecedor"
+    ],
+    [
+     "Campo34",
+     "Status",
+     "text",
+     "Sugerido | Convidado | Proposta Enviada | Concluido | Recusado"
+    ],
+    [
+     "Campo35",
+     "TokenAcesso",
+     "text",
+     "Token unico do link de submissao de proposta"
+    ],
+    [
+     "Campo36",
+     "DataConvite",
+     "text",
+     ""
+    ],
+    [
+     "Campo37",
+     "DataResposta",
+     "text",
+     ""
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]"
+   ]
+  },
+  "5": {
+   "titulo": "Nexo_Alcada_Config",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "Aprovação por Categoria - Ativo",
+     "text",
+     "S ou N"
+    ],
+    [
+     "Campo27",
+     "Aprovação por Categoria - Regras (JSON)",
+     "text",
+     "Array de {categoria, limite, aprovador}"
+    ],
+    [
+     "Campo28",
+     "Aprovação por Equipe - Ativo",
+     "text",
+     "S ou N"
+    ],
+    [
+     "Campo29",
+     "Aprovação por Equipe - Regras (JSON)",
+     "text",
+     "Array de {equipe, aprovador}"
+    ],
+    [
+     "Campo30",
+     "Auto-aprovação - Ativo",
+     "text",
+     "S ou N"
+    ],
+    [
+     "Campo1",
+     "Auto-aprovação - Valor Limite",
+     "number",
+     ""
+    ],
+    [
+     "Campo31",
+     "Auto-aprovação - Categorias Elegíveis (JSON)",
+     "text",
+     "Array de strings"
+    ],
+    [
+     "Campo32",
+     "Responsáveis por Aprovação (JSON)",
+     "text",
+     "Array de {nome, cargo, vinculo, alcada, escalar}"
+    ],
+    [
+     "Campo33",
+     "Escalonamento por Valor - Ativo",
+     "text",
+     "S ou N"
+    ],
+    [
+     "Campo2",
+     "Escalonamento - Valor Mínimo",
+     "number",
+     ""
+    ],
+    [
+     "Campo3",
+     "Escalonamento - Valor Máximo",
+     "number",
+     ""
+    ],
+    [
+     "Campo34",
+     "Notificação por Email - Ativo",
+     "text",
+     "S ou N"
+    ],
+    [
+     "Campo35",
+     "SMTP Host",
+     "text",
+     ""
+    ],
+    [
+     "Campo4",
+     "SMTP Porta",
+     "number",
+     ""
+    ],
+    [
+     "Campo36",
+     "SMTP Segurança",
+     "text",
+     "TLS, SSL ou Nenhum"
+    ],
+    [
+     "Campo37",
+     "SMTP Usuário",
+     "text",
+     ""
+    ],
+    [
+     "Campo38",
+     "SMTP Senha",
+     "text",
+     ""
+    ],
+    [
+     "Campo39",
+     "SMTP Remetente",
+     "text",
+     ""
+    ],
+    [
+     "Campo40",
+     "Notificar RC Cancelada",
+     "text",
+     "S ou N"
+    ],
+    [
+     "Campo41",
+     "Notificar RC Devolvida",
+     "text",
+     "S ou N"
+    ],
+    [
+     "Campo42",
+     "Auto-aprovacao Valor Limite (R$)",
+     "text",
+     "valor em reais, formato 9999.99"
+    ],
+    [
+     "Campo43",
+     "Escalonamento Valor Minimo (R$)",
+     "text",
+     "valor em reais, formato 9999.99"
+    ],
+    [
+     "Campo44",
+     "Escalonamento Valor Maximo (R$)",
+     "text",
+     "valor em reais, formato 9999.99"
+    ],
+    [
+     "Campo45",
+     "Duplicidade RC - Ativo",
+     "text",
+     "teste"
+    ],
+    [
+     "Campo46",
+     "Duplicidade RC - Janela (dias)",
+     "text",
+     "Quantidade de dias considerada para avisar sobre RC parecida (ex: 30)"
+    ],
+    [
+     "Campo47",
+     "SLA Aprovacao - Ativo",
+     "text",
+     "S/N - liga o escalonamento automatico por tempo parado aguardando aprovacao"
+    ],
+    [
+     "Campo48",
+     "SLA Aprovacao - Dias Limite",
+     "text",
+     "Dias parado em aprovacao ate escalar/notificar o gestor (ex: 3)"
+    ],
+    [
+     "Campo49",
+     "Delegacao - Ativo",
+     "text",
+     "S/N - liga a checagem de delegacoes de aprovacao ativas"
+    ],
+    [
+     "Campo50",
+     "Delegacao - Regras (JSON)",
+     "text",
+     "Lista de delegacoes: aprovador_origem, aprovador_delegado, data_inicio, data_fim, motivo"
+    ],
+    [
+     "Campo51",
+     "SLA Aprovacao - Email Notificacao",
+     "text",
+     "Endereco de e-mail que recebe o aviso quando uma RC fica parada acima do limite de dias configurado"
+    ],
+    [
+     "Campo52",
+     "Slack - Webhook URL",
+     "text",
+     "URL do Incoming Webhook do Slack para notificacoes de alcada (vazio = desligado)"
+    ],
+    [
+     "Campo53",
+     "Slack - Eventos Ativos (JSON)",
+     "text",
+     "Array com os eventos que disparam Slack: aprovacao, reprovacao, sla. Ex: [\"aprovacao\",\"reprovacao\",\"sla\"]"
+    ],
+    [
+     "Campo54",
+     "Teams - Webhook URL",
+     "text",
+     "URL do Incoming Webhook/Connector do MS Teams para notificacoes de alcada (vazio = desligado)"
+    ],
+    [
+     "Campo55",
+     "Teams - Eventos Ativos (JSON)",
+     "text",
+     "Array com os eventos que disparam Teams: aprovacao, reprovacao, sla. Ex: [\"aprovacao\",\"reprovacao\",\"sla\"]"
+    ],
+    [
+     "Campo56",
+     "Gestor do Requisitante - Ativo",
+     "text",
+     "S/N - roteia aprovacao para o gestor direto do solicitante"
+    ],
+    [
+     "Campo57",
+     "Mapa Solicitante->Gestor (JSON)",
+     "text",
+     "{\"email_solicitante\": {\"nome\":\"...\",\"cargo\":\"...\"}}"
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]",
+    "[{\"5\":\"Gerente\"}]",
+    "[{\"6\":\"Operador - Basico\"}]"
+   ]
+  },
+  "4": {
+   "titulo": "Nexo_Config_EmailSMTP",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "Id_uso",
+     "text",
+     "Id refrente a uso do campo"
+    ],
+    [
+     "Campo27",
+     "Servidor SMTP",
+     "text",
+     ""
+    ],
+    [
+     "Campo28",
+     "Senha",
+     "text",
+     ""
+    ],
+    [
+     "Campo29",
+     "Usuario (E-mail Padronizado)",
+     "text",
+     ""
+    ],
+    [
+     "Campo30",
+     "Email (E-mail Padronizado Novamente)",
+     "text",
+     ""
+    ],
+    [
+     "Campo1",
+     "Porta",
+     "number",
+     ""
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]"
+   ]
+  },
+  "3": {
+   "titulo": "Nexo_RFQ_Compras",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "ChaveRC",
+     "text",
+     ""
+    ],
+    [
+     "Campo27",
+     "ChaveRFQ",
+     "text",
+     ""
+    ],
+    [
+     "Campo28",
+     "Item",
+     "text",
+     ""
+    ],
+    [
+     "Campo29",
+     "Qtd",
+     "text",
+     ""
+    ],
+    [
+     "Campo30",
+     "Urgencia",
+     "text",
+     ""
+    ],
+    [
+     "Campo31",
+     "Valor estimado",
+     "text",
+     ""
+    ],
+    [
+     "Campo32",
+     "Centro de custo",
+     "text",
+     ""
+    ],
+    [
+     "Campo33",
+     "Status",
+     "text",
+     ""
+    ],
+    [
+     "Campo34",
+     "Solicitante",
+     "text",
+     ""
+    ],
+    [
+     "Campo35",
+     "Data Solicitação",
+     "text",
+     ""
+    ],
+    [
+     "Campo36",
+     "Data Necessidade",
+     "text",
+     ""
+    ],
+    [
+     "Campo37",
+     "Código Item",
+     "text",
+     ""
+    ],
+    [
+     "Campo38",
+     "Categoria",
+     "text",
+     ""
+    ],
+    [
+     "Campo39",
+     "Unidade",
+     "text",
+     ""
+    ],
+    [
+     "Campo40",
+     "Valor Unit. (R$) — calculado (Valor Estimado ÷ Qtd)",
+     "text",
+     ""
+    ],
+    [
+     "Campo41",
+     "Moeda",
+     "text",
+     ""
+    ],
+    [
+     "Campo42",
+     "Conta Contábil",
+     "text",
+     ""
+    ],
+    [
+     "Campo43",
+     "Aprovador",
+     "text",
+     ""
+    ],
+    [
+     "Campo44",
+     "Fornecedor Sugerido",
+     "text",
+     ""
+    ],
+    [
+     "Campo45",
+     "CNPJ Fornecedor",
+     "text",
+     ""
+    ],
+    [
+     "Campo46",
+     "Cond. Pagamento",
+     "text",
+     ""
+    ],
+    [
+     "Campo47",
+     "Prazo Entrega (dias)",
+     "text",
+     ""
+    ],
+    [
+     "Campo48",
+     "Nº Cotações",
+     "text",
+     ""
+    ],
+    [
+     "Campo49",
+     "Justificativa",
+     "text",
+     ""
+    ],
+    [
+     "Campo50",
+     "Observações",
+     "text",
+     ""
+    ],
+    [
+     "Campo51",
+     "Aprovadorrc",
+     "text",
+     ""
+    ],
+    [
+     "Campo52",
+     "Email",
+     "text",
+     ""
+    ],
+    [
+     "Campo53",
+     "Comprador Responsavel",
+     "text",
+     "Comprador atribuido para conduzir esta RFQ, definido por categoria em Nexo_RFQ_Config"
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]"
+   ]
+  },
+  "2": {
+   "titulo": "Nexo_MasterData_FornecedoresERP",
+   "anexo": "N",
+   "colunas": [
+    [
+     "Campo26",
+     "Chaverc",
+     "text",
+     ""
+    ],
+    [
+     "Campo27",
+     "cnpj",
+     "text",
+     "CNPJ do fornecedor (somente digitos ou formatado)"
+    ],
+    [
+     "Campo28",
+     "razao_social",
+     "text",
+     "Razao social"
+    ],
+    [
+     "Campo29",
+     "fantasia",
+     "text",
+     "Nome fantasia"
+    ],
+    [
+     "Campo30",
+     "email",
+     "text",
+     "E-mail de contato"
+    ],
+    [
+     "Campo31",
+     "telefone",
+     "text",
+     "Telefone de contato"
+    ],
+    [
+     "Campo32",
+     "banco",
+     "text",
+     "Dados bancarios: banco"
+    ],
+    [
+     "Campo33",
+     "agencia",
+     "text",
+     "Dados bancarios: agencia"
+    ],
+    [
+     "Campo34",
+     "conta",
+     "text",
+     "Dados bancarios: conta"
+    ],
+    [
+     "Campo35",
+     "condicao_pagamento_padrao",
+     "text",
+     "Condicao de pagamento padrao deste fornecedor (dias)"
+    ],
+    [
+     "Campo36",
+     "ativo",
+     "text",
+     "S = ativo, N = inativo"
+    ],
+    [
+     "Campo37",
+     "origem_sync",
+     "text",
+     "Identificador do conector que trouxe/atualizou este registro"
+    ],
+    [
+     "Campo38",
+     "atualizado_em",
+     "text",
+     "Data/hora da ultima atualizacao via sync"
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]",
+    "[{\"5\":\"Gerente\"}]",
+    "[{\"6\":\"Operador - Basico\"}]"
+   ]
+  },
+  "1": {
+   "titulo": "Nexo_RC_Compras",
+   "anexo": "S",
+   "colunas": [
+    [
+     "Campo26",
+     "Chaverc",
+     "text",
+     ""
+    ],
+    [
+     "Campo27",
+     "Item",
+     "text",
+     ""
+    ],
+    [
+     "Campo28",
+     "Qtd",
+     "text",
+     ""
+    ],
+    [
+     "Campo29",
+     "Urgencia",
+     "text",
+     ""
+    ],
+    [
+     "Campo30",
+     "Valor estimado",
+     "text",
+     ""
+    ],
+    [
+     "Campo31",
+     "Centro de custo",
+     "text",
+     ""
+    ],
+    [
+     "Campo33",
+     "Status",
+     "text",
+     ""
+    ],
+    [
+     "Campo32",
+     "Solicitante",
+     "text",
+     ""
+    ],
+    [
+     "Campo34",
+     "Data Solicitação",
+     "text",
+     ""
+    ],
+    [
+     "Campo35",
+     "Data Necessidade",
+     "text",
+     ""
+    ],
+    [
+     "Campo36",
+     "Código Item",
+     "text",
+     ""
+    ],
+    [
+     "Campo37",
+     "Categoria",
+     "text",
+     ""
+    ],
+    [
+     "Campo38",
+     "Unidade",
+     "text",
+     ""
+    ],
+    [
+     "Campo39",
+     "Valor Unit. (R$) — calculado (Valor Estimado ÷ Qtd)",
+     "text",
+     ""
+    ],
+    [
+     "Campo40",
+     "Moeda",
+     "text",
+     ""
+    ],
+    [
+     "Campo41",
+     "Conta Contábil",
+     "text",
+     ""
+    ],
+    [
+     "Campo42",
+     "Aprovador",
+     "text",
+     ""
+    ],
+    [
+     "Campo43",
+     "Fornecedor Sugerido",
+     "text",
+     ""
+    ],
+    [
+     "Campo44",
+     "CNPJ Fornecedor",
+     "text",
+     ""
+    ],
+    [
+     "Campo45",
+     "Cond. Pagamento",
+     "text",
+     ""
+    ],
+    [
+     "Campo46",
+     "Prazo Entrega (dias)",
+     "text",
+     ""
+    ],
+    [
+     "Campo47",
+     "Nº Cotações",
+     "text",
+     ""
+    ],
+    [
+     "Campo48",
+     "Justificativa",
+     "text",
+     ""
+    ],
+    [
+     "Campo49",
+     "Observações",
+     "text",
+     ""
+    ],
+    [
+     "Campo50",
+     "Aprovadorrc",
+     "text",
+     ""
+    ],
+    [
+     "Campo51",
+     "Email",
+     "text",
+     ""
+    ],
+    [
+     "Campo52",
+     "Nº do Pacote",
+     "text",
+     "Código que agrupa os itens de uma mesma solicitação (pack)"
+    ],
+    [
+     "Campo53",
+     "Especificação Técnica/Escopo",
+     "text",
+     "Detalhes técnicos/escopo da contratação"
+    ],
+    [
+     "Campo54",
+     "Ultima Classificacao IA (JSON)",
+     "text",
+     "JSON completo do ultimo relatorio de classificacao/alcada gerado pela IA - usado para reexibir a analise sem re-chamar a IA"
+    ],
+    [
+     "Campo55",
+     "Data da Ultima Classificacao IA",
+     "text",
+     "Timestamp da ultima vez que a acao Classificar rodou com sucesso para esta RC"
+    ],
+    [
+     "Campo56",
+     "Compra Sem Cadastro (S/N)",
+     "text",
+     "S quando o item foi informado sem vir do catalogo de Master Data -- vira ponto de atencao para o comprador na alcada"
+    ]
+   ],
+   "perms": [
+    "[{\"4\":\"Administradores\"}]"
+   ]
+  }
+ },
+ "embeds": [
+  {
+   "Chave": "000021",
+   "Titulo": "VOT - Nexo Gestão de Ativos (Portal do gestor)",
+   "CodMaestro": "[{\"9175\":\"VOT - App Nexo Gestao de Ativos\"}]",
+   "NomeAbaOper": "",
+   "NomeMenuOper": "",
+   "NomeMenuPortal": "Meus ativos do CC",
+   "App": "Panel"
+  },
+  {
+   "Chave": "000020",
+   "Titulo": "VOT - Nexo Gestão de Ativos",
+   "CodMaestro": "[{\"9175\":\"VOT - App Nexo Gestao de Ativos\"}]",
+   "NomeAbaOper": "Gestão de Ativos",
+   "NomeMenuOper": "",
+   "NomeMenuPortal": "",
+   "App": "Panel"
+  },
+  {
+   "Chave": "000019",
+   "Titulo": "DeskMail",
+   "CodMaestro": "[{\"9145\":\"DeskMail - Interface do App\"}]",
+   "NomeAbaOper": "",
+   "NomeMenuOper": "DeskMail",
+   "NomeMenuPortal": "",
+   "App": "Panel"
+  },
+  {
+   "Chave": "000018",
+   "Titulo": "GA – Diagnóstico",
+   "CodMaestro": "[{\"9058\":\"GA Diagnóstico Python\"}]",
+   "NomeAbaOper": "",
+   "NomeMenuOper": "GA Diagnóstico",
+   "NomeMenuPortal": "",
+   "App": "Panel"
+  },
+  {
+   "Chave": "000017",
+   "Titulo": "Nexo Spend NF",
+   "CodMaestro": "[{\"9021\":\"NexoSpend NF - Aba do Space\"}]",
+   "NomeAbaOper": "Nexo Spend NF",
+   "NomeMenuOper": "",
+   "NomeMenuPortal": "",
+   "App": "Panel"
+  },
+  {
+   "Chave": "000016",
+   "Titulo": "NexoSpend NF",
+   "CodMaestro": "[{\"8950\":\"NexoSpend NF - Interface do App\"}]",
+   "NomeAbaOper": "",
+   "NomeMenuOper": "NexoSpend NF",
+   "NomeMenuPortal": "",
+   "App": "Panel"
+  },
+  {
+   "Chave": "000015",
+   "Titulo": "Calculadora Maestro e IA",
+   "CodMaestro": "[{\"8969\":\"Calculadora Maestro e IA\"}]",
+   "NomeAbaOper": "",
+   "NomeMenuOper": "Calculadora Maestro e IA",
+   "NomeMenuPortal": "",
+   "App": "Panel"
+  },
+  {
+   "Chave": "000014",
+   "Titulo": "Nexo Manager",
+   "CodMaestro": "[{\"8923\":\"Nexo Manager\"}]",
+   "NomeAbaOper": "",
+   "NomeMenuOper": "Nexo Manager",
+   "NomeMenuPortal": "",
+   "App": "Panel"
+  },
+  {
+   "Chave": "000013",
+   "Titulo": "Nexo - Torre de Controle Geral",
+   "CodMaestro": "[{\"8704\":\"Nexo - Spend - Torre de Controle Geral\"}]",
+   "NomeAbaOper": "",
+   "NomeMenuOper": "Torre de Controle",
+   "NomeMenuPortal": "",
+   "App": "Panel"
+  },
+  {
+   "Chave": "000012",
+   "Titulo": "Nexo - Catalogo de Materiais",
+   "CodMaestro": "[{\"8653\":\"Nexo - RC - Catalogo de Materiais e Servicos\"}]",
+   "NomeAbaOper": "",
+   "NomeMenuOper": "Catalogo de Materiais",
+   "NomeMenuPortal": "",
+   "App": "Panel"
+  },
+  {
+   "Chave": "000006",
+   "Titulo": "Minhas Cotacoes - Portal",
+   "CodMaestro": "[{\"8474\":\"RFQ - Portal do Fornecedor\"}]",
+   "NomeAbaOper": "",
+   "NomeMenuOper": "",
+   "NomeMenuPortal": "Minhas Cotações",
+   "App": "Panel"
+  },
+  {
+   "Chave": "000005",
+   "Titulo": "Solicitação de Compras - Portal",
+   "CodMaestro": "[{\"8238\":\"NEXO\"}]",
+   "NomeAbaOper": "",
+   "NomeMenuOper": "",
+   "NomeMenuPortal": "Solicitação de Compras",
+   "App": "Panel"
+  },
+  {
+   "Chave": "000004",
+   "Titulo": "Nexo",
+   "CodMaestro": "[{\"8238\":\"NEXO\"}]",
+   "NomeAbaOper": "Nexo",
+   "NomeMenuOper": "",
+   "NomeMenuPortal": "",
+   "App": "Panel"
+  }
+ ],
+ "crons": [
+  {
+   "Chave": "000010",
+   "Nome": "CRON_deskmail_envio",
+   "raw_keys": [
+    "Chave",
+    "Nome",
+    "Tipo",
+    "CodMaestro",
+    "Request",
+    "ResponseModel",
+    "Privado"
+   ],
+   "agenda": {}
+  },
+  {
+   "Chave": "000009",
+   "Nome": "CRON_deskmail_auth",
+   "raw_keys": [
+    "Chave",
+    "Nome",
+    "Tipo",
+    "CodMaestro",
+    "Request",
+    "ResponseModel",
+    "Privado"
+   ],
+   "agenda": {}
+  },
+  {
+   "Chave": "000008",
+   "Nome": "CRON_GA_CRON_auth",
+   "raw_keys": [
+    "Chave",
+    "Nome",
+    "Tipo",
+    "CodMaestro",
+    "Request",
+    "ResponseModel",
+    "Privado"
+   ],
+   "agenda": {}
+  },
+  {
+   "Chave": "000007",
+   "Nome": "CRON_nexospend_sefaz",
+   "raw_keys": [
+    "Chave",
+    "Nome",
+    "Tipo",
+    "CodMaestro",
+    "Request",
+    "ResponseModel",
+    "Privado"
+   ],
+   "agenda": {}
+  },
+  {
+   "Chave": "000006",
+   "Nome": "CRON_nexospend_motor",
+   "raw_keys": [
+    "Chave",
+    "Nome",
+    "Tipo",
+    "CodMaestro",
+    "Request",
+    "ResponseModel",
+    "Privado"
+   ],
+   "agenda": {}
+  },
+  {
+   "Chave": "000005",
+   "Nome": "CRON_nexospend_auth",
+   "raw_keys": [
+    "Chave",
+    "Nome",
+    "Tipo",
+    "CodMaestro",
+    "Request",
+    "ResponseModel",
+    "Privado"
+   ],
+   "agenda": {}
+  },
+  {
+   "Chave": "000004",
+   "Nome": "CRON_SLA_Alcada",
+   "raw_keys": [
+    "Chave",
+    "Nome",
+    "Tipo",
+    "CodMaestro",
+    "Request",
+    "ResponseModel",
+    "Privado"
+   ],
+   "agenda": {}
+  },
+  {
+   "Chave": "000003",
+   "Nome": "CRON_comprai_auth",
+   "raw_keys": [
+    "Chave",
+    "Nome",
+    "Tipo",
+    "CodMaestro",
+    "Request",
+    "ResponseModel",
+    "Privado"
+   ],
+   "agenda": {}
+  },
+  {
+   "Chave": "000002",
+   "Nome": "CRON_FUP_RFQ",
+   "raw_keys": [
+    "Chave",
+    "Nome",
+    "Tipo",
+    "CodMaestro",
+    "Request",
+    "ResponseModel",
+    "Privado"
+   ],
+   "agenda": {}
+  },
+  {
+   "Chave": "000001",
+   "Nome": "CRON_access_token_Ronaldo",
+   "raw_keys": [
+    "Chave",
+    "Nome",
+    "Tipo",
+    "CodMaestro",
+    "Request",
+    "ResponseModel",
+    "Privado"
+   ],
+   "agenda": {}
+  }
+ ]
+}

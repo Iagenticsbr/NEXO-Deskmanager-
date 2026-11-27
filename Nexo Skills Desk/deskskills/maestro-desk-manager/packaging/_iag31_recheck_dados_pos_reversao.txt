@@ -1,0 +1,2 @@
+Campo26: 'S'
+Campo32 len: 403

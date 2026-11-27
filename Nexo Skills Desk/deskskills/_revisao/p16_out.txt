@@ -1,0 +1,106 @@
+{"ok": "", "erro": "", "chave": ""}
+#python,resultado!
+def logica(memoria):
+ import requests, json as _j, datetime
+ b = memoria.get("BEGIN_init", {})
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ out = {"ok": "N", "erro": ""}
+ try:
+  chave_operador = str(b.get("chave_operador", "")).strip()
+  nome = str(b.get("nome", "")).strip()
+  email = str(b.get("email", "")).strip()
+  categorias_in = b.get("categorias", [])
+  times_in = b.get("times", [])
+  if not chave_operador or not nome:
+   out["erro"] = "chave_operador e nome sao obrigatorios"
+   return out
+  if not isinstance(categorias_in, list):
+   categorias_in = []
+  if not isinstance(times_in, list):
+   times_in = []
+  categorias_norm = []
+  for c in categorias_in:
+   if isinstance(c, dict) and c.get("categoria"):
+    categorias_norm.append({"categoria": str(c["categoria"]).strip(), "padrao": bool(c.get("padrao", False))})
+  agora = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+  indice = memoria.get("PARSE_Config28", {}).get("indice_chaves_28", []) or []
+  todas = []
+  for ch in indice:
+   try:
+    rr = requests.post("https://api.desk.ms/TablesMaestro28", headers=H, json={"Chave": ch}, timeout=10)
+    row = (rr.json() or {}).get("TTableMaestro") or {}
+    if row.get("Campo26"):
+     todas.append(row)
+   except Exception:
+    pass
+
+  # REGRA: so 1 comprador padrao por categoria -- desmarca padrao=true de
+  # outros compradores nas categorias que este comprador esta marcando como padrao
+  cats_marcadas_padrao = set(c["categoria"] for c in categorias_norm if c["padrao"])
+  if cats_marcadas_padrao:
+   for outro in todas:
+    if str(outro.get("Campo26")) == chave_operador:
+     continue
+    try:
+     cats_outro = _j.loads(outro.get("Campo29") or "[]")
+    except Exception:
+     cats_outro = []
+    mudou = False
+    for co in cats_outro:
+     if isinstance(co, dict) and co.get("categoria") in cats_marcadas_padrao and co.get("padrao"):
+      co["padrao"] = False
+      mudou = True
+    if mudou:
+     upd = dict(outro)
+     upd["Campo29"] = _j.dumps(cats_outro, ensure_ascii=False)
+     upd["Campo32"] = agora
+     requests.put("https://api.desk.ms/TablesMaestro28", headers=H, json={"TTableMaestro": upd}, timeout=30)
+
+  existente = next((x for x in todas if str(x.get("Campo26")) == chave_operador), None)
+  row = {
+   "Chave": existente.get("Chave") if existente else "",
+   "Campo26": chave_operador, "Campo27": nome, "Campo28": email,
+   "Campo29": _j.dumps(categorias_norm, ensure_ascii=False),
+   "Campo30": _j.dumps([str(t) for t in times_in if str(t).strip()], ensure_ascii=False),
+   "Campo31": "S", "Campo32": agora,
+  }
+  rr = requests.put("https://api.desk.ms/TablesMaestro28", headers=H, json={"TTableMaestro": row}, timeout=30)
+  out["ok"] = "S" if rr.status_code == 200 else "N"
+  if rr.status_code != 200:
+   out["erro"] = "Falha ao salvar (%d)" % rr.status_code
+  else:
+   out["chave"] = row["Chave"] or rr.text.strip().strip('"')
+  if rr.status_code == 200 and not row["Chave"]:
+   nova_chave_num = None
+   try:
+    nova_chave_num = int(rr.text.strip().strip('"'))
+   except Exception:
+    nova_chave_num = None
+   if nova_chave_num and nova_chave_num not in indice:
+    try:
+     auth_hdr = {"Authorization": token, "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"}
+     r_fluxo = requests.post("https://api.desk.ms/Maestro", headers=auth_hdr, data={"Dados": _j.dumps({"Chave": "008784"}), "Origem": "Construtor", "App": "Ticket"}, timeout=20)
+     dm = r_fluxo.json()
+     fluxo_atual = _j.loads(dm["TMaestro"]["Fluxo"])
+     for c in fluxo_atual.get("constants", []):
+      if c.get("key") == "CST_INDICE_CHAVES_28":
+       lst = _j.loads(c.get("value") or "[]")
+       if nova_chave_num not in lst:
+        lst.append(nova_chave_num)
+        c["value"] = _j.dumps(lst)
+       break
+     fjson_novo = _j.dumps(fluxo_atual, ensure_ascii=False)
+     import urllib.parse as _up, base64 as _b64
+     fu_novo = _up.quote(fjson_novo, safe="")
+     fb64_novo = _b64.b64encode(fu_novo.encode()).decode()
+     dados_put = _j.dumps({"TMaestro": {"Chave": "008784", "Fluxo": fb64_novo, "Panel": "FluxoMConstrutor"}}, ensure_ascii=False)
+     body_put = "Dados=" + _up.quote(dados_put) + "&Menu=FluxoMConstrutor&App=Ticket"
+     requests.put("https://api.desk.ms/Maestro", headers=auth_hdr, data=body_put, timeout=30)
+    except Exception:
+     pass
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

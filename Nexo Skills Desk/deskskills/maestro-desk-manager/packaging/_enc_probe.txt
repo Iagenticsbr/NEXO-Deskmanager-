@@ -1,0 +1,5 @@
+fj(json)=115586
+fu(urlenc json)=190816
+fb(b64 of fu)=254424
+outer_quote(dados)=254561
+fb_quoted=254428

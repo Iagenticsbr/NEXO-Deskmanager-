@@ -1,0 +1,28 @@
+﻿Ambiente: cvhhmg | inicio 24/11/2026 02:25:42
+
+========== E2E-01: fluxo ponta a ponta (issue-mae IAG-45) ==========
+pacote RFQ=RFQ-E2E6B051FD6 | RC=PAC-E2E6B051FD6
+backup: aprovacao_gestor=N | faixas_alcada=0 regra(s)
+  [FALHA] 1a. Flag aprovacao_gestor LIGADA + form reflete (obrigatorio) -> ativo=False obrigatorio=False
+  [FALHA] 1b. RC criada com aprovador indicado; aparece na fila do gestor indicado (8784, ctx gestor) -> pendencias=0 achou=False
+  [OK] 2a. Auto-aprovacao do solicitante BLOQUEADA (sem perfil de gestor; guard nega) -> Voce nao tem permissao para esta acao.
+  [FALHA] 2b. Gestor indicado (8784) aprova -> RC liberada p/ alcada (status 'Aberto') -> status=?
+  [FALHA] 3. Alcada aprovada + RFQ gerada (8195 GerarRFQ) -> 2 linhas na Table 26 + snapshot Table 25 -> rfqs=0 ja_existia=N
+  [FALHA] 4. Setup salvo (8195 SalvarSetupRFQ) -> colunas no snapshot da RFQ -> ok=S setup=False
+  [FALHA] 5. Convite a 3 fornecedores (8451 Convidar_Fornecedor) -> convites + tokens na Table 6 -> convites=0
+  [FALHA] 6. Propostas pelo portal (8474, token): A PARCIAL, B COMPLETA -> A.ok=N(parcial=None) B.ok=N(completa=None)
+  [FALHA] 7. MapaMatriz (8495) le propostas do PORTAL e destaca melhores valores por linha -> itens=0 L1_cotados=0 melhor_L1=False
+  [FALHA] 8. Selecao DIVIDIDA 60/40 (IAG-175) + total fecha + ajuste de preco s/ mudar status + desconto %% (IAG-178) -> soma!=qtd rejeitada=True | 5%de1000=950.00 | status_prop=None | total=0.0(fecha=False)
+  [FALHA] EXCECAO no fluxo -> AssertionError: 
+Traceback (most recent call last):
+  File "C:\Users\Bueno\Documents\deskskills\nexo-regressao\e2e_fluxo.py", line 388, in run
+    assert _post(ADM, {"acao": "SalvarAlcadaCompra", "faixas": faixas, "ctx": mctx}).get("ok") == "S"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+
+---- limpeza (dados [TESTE REG]) ----
+removidos 2 registros das Tables; flag restaurada=N; faixas restauradas=0
+
+RESIDUO [TESTE REG] apos limpeza: 0 {}
+RESULTADO: FALHOU (1/11 etapas OK) | fim 02:27:03

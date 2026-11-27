@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "SMTP",
+    "user": "{{PARSE_Reprovar_RC.smtpUser}}",
+    "pwd": "{{PARSE_Reprovar_RC.smtpSenha}}",
+    "server": "{{PARSE_Reprovar_RC.smtpServer}}",
+    "port": "{{PARSE_Reprovar_RC.smtpPorta}}",
+    "tls": "1",
+    "from": {
+      "email": "{{PARSE_Reprovar_RC.smtpFrom}}"
+    },
+    "to": [
+      {
+        "email": "{{PARSE_Reprovar_RC.solEmail}}"
+      }
+    ],
+    "subject": "Requisicao {{PARSE_Reprovar_RC.rc_code}} Reprovada | Central de Compras",
+    "body": "<!DOCTYPE html><html><body style='margin:0;background:#EEF2FB;font-family:Arial,sans-serif;padding:22px;'><div style='max-width:560px;margin:auto;background:#fff;border-radius:12px;overflow:hidden;'><div style='background:#060E28;padding:20px 28px;'><h2 style='color:#fff;margin:0;font-size:19px;'>Requisicao Reprovada</h2><p style='color:#0062FF;margin:4px 0 0;font-size:12px;'><b>Central de Compras - IAgentics</b></p></div><div style='padding:24px 28px;color:#333;font-size:14px;'><p>Ola, <b>{{PARSE_Reprovar_RC.solNome}}</b>!</p><p>Sua requisicao de compra foi <b style='color:#CC0000;'>reprovada</b> pelo aprovador <b>{{PARSE_Reprovar_RC.aprovador}}</b>.</p><table width='100%' cellpadding='7' style='border-collapse:collapse;font-size:13px;background:#F7F9FE;'><tr><td style='color:#555;width:40%;'>Codigo</td><td><b>{{PARSE_Reprovar_RC.rc_code}}</b></td></tr><tr><td style='color:#555;width:40%;'>Item</td><td><b>{{PARSE_Reprovar_RC.item}}</b></td></tr><tr><td style='color:#555;width:40%;'>Quantidade</td><td><b>{{PARSE_Reprovar_RC.qtd}}</b></td></tr><tr><td style='color:#555;width:40%;'>Valor estimado</td><td><b>R$ {{PARSE_Reprovar_RC.valor}}</b></td></tr><tr><td style='color:#555;width:40%;'>Centro de custo</td><td><b>{{PARSE_Reprovar_RC.cc}}</b></td></tr><tr><td style='color:#555;width:40%;'>Urgencia</td><td><b>{{PARSE_Reprovar_RC.urg}}</b></td></tr><tr><td style='color:#555;width:40%;'>Motivo</td><td><b>{{PARSE_Reprovar_RC.motivo}}</b></td></tr></table><p>Voce pode revisar as informacoes e abrir uma nova requisicao pelo portal.</p><p style='text-align:center;margin-top:22px;'><a href='https://iagentics.desk.ms/?LoginPortal' style='background:#0062FF;color:#fff;text-decoration:none;padding:11px 26px;border-radius:8px;font-weight:bold;font-size:14px;display:inline-block;'>Acessar Portal</a></p></div></div></body></html>"
+  },
+  "response_model": {
+    "key": ""
+  }
+}

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeskMail</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--az:#0237FF;--az2:#0862ff;--bg:#eef2fb;--card:#fff;--tx:#1b2436;--mut:#8a93a6;--bd:#e5e9f3;--ok:#13a05a;--er:#e0322f;--wn:#d98a00}
+body{font:15px/1.5 'Hanken Grotesk',-apple-system,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx)}
+a{color:var(--az)}
+.wrap{display:flex;min-height:100vh}
+.side{width:230px;background:#060e28;color:#cdd6ea;padding:18px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{font-weight:800;font-size:20px;color:#fff;padding:8px 10px 18px;letter-spacing:.3px}
+.brand span{color:#5b8bff}
+.ni{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;cursor:pointer;color:#cdd6ea;font-weight:600;font-size:14px}
+.ni:hover{background:#13224a}
+.ni.on{background:var(--az);color:#fff}
+.ni .ic{width:18px;text-align:center}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 26px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
+.top h1{font-size:19px}
+.top .who{color:var(--mut);font-size:13px}
+.body{padding:24px 26px;max-width:1100px;width:100%}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;margin-bottom:18px}
+.card h2{font-size:16px;margin-bottom:4px}
+.card .sub{color:var(--mut);font-size:13px;margin-bottom:14px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:13px;font-weight:600;margin:0 0 5px;color:#44506a}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:9px;font:inherit;background:#fbfcff;color:var(--tx)}
+input:focus,select:focus,textarea:focus{outline:2px solid #bcd0ff;border-color:var(--az)}
+textarea{resize:vertical;min-height:90px}
+.row{margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:9px;border:1px solid var(--az);background:var(--az);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.btn:hover{background:var(--az2)}
+.btn.sec{background:#fff;color:var(--az)}
+.btn.gho{background:#fff;color:#44506a;border-color:var(--bd)}
+.btn.dan{background:#fff;color:var(--er);border-color:#f3c9c8}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font-size:26px;line-height:1.1}
+.kpi span{color:var(--mut);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--bd)}
+th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.3px}
+tr.cl{cursor:pointer}
+tr.cl:hover{background:#f6f9ff}
+.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:700}
+.t-rascunho{background:#eef1f7;color:#5b667e}
+.t-enviando{background:#e5efff;color:#0237FF}
+.t-agendada{background:#fff4e0;color:#b9770a}
+.t-pausada{background:#fff0e0;color:#c2660a}
+.t-concluida{background:#e3f7ec;color:#13a05a}
+.t-cancelada{background:#f7e8e8;color:#c13330}
+.pill{font-size:12px;padding:2px 8px;border-radius:8px;background:#eef1f7;color:#5b667e;font-weight:700}
+.ok{color:var(--ok)}.er{color:var(--er)}.wn{color:var(--wn)}.mut{color:var(--mut)}
+.toast{position:fixed;right:20px;bottom:20px;background:#0b1430;color:#fff;padding:13px 18px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:50;max-width:360px;font-size:14px}
+.toast.er{background:#8a1f1d}.toast.ok{background:#0d6b3b}
+.modal{position:fixed;inset:0;background:rgba(10,16,36,.5);display:none;align-items:flex-start;justify-content:center;z-index:40;padding:30px;overflow:auto}
+.modal.on{display:flex}
+.sheet{background:#fff;border-radius:16px;width:100%;max-width:780px;padding:24px}
+.sheet h2{font-size:18px;margin-bottom:14px}
+.hint{font-size:12px;color:var(--mut);margin-top:4px}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+.flex{display:flex;align-items:center;gap:10px}
+.sp{flex:1}
+.chk{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px;color:#44506a}
+.chk input{width:auto}
+.note{background:#f3f7ff;border:1px solid #d9e6ff;border-radius:10px;padding:10px 12px;font-size:13px;color:#2c4680}
+.err{display:none;background:#fdeceb;border:1px solid #f3c9c8;color:#a32623;border-radius:10px;padding:12px 14px;margin-bottom:14px}
+@media(max-width:820px){.side{position:fixed;left:-240px;transition:.2s;z-index:30}.side.on{left:0}.g2,.g3{grid-template-columns:1fr}.btop{display:inline-flex!important}.body{max-width:100%;overflow-x:hidden}.card{overflow-x:auto}.btns{flex-direction:column;align-items:stretch}}
+.btop{display:none;background:none;border:none;font-size:22px;cursor:pointer;color:#44506a}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="side" id="side">
+    <div class="brand">Desk<span>Mail</span></div>
+    <div class="ni on" data-v="painel"><span class="ic">#</span> Painel</div>
+    <div class="ni" data-v="campanhas"><span class="ic">@</span> Campanhas</div>
+    <div class="ni" data-v="templates"><span class="ic">=</span> Templates</div>
+    <div class="ni" data-v="supressao"><span class="ic">!</span> Supressão</div>
+    <div class="ni" data-v="config"><span class="ic">*</span> Configurações</div>
+    <div class="sp" style="flex:1"></div>
+    <div class="mut" style="font-size:11px;padding:10px">Envio de e-mails em massa com rastreio de abertura, clique, resposta e bounce.</div>
+  </nav>
+  <div class="main">
+    <div class="top">
+      <div class="flex"><button class="btop" id="btMenu">☰</button><h1 id="titulo">Painel</h1></div>
+      <div class="who" id="who"></div>
+    </div>
+    <div class="body" id="app"><div class="empty">Carregando…</div></div>
+  </div>
+</div>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div id="toastHost"></div>
+<script>
+var TICKET="__TICKET__";
+var API="__URL_API__";
+var RAST="__URL_RASTREIO__";
+var vis="painel", cacheTpl=[], cfgCache=null;
+function $(s,r){return (r||document).querySelector(s)}
+function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(h!=null)e.innerHTML=h;return e}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(m,t){var e=el("div",{"class":"toast "+(t||"")},esc(m));$("#toastHost").appendChild(e);setTimeout(function(){e.remove()},4200)}
+function api(acao,params){
+  var body=Object.assign({acao:acao,ticket:TICKET},params||{});
+  return fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+    .then(function(r){return r.json()})
+    .then(function(j){if(!j||j.ok!=="S"){throw new Error((j&&j.erro)||"Falha na operação")}return j});
+}
+function setVis(v){
+  vis=v;document.querySelectorAll(".ni").forEach(function(n){n.classList.toggle("on",n.dataset.v===v)});
+  $("#titulo").textContent={painel:"Painel",campanhas:"Campanhas",templates:"Templates",supressao:"Lista de supressão",config:"Configurações"}[v];
+  $("#side").classList.remove("on");
+  render();
+}
+document.querySelectorAll(".ni").forEach(function(n){n.onclick=function(){setVis(n.dataset.v)}});
+$("#btMenu").onclick=function(){$("#side").classList.toggle("on")};
+function closeModal(){$("#modal").classList.remove("on")}
+function openModal(h){$("#sheet").innerHTML=h;$("#modal").classList.add("on")}
+$("#modal").onclick=function(e){if(e.target===$("#modal"))closeModal()};
+
+/* ---------------- Painel ---------------- */
+function render(){
+  var a=$("#app");a.innerHTML='<div class="empty">Carregando…</div>';
+  if(vis==="painel")return renderPainel(a);
+  if(vis==="campanhas")return renderCampanhas(a);
+  if(vis==="templates")return renderTemplates(a);
+  if(vis==="supressao")return renderSupressao(a);
+  if(vis==="config")return renderConfig(a);
+}
+function renderPainel(a){
+  api("monitor").then(function(j){
+    var r=j.resumo||[],tot={enviados:0,aberturas:0,cliques:0,respostas:0,bounces:0,descadastros:0};
+    r.forEach(function(c){for(var k in tot)tot[k]+=(c.totais[k]||0)});
+    var h='<div class="card"><h2>Visão geral</h2><div class="sub">Somatório de todas as campanhas</div>'
+      +'<div class="grid g4">'
+      +kpi(tot.enviados,"Enviados")+kpi(tot.aberturas,"Aberturas")+kpi(tot.cliques,"Cliques")
+      +kpi(tot.respostas,"Respostas")+kpi(tot.bounces,"Bounces")+kpi(tot.descadastros,"Descadastros")
+      +'</div></div>';
+    h+='<div class="card"><div class="flex"><h2>Campanhas</h2><div class="sp"></div>'
+      +'<button class="btn" onclick="novaCampanha()">+ Nova campanha</button></div><div class="sub">&nbsp;</div>';
+    if(!r.length)h+='<div class="empty">Nenhuma campanha ainda. Crie a primeira.</div>';
+    else{
+      h+='<table><tr><th>Campanha</th><th>Status</th><th>Dest.</th><th>Enviados</th><th>Abertura</th><th>Clique</th><th>Resp.</th><th>Bounce</th></tr>';
+      r.forEach(function(c){var t=c.totais;h+='<tr class="cl" onclick="verCampanha(\''+c._k+'\')"><td><b>'+esc(c.nome)+'</b></td>'
+        +'<td>'+statusTag(c.status)+'</td><td>'+c.destinatarios+'</td><td>'+t.enviados+'</td>'
+        +'<td>'+pct(t.aberturas,t.enviados)+'</td><td>'+pct(t.cliques,t.enviados)+'</td><td>'+t.respostas+'</td><td>'+t.bounces+'</td></tr>'});
+      h+='</table>';
+    }
+    h+='</div>';
+    a.innerHTML=h;
+  }).catch(function(e){a.innerHTML=errBox(e.message)});
+}
+function kpi(v,t){return '<div class="kpi"><b>'+v+'</b><span>'+t+'</span></div>'}
+function pct(n,d){if(!d)return '<span class="mut">—</span>';return Math.round(n*100/d)+'% <span class="mut">('+n+')</span>'}
+function statusTag(s){return '<span class="tag t-'+s+'">'+s+'</span>'}
+function errBox(m){return '<div class="card"><div class="err" style="display:block">'+esc(m)+'</div></div>'}
+
+/* ---------------- Campanhas ---------------- */
+function renderCampanhas(a){
+  api("campanha_listar").then(function(j){
+    var l=j.campanhas||[];
+    var h='<div class="card"><div class="flex"><h2>Campanhas</h2><div class="sp"></div>'
+      +'<button class="btn" onclick="novaCampanha()">+ Nova campanha</button></div><div class="sub">&nbsp;</div>';
+    if(!l.length)h+='<div class="empty">Nenhuma campanha. Clique em “Nova campanha”.</div>';
+    else{h+='<table><tr><th>Nome</th><th>Status</th><th>Destinatários</th><th>Progresso</th><th>Criada</th><th></th></tr>';
+      l.forEach(function(c){var prog=c.destinatarios?Math.round(c.cursor*100/c.destinatarios):0;
+        h+='<tr><td><b>'+esc(c.nome)+'</b><div class="mut" style="font-size:12px">'+esc(c.assunto)+'</div></td>'
+        +'<td>'+statusTag(c.status)+'</td><td>'+c.destinatarios+'</td><td>'+prog+'%</td><td class="mut">'+esc(c.criada_em||"")+'</td>'
+        +'<td class="btns"><button class="btn sec" onclick="verCampanha(\''+c._k+'\')">Monitor</button>'
+        +'<button class="btn gho" onclick="editarCampanha(\''+c._k+'\')">Editar</button></td></tr>'});
+      h+='</table>';}
+    h+='</div>';a.innerHTML=h;
+  }).catch(function(e){a.innerHTML=errBox(e.message)});
+}
+function novaCampanha(){abrirEditorCampanha(null)}
+function editarCampanha(k){api("campanha_ler",{chave:k}).then(function(j){abrirEditorCampanha(j.campanha)}).catch(function(e){toast(e.message,"er")})}
+function abrirEditorCampanha(c){
+  c=c||{_k:"",nome:"",assunto:"",html:"",destinatarios:[],opcoes:{rastrear_abertura:true,rastrear_clique:true,rodape_descadastro:true}};
+  var opc=c.opcoes||{};
+  var destTxt=(c.destinatarios||[]).map(function(d){return d.nome?(d.nome+" <"+d.email+">"):d.email}).join("\n");
+  var tplOpts='<option value="">— em branco —</option>'+cacheTpl.map(function(t){return '<option value="'+t._k+'">'+esc(t.nome)+'</option>'}).join("");
+  openModal('<h2>'+(c._k?"Editar campanha":"Nova campanha")+'</h2>'
+    +'<div class="err" id="cerr"></div>'
+    +'<div class="row"><label>Nome</label><input id="c_nome" value="'+esc(c.nome)+'"></div>'
+    +'<div class="grid g2"><div class="row"><label>Assunto</label><input id="c_assunto" value="'+esc(c.assunto)+'"></div>'
+    +'<div class="row"><label>Carregar de template</label><select id="c_tpl" onchange="aplicarTpl()">'+tplOpts+'</select></div></div>'
+    +'<div class="row"><label>Conteúdo HTML</label><textarea id="c_html" style="min-height:160px">'+esc(c.html)+'</textarea>'
+    +'<div class="hint">Campos de mesclagem: %nome%, %email% e %descadastro% (link de descadastro). Links http são rastreados automaticamente.</div></div>'
+    +'<div class="row"><label>Destinatários</label><textarea id="c_dest" placeholder="nome &lt;email@dominio&gt; (um por linha, ou separados por vírgula/;)">'+esc(destTxt)+'</textarea>'
+    +'<div class="hint" id="c_destn"></div></div>'
+    +'<div class="row flex" style="gap:18px;flex-wrap:wrap">'
+    +'<label class="chk"><input type="checkbox" id="c_ab" '+(opc.rastrear_abertura!==false?"checked":"")+'> Rastrear abertura</label>'
+    +'<label class="chk"><input type="checkbox" id="c_cl" '+(opc.rastrear_clique!==false?"checked":"")+'> Rastrear cliques</label>'
+    +'<label class="chk"><input type="checkbox" id="c_un" '+(opc.rodape_descadastro!==false?"checked":"")+'> Rodapé de descadastro</label></div>'
+    +'<div class="grid g2"><div class="row"><label>Agendar para (opcional)</label><input id="c_quando" placeholder="AAAA-MM-DD HH:MM" value="'+esc(c.agendada_para||"")+'"></div><div></div></div>'
+    +'<div class="btns" style="margin-top:8px"><button class="btn" onclick="salvarCampanha(\''+c._k+'\',false)">Salvar</button>'
+    +'<button class="btn sec" onclick="salvarCampanha(\''+c._k+'\',true)">Salvar e iniciar envio</button>'
+    +'<button class="btn gho" onclick="closeModal()">Fechar</button>'
+    +(c._k?'<div class="sp"></div><button class="btn dan" onclick="apagarCampanha(\''+c._k+'\')">Apagar</button>':'')+'</div>');
+}
+function aplicarTpl(){var k=$("#c_tpl").value;if(!k)return;var t=cacheTpl.filter(function(x){return x._k===k})[0];if(!t)return;
+  if(!$("#c_assunto").value)$("#c_assunto").value=t.assunto||"";$("#c_html").value=t.html||""}
+function salvarCampanha(k,iniciar){
+  var p={chave:k||"",nome:$("#c_nome").value.trim(),assunto:$("#c_assunto").value,html:$("#c_html").value,
+    template_k:$("#c_tpl").value,destinatarios_texto:$("#c_dest").value,
+    opcoes:{rastrear_abertura:$("#c_ab").checked,rastrear_clique:$("#c_cl").checked,rodape_descadastro:$("#c_un").checked},
+    agendada_para:$("#c_quando").value.trim()};
+  if(!p.nome){cerr("Dê um nome à campanha.");return}
+  api("campanha_salvar",p).then(function(j){
+    toast("Campanha salva ("+j.destinatarios+" destinatários).","ok");
+    if(iniciar){return api("campanha_iniciar",{chave:j.chave,agendada_para:p.agendada_para}).then(function(r){
+      toast(r.status==="agendada"?"Campanha agendada.":"Envio iniciado.","ok");closeModal();setVis("campanhas")})}
+    closeModal();setVis("campanhas");
+  }).catch(function(e){cerr(e.message)});
+}
+function cerr(m){var e=$("#cerr");if(e){e.textContent=m;e.style.display="block"}else toast(m,"er")}
+function apagarCampanha(k){if(!confirm("Apagar esta campanha e seus envios?"))return;
+  api("campanha_apagar",{chave:k}).then(function(){toast("Campanha apagada.","ok");closeModal();setVis("campanhas")}).catch(function(e){toast(e.message,"er")})}
+function verCampanha(k){
+  api("monitor",{chave:k}).then(function(j){
+    var c=j.campanha,t=j.totais,e=j.envios||[];
+    var acoes='';
+    if(c.status==="enviando")acoes='<button class="btn" onclick="camAcao(\''+k+'\',\'campanha_enviar_agora\')">Enviar próximo lote</button><button class="btn gho" onclick="camAcao(\''+k+'\',\'campanha_pausar\')">Pausar</button>';
+    else if(c.status==="pausada")acoes='<button class="btn" onclick="camAcao(\''+k+'\',\'campanha_retomar\')">Retomar</button>';
+    else if(c.status==="agendada")acoes='<button class="btn" onclick="camAcao(\''+k+'\',\'campanha_enviar_agora\')">Enviar agora</button><button class="btn gho" onclick="camAcao(\''+k+'\',\'campanha_pausar\')">Cancelar agendamento</button>';
+    else if(c.status==="rascunho")acoes='<button class="btn" onclick="camAcao(\''+k+'\',\'campanha_iniciar\')">Iniciar envio</button>';
+    var h='<h2>'+esc(c.nome)+' '+statusTag(c.status)+'</h2>'
+      +'<div class="sub mut">'+c.cursor+' de '+c.destinatarios+' processados</div>'
+      +'<div class="grid g4" style="margin:12px 0">'
+      +kpi(t.enviados,"Enviados")+kpi(t.aberturas,"Aberturas")+kpi(t.cliques,"Cliques")
+      +kpi(t.respostas,"Respostas")+kpi(t.bounces,"Bounces")+kpi(t.descadastros,"Descadastros")+kpi(t.erros,"Erros")+'</div>'
+      +'<div class="btns" style="margin-bottom:14px">'+acoes+'<button class="btn gho" onclick="verCampanha(\''+k+'\')">Atualizar</button>'
+      +'<div class="sp"></div><button class="btn gho" onclick="closeModal()">Fechar</button></div>';
+    h+='<div style="max-height:360px;overflow:auto"><table><tr><th>Destinatário</th><th>Status</th><th>Aberturas</th><th>Cliques</th><th>Resposta</th><th>Obs.</th></tr>';
+    e.forEach(function(x){h+='<tr><td>'+esc(x.email)+(x.nome?'<div class="mut" style="font-size:12px">'+esc(x.nome)+'</div>':'')+'</td>'
+      +'<td>'+envStatus(x)+'</td><td>'+(x.aberturas||0)+(x.aberto_em?' <span class="mut" style="font-size:11px">'+esc(x.aberto_em)+'</span>':'')+'</td>'
+      +'<td>'+(x.cliques||0)+'</td><td>'+(x.respondido_em?('<span class="ok">sim</span>'+(x.resposta?'<div class="mut" style="font-size:11px">'+esc((x.resposta||"").slice(0,80))+'</div>':'')):'<span class="mut">—</span>')+'</td>'
+      +'<td class="mut" style="font-size:12px">'+esc(x.erro||x.bounce_em||x.descadastro_em||"")+'</td></tr>'});
+    h+='</table></div>';
+    openModal(h);
+  }).catch(function(e){toast(e.message,"er")});
+}
+function envStatus(x){if(x.descadastro_em)return '<span class="wn">descadastrou</span>';if(x.bounce_em)return '<span class="er">bounce</span>';
+  if(x.respondido_em)return '<span class="ok">respondeu</span>';if(x.clicado_em)return '<span class="ok">clicou</span>';
+  if(x.aberto_em)return '<span class="ok">abriu</span>';if(x.status==="enviado")return 'enviado';if(x.status==="erro")return '<span class="er">erro</span>';
+  return '<span class="mut">'+esc(x.status||"")+'</span>'}
+function camAcao(k,acao){api(acao,{chave:k}).then(function(){toast("Feito.","ok");verCampanha(k)}).catch(function(e){toast(e.message,"er")})}
+
+/* ---------------- Templates ---------------- */
+function renderTemplates(a){
+  api("template_listar").then(function(j){
+    cacheTpl=j.templates||[];
+    var h='<div class="card"><div class="flex"><h2>Templates</h2><div class="sp"></div>'
+      +'<button class="btn" onclick="editarTemplate(null)">+ Novo template</button></div><div class="sub">&nbsp;</div>';
+    if(!cacheTpl.length)h+='<div class="empty">Nenhum template.</div>';
+    else{h+='<table><tr><th>Nome</th><th>Assunto</th><th>Atualizado</th><th></th></tr>';
+      cacheTpl.forEach(function(t){h+='<tr><td><b>'+esc(t.nome)+'</b></td><td>'+esc(t.assunto)+'</td><td class="mut">'+esc(t.atualizado_em||"")+'</td>'
+        +'<td class="btns"><button class="btn gho" onclick=\'editarTemplate("'+t._k+'")\'>Editar</button></td></tr>'});
+      h+='</table>';}
+    h+='</div>';a.innerHTML=h;
+  }).catch(function(e){a.innerHTML=errBox(e.message)});
+}
+function editarTemplate(k){
+  var t=k?cacheTpl.filter(function(x){return x._k===k})[0]:{_k:"",nome:"",assunto:"",html:"",texto:""};
+  openModal('<h2>'+(k?"Editar template":"Novo template")+'</h2><div class="err" id="terr"></div>'
+    +'<div class="grid g2"><div class="row"><label>Nome</label><input id="t_nome" value="'+esc(t.nome)+'"></div>'
+    +'<div class="row"><label>Assunto</label><input id="t_assunto" value="'+esc(t.assunto)+'"></div></div>'
+    +'<div class="row"><label>Conteúdo HTML</label><textarea id="t_html" style="min-height:200px">'+esc(t.html)+'</textarea>'
+    +'<div class="hint">Use %nome%, %email%, %descadastro% como campos de mesclagem.</div></div>'
+    +'<div class="row"><label>Versão texto (opcional)</label><textarea id="t_texto">'+esc(t.texto||"")+'</textarea></div>'
+    +'<div class="btns"><button class="btn" onclick="salvarTemplate(\''+t._k+'\')">Salvar</button>'
+    +'<button class="btn gho" onclick="closeModal()">Fechar</button>'
+    +(t._k?'<div class="sp"></div><button class="btn dan" onclick="apagarTemplate(\''+t._k+'\')">Apagar</button>':'')+'</div>');
+}
+function salvarTemplate(k){
+  var p={chave:k||"",nome:$("#t_nome").value.trim(),assunto:$("#t_assunto").value,html:$("#t_html").value,texto:$("#t_texto").value};
+  if(!p.nome){$("#terr").textContent="Dê um nome ao template.";$("#terr").style.display="block";return}
+  api("template_salvar",p).then(function(){toast("Template salvo.","ok");closeModal();setVis("templates")}).catch(function(e){$("#terr").textContent=e.message;$("#terr").style.display="block"})
+}
+function apagarTemplate(k){if(!confirm("Apagar este template?"))return;api("template_apagar",{chave:k}).then(function(){toast("Apagado.","ok");closeModal();setVis("templates")}).catch(function(e){toast(e.message,"er")})}
+
+/* ---------------- Supressão ---------------- */
+function renderSupressao(a){
+  api("supressao_listar").then(function(j){
+    var l=j.lista||[];
+    var h='<div class="card"><h2>Lista de supressão</h2><div class="sub">E-mails que não recebem mais mensagens (descadastro, bounce ou manual).</div>'
+      +'<div class="flex" style="margin-bottom:14px"><input id="s_mail" placeholder="email@dominio.com" style="max-width:340px">'
+      +'<button class="btn" onclick="addSupr()">Adicionar</button></div>';
+    if(!l.length)h+='<div class="empty">Lista vazia.</div>';
+    else{h+='<table><tr><th>E-mail</th><th>Motivo</th><th>Data</th><th></th></tr>';
+      l.forEach(function(r){h+='<tr><td>'+esc(r.email)+'</td><td><span class="pill">'+esc(r.motivo)+'</span></td><td class="mut">'+esc(r.data_hora||"")+'</td>'
+        +'<td><button class="btn gho" onclick=\'remSupr("'+r._k+'")\'>Remover</button></td></tr>'});
+      h+='</table>';}
+    h+='</div>';a.innerHTML=h;
+  }).catch(function(e){a.innerHTML=errBox(e.message)});
+}
+function addSupr(){var e=$("#s_mail").value.trim();if(!e)return;api("supressao_add",{email:e}).then(function(){toast("Adicionado.","ok");setVis("supressao")}).catch(function(x){toast(x.message,"er")})}
+function remSupr(k){api("supressao_remover",{chave:k}).then(function(){toast("Removido.","ok");setVis("supressao")}).catch(function(x){toast(x.message,"er")})}
+
+/* ---------------- Config ---------------- */
+function renderConfig(a){
+  api("cfg_ler").then(function(j){
+    var s=j.smtp||{},i=j.imap||{};
+    var h='<div class="card"><h2>Servidor de envio (SMTP)</h2><div class="sub">A conta usada para enviar as campanhas.</div>'
+      +'<div class="err" id="serr"></div>'
+      +'<div class="grid g2">'
+      +fld("sm_host","Servidor SMTP (host)",s.host)+fld("sm_porta","Porta",s.porta||"587")
+      +'<div class="row"><label>Segurança</label><select id="sm_seg">'
+      +opt("starttls","STARTTLS (587)",s.seguranca)+opt("ssl","SSL/TLS (465)",s.seguranca)+opt("nenhuma","Nenhuma",s.seguranca)+'</select></div>'
+      +fld("sm_user","Usuário",s.usuario)
+      +'<div class="row"><label>Senha '+(s.tem_senha==="S"?'<span class="mut">(salva — deixe em branco para manter)</span>':'')+'</label><input id="sm_pass" type="password" placeholder="'+(s.tem_senha==="S"?"••••••••":"")+'"></div>'
+      +fld("sm_rem","E-mail remetente",s.remetente)+fld("sm_nome","Nome do remetente",s.nome_remetente)
+      +fld("sm_resp","Responder para (opcional)",s.responder_para)+'</div>'
+      +'<div class="btns" style="margin-top:6px"><button class="btn" onclick="salvarSmtp()">Salvar SMTP</button>'
+      +'<input id="sm_teste" placeholder="enviar teste para…" style="max-width:240px">'
+      +'<button class="btn sec" onclick="testarSmtp()">Testar conexão</button></div></div>';
+    h+='<div class="card"><h2>Recebimento (IMAP) — opcional</h2><div class="sub">Lê respostas e bounces da caixa para o monitor. Necessário para rastrear respostas.</div>'
+      +'<div class="err" id="ierr"></div><div class="grid g2">'
+      +fld("im_host","Servidor IMAP (host)",i.host)+fld("im_porta","Porta",i.porta||"993")
+      +fld("im_user","Usuário",i.usuario)
+      +'<div class="row"><label>Senha '+(i.tem_senha==="S"?'<span class="mut">(salva — deixe em branco para manter)</span>':'')+'</label><input id="im_pass" type="password" placeholder="'+(i.tem_senha==="S"?"••••••••":"")+'"></div>'
+      +'</div><label class="chk" style="margin:4px 0 12px"><input type="checkbox" id="im_ativo" '+(i.ativo==="S"?"checked":"")+'> Ativar varredura de respostas/bounces</label>'
+      +'<div class="btns"><button class="btn" onclick="salvarImap()">Salvar IMAP</button><button class="btn sec" onclick="testarImap()">Testar conexão</button></div>'
+      +'<div class="note" style="margin-top:12px">O rastreio de abertura e clique funciona sem IMAP. O IMAP serve só para capturar respostas e devoluções (bounce).</div></div>';
+    a.innerHTML=h;
+  }).catch(function(e){a.innerHTML=errBox(e.message)});
+}
+function fld(id,lab,v){return '<div class="row"><label>'+lab+'</label><input id="'+id+'" value="'+esc(v||"")+'"></div>'}
+function opt(v,lab,sel){return '<option value="'+v+'"'+(sel===v?" selected":"")+'>'+lab+'</option>'}
+function salvarSmtp(){
+  var p={tipo:"smtp",host:$("#sm_host").value.trim(),porta:$("#sm_porta").value.trim(),seguranca:$("#sm_seg").value,
+    usuario:$("#sm_user").value.trim(),remetente:$("#sm_rem").value.trim(),nome_remetente:$("#sm_nome").value.trim(),responder_para:$("#sm_resp").value.trim()};
+  var pw=$("#sm_pass").value;if(pw)p.senha=pw;
+  api("cfg_salvar",p).then(function(){toast("SMTP salvo.","ok");setVis("config")}).catch(function(e){$("#serr").textContent=e.message;$("#serr").style.display="block"})
+}
+function testarSmtp(){var p={};if($("#sm_teste").value.trim())p.enviar_para=$("#sm_teste").value.trim();
+  toast("Testando…");api("smtp_testar",p).then(function(j){toast(j.enviado?("Conectou e enviou para "+j.enviado):"Conexão SMTP OK.","ok")}).catch(function(e){toast(e.message,"er")})}
+function salvarImap(){
+  var p={tipo:"imap",host:$("#im_host").value.trim(),porta:$("#im_porta").value.trim(),usuario:$("#im_user").value.trim(),ativo:$("#im_ativo").checked};
+  var pw=$("#im_pass").value;if(pw)p.senha=pw;
+  api("cfg_salvar",p).then(function(){toast("IMAP salvo.","ok");setVis("config")}).catch(function(e){$("#ierr").textContent=e.message;$("#ierr").style.display="block"})
+}
+function testarImap(){toast("Testando…");api("imap_testar").then(function(){toast("Conexão IMAP OK.","ok")}).catch(function(e){toast(e.message,"er")})}
+
+/* ---------------- boot ---------------- */
+if(!TICKET){$("#app").innerHTML='<div class="card"><div class="empty">Abra o DeskMail pelo menu do Painel para entrar.</div></div>';}
+else{api("sessao").then(function(j){
+  $("#who").textContent="Operador "+j.operador+(j.smtp_ok==="S"?"":" · SMTP não configurado");
+  api("template_listar").then(function(t){cacheTpl=t.templates||[]});
+  setVis("painel");
+}).catch(function(e){$("#app").innerHTML=errBox(e.message)})}
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+maestro url host ok: https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/
+listar_aprovadores: {"ok": true, "aprovadores": ["ronaldo"], "obrigatorio": false, "ativo": false}
+LerConfigNexo master: {"ok": "S", "erro": "", "config_json": "{}"}
+LerConfigNexo sem ctx: {"ok": "N", "erro": "Sessao invalida. Abra esta tela pelo menu do Nexo."}

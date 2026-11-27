@@ -1,0 +1,38 @@
+#python,resultado!
+def logica(memoria):
+ import requests, datetime
+ b = memoria.get("BEGIN_init", {})
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ out = {"ok": "N", "erro": ""}
+ try:
+  chave = str(b.get("chave", "")).strip()
+  if not chave:
+   out["erro"] = "chave obrigatoria"
+   return out
+  indice = memoria.get("PARSE_Config28", {}).get("indice_chaves_28", []) or []
+  linhas = []
+  for ch in indice:
+   try:
+    rr = requests.post("https://api.desk.ms/TablesMaestro28", headers=H, json={"Chave": ch}, timeout=10)
+    row = (rr.json() or {}).get("TTableMaestro") or {}
+    if row.get("Campo26"):
+     linhas.append(row)
+   except Exception:
+    pass
+  row = next((x for x in linhas if str(x.get("Chave")) == chave), None)
+  if not row:
+   out["erro"] = "comprador nao encontrado"
+   return out
+  upd = dict(row)
+  upd["Campo31"] = "N"
+  upd["Campo32"] = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+  rr = requests.put("https://api.desk.ms/TablesMaestro28", headers=H, json={"TTableMaestro": upd}, timeout=30)
+  out["ok"] = "S" if rr.status_code == 200 else "N"
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)
+
+
+{"ok": "", "erro": ""}

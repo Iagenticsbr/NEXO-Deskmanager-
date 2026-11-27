@@ -1,0 +1,7 @@
+{
+ "name": "FALSE_Existe_Tipo_de_Acao",
+ "return": {
+  "msg": "backend RFQ Operacoes - use o MiniApp comprAI",
+  "pass": true
+ }
+}

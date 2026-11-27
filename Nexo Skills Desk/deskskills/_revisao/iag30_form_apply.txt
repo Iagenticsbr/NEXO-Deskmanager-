@@ -1,0 +1,9 @@
+﻿template 42665 chars | b64 22776 -> 24060 | consts alteradas: ['CST_FORM_TEMPLATE_LZSS']
+  tentativa 1 -> HTTP 413
+  tentativa 2 -> conexao
+  tentativa 3 -> HTTP 413
+  tentativa 4 -> HTTP 413
+  tentativa 5 -> HTTP 413
+  tentativa 6 -> HTTP 413
+  tentativa 7 -> conexao
+DEPLOY OK b64=341656 backup=C:\Users\Bueno\Documents\deskskills\_revisao\backups\IAG-30-8238-FORM-8238-20261007T045801

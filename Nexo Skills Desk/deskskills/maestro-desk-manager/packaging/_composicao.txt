@@ -1,0 +1,27 @@
+tipo | nome | tam_code | tam_extra
+BLOCO  | PARSE_App                        |   66001 |      22
+CONST  | CST_FORM_TEMPLATE_LZSS           |   21864 |       0
+BLOCO  | PARSE_External_MiniApp           |   11305 |      22
+BLOCO  | PARSE_MiniApp                    |    4036 |      39
+CONST  | CST_CLIENTE_FORNECEDOR_DEFAULTS_B64 |    1892 |       0
+CONST  | CST_AUTOCAT_MAP_B64              |    1564 |       0
+BLOCO  | PARSE_Config                     |     946 |     476
+CONST  | CST_MAESTRO_URL                  |     155 |       0
+CONST  | CST_VALIDADOR_URL                |     155 |       0
+CONST  | CST_SESSION_SECRET               |      64 |       0
+BLOCO  | IF_MiniApp                       |       0 |      53
+CONST  | CST_TABLE_RC_URL                 |      34 |       0
+CONST  | CST_STATUS_PENDENTE              |      28 |       0
+BLOCO  | BEGIN_init                       |       0 |      22
+CONST  | CST_STATUS_SEM_CHAMADO           |      22 |       0
+CONST  | CST_STATUS_ERRO_CHAMADO          |      21 |       0
+CONST  | CST_API_BASE                     |      19 |       0
+BLOCO  | TRUE_MiniApp                     |       0 |      14
+BLOCO  | FALSE_MiniApp                    |       0 |      14
+CONST  | CST_PREFIXO_AMBIENTE             |       9 |       0
+CONST  | CST_STATUS_ABERTO                |       6 |       0
+CONST  | CST_SOLICITACAO_PORTAL           |       6 |       0
+CONST  | CST_IMPACTO_PADRAO               |       6 |       0
+CONST  | CST_URGENCIA_BAIXA               |       6 |       0
+CONST  | CST_URGENCIA_MEDIA               |       6 |       0
+TOTAL_CONTEUDO 108828

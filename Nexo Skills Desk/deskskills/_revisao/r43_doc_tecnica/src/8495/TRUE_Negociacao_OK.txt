@@ -1,0 +1,7 @@
+{
+ "name": "TRUE_Negociacao_OK",
+ "return": {
+  "msg": "",
+  "pass": true
+ }
+}

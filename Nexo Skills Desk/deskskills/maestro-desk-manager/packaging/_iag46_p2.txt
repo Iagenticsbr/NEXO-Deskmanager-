@@ -1,0 +1,6 @@
+BACKUP salvo em backups\IAG46-P2-8474-20260930T154852
+TRAVA_OK: sintaxe Python valida
+TRAVA_OK: apenas PARSE_Enviar mudou
+FLUXO_B64 110428 ROUNDTRIP_OK
+TENTATIVA 1 -> 200 (resp=8474)
+VERIFICACAO: limite_120000_presente=True

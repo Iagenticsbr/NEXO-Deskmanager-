@@ -1,0 +1,2 @@
+﻿menu visivel: ['home', 'rc', 'minhas', 'apr', 'alc', 'rfq', 'spend', 'torre', 'adm', 'fluxo', 'forn', 'centros', 'cfg_alc', 'cfg_smtp', 'cfg_rfq', 'cfg_md']
+sem erros de console

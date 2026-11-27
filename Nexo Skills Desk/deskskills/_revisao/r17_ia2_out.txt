@@ -1,0 +1,10 @@
+﻿[A item simples                              ] 2.0s -> {"response": "{\"resposta\":\"Voc├¬ pediu informa├º├Áes sobre um Notebook. Para eu ajudar melhor na compra, me diga: qual ├® o seu or├ºamento aproximado, para que voc├¬ vai usa
+[B lista de fornecedores sem email           ] 2.5s -> null
+[C com campo email                           ] 2.3s -> null
+[D nome 'Agente de Sourcing...'              ] 3.9s -> null
+[E chave 'sugestoes'                         ] 1.5s -> {"response": "{\"sugestoes\":[{\"nome\":\"Dell\"},{\"nome\":\"Lenovo\"},{\"nome\":\"HP\"},{\"nome\":\"Apple\"},{\"nome\":\"Acer\"},{\"nome\":\"Asus\"},{\"nome\":\"Samsung
+[F MIA com lista                             ] 1.4s -> {"response": "{\"resposta\":\"Os fornecedores de TI cadastrados s├úo: Sistemas Prime e Cloud Nova.\"}"}
+[G user grande 3KB                           ] 2.1s -> null
+[H system longo                              ] 1.9s -> null
+[I 15 fornecedores com observacoes           ] 2.1s -> null
+[J 15 com descricao                          ] 2.7s -> null

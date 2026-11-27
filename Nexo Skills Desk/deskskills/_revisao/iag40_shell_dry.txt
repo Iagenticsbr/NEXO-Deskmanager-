@@ -1,0 +1,2 @@
+﻿blocos alterados: ['PARSE_External_MiniApp'] | consts: ['CST_NX_FRAMES_B64'] | frames: ['adm', 'alc', 'apr', 'cfg', 'mia', 'minhas', 'rfq', 'spend', 'torre']
+DRY-RUN (use --apply)

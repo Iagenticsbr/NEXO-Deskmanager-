@@ -1,0 +1,34 @@
+RC criada chave=1447 rc=RC-REGIAG406AC5F4F0-01
+
+ListarMinhasRequisicoes -> {"ok": "S", "erro": "", "requisicoes_json": "[{\"pacote\": \"PAC-REGIAG406AC5F4F0\", \"rc\": \"RC-REGIAG406AC5F4F0-01\", \"status\": \"Aguardando Aprovador Indicado\", \"data\": \"2026-10-07 04:29:52\", \"centro_custo\": \"TI-100\", \"urgencia\": \"media\", \"need\": \"2026-12-20\", \"itens\": [{\"chave\": \"1447\", \"rc\": \"RC-REGIAG406AC5F4F0-01\", \"item\": \"[TESTE REG] Monitor 24 polegadas\", \"qtd\": \"2\", \"unidade\": \"UN\", \"valor\": \"1800.00\", \"urgencia\": \"media\", \"need\": \"2026-12-20\", \"centro_custo\": \"TI-100\", \"justificativa\": \"[TESTE REG] reposicao\", \"observacoes\": \"\", \"aprovador_indicado\": \"Jesse Guimarães\"}], \"valor_total\": \"1800.00\", \"pode_editar\": true, \"trilha\": [{\"etapa\": \"Aprovador indicado\", \"quem\": \"Jesse Guimarães\", \"status\": \"pendente\", \"quando\": \"\", \"motivo\": \"\"}]}]"}
+
+minha={"pacote": "PAC-REGIAG406AC5F4F0", "rc": "RC-REGIAG406AC5F4F0-01", "status": "Aguardando Aprovador Indicado", "data": "2026-10-07 04:29:52", "centro_custo": "TI-100", "urgencia": "media", "need": "2026-12-20", "itens": [{"chave": "1447", "rc": "RC-REGIAG406AC5F4F0-01", "item": "[TESTE REG] Monitor 24 polegadas", "qtd": "2", "unidade": "UN", "valor": "1800.00", "urgencia": "media", "need": "2026-12-20", "centro_custo": "TI-100", "justificativa": "[TESTE REG] reposicao", "observacoes": "", "aprovador_indicado": "Jesse Guimarães"}], "valor_total": "1800.00", "pode_editar": true, "trilha": [{"etap
+
+sem ctx -> {"ok": "N", "erro": "Sessao invalida. Abra esta tela pelo menu do Nexo."}
+
+EditarRC pendente -> {"ok": "S", "erro": "", "mudancas_json": "{\"qtd\": {\"de\": \"2\", \"para\": \"3\"}, \"valor\": {\"de\": \"1800.00\", \"para\": \"2700.00\"}, \"need\": {\"de\": \"2026-12-20\", \"para\": \"2026-12-25\"}, \"justificativa\": {\"de\": \"[TESTE REG] reposicao\", \"para\": \"[TESTE REG] reposicao revisada\"}}", "aprovador_avisado": "S"}
+
+eventos Table21: ['AvisoAprovadorEdicao', 'RCEditada']
+
+EditarRC apos aprovada -> {"ok": "N", "erro": "Esta RC ja foi aprovada e nao pode mais ser editada."}
+
+EditarRC outro usuario -> {"ok": "N", "erro": "Voce so pode editar as suas proprias requisicoes."}
+
+LIMPEZA: RC chave=1447 + 2 eventos Table21
+
+== RESULTADO ==
+  criou_rc: True
+  listou_minha: True
+  tem_trilha: True
+  pode_editar_pendente: True
+  sem_ctx_negado: True
+  editou_pendente: True
+  avisou_aprovador: True
+  mudancas_registradas: True
+  qtd_persistida: True
+  historico_rceditada: True
+  aviso_aprovador_evento: True
+  recusa_apos_aprovada: True
+  recusa_outro_usuario: True
+
+TODOS OS CRITERIOS: True

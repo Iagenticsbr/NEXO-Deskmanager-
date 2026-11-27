@@ -1,0 +1,49 @@
+#python,resultado!
+def logica(memoria):
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid, q=""):
+  import requests
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def _put(H, tid, row):
+  import requests
+  return requests.put("https://api.desk.ms/TablesMaestro%d" % tid, headers=H, json={"TTableMaestro": row}, timeout=30)
+ def _full(row, a, b):
+  return {("Campo%d" % i): (row.get("Campo%d" % i) if row.get("Campo%d" % i) is not None else "") for i in range(a, b)}
+
+ import datetime
+ b = memoria.get("BEGIN_init", {})
+ H = _api(memoria)
+ out = {"ok": "N", "erro": "", "mensagem": ""}
+ try:
+  ck = str(b.get("oc", "")).strip()
+  tk = str(b.get("tk", "")).strip()
+  if not ck or not tk:
+   out["erro"] = "Parametros invalidos."
+   return out
+  ocs = [x for x in _rows(H, 11) if str(x.get("Chave")) == ck or str(x.get("Campo26")) == ck]
+  if not ocs:
+   out["erro"] = "OC nao encontrada."
+   return out
+  oc = ocs[0]
+  if str(oc.get("Campo42", "")) != tk:
+   out["erro"] = "Token invalido para esta OC."
+   return out
+  if str(oc.get("Campo43", "")).strip():
+   out.update({"ok": "S", "mensagem": "Aceite ja havia sido confirmado em " + str(oc.get("Campo43", "")) + "."})
+   return out
+  row = _full(oc, 26, 42)
+  row["Chave"] = oc.get("Chave")
+  row["Campo35"] = "Aceite Confirmado"
+  row["Campo43"] = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+  _put(H, 11, row)
+  out.update({"ok": "S", "mensagem": "Aceite da Ordem de Compra " + str(oc.get("Campo26", "")) + " confirmado com sucesso. Obrigado!"})
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

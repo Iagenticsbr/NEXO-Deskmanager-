@@ -1,0 +1,4 @@
+{
+ "name": "CASE_SLAEscalonar",
+ "statement": "{{BEGIN_init.acao}}=\"SLAEscalonar\""
+}

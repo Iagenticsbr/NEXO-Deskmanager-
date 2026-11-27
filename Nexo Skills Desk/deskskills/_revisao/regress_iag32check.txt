@@ -1,0 +1,17 @@
+﻿== Regressao Nexo | RFQs na Table 26: 17 | frames: adm,alc,apr,cfg,mia,rfq,spend,torre ==
+[PASS] RFQ-01 Listar sem identidade mostra todas as RFQs -> 17/17 (4.2s)
+[PASS] RFQ-02 Operador SEM vinculo de categoria (shell antigo mandava chaveOperador) continua vendo todas -> 3 operadores sem vinculo veem 17 (11.7s)
+[PASS] RFQ-03 Master (ctx assinado) ve todas, mesmo mandando chaveOperador -> 17/17 (5.1s)
+[PASS] RFQ-04 Usuario autenticado sem perfil/vinculo nao fica com tela vazia -> 17/17 (4.8s)
+[PASS] RFQ-05 Dossie abre para operador sem vinculo e para master -> RFQ-142105AD98A14883-01 (14.8s)
+[PASS] ACL-01 ListarPerfis: master OK, sem ctx / forjado / expirado / secret errado NEGADOS -> 4 perfis cadastrados; 5 negativas OK (7.7s)
+[PASS] ACL-02 Ronaldo Bueno e master (constante) e enxerga todas as telas no mapa de frames -> masters=ronaldo.bueno@iagentics.com.br (0.0s)
+[PASS] CFG-01 Aprovacao do gestor: master liga/desliga, formulario RC reflete, nao-master e negado -> liga/desliga OK, gestores no dropdown=['ronaldo', 'Jesse Guimar├úes'], restaurado=N (19.6s)
+[PASS] CFG-02 Base de fornecedores: listar e importar (dedupe + validacao) so para master -> 5 fornecedores; dedupe/validacao OK (6.3s)
+[PASS] MIA-01 MiaHome: escopo por perfil, rastreio de RC, intencao de compra, sem ctx negado -> master kpis=16 RCs, insights=4; rastreio OK; escopo solicitante OK; intencao de compra OK (13.3s)
+[PASS] IAG-32 Datas BR: normalizador presente no PARSE_App; mia_chat confirma data ambigua (05/06) por extenso -> normalizador no backend; 05/06 confirmado por extenso (junho/maio) (5.3s)
+[PASS] UI-01 Todas as telas (alcada, rfq, spend, cfg, adm, apr, torre) servem HTML valido -> adm=36KB, alc=82KB, apr=36KB, cfg=50KB, mia=36KB, rfq=82KB, spend=36KB, torre=21KB (9.1s)
+[PASS] API-01 Torre 8704: acao Resumo (compat) devolve rc/rfq/oc e serve HTML da Sala de Comando -> Resumo rc=20 rfq=17 oc=3; HTML Sala de Comando OK (4.8s)
+[PASS] DASH-01 Sala de Comando (8704): master recebe kpis e todas as secoes; sem ctx / forjado / nao-master NEGADOS -> kpis+6 secoes OK; funil RFQ=17; 5 negativas OK; 30d=6/tudo=20 RCs (14.0s)
+
+== RESUMO: 14/14 verificacoes OK ==

@@ -1,0 +1,9 @@
+GerarTemplateEmail => {"ok": "S", "fonte": "ia", "assunto": "RFQ {rfq}: Convite para cotação de 100 Notebooks"}
+CRITERIO: template gerado contem {link}, variaveis obrigatorias e bloco de resposta direta OK (fonte=ia)
+CRITERIO: validacao detecta template incompleto (falta: ['link da proposta ({link})', 'variavel {fornecedor}', 'variavel {rfq}', 'bloco de resposta direta (responder a este e-mail)']) OK
+CRITERIO: template gerado passa na validacao OK
+CRITERIO: 'melhorar' garante link e bloco de resposta direta OK (fonte=ia)
+CRITERIO: template salvo para reuso aparece na base (apareceria na proxima RFQ) OK
+
+==== TODOS OS CRITERIOS IAG-41 OK ====
+cleanup done

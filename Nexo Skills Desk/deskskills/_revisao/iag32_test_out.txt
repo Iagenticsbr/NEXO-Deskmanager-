@@ -1,0 +1,27 @@
+﻿PASS '25/10' -> {'ok': True, 'data': '2026-10-25'}
+PASS '25/10/26' -> {'ok': True, 'data': '2026-10-25'}
+PASS '25-10-2026' -> {'ok': True, 'data': '2026-10-25'}
+PASS '25.10.2026' -> {'ok': True, 'data': '2026-10-25'}
+PASS '25 de outubro' -> {'ok': True, 'data': '2026-10-25'}
+PASS '25 outubro' -> {'ok': True, 'data': '2026-10-25'}
+PASS '5 de junho de 2027' -> {'ok': True, 'data': '2027-06-05'}
+PASS 'amanha' -> {'ok': True, 'data': '2026-10-08'}
+PASS 'amanh├ú' -> {'ok': True, 'data': '2026-10-08'}
+PASS 'depois de amanha' -> {'ok': True, 'data': '2026-10-09'}
+PASS 'daqui a 3 dias' -> {'ok': True, 'data': '2026-10-10'}
+PASS 'em 10 dias' -> {'ok': True, 'data': '2026-10-17'}
+PASS 'sexta que vem' -> {'ok': True, 'data': '2026-10-16'}
+PASS 'semana que vem' -> {'ok': True, 'data': '2026-10-14'}
+PASS '05/06' -> {'ok': 'ambigua', 'opcoes': ['2027-06-05', '2027-05-06'], 'confirmar': '5 de junho de 2027', 'alt': '6 de maio de 2027'}
+PASS '05/10/2027' -> {'ok': True, 'data': '2027-10-05'}
+PASS '05/10/2026' -> {'ok': False, 'erro': 'A data (5 de outubro de 2026) esta no passado. Informe uma data futura no formato dd/mm/aaaa.'}
+PASS '25/13' -> {'ok': False, 'erro': 'Data invalida. Use dd/mm/aaaa (ex.: 25/10/2026).'}
+PASS '30/02/2026' -> {'ok': False, 'erro': 'Data invalida. Use dd/mm/aaaa (ex.: 25/10/2026).'}
+PASS '01/01/2020' -> {'ok': False, 'erro': 'A data (1 de janeiro de 2020) esta no passado. Informe uma data futura no formato dd/mm/aaaa.'}
+PASS 'ontem' -> {'ok': False, 'erro': 'Nao entendi a data. Use dd/mm/aaaa (ex.: 25/10/2026) ou algo como "amanha", "daqui a 3 dias" ou "25 de outubro".'}
+PASS '' -> {'ok': False, 'erro': 'vazio'}
+PASS '2026-10-25' -> {'ok': True, 'data': '2026-10-25'}
+PASS '13/05' -> {'ok': True, 'data': '2027-05-13'}
+PASS '10/10' -> {'ok': True, 'data': '2026-10-10'}
+
+25/25 testes OK

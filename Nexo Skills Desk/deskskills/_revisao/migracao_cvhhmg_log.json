@@ -1,0 +1,1232 @@
+{
+  "estado": {
+    "tables": {
+      "000001": {
+        "ok": "S",
+        "chave_origem": "000001",
+        "chave_destino": "000010",
+        "numero_destino": 10,
+        "titulo": "Nexo_RC_Compras",
+        "colunas": 31,
+        "divergencias": [
+          "coluna 'Solicitante': origem Campo32, destino Campo33",
+          "coluna 'Status': origem Campo33, destino Campo32"
+        ],
+        "tipos_corrigidos": 0,
+        "avisos": [
+          "table recuperada de uma tentativa anterior (sem duplicar)"
+        ],
+        "reservada": "N"
+      },
+      "000002": {
+        "ok": "S",
+        "chave_origem": "000002",
+        "chave_destino": "000011",
+        "numero_destino": 11,
+        "titulo": "Nexo_MasterData_FornecedoresERP",
+        "colunas": 13,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [
+          "perfil 'Operador - Basico' nao existe no destino; permissao ignorada"
+        ],
+        "reservada": "N"
+      },
+      "000003": {
+        "ok": "S",
+        "chave_origem": "000003",
+        "chave_destino": "000012",
+        "numero_destino": 12,
+        "titulo": "Nexo_RFQ_Compras",
+        "colunas": 28,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [],
+        "reservada": "N"
+      },
+      "000004": {
+        "ok": "S",
+        "chave_origem": "000004",
+        "chave_destino": "000013",
+        "numero_destino": 13,
+        "titulo": "Nexo_Config_EmailSMTP",
+        "colunas": 6,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [],
+        "reservada": "N"
+      },
+      "000005": {
+        "ok": "S",
+        "chave_origem": "000005",
+        "chave_destino": "000014",
+        "numero_destino": 14,
+        "titulo": "Nexo_Alcada_Config",
+        "colunas": 36,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [
+          "perfil 'Operador - Basico' nao existe no destino; permissao ignorada"
+        ],
+        "reservada": "N"
+      },
+      "000006": {
+        "ok": "S",
+        "chave_origem": "000006",
+        "chave_destino": "000015",
+        "numero_destino": 15,
+        "titulo": "Nexo_RFQ_Fornecedores",
+        "colunas": 12,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [],
+        "reservada": "N"
+      },
+      "000007": {
+        "ok": "S",
+        "chave_origem": "000007",
+        "chave_destino": "000016",
+        "numero_destino": 16,
+        "titulo": "Nexo_RFQ_Propostas",
+        "colunas": 21,
+        "divergencias": [],
+        "tipos_corrigidos": 1,
+        "avisos": [
+          "perfil 'Operador - Basico' nao existe no destino; permissao ignorada"
+        ],
+        "reservada": "N"
+      },
+      "000008": {
+        "ok": "S",
+        "chave_origem": "000008",
+        "chave_destino": "000017",
+        "numero_destino": 17,
+        "titulo": "Nexo_RFQ_Config",
+        "colunas": 23,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [
+          "perfil 'Operador - Basico' nao existe no destino; permissao ignorada"
+        ],
+        "reservada": "N"
+      },
+      "000009": {
+        "ok": "S",
+        "chave_origem": "000009",
+        "chave_destino": "000018",
+        "numero_destino": 18,
+        "titulo": "Nexo_RFQ_Templates",
+        "colunas": 5,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [
+          "perfil 'Operador - Basico' nao existe no destino; permissao ignorada"
+        ],
+        "reservada": "N"
+      },
+      "000010": {
+        "ok": "S",
+        "chave_origem": "000010",
+        "chave_destino": "000019",
+        "numero_destino": 19,
+        "titulo": "Nexo_RFQ_Timeline",
+        "colunas": 6,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [
+          "perfil 'Operador - Basico' nao existe no destino; permissao ignorada"
+        ],
+        "reservada": "N"
+      },
+      "000011": {
+        "ok": "S",
+        "chave_origem": "000011",
+        "chave_destino": "000020",
+        "numero_destino": 20,
+        "titulo": "Nexo_OC_Compras",
+        "colunas": 20,
+        "divergencias": [],
+        "tipos_corrigidos": 1,
+        "avisos": [
+          "perfil 'Operador - Basico' nao existe no destino; permissao ignorada"
+        ],
+        "reservada": "N"
+      },
+      "000012": {
+        "ok": "S",
+        "chave_origem": "000012",
+        "chave_destino": "000021",
+        "numero_destino": 21,
+        "titulo": "Nexo_RFQ_NegociacaoAuto",
+        "colunas": 12,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [
+          "perfil 'Operador - Basico' nao existe no destino; permissao ignorada"
+        ],
+        "reservada": "N"
+      },
+      "000017": {
+        "ok": "S",
+        "chave_origem": "000017",
+        "chave_destino": "000022",
+        "numero_destino": 22,
+        "titulo": "Nexo_Catalogo",
+        "colunas": 13,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [
+          "perfil 'Operador - Basico' nao existe no destino; permissao ignorada"
+        ],
+        "reservada": "N"
+      },
+      "000018": {
+        "ok": "S",
+        "chave_origem": "000018",
+        "chave_destino": "000023",
+        "numero_destino": 23,
+        "titulo": "Nexo_Config_Validacao",
+        "colunas": 4,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [
+          "perfil 'Operador - Basico' nao existe no destino; permissao ignorada"
+        ],
+        "reservada": "N"
+      },
+      "000019": {
+        "ok": "S",
+        "chave_origem": "000019",
+        "chave_destino": "000024",
+        "numero_destino": 24,
+        "titulo": "Nexo_Assets",
+        "colunas": 3,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [
+          "perfil 'Operador - Basico' nao existe no destino; permissao ignorada"
+        ],
+        "reservada": "N"
+      },
+      "000020": {
+        "ok": "S",
+        "chave_origem": "000020",
+        "chave_destino": "000025",
+        "numero_destino": 25,
+        "titulo": "Nexo_RC_Rascunhos",
+        "colunas": 5,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [
+          "perfil 'Operador - Basico' nao existe no destino; permissao ignorada"
+        ],
+        "reservada": "N"
+      },
+      "000021": {
+        "ok": "S",
+        "chave_origem": "000021",
+        "chave_destino": "000026",
+        "numero_destino": 26,
+        "titulo": "Nexo_Alcada_Auditoria",
+        "colunas": 6,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [
+          "perfil 'Operador - Basico' nao existe no destino; permissao ignorada"
+        ],
+        "reservada": "N"
+      },
+      "000022": {
+        "ok": "S",
+        "chave_origem": "000022",
+        "chave_destino": "000027",
+        "numero_destino": 27,
+        "titulo": "Nexo_MasterData_LogSync",
+        "colunas": 11,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [
+          "perfil 'Operador - Basico' nao existe no destino; permissao ignorada"
+        ],
+        "reservada": "N"
+      },
+      "000023": {
+        "ok": "S",
+        "chave_origem": "000023",
+        "chave_destino": "000028",
+        "numero_destino": 28,
+        "titulo": "Nexo_MasterData_Financeiro",
+        "colunas": 6,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [
+          "perfil 'Operador - Basico' nao existe no destino; permissao ignorada"
+        ],
+        "reservada": "N"
+      },
+      "000025": {
+        "ok": "S",
+        "chave_origem": "000025",
+        "chave_destino": "000029",
+        "numero_destino": 29,
+        "titulo": "Nexo_RFQ_ConfigSnapshot",
+        "colunas": 3,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [],
+        "reservada": "N"
+      },
+      "000026": {
+        "ok": "S",
+        "chave_origem": "000026",
+        "chave_destino": "000030",
+        "numero_destino": 30,
+        "titulo": "Nexo_RFQ_Compras_v2",
+        "colunas": 28,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [],
+        "reservada": "N"
+      },
+      "000027": {
+        "ok": "S",
+        "chave_origem": "000027",
+        "chave_destino": "000031",
+        "numero_destino": 31,
+        "titulo": "Nexo_RFQ_SetupTemplates",
+        "colunas": 5,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [],
+        "reservada": "N"
+      },
+      "000028": {
+        "ok": "S",
+        "chave_origem": "000028",
+        "chave_destino": "000032",
+        "numero_destino": 32,
+        "titulo": "Nexo_Compradores_Config",
+        "colunas": 7,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [],
+        "reservada": "N"
+      },
+      "000029": {
+        "ok": "S",
+        "chave_origem": "000029",
+        "chave_destino": "000033",
+        "numero_destino": 33,
+        "titulo": "Nexo_Alcada_Config_v2",
+        "colunas": 37,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [
+          "perfil 'Operador - Basico' nao existe no destino; permissao ignorada"
+        ],
+        "reservada": "N"
+      },
+      "000031": {
+        "ok": "S",
+        "chave_origem": "000031",
+        "chave_destino": "000034",
+        "numero_destino": 34,
+        "titulo": "Nexo_Alcada_Config_v3",
+        "colunas": 37,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [],
+        "reservada": "N"
+      },
+      "000038": {
+        "ok": "S",
+        "chave_origem": "000038",
+        "chave_destino": "000035",
+        "numero_destino": 35,
+        "titulo": "Nexo_Config_AprovadorObrigatorio",
+        "colunas": 2,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [],
+        "reservada": "N"
+      },
+      "000040": {
+        "ok": "S",
+        "chave_origem": "000040",
+        "chave_destino": "000036",
+        "numero_destino": 36,
+        "titulo": "Nexo_Compradores_Config_v2",
+        "colunas": 10,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [],
+        "reservada": "N"
+      },
+      "000042": {
+        "ok": "S",
+        "chave_origem": "000042",
+        "chave_destino": "000037",
+        "numero_destino": 37,
+        "titulo": "Nexo_Perfis",
+        "colunas": 7,
+        "divergencias": [],
+        "tipos_corrigidos": 0,
+        "avisos": [],
+        "reservada": "N"
+      }
+    },
+    "maestros": {
+      "8162": {
+        "chave_destino": "98269",
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98269.LsxthAIOf5wGmMdyvLojP3iD1Maq8QRnXsE1f9U0WRgAzX62zWF4rqSblukPBcdH",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98269.LsxthAIOf5wGmMdyvLojP3iD1Maq8QRnXsE1f9U0WRgAzX62zWF4rqSblukPBcdH&get=true",
+          "token_email": "cvhhmg.98269.LsxthAIOf5wGmMdyv@desk.ms",
+          "token_email_furl": "cvhhmg.98269.LsxthAIOf5wGmMdyv.furl@desk.ms"
+        },
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8162.A7h0Y5TLseFdfD8KPR3IzpUGyKkeDfGLMFUromEZuBp2ag2nt6Irgx9nBP4RhCTZ",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8162.A7h0Y5TLseFdfD8KPR3IzpUGyKkeDfGLMFUromEZuBp2ag2nt6Irgx9nBP4RhCTZ&get=true",
+          "token_email": "iagentics.8162.A7h0Y5TLseFdfD8@desk.ms",
+          "token_email_furl": "iagentics.8162.A7h0Y5TLseFdfD8.furl@desk.ms"
+        }
+      },
+      "8195": {
+        "chave_destino": "98270",
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98270.2j9tiNKUr0Rd1J3TxDnGPmtlKojTcQIVeFxpS3lggX4R77NyoVsGE1inmHh0eWrf",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98270.2j9tiNKUr0Rd1J3TxDnGPmtlKojTcQIVeFxpS3lggX4R77NyoVsGE1inmHh0eWrf&get=true",
+          "token_email": "cvhhmg.98270.2j9tiNKUr0Rd1J3Tx@desk.ms",
+          "token_email_furl": "cvhhmg.98270.2j9tiNKUr0Rd1J3Tx.furl@desk.ms"
+        },
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8195.2g9PNn8d35woBLgVPfYyej7VAfOuaw3mGczBY4qECDpl71Xx2HZz4i661nDvsMWb",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8195.2g9PNn8d35woBLgVPfYyej7VAfOuaw3mGczBY4qECDpl71Xx2HZz4i661nDvsMWb&get=true",
+          "token_email": "iagentics.8195.2g9PNn8d35woBLg@desk.ms",
+          "token_email_furl": "iagentics.8195.2g9PNn8d35woBLg.furl@desk.ms"
+        }
+      },
+      "8197": {
+        "chave_destino": "98271",
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98271.TtYd0Fav8f5yswc4SBmPo9hAj1JmgMH3AqTxsfzOEa4ql7UG1GOeZuK2d9rZ6pkR",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98271.TtYd0Fav8f5yswc4SBmPo9hAj1JmgMH3AqTxsfzOEa4ql7UG1GOeZuK2d9rZ6pkR&get=true",
+          "token_email": "cvhhmg.98271.TtYd0Fav8f5yswc4S@desk.ms",
+          "token_email_furl": "cvhhmg.98271.TtYd0Fav8f5yswc4S.furl@desk.ms"
+        },
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8197.tasXiwYkGM5E7lekf421mSQaR0HJnuPUIHcdfsFJVxTj0iL5oYVo3dmcDANWeE1n",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8197.tasXiwYkGM5E7lekf421mSQaR0HJnuPUIHcdfsFJVxTj0iL5oYVo3dmcDANWeE1n&get=true",
+          "token_email": "iagentics.8197.tasXiwYkGM5E7le@desk.ms",
+          "token_email_furl": "iagentics.8197.tasXiwYkGM5E7le.furl@desk.ms"
+        }
+      },
+      "8238": {
+        "chave_destino": "98272",
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98272.OGrgq57sqzM39JYuAnF2DyVixU3bj46AR1yKxFztfOv9dXnmEUCj7wp608TtLP24",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98272.OGrgq57sqzM39JYuAnF2DyVixU3bj46AR1yKxFztfOv9dXnmEUCj7wp608TtLP24&get=true",
+          "token_email": "cvhhmg.98272.OGrgq57sqzM39JYuA@desk.ms",
+          "token_email_furl": "cvhhmg.98272.OGrgq57sqzM39JYuA.furl@desk.ms"
+        },
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8238.jb2RqbN5fk0DkzDFU9GoQmvCRcn43aheyJnddrqagTtSNKwx51jTQrsveEBG0IM9",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8238.jb2RqbN5fk0DkzDFU9GoQmvCRcn43aheyJnddrqagTtSNKwx51jTQrsveEBG0IM9&get=true",
+          "token_email": "iagentics.8238.jb2RqbN5fk0DkzD@desk.ms",
+          "token_email_furl": "iagentics.8238.jb2RqbN5fk0DkzD.furl@desk.ms"
+        }
+      },
+      "8276": {
+        "chave_destino": "98273",
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98273.6R4TtSLce252XS4DznzbqkYVs1L3GaCJtCi7mcqPAB9iujyIUFNmyAM0oEN8gpvf",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98273.6R4TtSLce252XS4DznzbqkYVs1L3GaCJtCi7mcqPAB9iujyIUFNmyAM0oEN8gpvf&get=true",
+          "token_email": "cvhhmg.98273.6R4TtSLce252XS4Dz@desk.ms",
+          "token_email_furl": "cvhhmg.98273.6R4TtSLce252XS4Dz.furl@desk.ms"
+        },
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8276.xbmQICvfkbcqTcQZVY9OsCodazU93pSBpnwXr7GHmYiNBWXugRyL4qlF50de5tg1",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8276.xbmQICvfkbcqTcQZVY9OsCodazU93pSBpnwXr7GHmYiNBWXugRyL4qlF50de5tg1&get=true",
+          "token_email": "iagentics.8276.xbmQICvfkbcqTcQ@desk.ms",
+          "token_email_furl": "iagentics.8276.xbmQICvfkbcqTcQ.furl@desk.ms"
+        }
+      },
+      "8286": {
+        "chave_destino": "98274",
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98274.GzKJgHKCeLPIArOokkRcsUrZZ2hV7X4zJaDcBq7T0e5jyyuwG8vF1ptY3xHnTau5",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98274.GzKJgHKCeLPIArOokkRcsUrZZ2hV7X4zJaDcBq7T0e5jyyuwG8vF1ptY3xHnTau5&get=true",
+          "token_email": "cvhhmg.98274.GzKJgHKCeLPIArOok@desk.ms",
+          "token_email_furl": "cvhhmg.98274.GzKJgHKCeLPIArOok.furl@desk.ms"
+        },
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8286.5dcLNnXcD7gekOeCiQzBDvjW2TNHh8ugSVErRZMHAmpBL8fPqXvW13pytSGIJbto",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8286.5dcLNnXcD7gekOeCiQzBDvjW2TNHh8ugSVErRZMHAmpBL8fPqXvW13pytSGIJbto&get=true",
+          "token_email": "iagentics.8286.5dcLNnXcD7gekOe@desk.ms",
+          "token_email_furl": "iagentics.8286.5dcLNnXcD7gekOe.furl@desk.ms"
+        }
+      },
+      "8451": {
+        "chave_destino": "98275",
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98275.XczzSs3Fed2KpyiwXJB6a5gYZ59iO4pDfGTRKktHAuoO7It38j6r7qe0bUyZoMLl",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98275.XczzSs3Fed2KpyiwXJB6a5gYZ59iO4pDfGTRKktHAuoO7It38j6r7qe0bUyZoMLl&get=true",
+          "token_email": "cvhhmg.98275.XczzSs3Fed2KpyiwX@desk.ms",
+          "token_email_furl": "cvhhmg.98275.XczzSs3Fed2KpyiwX.furl@desk.ms"
+        },
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8451.wIWfqZPaOg0msZvQPzNS6xckGWMsVBwEpJtrlLJqbyjR2590tnOzYC88UhoBjuNK",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8451.wIWfqZPaOg0msZvQPzNS6xckGWMsVBwEpJtrlLJqbyjR2590tnOzYC88UhoBjuNK&get=true",
+          "token_email": "iagentics.8451.wIWfqZPaOg0msZv@desk.ms",
+          "token_email_furl": "iagentics.8451.wIWfqZPaOg0msZv.furl@desk.ms"
+        }
+      },
+      "8474": {
+        "chave_destino": "98276",
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98276.MTACIGeQnVu3h4Sbn4LZQDBxZ2HpzItB0ys81wk5qwHFlOWNiPdkMs9qJGraVgKt",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98276.MTACIGeQnVu3h4Sbn4LZQDBxZ2HpzItB0ys81wk5qwHFlOWNiPdkMs9qJGraVgKt&get=true",
+          "token_email": "cvhhmg.98276.MTACIGeQnVu3h4Sbn@desk.ms",
+          "token_email_furl": "cvhhmg.98276.MTACIGeQnVu3h4Sbn.furl@desk.ms"
+        },
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8474.St5e7xQ2PvihMaMcXGsuZEWIzZwtd6ghPJjs9BSHRFUcb6zad3KyyXNl7qvRrWTA",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8474.St5e7xQ2PvihMaMcXGsuZEWIzZwtd6ghPJjs9BSHRFUcb6zad3KyyXNl7qvRrWTA&get=true",
+          "token_email": "iagentics.8474.St5e7xQ2PvihMaM@desk.ms",
+          "token_email_furl": "iagentics.8474.St5e7xQ2PvihMaM.furl@desk.ms"
+        }
+      },
+      "8495": {
+        "chave_destino": "98277",
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98277.KoNQU4qj6JbhxEPl0yHb5ZVpssZ4AYn5I2SR3XzMDV9rAd2JFqFdEmpKuQN0RT1B",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98277.KoNQU4qj6JbhxEPl0yHb5ZVpssZ4AYn5I2SR3XzMDV9rAd2JFqFdEmpKuQN0RT1B&get=true",
+          "token_email": "cvhhmg.98277.KoNQU4qj6JbhxEPl0@desk.ms",
+          "token_email_furl": "cvhhmg.98277.KoNQU4qj6JbhxEPl0.furl@desk.ms"
+        },
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8495.EHY65WzBa5iMJRYuTgpdE4sAZcUsj3ihntQlI0bNSDpFck9qhyx6ujVLy4G8QbU7",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8495.EHY65WzBa5iMJRYuTgpdE4sAZcUsj3ihntQlI0bNSDpFck9qhyx6ujVLy4G8QbU7&get=true",
+          "token_email": "iagentics.8495.EHY65WzBa5iMJRY@desk.ms",
+          "token_email_furl": "iagentics.8495.EHY65WzBa5iMJRY.furl@desk.ms"
+        }
+      },
+      "8557": {
+        "chave_destino": "98278",
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98278.gH32aNYM9EXSyphb76RRduNYnVoAyzhqZ4UxMsTQgpmjtzkUrDi9DG5eGoPlfrOu",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98278.gH32aNYM9EXSyphb76RRduNYnVoAyzhqZ4UxMsTQgpmjtzkUrDi9DG5eGoPlfrOu&get=true",
+          "token_email": "cvhhmg.98278.gH32aNYM9EXSyphb7@desk.ms",
+          "token_email_furl": "cvhhmg.98278.gH32aNYM9EXSyphb7.furl@desk.ms"
+        },
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8557.gc6Us3cpmwE4EaPOWhigYHZnWiSrDP0HJJ4RK0m1fGAGb7Y3b9LQ7CTOMjUkkZTx",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8557.gc6Us3cpmwE4EaPOWhigYHZnWiSrDP0HJJ4RK0m1fGAGb7Y3b9LQ7CTOMjUkkZTx&get=true",
+          "token_email": "iagentics.8557.gc6Us3cpmwE4EaP@desk.ms",
+          "token_email_furl": "iagentics.8557.gc6Us3cpmwE4EaP.furl@desk.ms"
+        }
+      },
+      "8653": {
+        "chave_destino": "98279",
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98279.oTX9WQ2ojVFzRXhRtSpYuemqAIlb8OW36vCEgUO8AZLMM0jVHTJptnh40rZ21vf7",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98279.oTX9WQ2ojVFzRXhRtSpYuemqAIlb8OW36vCEgUO8AZLMM0jVHTJptnh40rZ21vf7&get=true",
+          "token_email": "cvhhmg.98279.oTX9WQ2ojVFzRXhRt@desk.ms",
+          "token_email_furl": "cvhhmg.98279.oTX9WQ2ojVFzRXhRt.furl@desk.ms"
+        },
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8653.DgDjLRf1hTUhi0TNlkPn69SOCaurpfVwUlv4qjGxz7uZdXnsFJtrCXByvwHQQm7a",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8653.DgDjLRf1hTUhi0TNlkPn69SOCaurpfVwUlv4qjGxz7uZdXnsFJtrCXByvwHQQm7a&get=true",
+          "token_email": "iagentics.8653.DgDjLRf1hTUhi0T@desk.ms",
+          "token_email_furl": "iagentics.8653.DgDjLRf1hTUhi0T.furl@desk.ms"
+        }
+      },
+      "8657": {
+        "chave_destino": "98280",
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98280.jcFLz87l4eCgUubDVfepGaKXUkCtoyXdE0GHx1rLPqcNPMm0qOSsaZi4Ovnn3dZx",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98280.jcFLz87l4eCgUubDVfepGaKXUkCtoyXdE0GHx1rLPqcNPMm0qOSsaZi4Ovnn3dZx&get=true",
+          "token_email": "cvhhmg.98280.jcFLz87l4eCgUubDV@desk.ms",
+          "token_email_furl": "cvhhmg.98280.jcFLz87l4eCgUubDV.furl@desk.ms"
+        },
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8657.4o5Wf83lRzhPQ7W1rbeZUXKo2jpcg3vryVsIOsY0bL2iCmJYxaJMlVxnzfF7Ok6R",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8657.4o5Wf83lRzhPQ7W1rbeZUXKo2jpcg3vryVsIOsY0bL2iCmJYxaJMlVxnzfF7Ok6R&get=true",
+          "token_email": "iagentics.8657.4o5Wf83lRzhPQ7W@desk.ms",
+          "token_email_furl": "iagentics.8657.4o5Wf83lRzhPQ7W.furl@desk.ms"
+        }
+      },
+      "8684": {
+        "chave_destino": "98281",
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98281.PIANBXZkZnc3xfm6lkYdpJITefOqMgG7zQCLWCdaGUSSUKrAWwqHiNVhKV95x1Fb",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98281.PIANBXZkZnc3xfm6lkYdpJITefOqMgG7zQCLWCdaGUSSUKrAWwqHiNVhKV95x1Fb&get=true",
+          "token_email": "cvhhmg.98281.PIANBXZkZnc3xfm6l@desk.ms",
+          "token_email_furl": "cvhhmg.98281.PIANBXZkZnc3xfm6l.furl@desk.ms"
+        },
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8684.AMUJ9YSnBDRgz46RPN5E7bYf8xdtQOilnEmIyvSFGTV7qVals6ODIct2BQvXTpUC",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8684.AMUJ9YSnBDRgz46RPN5E7bYf8xdtQOilnEmIyvSFGTV7qVals6ODIct2BQvXTpUC&get=true",
+          "token_email": "iagentics.8684.AMUJ9YSnBDRgz46@desk.ms",
+          "token_email_furl": "iagentics.8684.AMUJ9YSnBDRgz46.furl@desk.ms"
+        }
+      },
+      "8704": {
+        "chave_destino": "98282",
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98282.0uyzfhXAMkYGXiiagt9elLNWvH87214d6KrUTjkoQQBsx0pCrNMplFwqAVUTIR7y",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98282.0uyzfhXAMkYGXiiagt9elLNWvH87214d6KrUTjkoQQBsx0pCrNMplFwqAVUTIR7y&get=true",
+          "token_email": "cvhhmg.98282.0uyzfhXAMkYGXiiag@desk.ms",
+          "token_email_furl": "cvhhmg.98282.0uyzfhXAMkYGXiiag.furl@desk.ms"
+        },
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8704.KYorlNXSRz9PTKmj2ZcdiL4veOXCJcIys3xWJZYVh966nCFTsGnUdpWENUMlASVQ",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8704.KYorlNXSRz9PTKmj2ZcdiL4veOXCJcIys3xWJZYVh966nCFTsGnUdpWENUMlASVQ&get=true",
+          "token_email": "iagentics.8704.KYorlNXSRz9PTKm@desk.ms",
+          "token_email_furl": "iagentics.8704.KYorlNXSRz9PTKm.furl@desk.ms"
+        }
+      },
+      "8784": {
+        "chave_destino": "98283",
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98283.C82nQ4eIbGmOqKuv4ovJ3E7hU03MzVPs7ZNfb5DaATSD65Wx8dmwgfuVARS2ErpF",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98283.C82nQ4eIbGmOqKuv4ovJ3E7hU03MzVPs7ZNfb5DaATSD65Wx8dmwgfuVARS2ErpF&get=true",
+          "token_email": "cvhhmg.98283.C82nQ4eIbGmOqKuv4@desk.ms",
+          "token_email_furl": "cvhhmg.98283.C82nQ4eIbGmOqKuv4.furl@desk.ms"
+        },
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8784.HO82uGCsE3WPlmIRloYjzDpfDZuiH7Ehq0cNZ6LtAQxTrkv5aVePJqxd4kBOACvF",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8784.HO82uGCsE3WPlmIRloYjzDpfDZuiH7Ehq0cNZ6LtAQxTrkv5aVePJqxd4kBOACvF&get=true",
+          "token_email": "iagentics.8784.HO82uGCsE3WPlmI@desk.ms",
+          "token_email_furl": "iagentics.8784.HO82uGCsE3WPlmI.furl@desk.ms"
+        }
+      }
+    },
+    "crons": {
+      "000004": {
+        "ok": "S",
+        "chave_origem": "000004",
+        "chave_destino": "000012",
+        "nome": "CRON_SLA_Alcada",
+        "ativo": "S",
+        "avisos": []
+      },
+      "000003": {
+        "ok": "S",
+        "chave_origem": "000003",
+        "chave_destino": "000013",
+        "nome": "CRON_comprai_auth",
+        "ativo": "S",
+        "avisos": []
+      },
+      "000002": {
+        "ok": "S",
+        "chave_origem": "000002",
+        "chave_destino": "000014",
+        "nome": "CRON_FUP_RFQ",
+        "ativo": "S",
+        "avisos": []
+      }
+    },
+    "publicados": {
+      "8162": {
+        "ok": "S",
+        "chave_origem": "8162",
+        "chave_destino": "98269",
+        "estatisticas": {
+          "webhooks": 2,
+          "tables": 24,
+          "prefixo": 2,
+          "constantes": 0,
+          "lzss": 0,
+          "b64": 0
+        },
+        "bytes": 223740,
+        "conferencia": {
+          "blocos": true,
+          "constantes": true
+        },
+        "residuos": [],
+        "erro": ""
+      },
+      "8195": {
+        "ok": "S",
+        "chave_origem": "8195",
+        "chave_destino": "98270",
+        "estatisticas": {
+          "webhooks": 5,
+          "tables": 31,
+          "prefixo": 0,
+          "constantes": 0,
+          "lzss": 0,
+          "b64": 0
+        },
+        "bytes": 376072,
+        "conferencia": {
+          "blocos": true,
+          "constantes": true
+        },
+        "residuos": [],
+        "erro": ""
+      },
+      "8197": {
+        "ok": "S",
+        "chave_origem": "8197",
+        "chave_destino": "98271",
+        "estatisticas": {
+          "webhooks": 1,
+          "tables": 4,
+          "prefixo": 0,
+          "constantes": 0,
+          "lzss": 0,
+          "b64": 0
+        },
+        "bytes": 103980,
+        "conferencia": {
+          "blocos": true,
+          "constantes": true
+        },
+        "residuos": [],
+        "erro": ""
+      },
+      "8238": {
+        "ok": "S",
+        "chave_origem": "8238",
+        "chave_destino": "98272",
+        "estatisticas": {
+          "webhooks": 13,
+          "tables": 13,
+          "prefixo": 1,
+          "constantes": 0,
+          "lzss": 0,
+          "b64": 1,
+          "agente_removido": 1
+        },
+        "bytes": 510720,
+        "conferencia": {
+          "blocos": true,
+          "constantes": true
+        },
+        "residuos": [],
+        "erro": ""
+      },
+      "8276": {
+        "ok": "S",
+        "chave_origem": "8276",
+        "chave_destino": "98273",
+        "estatisticas": {
+          "webhooks": 2,
+          "tables": 15,
+          "prefixo": 0,
+          "constantes": 0,
+          "lzss": 0,
+          "b64": 0
+        },
+        "bytes": 191172,
+        "conferencia": {
+          "blocos": true,
+          "constantes": true
+        },
+        "residuos": [],
+        "erro": ""
+      },
+      "8286": {
+        "ok": "S",
+        "chave_origem": "8286",
+        "chave_destino": "98274",
+        "estatisticas": {
+          "webhooks": 0,
+          "tables": 0,
+          "prefixo": 0,
+          "constantes": 0,
+          "lzss": 0,
+          "b64": 0
+        },
+        "bytes": 42672,
+        "conferencia": {
+          "blocos": true,
+          "constantes": true
+        },
+        "residuos": [],
+        "erro": ""
+      },
+      "8451": {
+        "ok": "S",
+        "chave_origem": "8451",
+        "chave_destino": "98275",
+        "estatisticas": {
+          "webhooks": 3,
+          "tables": 8,
+          "prefixo": 0,
+          "constantes": 0,
+          "lzss": 0,
+          "b64": 0
+        },
+        "bytes": 171908,
+        "conferencia": {
+          "blocos": true,
+          "constantes": true
+        },
+        "residuos": [],
+        "erro": ""
+      },
+      "8474": {
+        "ok": "S",
+        "chave_origem": "8474",
+        "chave_destino": "98276",
+        "estatisticas": {
+          "webhooks": 2,
+          "tables": 27,
+          "prefixo": 0,
+          "constantes": 0,
+          "lzss": 0,
+          "b64": 0
+        },
+        "bytes": 121120,
+        "conferencia": {
+          "blocos": true,
+          "constantes": true
+        },
+        "residuos": [],
+        "erro": ""
+      },
+      "8495": {
+        "ok": "S",
+        "chave_origem": "8495",
+        "chave_destino": "98277",
+        "estatisticas": {
+          "webhooks": 6,
+          "tables": 156,
+          "prefixo": 0,
+          "constantes": 0,
+          "lzss": 0,
+          "b64": 0
+        },
+        "bytes": 406844,
+        "conferencia": {
+          "blocos": true,
+          "constantes": true
+        },
+        "residuos": [],
+        "erro": ""
+      },
+      "8557": {
+        "ok": "S",
+        "chave_origem": "8557",
+        "chave_destino": "98278",
+        "estatisticas": {
+          "webhooks": 0,
+          "tables": 0,
+          "prefixo": 0,
+          "constantes": 0,
+          "lzss": 0,
+          "b64": 0
+        },
+        "bytes": 240,
+        "conferencia": {
+          "blocos": true,
+          "constantes": true
+        },
+        "residuos": [],
+        "erro": ""
+      },
+      "8653": {
+        "ok": "S",
+        "chave_origem": "8653",
+        "chave_destino": "98279",
+        "estatisticas": {
+          "webhooks": 0,
+          "tables": 2,
+          "prefixo": 0,
+          "constantes": 0,
+          "lzss": 0,
+          "b64": 0
+        },
+        "bytes": 32308,
+        "conferencia": {
+          "blocos": true,
+          "constantes": true
+        },
+        "residuos": [],
+        "erro": ""
+      },
+      "8657": {
+        "ok": "S",
+        "chave_origem": "8657",
+        "chave_destino": "98280",
+        "estatisticas": {
+          "webhooks": 0,
+          "tables": 2,
+          "prefixo": 0,
+          "constantes": 0,
+          "lzss": 0,
+          "b64": 0
+        },
+        "bytes": 30616,
+        "conferencia": {
+          "blocos": true,
+          "constantes": true
+        },
+        "residuos": [],
+        "erro": ""
+      },
+      "8684": {
+        "ok": "S",
+        "chave_origem": "8684",
+        "chave_destino": "98281",
+        "estatisticas": {
+          "webhooks": 0,
+          "tables": 6,
+          "prefixo": 0,
+          "constantes": 0,
+          "lzss": 0,
+          "b64": 0
+        },
+        "bytes": 43876,
+        "conferencia": {
+          "blocos": true,
+          "constantes": true
+        },
+        "residuos": [],
+        "erro": ""
+      },
+      "8704": {
+        "ok": "S",
+        "chave_origem": "8704",
+        "chave_destino": "98282",
+        "estatisticas": {
+          "webhooks": 1,
+          "tables": 16,
+          "prefixo": 0,
+          "constantes": 0,
+          "lzss": 0,
+          "b64": 0
+        },
+        "bytes": 181472,
+        "conferencia": {
+          "blocos": true,
+          "constantes": true
+        },
+        "residuos": [],
+        "erro": ""
+      },
+      "8784": {
+        "ok": "S",
+        "chave_origem": "8784",
+        "chave_destino": "98283",
+        "estatisticas": {
+          "webhooks": 1,
+          "tables": 137,
+          "prefixo": 0,
+          "constantes": 0,
+          "lzss": 0,
+          "b64": 0
+        },
+        "bytes": 1032608,
+        "conferencia": {
+          "blocos": true,
+          "constantes": true
+        },
+        "residuos": [],
+        "erro": ""
+      }
+    },
+    "embeds": {
+      "000013": {
+        "ok": "S",
+        "chave_origem": "000013",
+        "chave_destino": "000002",
+        "titulo": "Nexo - Torre de Controle Geral",
+        "avisos": []
+      },
+      "000012": {
+        "ok": "S",
+        "chave_origem": "000012",
+        "chave_destino": "000003",
+        "titulo": "Nexo - Catalogo de Materiais",
+        "avisos": []
+      },
+      "000006": {
+        "ok": "S",
+        "chave_origem": "000006",
+        "chave_destino": "000004",
+        "titulo": "Minhas Cotacoes - Portal",
+        "avisos": []
+      },
+      "000005": {
+        "ok": "S",
+        "chave_origem": "000005",
+        "chave_destino": "000005",
+        "titulo": "Solicitação de Compras - Portal",
+        "avisos": []
+      },
+      "000004": {
+        "ok": "S",
+        "chave_origem": "000004",
+        "chave_destino": "000006",
+        "titulo": "Nexo",
+        "avisos": []
+      }
+    }
+  },
+  "mapa": {
+    "tables": {
+      "1": "10",
+      "2": "11",
+      "3": "12",
+      "4": "13",
+      "5": "14",
+      "6": "15",
+      "7": "16",
+      "8": "17",
+      "9": "18",
+      "10": "19",
+      "11": "20",
+      "12": "21",
+      "17": "22",
+      "18": "23",
+      "19": "24",
+      "20": "25",
+      "21": "26",
+      "22": "27",
+      "23": "28",
+      "25": "29",
+      "26": "30",
+      "27": "31",
+      "28": "32",
+      "29": "33",
+      "31": "34",
+      "38": "35",
+      "40": "36",
+      "42": "37"
+    },
+    "maestros": {
+      "8162": {
+        "chave_destino": "98269",
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8162.A7h0Y5TLseFdfD8KPR3IzpUGyKkeDfGLMFUromEZuBp2ag2nt6Irgx9nBP4RhCTZ",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8162.A7h0Y5TLseFdfD8KPR3IzpUGyKkeDfGLMFUromEZuBp2ag2nt6Irgx9nBP4RhCTZ&get=true",
+          "token_email": "iagentics.8162.A7h0Y5TLseFdfD8@desk.ms",
+          "token_email_furl": "iagentics.8162.A7h0Y5TLseFdfD8.furl@desk.ms"
+        },
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98269.LsxthAIOf5wGmMdyvLojP3iD1Maq8QRnXsE1f9U0WRgAzX62zWF4rqSblukPBcdH",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98269.LsxthAIOf5wGmMdyvLojP3iD1Maq8QRnXsE1f9U0WRgAzX62zWF4rqSblukPBcdH&get=true",
+          "token_email": "cvhhmg.98269.LsxthAIOf5wGmMdyv@desk.ms",
+          "token_email_furl": "cvhhmg.98269.LsxthAIOf5wGmMdyv.furl@desk.ms"
+        }
+      },
+      "8195": {
+        "chave_destino": "98270",
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8195.2g9PNn8d35woBLgVPfYyej7VAfOuaw3mGczBY4qECDpl71Xx2HZz4i661nDvsMWb",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8195.2g9PNn8d35woBLgVPfYyej7VAfOuaw3mGczBY4qECDpl71Xx2HZz4i661nDvsMWb&get=true",
+          "token_email": "iagentics.8195.2g9PNn8d35woBLg@desk.ms",
+          "token_email_furl": "iagentics.8195.2g9PNn8d35woBLg.furl@desk.ms"
+        },
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98270.2j9tiNKUr0Rd1J3TxDnGPmtlKojTcQIVeFxpS3lggX4R77NyoVsGE1inmHh0eWrf",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98270.2j9tiNKUr0Rd1J3TxDnGPmtlKojTcQIVeFxpS3lggX4R77NyoVsGE1inmHh0eWrf&get=true",
+          "token_email": "cvhhmg.98270.2j9tiNKUr0Rd1J3Tx@desk.ms",
+          "token_email_furl": "cvhhmg.98270.2j9tiNKUr0Rd1J3Tx.furl@desk.ms"
+        }
+      },
+      "8197": {
+        "chave_destino": "98271",
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8197.tasXiwYkGM5E7lekf421mSQaR0HJnuPUIHcdfsFJVxTj0iL5oYVo3dmcDANWeE1n",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8197.tasXiwYkGM5E7lekf421mSQaR0HJnuPUIHcdfsFJVxTj0iL5oYVo3dmcDANWeE1n&get=true",
+          "token_email": "iagentics.8197.tasXiwYkGM5E7le@desk.ms",
+          "token_email_furl": "iagentics.8197.tasXiwYkGM5E7le.furl@desk.ms"
+        },
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98271.TtYd0Fav8f5yswc4SBmPo9hAj1JmgMH3AqTxsfzOEa4ql7UG1GOeZuK2d9rZ6pkR",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98271.TtYd0Fav8f5yswc4SBmPo9hAj1JmgMH3AqTxsfzOEa4ql7UG1GOeZuK2d9rZ6pkR&get=true",
+          "token_email": "cvhhmg.98271.TtYd0Fav8f5yswc4S@desk.ms",
+          "token_email_furl": "cvhhmg.98271.TtYd0Fav8f5yswc4S.furl@desk.ms"
+        }
+      },
+      "8238": {
+        "chave_destino": "98272",
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8238.jb2RqbN5fk0DkzDFU9GoQmvCRcn43aheyJnddrqagTtSNKwx51jTQrsveEBG0IM9",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8238.jb2RqbN5fk0DkzDFU9GoQmvCRcn43aheyJnddrqagTtSNKwx51jTQrsveEBG0IM9&get=true",
+          "token_email": "iagentics.8238.jb2RqbN5fk0DkzD@desk.ms",
+          "token_email_furl": "iagentics.8238.jb2RqbN5fk0DkzD.furl@desk.ms"
+        },
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98272.OGrgq57sqzM39JYuAnF2DyVixU3bj46AR1yKxFztfOv9dXnmEUCj7wp608TtLP24",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98272.OGrgq57sqzM39JYuAnF2DyVixU3bj46AR1yKxFztfOv9dXnmEUCj7wp608TtLP24&get=true",
+          "token_email": "cvhhmg.98272.OGrgq57sqzM39JYuA@desk.ms",
+          "token_email_furl": "cvhhmg.98272.OGrgq57sqzM39JYuA.furl@desk.ms"
+        }
+      },
+      "8276": {
+        "chave_destino": "98273",
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8276.xbmQICvfkbcqTcQZVY9OsCodazU93pSBpnwXr7GHmYiNBWXugRyL4qlF50de5tg1",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8276.xbmQICvfkbcqTcQZVY9OsCodazU93pSBpnwXr7GHmYiNBWXugRyL4qlF50de5tg1&get=true",
+          "token_email": "iagentics.8276.xbmQICvfkbcqTcQ@desk.ms",
+          "token_email_furl": "iagentics.8276.xbmQICvfkbcqTcQ.furl@desk.ms"
+        },
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98273.6R4TtSLce252XS4DznzbqkYVs1L3GaCJtCi7mcqPAB9iujyIUFNmyAM0oEN8gpvf",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98273.6R4TtSLce252XS4DznzbqkYVs1L3GaCJtCi7mcqPAB9iujyIUFNmyAM0oEN8gpvf&get=true",
+          "token_email": "cvhhmg.98273.6R4TtSLce252XS4Dz@desk.ms",
+          "token_email_furl": "cvhhmg.98273.6R4TtSLce252XS4Dz.furl@desk.ms"
+        }
+      },
+      "8286": {
+        "chave_destino": "98274",
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8286.5dcLNnXcD7gekOeCiQzBDvjW2TNHh8ugSVErRZMHAmpBL8fPqXvW13pytSGIJbto",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8286.5dcLNnXcD7gekOeCiQzBDvjW2TNHh8ugSVErRZMHAmpBL8fPqXvW13pytSGIJbto&get=true",
+          "token_email": "iagentics.8286.5dcLNnXcD7gekOe@desk.ms",
+          "token_email_furl": "iagentics.8286.5dcLNnXcD7gekOe.furl@desk.ms"
+        },
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98274.GzKJgHKCeLPIArOokkRcsUrZZ2hV7X4zJaDcBq7T0e5jyyuwG8vF1ptY3xHnTau5",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98274.GzKJgHKCeLPIArOokkRcsUrZZ2hV7X4zJaDcBq7T0e5jyyuwG8vF1ptY3xHnTau5&get=true",
+          "token_email": "cvhhmg.98274.GzKJgHKCeLPIArOok@desk.ms",
+          "token_email_furl": "cvhhmg.98274.GzKJgHKCeLPIArOok.furl@desk.ms"
+        }
+      },
+      "8451": {
+        "chave_destino": "98275",
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8451.wIWfqZPaOg0msZvQPzNS6xckGWMsVBwEpJtrlLJqbyjR2590tnOzYC88UhoBjuNK",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8451.wIWfqZPaOg0msZvQPzNS6xckGWMsVBwEpJtrlLJqbyjR2590tnOzYC88UhoBjuNK&get=true",
+          "token_email": "iagentics.8451.wIWfqZPaOg0msZv@desk.ms",
+          "token_email_furl": "iagentics.8451.wIWfqZPaOg0msZv.furl@desk.ms"
+        },
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98275.XczzSs3Fed2KpyiwXJB6a5gYZ59iO4pDfGTRKktHAuoO7It38j6r7qe0bUyZoMLl",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98275.XczzSs3Fed2KpyiwXJB6a5gYZ59iO4pDfGTRKktHAuoO7It38j6r7qe0bUyZoMLl&get=true",
+          "token_email": "cvhhmg.98275.XczzSs3Fed2KpyiwX@desk.ms",
+          "token_email_furl": "cvhhmg.98275.XczzSs3Fed2KpyiwX.furl@desk.ms"
+        }
+      },
+      "8474": {
+        "chave_destino": "98276",
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8474.St5e7xQ2PvihMaMcXGsuZEWIzZwtd6ghPJjs9BSHRFUcb6zad3KyyXNl7qvRrWTA",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8474.St5e7xQ2PvihMaMcXGsuZEWIzZwtd6ghPJjs9BSHRFUcb6zad3KyyXNl7qvRrWTA&get=true",
+          "token_email": "iagentics.8474.St5e7xQ2PvihMaM@desk.ms",
+          "token_email_furl": "iagentics.8474.St5e7xQ2PvihMaM.furl@desk.ms"
+        },
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98276.MTACIGeQnVu3h4Sbn4LZQDBxZ2HpzItB0ys81wk5qwHFlOWNiPdkMs9qJGraVgKt",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98276.MTACIGeQnVu3h4Sbn4LZQDBxZ2HpzItB0ys81wk5qwHFlOWNiPdkMs9qJGraVgKt&get=true",
+          "token_email": "cvhhmg.98276.MTACIGeQnVu3h4Sbn@desk.ms",
+          "token_email_furl": "cvhhmg.98276.MTACIGeQnVu3h4Sbn.furl@desk.ms"
+        }
+      },
+      "8495": {
+        "chave_destino": "98277",
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8495.EHY65WzBa5iMJRYuTgpdE4sAZcUsj3ihntQlI0bNSDpFck9qhyx6ujVLy4G8QbU7",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8495.EHY65WzBa5iMJRYuTgpdE4sAZcUsj3ihntQlI0bNSDpFck9qhyx6ujVLy4G8QbU7&get=true",
+          "token_email": "iagentics.8495.EHY65WzBa5iMJRY@desk.ms",
+          "token_email_furl": "iagentics.8495.EHY65WzBa5iMJRY.furl@desk.ms"
+        },
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98277.KoNQU4qj6JbhxEPl0yHb5ZVpssZ4AYn5I2SR3XzMDV9rAd2JFqFdEmpKuQN0RT1B",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98277.KoNQU4qj6JbhxEPl0yHb5ZVpssZ4AYn5I2SR3XzMDV9rAd2JFqFdEmpKuQN0RT1B&get=true",
+          "token_email": "cvhhmg.98277.KoNQU4qj6JbhxEPl0@desk.ms",
+          "token_email_furl": "cvhhmg.98277.KoNQU4qj6JbhxEPl0.furl@desk.ms"
+        }
+      },
+      "8557": {
+        "chave_destino": "98278",
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8557.gc6Us3cpmwE4EaPOWhigYHZnWiSrDP0HJJ4RK0m1fGAGb7Y3b9LQ7CTOMjUkkZTx",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8557.gc6Us3cpmwE4EaPOWhigYHZnWiSrDP0HJJ4RK0m1fGAGb7Y3b9LQ7CTOMjUkkZTx&get=true",
+          "token_email": "iagentics.8557.gc6Us3cpmwE4EaP@desk.ms",
+          "token_email_furl": "iagentics.8557.gc6Us3cpmwE4EaP.furl@desk.ms"
+        },
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98278.gH32aNYM9EXSyphb76RRduNYnVoAyzhqZ4UxMsTQgpmjtzkUrDi9DG5eGoPlfrOu",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98278.gH32aNYM9EXSyphb76RRduNYnVoAyzhqZ4UxMsTQgpmjtzkUrDi9DG5eGoPlfrOu&get=true",
+          "token_email": "cvhhmg.98278.gH32aNYM9EXSyphb7@desk.ms",
+          "token_email_furl": "cvhhmg.98278.gH32aNYM9EXSyphb7.furl@desk.ms"
+        }
+      },
+      "8653": {
+        "chave_destino": "98279",
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8653.DgDjLRf1hTUhi0TNlkPn69SOCaurpfVwUlv4qjGxz7uZdXnsFJtrCXByvwHQQm7a",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8653.DgDjLRf1hTUhi0TNlkPn69SOCaurpfVwUlv4qjGxz7uZdXnsFJtrCXByvwHQQm7a&get=true",
+          "token_email": "iagentics.8653.DgDjLRf1hTUhi0T@desk.ms",
+          "token_email_furl": "iagentics.8653.DgDjLRf1hTUhi0T.furl@desk.ms"
+        },
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98279.oTX9WQ2ojVFzRXhRtSpYuemqAIlb8OW36vCEgUO8AZLMM0jVHTJptnh40rZ21vf7",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98279.oTX9WQ2ojVFzRXhRtSpYuemqAIlb8OW36vCEgUO8AZLMM0jVHTJptnh40rZ21vf7&get=true",
+          "token_email": "cvhhmg.98279.oTX9WQ2ojVFzRXhRt@desk.ms",
+          "token_email_furl": "cvhhmg.98279.oTX9WQ2ojVFzRXhRt.furl@desk.ms"
+        }
+      },
+      "8657": {
+        "chave_destino": "98280",
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8657.4o5Wf83lRzhPQ7W1rbeZUXKo2jpcg3vryVsIOsY0bL2iCmJYxaJMlVxnzfF7Ok6R",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8657.4o5Wf83lRzhPQ7W1rbeZUXKo2jpcg3vryVsIOsY0bL2iCmJYxaJMlVxnzfF7Ok6R&get=true",
+          "token_email": "iagentics.8657.4o5Wf83lRzhPQ7W@desk.ms",
+          "token_email_furl": "iagentics.8657.4o5Wf83lRzhPQ7W.furl@desk.ms"
+        },
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98280.jcFLz87l4eCgUubDVfepGaKXUkCtoyXdE0GHx1rLPqcNPMm0qOSsaZi4Ovnn3dZx",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98280.jcFLz87l4eCgUubDVfepGaKXUkCtoyXdE0GHx1rLPqcNPMm0qOSsaZi4Ovnn3dZx&get=true",
+          "token_email": "cvhhmg.98280.jcFLz87l4eCgUubDV@desk.ms",
+          "token_email_furl": "cvhhmg.98280.jcFLz87l4eCgUubDV.furl@desk.ms"
+        }
+      },
+      "8684": {
+        "chave_destino": "98281",
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8684.AMUJ9YSnBDRgz46RPN5E7bYf8xdtQOilnEmIyvSFGTV7qVals6ODIct2BQvXTpUC",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8684.AMUJ9YSnBDRgz46RPN5E7bYf8xdtQOilnEmIyvSFGTV7qVals6ODIct2BQvXTpUC&get=true",
+          "token_email": "iagentics.8684.AMUJ9YSnBDRgz46@desk.ms",
+          "token_email_furl": "iagentics.8684.AMUJ9YSnBDRgz46.furl@desk.ms"
+        },
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98281.PIANBXZkZnc3xfm6lkYdpJITefOqMgG7zQCLWCdaGUSSUKrAWwqHiNVhKV95x1Fb",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98281.PIANBXZkZnc3xfm6lkYdpJITefOqMgG7zQCLWCdaGUSSUKrAWwqHiNVhKV95x1Fb&get=true",
+          "token_email": "cvhhmg.98281.PIANBXZkZnc3xfm6l@desk.ms",
+          "token_email_furl": "cvhhmg.98281.PIANBXZkZnc3xfm6l.furl@desk.ms"
+        }
+      },
+      "8704": {
+        "chave_destino": "98282",
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8704.KYorlNXSRz9PTKmj2ZcdiL4veOXCJcIys3xWJZYVh966nCFTsGnUdpWENUMlASVQ",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8704.KYorlNXSRz9PTKmj2ZcdiL4veOXCJcIys3xWJZYVh966nCFTsGnUdpWENUMlASVQ&get=true",
+          "token_email": "iagentics.8704.KYorlNXSRz9PTKm@desk.ms",
+          "token_email_furl": "iagentics.8704.KYorlNXSRz9PTKm.furl@desk.ms"
+        },
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98282.0uyzfhXAMkYGXiiagt9elLNWvH87214d6KrUTjkoQQBsx0pCrNMplFwqAVUTIR7y",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98282.0uyzfhXAMkYGXiiagt9elLNWvH87214d6KrUTjkoQQBsx0pCrNMplFwqAVUTIR7y&get=true",
+          "token_email": "cvhhmg.98282.0uyzfhXAMkYGXiiag@desk.ms",
+          "token_email_furl": "cvhhmg.98282.0uyzfhXAMkYGXiiag.furl@desk.ms"
+        }
+      },
+      "8784": {
+        "chave_destino": "98283",
+        "origem": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8784.HO82uGCsE3WPlmIRloYjzDpfDZuiH7Ehq0cNZ6LtAQxTrkv5aVePJqxd4kBOACvF",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8784.HO82uGCsE3WPlmIRloYjzDpfDZuiH7Ehq0cNZ6LtAQxTrkv5aVePJqxd4kBOACvF&get=true",
+          "token_email": "iagentics.8784.HO82uGCsE3WPlmI@desk.ms",
+          "token_email_furl": "iagentics.8784.HO82uGCsE3WPlmI.furl@desk.ms"
+        },
+        "destino": {
+          "token": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98283.C82nQ4eIbGmOqKuv4ovJ3E7hU03MzVPs7ZNfb5DaATSD65Wx8dmwgfuVARS2ErpF",
+          "token_get": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=cvhhmg.98283.C82nQ4eIbGmOqKuv4ovJ3E7hU03MzVPs7ZNfb5DaATSD65Wx8dmwgfuVARS2ErpF&get=true",
+          "token_email": "cvhhmg.98283.C82nQ4eIbGmOqKuv4@desk.ms",
+          "token_email_furl": "cvhhmg.98283.C82nQ4eIbGmOqKuv4.furl@desk.ms"
+        }
+      }
+    }
+  },
+  "erros_residuos": []
+}

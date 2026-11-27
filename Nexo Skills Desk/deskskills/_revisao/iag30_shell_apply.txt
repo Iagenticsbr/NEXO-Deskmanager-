@@ -1,0 +1,12 @@
+﻿blocos alterados: ['PARSE_External_MiniApp'] | consts: [] | frames: ['adm', 'alc', 'apr', 'cfg', 'mia', 'minhas', 'rfq', 'spend', 'torre']
+python : Traceback (most recent call last):
+No linha:1 caractere:32
++ ... IOENCODING="utf-8"; python iag40_deploy_shell.py --apply 2>&1 | Out-F ...
++                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\Bueno\Documents\deskskills\_revisao\iag40_deploy_shell.py", line 34, in <module>
+    assert cst_dif == ["CST_NX_FRAMES_B64"], cst_dif
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: []

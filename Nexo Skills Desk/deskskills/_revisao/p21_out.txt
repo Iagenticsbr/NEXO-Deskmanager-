@@ -1,0 +1,18 @@
+#python,resultado!
+def logica(memoria):
+ import requests, json as _j, datetime
+ b = memoria.get("BEGIN_init", {})
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ out = {"ok": "N", "erro": ""}
+ try:
+  pacote = str(b.get("rc_pacote", "")).strip()
+  aprovador_original = str(b.get("aprovador_original", "")).strip()
+  delegado_para = str(b.get("delegado_para", "")).strip()
+  if not pacote or not aprovador_original or not delegado_para:
+   out["erro"] = "rc_pacote, aprovador_original e delegado_para sao obrigatorios"
+   return out
+  requests.put("https://api.desk.ms/TablesMaestro21", headers=H, json={"TTableMaestro": {"Chave": "",
+   "Campo26": pacote, "Campo27": "Delegacao", "Campo28": aprovador_original,
+   "Campo29": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "Campo30": "",
+   "Campo31": _j.dumps({"delegado_para": delegado_para}, ensure_ascii=Fal

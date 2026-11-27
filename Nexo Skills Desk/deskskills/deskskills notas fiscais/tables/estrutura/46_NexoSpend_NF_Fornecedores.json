@@ -1,0 +1,87 @@
+{
+ "tid": 46,
+ "titulo": "NexoSpend NF - Fornecedores",
+ "colunas": [
+  {
+   "campo": "Campo26",
+   "rotulo": "documento",
+   "descricao": "CNPJ/CPF/identificador"
+  },
+  {
+   "campo": "Campo27",
+   "rotulo": "tipo_doc",
+   "descricao": "CNPJ | CPF | EXT"
+  },
+  {
+   "campo": "Campo28",
+   "rotulo": "razao_social",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo29",
+   "rotulo": "nome_fantasia",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo30",
+   "rotulo": "cidade",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo31",
+   "rotulo": "uf",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo32",
+   "rotulo": "pais",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo33",
+   "rotulo": "atividade",
+   "descricao": "atividade principal (CNAE)"
+  },
+  {
+   "campo": "Campo34",
+   "rotulo": "cnae",
+   "descricao": "codigo CNAE"
+  },
+  {
+   "campo": "Campo35",
+   "rotulo": "porte",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo36",
+   "rotulo": "situacao_cadastral",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo37",
+   "rotulo": "tem_contrato",
+   "descricao": "S/N"
+  },
+  {
+   "campo": "Campo38",
+   "rotulo": "contrato_vigencia",
+   "descricao": "AAAA-MM-DD a AAAA-MM-DD"
+  },
+  {
+   "campo": "Campo39",
+   "rotulo": "estrategico",
+   "descricao": "S/N (estrategico/fonte unica)"
+  },
+  {
+   "campo": "Campo40",
+   "rotulo": "enriquecido_em",
+   "descricao": "data do enriquecimento com dados publicos"
+  },
+  {
+   "campo": "Campo41",
+   "rotulo": "observacao",
+   "descricao": ""
+  }
+ ],
+ "registros": 18
+}

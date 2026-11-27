@@ -1,0 +1,20 @@
+1 nao-master -> {"ok": "N", "erro": "Voce nao tem permissao para esta acao."}
+
+2 import master -> {"ok": "S", "erro": "", "criados": 4, "invalidos_json": "[{\"linha\": 6, \"motivo\": \"codigo vazio\"}]", "versao": "20261007074654"}
+
+3 listar (qualquer) -> {"ok": "S", "erro": "", "centros_json": "[{\"empresa\": \"[TESTE REG] Acme\", \"unidade\": \"Matriz\", \"codigo\": \"TI-100\", \"descricao\": \"Tecnologia\", \"pai\": \"\", \"ativo\": \"S\"}, {\"empresa\": \"[TESTE REG] Acme\", \"unidade\": \"Matriz\", \"codigo\": \"TI-110\", \"descricao\": \"Infraestrutura\", \"pai\": \"TI-100\", \"ativo\": \"S\"}, {\"empresa\": \"[TESTE REG] Acme\", \"unidade\": \"Filial SP\", \"codigo\": \"ADM-200\", \"descricao\": \"Administrativo\", \"pai\": \"\", \"ativo\": \"S\"}]", "arvore_json": "{\"[TESTE REG] Acme\": {\"Matriz\": [{\"codigo\": \"TI-100\", \"descricao\": \"Tecnologia\", \"pai\": \"\"}, {\"codigo\": \"TI-110\", \"descricao\": \"Infraestrutura\", \"p
+
+arvore={"[TESTE REG] Acme": {"Matriz": [{"codigo": "TI-100", "descricao": "Tecnologia", "pai": ""}, {"codigo": "TI-110", "descricao": "Infraestrutura", "pai": "TI-100"}], "Filial SP": [{"codigo": "ADM-200", "descricao": "Administrativo", "pai": ""}]}}
+
+LIMPEZA: 1 eventos CFG:centros_custo de teste removidos
+
+== RESULTADO ==
+  nao_master_negado: True
+  importou: True
+  criados_4: True
+  detectou_invalido: True
+  listou_qualquer: True
+  oculta_inativo: True
+  hierarquia_ok: True
+
+TODOS: True

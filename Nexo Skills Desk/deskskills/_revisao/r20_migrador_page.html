@@ -1,0 +1,659 @@
+<!DOCTYPE htm>
+<html lang="pt-BR">
+<head>
+<script>(function(){try{window.localStorage.getItem('__ls_probe__');}catch(e){var _m={};Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:function(k){return Object.prototype.hasOwnProperty.call(_m,k)?_m[k]:null;},setItem:function(k,v){_m[k]=String(v);},removeItem:function(k){delete _m[k];},clear:function(){_m={};},key:function(i){return Object.keys(_m)[i]||null;},get length(){return Object.keys(_m).length;}}});}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexo Manager</title>
+<style>
+:root{--az:#1f4fd8;--az2:#e8eefc;--tx:#14213d;--mut:#5b6b8c;--bd:#d9e1f2;--ok:#0a7d3e;--okb:#e6f6ec;--er:#b42318;--erb:#fdecea;--wa:#8a5a00;--wab:#fff4d6;--bg:#f4f6fb}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 60px}
+h1{font-size:1.35rem;margin:0 0 2px}h2{font-size:1.05rem;margin:0 0 10px}.sub{color:var(--mut);margin:0 0 16px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:8px 0 3px}
+input[type=text],input[type=password]{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;font:inherit}
+input:focus-visible,button:focus-visible{outline:3px solid #9db6f5;outline-offset:1px}
+.btn{background:var(--az);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.btn.sec{background:#fff;color:var(--az);border:1px solid var(--az)}.btn.dang{background:#b42318}.btn:disabled{opacity:.5;cursor:not-allowed}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.st{font-size:12px;padding:3px 8px;border-radius:20px;display:inline-block}.st.ok{background:var(--okb);color:var(--ok)}.st.er{background:var(--erb);color:var(--er)}.st.wa{background:var(--wab);color:var(--wa)}.st.neu{background:var(--az2);color:var(--az)}
+.msg{margin-top:10px;padding:9px 12px;border-radius:8px;display:none}.msg.ok{display:block;background:var(--okb);color:var(--ok)}.msg.er{display:block;background:var(--erb);color:var(--er)}.msg.wa{display:block;background:var(--wab);color:var(--wa)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--bd);vertical-align:top}th{color:var(--mut);font-weight:600;background:#f8faff;position:sticky;top:0}
+.tw{max-height:340px;overflow:auto;border:1px solid var(--bd);border-radius:8px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.tabs button{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:5px 12px;cursor:pointer;font:inherit;font-size:13px}.tabs button[aria-selected=true]{background:var(--az);color:#fff;border-color:var(--az)}
+.log{background:#0e1b3d;color:#d6e0ff;border-radius:8px;padding:10px 12px;font:12px/1.5 ui-monospace,Consolas,monospace;max-height:320px;overflow:auto;white-space:pre-wrap}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;padding:0;list-style:none}.steps li{font-size:12px;padding:4px 10px;border-radius:20px;background:#fff;border:1px solid var(--bd);color:var(--mut)}.steps li.on{background:var(--az);color:#fff;border-color:var(--az)}.steps li.done{background:var(--okb);color:var(--ok);border-color:#b7e3c7}
+.small{font-size:12px;color:var(--mut)}.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.prog{height:8px;background:var(--az2);border-radius:8px;overflow:hidden;margin-top:8px}.prog>div{height:100%;background:var(--az);width:0;transition:width .3s}
+.hide{display:none}
+.mtabs{display:flex;gap:4px;border-bottom:2px solid var(--bd);margin:0 0 16px;flex-wrap:wrap}.mtabs button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:9px 14px;font:inherit;font-weight:600;color:var(--mut);cursor:pointer}.mtabs button[aria-selected=true]{color:var(--az);border-bottom-color:var(--az)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}.kpi{background:#f8faff;border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.kpi b{display:block;font-size:1.3rem}.kpi span{font-size:12px;color:var(--mut)}
+.gwrap{border:1px solid var(--bd);border-radius:10px;overflow:auto;background:#fbfcff;max-height:640px}
+.gl{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:8px 0}.gl i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px}
+.det{border-left:4px solid var(--az);background:#fff;border-radius:8px;padding:12px 14px;margin-top:12px}
+select{padding:8px 10px;border:1px solid var(--bd);border-radius:8px;font:inherit;background:#fff}
+svg text{font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}svg .nd{cursor:pointer}svg .nd:focus{outline:none}svg .nd:focus rect{stroke:#1f4fd8;stroke-width:3}
+.hm td.c{text-align:center;font-variant-numeric:tabular-nums;min-width:28px;padding:5px 3px;border:1px solid #fff}.hm th.d{font-size:10px;writing-mode:vertical-rl;transform:rotate(180deg);padding:4px 2px;white-space:nowrap}
+.niv{font-size:11px;font-weight:700;padding:2px 8px;border-radius:12px}.niv.alto,.niv.falha{background:var(--erb);color:var(--er)}.niv.medio{background:var(--wab);color:var(--wa)}.niv.baixo{background:var(--az2);color:var(--az)}
+@media print{.mtabs,.noprint,#m_acesso,.sub{display:none!important}body{background:#fff}.card{border:0;padding:0}.tw{max-height:none!important;overflow:visible}}
+
+.tabs button[aria-pressed=true]{background:var(--az);color:#fff;border-color:var(--az)}
+.kb{display:grid;grid-template-columns:150px 1fr 34px;gap:8px;align-items:center;font-size:13px;margin:3px 0}.kb div{background:#eef1f7;border-radius:6px;height:12px;overflow:hidden}.kb i{display:block;height:100%}
+.kbn{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;align-items:flex-start}
+.kcol{flex:0 0 230px;background:#f6f8fd;border:1px solid var(--bd);border-radius:10px;padding:8px;min-height:120px}
+.kcol h3{font-size:13px;margin:0 0 8px;padding-top:6px;border-top:4px solid var(--az);display:flex;justify-content:space-between}.kcol h3 span{color:var(--mut)}
+.kcard{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;background:#fff;border:1px solid var(--bd);border-radius:9px;padding:8px 9px;margin-bottom:8px;font:inherit;font-size:13px;cursor:pointer;color:var(--tx)}
+.kcard:hover,.kcard.on{border-color:var(--az);box-shadow:0 0 0 1px var(--az) inset}.kcard:focus-visible{outline:3px solid #9db6f5}
+.kc1{display:flex;justify-content:space-between;align-items:center}.kt{font-weight:600}
+.pr{font-size:11px;font-weight:700;padding:1px 7px;border-radius:10px;background:var(--az2);color:var(--az)}.pr.P1{background:var(--erb);color:var(--er)}.pr.P2{background:var(--wab);color:var(--wa)}
+.kh{font-size:.95rem;margin:0 0 6px}.kta{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;font:inherit}
+.kdiff pre{background:#0e1b3d;color:#d6e0ff;border-radius:8px;padding:10px;font:12px/1.5 ui-monospace,Consolas,monospace;overflow:auto;max-height:360px;white-space:pre-wrap;margin:4px 0 10px}
+.kdiff del{color:#ffb4ab;text-decoration:none;display:block}.kdiff ins{color:#9ff0b5;text-decoration:none;display:block}.kdiff .kx{color:#8a97b3}
+#k_det:focus{outline:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Nexo Manager</h1>
+<p class="sub">Gestão de todos os ambientes com Nexo: cadastro, tickets de suporte, testes com fluxograma dos Maestros e migração (clonagem) para novos ambientes.</p>
+<div id="m_acesso" class="msg" role="alert"></div>
+<nav class="mtabs" role="tablist" aria-label="Áreas do Nexo Manager">
+<button type="button" role="tab" id="mt_amb" aria-selected="true" aria-controls="aba_amb" onclick="mtab('amb')">Ambientes</button>
+<button type="button" role="tab" id="mt_tkt" aria-selected="false" aria-controls="aba_tkt" onclick="mtab('tkt')">Tickets</button>
+<button type="button" role="tab" id="mt_tst" aria-selected="false" aria-controls="aba_tst" onclick="mtab('tst')">Testes e fluxograma</button>
+<button type="button" role="tab" id="mt_uso" aria-selected="false" aria-controls="aba_uso" onclick="mtab('uso')">Uso e relatório CS</button>
+<button type="button" role="tab" id="mt_bug" aria-selected="false" aria-controls="aba_bug" onclick="mtab('bug')">Bugs e riscos</button>
+<button type="button" role="tab" id="mt_sat" aria-selected="false" aria-controls="aba_sat" onclick="mtab('sat')">Satisfação</button>
+<button type="button" role="tab" id="mt_mig" aria-selected="false" aria-controls="aba_mig" onclick="mtab('mig')">Migrar ambiente</button>
+</nav>
+
+<div id="aba_amb" role="tabpanel" aria-labelledby="mt_amb">
+<section class="card" aria-labelledby="h_amb">
+<h2 id="h_amb">Ambientes com Nexo</h2>
+<p class="small">Cada ambiente responde por um Agente de Gestão instalado nele, que só aceita pedidos assinados por este Manager. Nenhuma chave de API de cliente fica guardada aqui.</p>
+<div class="bar"><button class="btn" type="button" id="b_amb_atu" onclick="carregarAmbientes(true)">Atualizar status de todos</button><span id="s_amb" class="small"></span></div>
+<div class="kpis" id="amb_kpis"></div>
+<div class="tw" style="max-height:none"><table><thead><tr><th scope="col">Ambiente</th><th scope="col">Prefixo</th><th scope="col">Agente</th><th scope="col">Maestros</th><th scope="col">Tables</th><th scope="col">Embeds</th><th scope="col">Crons</th><th scope="col">Status</th><th scope="col">Ações</th></tr></thead><tbody id="amb_tb"><tr><td colspan="9" class="small">Carregando...</td></tr></tbody></table></div>
+<div id="m_amb" class="msg" role="status"></div>
+</section>
+<section class="card" aria-labelledby="h_ambn">
+<h2 id="h_ambn">Cadastrar ou atualizar ambiente</h2>
+<p class="small">Use os dados do Agente de Gestão instalado no ambiente (endereço do webhook e segredo). Na edição, deixe o segredo em branco para manter o atual.</p>
+<div class="grid2"><div><label for="n_pref">Prefixo</label><input id="n_pref" type="text" autocomplete="off" placeholder="ex.: clientex"></div><div><label for="n_nome">Nome do cliente</label><input id="n_nome" type="text" autocomplete="off"></div></div>
+<label for="n_url">Endereço do Agente (webhook)</label><input id="n_url" type="text" autocomplete="off">
+<label for="n_seg">Segredo do Agente</label><input id="n_seg" type="password" autocomplete="off">
+<div class="bar"><button class="btn sec" type="button" onclick="salvarAmbiente()">Salvar ambiente</button></div>
+<div id="m_ambn" class="msg" role="status"></div>
+</section>
+</div>
+
+<div id="aba_tkt" role="tabpanel" aria-labelledby="mt_tkt" class="hide">
+<section class="card" aria-labelledby="h_tkt">
+<h2 id="h_tkt">Tickets de suporte do Nexo</h2>
+<p class="small noprint">Chamados abertos pelo botão Suporte de cada Nexo. Eles são chamados nativos deste Desk: o cliente e os responsáveis recebem e-mail a cada atualização. O agente diagnostica o ambiente e o Auto Fix propõe a correção, que só é aplicada com a sua aprovação.</p>
+<div class="bar noprint"><button class="btn" type="button" id="k_atu" onclick="tkCarregar()">Atualizar</button>
+<label for="k_amb" style="margin:0">Ambiente</label><select id="k_amb" onchange="tkRender()"><option value="">todos</option></select>
+<label for="k_tipo" style="margin:0">Tipo</label><select id="k_tipo" onchange="tkRender()"><option value="">todos</option></select>
+<label for="k_resp" style="margin:0">Responsável</label><select id="k_resp" onchange="tkRender()"><option value="">todos</option><option value="-">sem responsável</option></select>
+<label for="k_bus" style="margin:0">Buscar</label><input id="k_bus" type="text" autocomplete="off" placeholder="código, título, e-mail" oninput="tkRender()" style="width:190px">
+<label style="display:flex;gap:6px;align-items:center;margin:0;font-weight:500;color:var(--tx)"><input type="checkbox" id="k_fech" onchange="tkRender()"> mostrar resolvidos e cancelados</label></div>
+<div class="bar noprint"><div class="tabs" role="group" aria-label="Visualização" style="margin:0"><button type="button" id="k_vk" aria-pressed="true" onclick="tkVisao('k')">Pipeline</button><button type="button" id="k_vl" aria-pressed="false" onclick="tkVisao('l')">Lista</button></div>
+<button class="btn sec" type="button" onclick="tkCsv()">Exportar CSV</button><button class="btn sec" type="button" onclick="tkCfgAbrir()">Equipe e SLA</button><span id="k_s" class="small" aria-live="polite"></span></div>
+<div id="k_m" class="msg" role="status"></div>
+<div class="kpis" id="k_kpis"></div>
+<div class="grid2" id="k_graf"></div>
+<div id="k_out" style="margin-top:12px"></div>
+</section>
+<section class="card hide" id="k_det" aria-labelledby="k_det_t" tabindex="-1"></section>
+<section class="card hide" id="k_cfg" aria-labelledby="k_cfg_t"></section>
+</div>
+
+<div id="aba_tst" role="tabpanel" aria-labelledby="mt_tst" class="hide">
+<section class="card" aria-labelledby="h_tst">
+<h2 id="h_tst">Teste por ambiente</h2>
+<p class="small">Monta o fluxograma de todos os Maestros do ambiente e das conexões entre eles (quem chama quem, Tables usadas, crons) e analisa as últimas execuções de cada Maestro. Se algo quebrou, mostra o Maestro, o bloco, a ação e quando aconteceu. Só leitura: nada é executado nem alterado no ambiente.</p>
+<div class="bar"><label for="t_amb" style="margin:0">Ambiente</label><select id="t_amb"></select><button class="btn" type="button" id="b_tst" onclick="testar()">Testar ambiente</button><span id="s_tst" class="small" aria-live="polite"></span></div>
+<div class="kpis" id="t_kpis"></div>
+<div class="gl" aria-hidden="true"><span><i style="background:#e6f6ec;border:1px solid #0a7d3e"></i>sem falha</span><span><i style="background:#fdecea;border:1px solid #b42318"></i>com falha</span><span><i style="background:#fff4d6;border:1px solid #8a5a00"></i>atenção (Table bloqueada ou sem uso)</span><span><i style="background:#eef1f7;border:1px solid #9aa6bf"></i>não analisado</span><span><i style="background:#e8eefc;border:1px solid #1f4fd8"></i>embed (entrada)</span></div>
+<div class="gwrap" id="t_graf"><p class="small" style="padding:12px">Escolha um ambiente e clique em "Testar ambiente".</p></div>
+<div id="t_det" class="det hide" aria-live="polite"></div>
+<div id="t_fal" style="margin-top:12px"></div>
+</section>
+</div>
+
+<div id="aba_uso" role="tabpanel" aria-labelledby="mt_uso" class="hide">
+<section class="card" aria-labelledby="h_uso">
+<h2 id="h_uso">Uso do Nexo por cliente e módulo</h2>
+<p class="small noprint">O uso vem dos registros reais de cada Nexo (RCs, aprovações, convites, propostas, OCs, configurações), sem dados de teste. As execuções por Maestro mostram o total acumulado.</p>
+<div class="bar noprint"><label for="u_amb" style="margin:0">Ambiente</label><select id="u_amb"></select><label for="u_dias" style="margin:0">Período</label><select id="u_dias"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option></select><button class="btn" type="button" id="b_uso" onclick="gerarUso()">Gerar</button><button class="btn sec" type="button" onclick="csvUso()">Exportar CSV</button><button class="btn sec" type="button" onclick="window.print()">Imprimir / PDF</button><span id="s_uso" class="small" aria-live="polite"></span></div>
+<div id="u_out"><p class="small">Escolha o ambiente (ou todos) e o período e clique em "Gerar".</p></div>
+</section>
+</div>
+
+<div id="aba_bug" role="tabpanel" aria-labelledby="mt_bug" class="hide">
+<section class="card" aria-labelledby="h_bug">
+<h2 id="h_bug">Bugs e riscos de todos os ambientes</h2>
+<p class="small">Junta, de cada Nexo, as falhas reais nas execuções recentes (Maestro, bloco, quando) e os riscos de configuração que costumam virar bug: SMTP, alçada bloqueada, fornecedor sem e-mail, convites e RCs parados, perfis e crons. Só leitura.</p>
+<div class="bar"><button class="btn" type="button" id="b_bug" onclick="verificarBugs()">Verificar todos os ambientes</button><label for="b_niv" style="margin:0">Mostrar</label><select id="b_niv" onchange="renderBugs()"><option value="">tudo</option><option value="falha">só falhas</option><option value="alto">risco alto</option></select><button class="btn sec" type="button" onclick="csvBugs()">Exportar CSV</button><span id="s_bug" class="small" aria-live="polite"></span></div>
+<div class="kpis" id="b_kpis"></div>
+<div id="b_out"></div>
+</section>
+</div>
+
+<div id="aba_sat" role="tabpanel" aria-labelledby="mt_sat" class="hide">
+<section class="card" aria-labelledby="h_sat">
+<h2 id="h_sat">Satisfação dos usuários</h2>
+<p class="small noprint">Respostas da pesquisa que aparece ao entrar no Nexo (uma vez por trimestre, com "Agora não" e "Não mostrar novamente"). Notas de 1 a 5 (geral, navegação, velocidade e por módulo) e recomendação de 0 a 10 (NPS). Só leitura, sem dados de teste.</p>
+<div class="bar noprint"><label for="sa_amb" style="margin:0">Ambiente</label><select id="sa_amb"></select><label for="sa_dias" style="margin:0">Período</label><select id="sa_dias"><option value="30">30 dias</option><option value="90" selected>90 dias</option><option value="365">12 meses</option><option value="0">tudo</option></select><button class="btn" type="button" id="b_sat" onclick="gerarSat()">Gerar</button><button class="btn sec" type="button" onclick="csvSat()">Exportar CSV</button><button class="btn sec" type="button" onclick="window.print()">Imprimir / PDF</button><span id="s_sat" class="small" aria-live="polite"></span></div>
+<div id="sa_out"><p class="small">Escolha o ambiente (ou todos) e o período e clique em "Gerar".</p></div>
+</section>
+</div>
+
+<div id="aba_mig" role="tabpanel" aria-labelledby="mt_mig" class="hide">
+<p class="small">Clona este ambiente em outro: Tables (estrutura, sem registros), Maestros, Crons e Embeds, incluindo os mini apps do Space. É uma CÓPIA: o ambiente atual não é alterado nem excluído em nada.</p>
+<ol class="steps" aria-label="Etapas">
+<li id="pa1" class="on">1. Origem</li><li id="pa2">2. Destino</li><li id="pa3">3. Inventário</li><li id="pa4">4. Opções e simulação</li><li id="pa5">5. Migração</li><li id="pa6">6. Verificação</li>
+</ol>
+
+<div class="grid2">
+<section class="card" aria-labelledby="h_or">
+<h2 id="h_or">Origem: este ambiente (somente leitura)</h2>
+<p class="small">A origem é sempre o ambiente onde este Painel está aberto. O acesso usa o token do próprio ambiente, sem digitar chaves; ele não sai do servidor.</p>
+<div class="bar"><span class="st neu" id="o_pref_txt">__PREFIXO_ORIGEM__</span><span id="s_or" class="st neu">verificando...</span></div>
+<div id="m_or" class="msg" role="status"></div>
+</section>
+<section class="card" aria-labelledby="h_de">
+<h2 id="h_de">Destino: para onde clonar</h2>
+<label for="d_pref">Prefixo do ambiente de destino</label><input id="d_pref" type="text" autocomplete="off" placeholder="ex.: minhaempresa (de minhaempresa.desk.ms)">
+<label for="d_op">Chave de API do Operador (destino)</label><input id="d_op" type="password" autocomplete="off">
+<label for="d_amb">Chave de API do Ambiente (destino)</label><input id="d_amb" type="password" autocomplete="off">
+<div class="bar"><button class="btn" type="button" id="b_de" onclick="conectar('destino')" disabled>Conectar destino</button><span id="s_de" class="st neu">não conectado</span></div>
+<div id="m_de" class="msg" role="status"></div>
+</section>
+</div>
+<p class="small">As chaves do destino ficam só nesta tela, enquanto ela estiver aberta (o cron de autenticação do destino recebe essas chaves). Onde encontrar: Painel do destino > Cadastros > Operadores > seu operador > aba API.</p>
+
+<section class="card hide" id="c_inv" aria-labelledby="h_inv">
+<h2 id="h_inv">Inventário da origem</h2>
+<p class="small" id="inv_res">Carregando...</p>
+<div class="tabs" role="tablist" aria-label="Tipos">
+<button type="button" role="tab" aria-selected="true" id="tb_m" onclick="aba('m')">Maestros</button>
+<button type="button" role="tab" aria-selected="false" id="tb_t" onclick="aba('t')">Tables</button>
+<button type="button" role="tab" aria-selected="false" id="tb_c" onclick="aba('c')">Crons</button>
+<button type="button" role="tab" aria-selected="false" id="tb_e" onclick="aba('e')">Embeds</button>
+<button type="button" role="tab" aria-selected="false" id="tb_k" onclick="aba('k')">Constantes a revisar</button>
+</div>
+<div class="tw" id="v_m" role="tabpanel"></div>
+<div class="tw hide" id="v_t" role="tabpanel"></div>
+<div class="tw hide" id="v_c" role="tabpanel"></div>
+<div class="tw hide" id="v_e" role="tabpanel"></div>
+<div class="tw hide" id="v_k" role="tabpanel"></div>
+</section>
+
+<section class="card hide" id="c_opt" aria-labelledby="h_opt">
+<h2 id="h_opt">Opções</h2>
+<div id="numinfo" class="msg wa" style="display:block"></div>
+<label style="display:flex;gap:8px;align-items:center;font-weight:500;color:var(--tx)"><input type="checkbox" id="op_seg" checked> Gerar segredos novos no destino (CST_*_SECRET). Recomendado: as sessões do destino não valem na origem e vice-versa.</label>
+<label style="display:flex;gap:8px;align-items:center;font-weight:500;color:var(--tx)"><input type="checkbox" id="op_cron"> Ativar no destino os crons de rotina (FUP, SLA). Deixe desligado até configurar SMTP e as regras no destino. O cron de autenticação é sempre ativado.</label>
+<label style="display:flex;gap:8px;align-items:center;font-weight:500;color:var(--tx)"><input type="checkbox" id="op_reuso"> Reaproveitar objetos com o mesmo nome que já existam no destino (sobrescreve o fluxo deles).</label>
+<div class="bar"><button class="btn sec" type="button" id="b_sim" onclick="simular()">Simular (não grava nada)</button><button class="btn" type="button" id="b_mig" onclick="migrar()" disabled>Migrar para o destino</button><span id="s_sim" class="small"></span></div>
+<div id="m_sim" class="msg" role="status"></div>
+</section>
+
+<section class="card hide" id="c_run" aria-labelledby="h_run">
+<h2 id="h_run">Execução</h2>
+<div class="prog" aria-hidden="true"><div id="pg"></div></div>
+<p class="small" id="pg_txt" aria-live="polite"></p>
+<div class="log" id="log" tabindex="0" aria-label="Registro da migração"></div>
+<div class="bar"><button class="btn sec" type="button" onclick="verificar()" id="b_ver" disabled>Verificar destino</button><button class="btn sec" type="button" onclick="baixar()">Baixar relatório (JSON)</button><button class="btn sec" type="button" onclick="limparEstado()">Esquecer progresso salvo</button></div>
+<div id="m_run" class="msg" role="status"></div>
+<div id="pend" class="hide" style="margin-top:12px"></div>
+</section>
+</div>
+</div>
+<script>
+var API="__SELF_URL__";
+var TICKET="__TICKET__";
+var S={origem:null,destino:null},INV=null,AN={},DEST=null,ST=null,LOGL=[];
+function el(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function msg(id,t,cls){var m=el(id);m.className='msg '+(cls||'ok');m.textContent=t}
+function passo(n){for(var i=1;i<=6;i++){var p=el('pa'+i);p.className=i<n?'done':(i===n?'on':'')}}
+var ESCRITA={criar_table:1,criar_maestro:1,criar_cron:1,criar_embed:1};
+function espera(ms){return new Promise(function(r){setTimeout(r,ms)})}
+async function api(p){p.ticket=TICKET;p.origem=S.origem?{prefixo:S.origem.prefixo,token:'atual'}:undefined;p.destino=S.destino?{prefixo:S.destino.prefixo,token:S.destino.token}:undefined;var w=!!ESCRITA[p.acao];
+var INC=' O objeto pode ter sido criado: clique em "Migrar" de novo; o migrador confere o destino antes de criar e não duplica.';
+for(var t=0;t<3;t++){var r=null;try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)})}catch(e){if(w)return {ok:'N',incerto:'S',erro:'Sem resposta do servidor ('+e.message+').'+INC};if(t===2)return {ok:'N',erro:'Falha de rede: '+e.message};await espera(2000);continue}
+try{var j=await r.json();if(j&&j.resultado&&!j.ok)j=j.resultado;return j}catch(e){if(w)return {ok:'N',incerto:'S',erro:'Resposta inválida do servidor (HTTP '+r.status+').'+INC};if(t===2)return {ok:'N',erro:'Resposta inválida do servidor (HTTP '+r.status+')'};await espera(2000)}}}
+function log(t){var d=new Date().toLocaleTimeString('pt-BR');LOGL.push(d+'  '+t);var l=el('log');l.textContent=LOGL.join('\n');l.scrollTop=l.scrollHeight}
+function prog(i,n,t){el('pg').style.width=(n?Math.round(100*i/n):0)+'%';el('pg_txt').textContent=t||''}
+
+async function conectar(lado){var px=lado==='origem'?'o':'d';var b=el(px==='o'?'b_or':'b_de');var pref=el(px+'_pref').value.trim().toLowerCase();
+if(!pref||!el(px+'_op').value.trim()||!el(px+'_amb').value.trim()){msg('m_'+(px==='o'?'or':'de'),'Preencha prefixo e as duas chaves.','er');return}
+b.disabled=true;el('s_'+(px==='o'?'or':'de')).textContent='conectando...';
+var r=await api({acao:'conectar',lado:lado,prefixo:pref,chave_operador:el(px+'_op').value.trim(),chave_ambiente:el(px+'_amb').value.trim()});b.disabled=false;
+var mid='m_'+(px==='o'?'or':'de'),sid='s_'+(px==='o'?'or':'de');
+if(r.ok!=='S'){el(sid).className='st er';el(sid).textContent='erro';msg(mid,r.erro||'Falha ao conectar.','er');return}
+S[lado]={prefixo:r.prefixo,token:r.token};el(sid).className='st ok';el(sid).textContent='conectado: '+r.prefixo;
+msg(mid,r.maestros+' Maestro(s) e '+r.tables+' Table(s) no ambiente.'+(r.prefixo_confirmado?' Ambiente confirmado pelo token.':''),'ok');
+if(lado==='origem'){el('b_de').disabled=false;passo(2)}
+else{DEST=r.existentes||{maestros:[],tables:[],embeds:[],crons:[]};el('d_pref').disabled=true;passo(3);carregarInventario()}}
+
+async function iniciarOrigem(){
+if(!TICKET){msg('m_acesso','Acesso restrito: abra o Migrador pelo menu do Painel, com um operador autorizado.','er');el('s_or').className='st er';el('s_or').textContent='sem acesso';return}
+var r=await api({acao:'origem'});
+if(r.ok!=='S'){el('s_or').className='st er';el('s_or').textContent='erro';msg('m_or',r.erro||'Falha ao ler o ambiente atual.','er');if(/Acesso negado|permiss|expirada/.test(r.erro||''))msg('m_acesso',r.erro,'er');return}
+S.origem={prefixo:r.prefixo};el('s_or').className='st ok';el('s_or').textContent='conectado: '+r.prefixo;
+msg('m_or',r.maestros+' Maestro(s) e '+r.tables+' Table(s) neste ambiente.'+(r.prefixo_confirmado?' Ambiente confirmado pelo token.':''),'ok');
+el('b_de').disabled=false;passo(2)}
+iniciarOrigem();
+
+function chaveEstado(){return 'nxmig:'+S.origem.prefixo+'>'+S.destino.prefixo}
+function carregarEstado(){try{ST=JSON.parse(localStorage.getItem(chaveEstado())||'null')}catch(e){ST=null}if(!ST)ST={tables:{},maestros:{},crons:{},embeds:{},publicados:{},segredos:{},modo:'',log:[]};ST.incertos=ST.incertos||{};return ST}
+function salvarEstado(){try{localStorage.setItem(chaveEstado(),JSON.stringify(ST))}catch(e){}}
+function limparEstado(){if(!S.destino)return;if(!confirm('Esquecer o progresso salvo desta migração? Nada é apagado no destino; só o registro deste navegador.'))return;localStorage.removeItem(chaveEstado());ST=null;carregarEstado();msg('m_run','Progresso esquecido.','ok')}
+
+async function carregarInventario(){el('c_inv').classList.remove('hide');var r=await api({acao:'inventario'});
+if(r.ok!=='S'){el('inv_res').textContent=r.erro||'Falha';return}INV=r;carregarEstado();
+INV.maestros.forEach(function(m){m.sel=true});INV.tables.forEach(function(t){t.sel=false});
+INV.embeds.forEach(function(e){e.sel=true});
+el('inv_res').textContent='Analisando os Maestros (referências a Tables, outros Maestros, crons e constantes)...';render();
+var toks={};for(var i=0;i<INV.maestros.length;i++){var m=INV.maestros[i];var a=await api({acao:'analisar',chave:m.chave});if(a.ok==='S'){AN[m.chave]=a;var t=(a.tokens.token.split('token=')[1]||'').split('&')[0];toks[m.chave]=t}el('inv_res').textContent='Analisando '+(i+1)+' de '+INV.maestros.length+'...'}
+for(var j=0;j<INV.maestros.length;j++){var mm=INV.maestros[j];var a2=await api({acao:'analisar',chave:mm.chave,tokens_origem:toks});if(a2.ok==='S')AN[mm.chave]=a2}
+autoTables();var usados={};Object.keys(AN).forEach(function(k){AN[k].crons.forEach(function(c){usados[c]=1})});
+INV.crons.forEach(function(c){c.sel=!!usados[c.nome]||(c.requisicao==='webhook'&&INV.maestros.some(function(m){return m.chave===c.maestro_alvo}))});
+autoTables();render();
+el('inv_res').textContent=INV.maestros.length+' Maestros, '+INV.tables.length+' Tables, '+INV.crons.length+' Crons e '+INV.embeds.length+' Embeds. Marque o que vai para o destino. Os registros das Tables NÃO são copiados.';
+el('c_opt').classList.remove('hide');passo(4);infoNumeracao()}
+
+function refsTables(){var s={};INV.maestros.forEach(function(m){if(m.sel&&AN[m.chave])AN[m.chave].tables.forEach(function(n){s[n]=1})});return s}
+function autoTables(){var r=refsTables();INV.tables.forEach(function(t){if(r[t.numero])t.sel=true})}
+function aba(x){['m','t','c','e','k'].forEach(function(k){el('v_'+k).classList.toggle('hide',k!==x);el('tb_'+k).setAttribute('aria-selected',k===x?'true':'false')})}
+function marcar(tipo,ch,v){var l=INV[tipo];l.forEach(function(o){if((o.chave)===ch)o.sel=v});if(tipo==='maestros'){autoTables()}render();infoNumeracao()}
+function existeDest(tipo,nome){var l=(DEST&&DEST[tipo])||[];var f=l.filter(function(x){return (x.nome||x.titulo)===nome});return f.length?f[0].chave:''}
+function render(){if(!INV)return;var refs=refsTables();
+el('v_m').innerHTML='<table><thead><tr><th scope="col">Migrar</th><th scope="col">Maestro</th><th scope="col">Usa Tables</th><th scope="col">Chama Maestros</th><th scope="col">Destino</th></tr></thead><tbody>'+INV.maestros.map(function(m){var a=AN[m.chave];var ex=existeDest('maestros',m.nome);return '<tr><td><input type="checkbox" aria-label="Migrar '+esc(m.nome)+'" '+(m.sel?'checked':'')+' onchange="marcar(\'maestros\',\''+m.chave+'\',this.checked)"></td><td><b>'+esc(m.nome)+'</b><div class="small">'+m.chave+'</div></td><td class="mono">'+(a?esc(a.tables.join(', ')):'...')+'</td><td class="mono">'+(a?esc(a.maestros_ref.join(', ')):'')+'</td><td>'+(ST&&ST.maestros[m.chave]?'<span class="st ok">criado '+esc(ST.maestros[m.chave].chave_destino)+'</span>':(ex?'<span class="st wa">já existe ('+esc(ex)+')</span>':'<span class="st neu">novo</span>'))+'</td></tr>'}).join('')+'</tbody></table>';
+el('v_t').innerHTML='<table><thead><tr><th scope="col">Migrar</th><th scope="col">Nº</th><th scope="col">Table</th><th scope="col">Usada por Maestro?</th><th scope="col">Destino</th></tr></thead><tbody>'+INV.tables.map(function(t){var ex=existeDest('tables',t.titulo);return '<tr><td><input type="checkbox" aria-label="Migrar '+esc(t.titulo)+'" '+(t.sel?'checked':'')+' onchange="marcar(\'tables\',\''+t.chave+'\',this.checked)"></td><td>'+t.numero+'</td><td>'+esc(t.titulo)+'</td><td>'+(refs[t.numero]?'<span class="st neu">sim</span>':'<span class="small">não</span>')+(refs[t.numero]&&!t.sel?' <span class="st er">desmarcada, mas usada</span>':'')+'</td><td>'+(ST&&ST.tables[t.chave]?'<span class="st ok">nº '+ST.tables[t.chave].numero_destino+'</span>':(ex?'<span class="st wa">já existe ('+esc(ex)+')</span>':''))+'</td></tr>'}).join('')+'</tbody></table>';
+el('v_c').innerHTML='<table><thead><tr><th scope="col">Migrar</th><th scope="col">Cron</th><th scope="col">Tipo</th><th scope="col">Agenda</th></tr></thead><tbody>'+INV.crons.map(function(c){return '<tr><td><input type="checkbox" aria-label="Migrar '+esc(c.nome)+'" '+(c.sel?'checked':'')+' onchange="marcar(\'crons\',\''+c.chave+'\',this.checked)"></td><td><b>'+esc(c.nome)+'</b></td><td>'+(c.requisicao==='autenticacao'?'Autenticação (recebe as chaves do destino)':(c.requisicao==='webhook'?'Chama o Maestro '+esc(c.maestro_alvo):'HTTP'))+'</td><td class="mono">'+esc(c.timer)+'</td></tr>'}).join('')+'</tbody></table>';
+el('v_e').innerHTML='<table><thead><tr><th scope="col">Migrar</th><th scope="col">Embed</th><th scope="col">Maestro</th><th scope="col">Menu</th></tr></thead><tbody>'+INV.embeds.map(function(e){return '<tr><td><input type="checkbox" aria-label="Migrar '+esc(e.titulo)+'" '+(e.sel?'checked':'')+' onchange="marcar(\'embeds\',\''+e.chave+'\',this.checked)"></td><td>'+esc(e.titulo)+'</td><td>'+esc(e.maestro)+'</td><td>'+esc(e.menu)+'</td></tr>'}).join('')+'</tbody></table>';
+var linhas=[];INV.maestros.forEach(function(m){var a=AN[m.chave];if(!a||!m.sel)return;a.constantes.forEach(function(c){if(c.tipo==='revisar'||c.tipo==='segredo')linhas.push({m:m,c:c})})});
+el('v_k').innerHTML='<p class="small" style="padding:8px 10px;margin:0">IDs e e-mails abaixo são do ambiente de origem. Deixe em branco para copiar como está, ou informe o valor do destino. Segredos são gerados novos se a opção estiver marcada.</p><table><thead><tr><th scope="col">Maestro</th><th scope="col">Constante</th><th scope="col">Valor na origem</th><th scope="col">Valor no destino</th></tr></thead><tbody>'+linhas.map(function(x){var id='ov_'+x.m.chave+'_'+x.c.key;return '<tr><td>'+esc(x.m.nome)+'</td><td class="mono">'+esc(x.c.key)+'</td><td class="mono">'+(x.c.tipo==='segredo'?'(segredo)':esc(x.c.valor))+'</td><td>'+(x.c.tipo==='segredo'?'<span class="small">automático</span>':'<input type="text" id="'+esc(id)+'" aria-label="Valor no destino para '+esc(x.c.key)+'">')+'</td></tr>'}).join('')+'</tbody></table>'}
+
+function sel(t){return INV[t].filter(function(o){return o.sel})}
+function modoNumeracao(){return (DEST&&DEST.tables&&DEST.tables.length===0)?'preservar':'remapear'}
+function infoNumeracao(){var md=modoNumeracao();var ts=sel('tables');var mx=ts.reduce(function(a,t){return Math.max(a,t.numero)},0);var res=0;for(var n=1;n<=mx;n++){if(!ts.some(function(t){return t.numero===n}))res++}
+el('numinfo').innerHTML=md==='preservar'?('<b>Numeração das Tables preservada.</b> O destino não tem Tables, então elas serão criadas na mesma numeração da origem (1 a '+mx+'). Para manter a sequência, '+res+' Table(s) reservada(s) e desativada(s) ocupam os números que não serão migrados. Assim o código dos Maestros não precisa ser alterado.'):('<b>Numeração remapeada.</b> O destino já tem '+DEST.tables.length+' Table(s): as Tables migradas ganham números novos e o migrador reescreve as referências no código dos Maestros. Rode a simulação e confira os resíduos.')}
+
+function overrides(){var o={};INV.maestros.forEach(function(m){if(!AN[m.chave])return;AN[m.chave].constantes.forEach(function(c){var i=el('ov_'+m.chave+'_'+c.key);if(i&&i.value.trim())o[c.key]=i.value.trim()})});return o}
+function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return Array.prototype.map.call(a,function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
+function segredos(){if(!el('op_seg').checked)return {};if(!ST.segredos||!Object.keys(ST.segredos).length){var s={};INV.maestros.forEach(function(m){if(!AN[m.chave])return;AN[m.chave].constantes.forEach(function(c){if(c.tipo==='segredo'&&!s[c.key])s[c.key]=(c.key.indexOf('NX_')>-1?'nxk_':'')+rnd(28)})});ST.segredos=s;salvarEstado()}return ST.segredos}
+function mapaAtual(fake){var m={tables:{},maestros:{}};var desl=(ST.modo||modoNumeracao())==='remapear'?1000:0;INV.tables.forEach(function(t){var x=ST.tables[t.chave];if(x)m.tables[t.numero]=x.numero_destino;else if(fake)m.tables[t.numero]=t.numero+desl});
+INV.maestros.forEach(function(mm){var a=AN[mm.chave];if(!a)return;var x=ST.maestros[mm.chave];if(x)m.maestros[mm.chave]={chave_destino:x.chave_destino,origem:a.tokens,destino:x.destino};else if(fake&&mm.sel){var f='simulado.'+mm.chave+'.'+rnd(20);m.maestros[mm.chave]={chave_destino:'0',origem:a.tokens,destino:{token:'https://simulado/?token='+f,token_get:'https://simulado/?token='+f+'&get=true',token_email:'simulado.'+mm.chave+'.e@desk.ms',token_email_furl:'simulado.'+mm.chave+'.f.furl@desk.ms'}}}});return m}
+
+async function simular(){var b=el('b_sim');b.disabled=true;var ms=sel('maestros');var problemas=[],tot={webhooks:0,tables:0,prefixo:0};
+for(var i=0;i<ms.length;i++){el('s_sim').textContent='Simulando '+(i+1)+' de '+ms.length+'...';var r=await api({acao:'simular',chave:ms[i].chave,prefixo_destino:S.destino.prefixo,mapa:mapaAtual(true),segredos:segredos(),overrides:overrides()});
+if(r.ok!=='S'){problemas.push(ms[i].nome+': '+(r.erro||'falha'));continue}Object.keys(tot).forEach(function(k){tot[k]+=r.estatisticas[k]||0});(r.residuos||[]).forEach(function(x){problemas.push(ms[i].nome+': '+x)})}
+var refs=refsTables();var faltam=Object.keys(refs).filter(function(n){return !INV.tables.some(function(t){return String(t.numero)===n&&t.sel})});
+if(faltam.length)problemas.push('Tables usadas pelos Maestros e desmarcadas: '+faltam.join(', '));
+var conf=[];INV.maestros.forEach(function(m){if(m.sel&&existeDest('maestros',m.nome)&&!ST.maestros[m.chave])conf.push(m.nome)});
+if(conf.length&&!el('op_reuso').checked)problemas.push('Já existem no destino com o mesmo nome (marque "Reaproveitar" ou renomeie no destino): '+conf.join(', '));
+b.disabled=false;el('s_sim').textContent='';
+if(problemas.length){msg('m_sim','Simulação com pendências:\n- '+problemas.join('\n- '),'er');el('m_sim').style.whiteSpace='pre-wrap';el('b_mig').disabled=true}
+else{msg('m_sim','Simulação ok: '+ms.length+' Maestros sem resíduo da origem. Referências reescritas: '+tot.webhooks+' webhooks, '+tot.tables+' Tables, '+tot.prefixo+' prefixos.','ok');el('b_mig').disabled=false}}
+
+function exclDest(tipo){return ((DEST&&DEST[tipo])||[]).map(function(x){return x.chave})}
+function chk(r,k){if(r.ok!=='S'){if(r.incerto)ST.incertos[k]=1;salvarEstado();throw new Error(r.erro||'falha')}delete ST.incertos[k]}
+function rec(k){return ST.incertos[k]?'S':''}
+async function migrar(){var ts=sel('tables'),ms=sel('maestros'),cs=sel('crons'),es=sel('embeds');
+if(!confirm('Criar no destino ('+S.destino.prefixo+'): '+ts.length+' Tables, '+ms.length+' Maestros, '+cs.length+' Crons e '+es.length+' Embeds?\n\nA origem ('+S.origem.prefixo+') não é alterada.'))return;
+el('b_mig').disabled=true;el('b_sim').disabled=true;el('c_run').classList.remove('hide');passo(5);var erros=0;var reuso=el('op_reuso').checked;
+var md=ST.modo||modoNumeracao();ST.modo=md;salvarEstado();log('Modo de numeração: '+md);
+var tarefas=[];
+if(md==='preservar'){var mx=ts.reduce(function(a,t){return Math.max(a,t.numero)},0);for(var n=1;n<=mx;n++){(function(n){var t=ts.filter(function(x){return x.numero===n})[0];tarefas.push({tipo:'table',n:n,t:t})})(n)}}
+else ts.forEach(function(t){tarefas.push({tipo:'table',n:t.numero,t:t})});
+ms.forEach(function(m){tarefas.push({tipo:'casca',m:m})});cs.forEach(function(c){tarefas.push({tipo:'cron',c:c})});ms.forEach(function(m){tarefas.push({tipo:'fluxo',m:m})});es.forEach(function(e){tarefas.push({tipo:'embed',e:e})});
+for(var i=0;i<tarefas.length;i++){var tf=tarefas[i];prog(i,tarefas.length,'Etapa '+(i+1)+' de '+tarefas.length);var r=null;
+try{
+if(tf.tipo==='table'){var ck=tf.t?tf.t.chave:('R'+tf.n);if(ST.tables[ck]){continue}
+if(!tf.t&&md!=='preservar'){continue}
+var ex=tf.t&&reuso?existeDest('tables',tf.t.titulo):'';
+r=await api({acao:'criar_table',chave:tf.t?tf.t.chave:String(tf.n),reservada:tf.t?'N':'S',chave_destino_existente:ex,recuperar:rec('t'+ck),excluir:exclDest('tables')});
+chk(r,'t'+ck);ST.tables[ck]=r;salvarEstado();
+log('Table '+(tf.t?tf.t.titulo:'(reservada)')+' -> nº '+r.numero_destino+(r.divergencias.length?' | DIVERGÊNCIAS: '+r.divergencias.join('; '):'')+(r.avisos.length?' | '+r.avisos.join('; '):''));
+if(r.divergencias.length)erros++;
+if(md==='preservar'&&r.numero_destino!==tf.n){log('ATENÇÃO: a numeração do destino saiu da sequência (esperado '+tf.n+', recebido '+r.numero_destino+'). O restante será remapeado.');ST.modo='remapear';md='remapear';salvarEstado()}}
+else if(tf.tipo==='casca'){if(ST.maestros[tf.m.chave])continue;var exm=reuso?existeDest('maestros',tf.m.nome):'';if(exm===''&&existeDest('maestros',tf.m.nome)){throw new Error('já existe um Maestro "'+tf.m.nome+'" no destino')}
+r=await api({acao:'criar_maestro',chave:tf.m.chave,chave_destino_existente:exm,recuperar:rec('m'+tf.m.chave),excluir:exclDest('maestros')});chk(r,'m'+tf.m.chave);ST.maestros[tf.m.chave]={chave_destino:r.chave_destino,destino:r.destino};salvarEstado();log('Maestro '+tf.m.nome+' -> casca '+r.chave_destino)}
+else if(tf.tipo==='cron'){if(ST.crons[tf.c.chave])continue;var exc=reuso?existeDest('crons',tf.c.nome):'';
+r=await api({acao:'criar_cron',chave:tf.c.chave,chave_destino_existente:exc,recuperar:rec('c'+tf.c.chave),excluir:exclDest('crons'),mapa:mapaAtual(false),ativar:el('op_cron').checked?'S':'N',chave_operador_destino:tf.c.requisicao==='autenticacao'?el('d_op').value.trim():'',chave_ambiente_destino:tf.c.requisicao==='autenticacao'?el('d_amb').value.trim():''});
+chk(r,'c'+tf.c.chave);ST.crons[tf.c.chave]=r;salvarEstado();log('Cron '+tf.c.nome+' -> '+(r.chave_destino||'criado')+' (ativo: '+r.ativo+')'+(r.avisos.length?' | '+r.avisos.join('; '):''))}
+else if(tf.tipo==='fluxo'){if(ST.publicados[tf.m.chave])continue;var x=ST.maestros[tf.m.chave];if(!x)throw new Error('casca não criada');
+log('Publicando fluxo de '+tf.m.nome+'...');r=await api({acao:'publicar',chave:tf.m.chave,chave_destino:x.chave_destino,mapa:mapaAtual(false),segredos:segredos(),overrides:overrides()});
+if(r.ok!=='S')throw new Error(r.erro||'falha');ST.publicados[tf.m.chave]={bytes:r.bytes,est:r.estatisticas,residuos:r.residuos};salvarEstado();
+log('  ok: '+r.estatisticas.webhooks+' webhooks, '+r.estatisticas.tables+' refs de Tables, '+r.estatisticas.constantes+' constantes'+(r.residuos.length?' | RESÍDUOS: '+r.residuos.join('; '):''));if(r.residuos.length)erros++}
+else if(tf.tipo==='embed'){if(ST.embeds[tf.e.chave])continue;var exe=reuso?existeDest('embeds',tf.e.titulo):'';
+r=await api({acao:'criar_embed',chave:tf.e.chave,chave_destino_existente:exe,recuperar:rec('e'+tf.e.chave),excluir:exclDest('embeds'),mapa:mapaAtual(false)});chk(r,'e'+tf.e.chave);ST.embeds[tf.e.chave]=r;salvarEstado();log('Embed '+tf.e.titulo+' -> '+(r.chave_destino||'criado')+(r.avisos.length?' | '+r.avisos.join('; '):''))}
+}catch(e){erros++;log('ERRO em '+tf.tipo+' '+((tf.m&&tf.m.nome)||(tf.t&&tf.t.titulo)||(tf.c&&tf.c.nome)||(tf.e&&tf.e.titulo)||tf.n)+': '+e.message);
+if(tf.tipo==='table'||tf.tipo==='casca'){log('Migração interrompida: corrija e clique em "Migrar" de novo; o que já foi criado não é refeito.');el('b_mig').disabled=false;msg('m_run','Migração interrompida. Veja o registro.','er');return}}}
+prog(1,1,'Concluído');el('b_ver').disabled=false;el('b_mig').disabled=false;
+msg('m_run',erros?('Migração concluída com '+erros+' ponto(s) de atenção. Veja o registro.'):'Migração concluída sem erros. Clique em "Verificar destino".',erros?'wa':'ok');pendencias();verificar()}
+
+async function verificar(){passo(6);log('Verificando o destino...');var r=await api({acao:'verificar',mapa:mapaAtual(false)});if(r.ok!=='S'){log('Falha na verificação: '+r.erro);return}
+var ruins=0;r.maestros.forEach(function(m){if(m.erro){ruins++;log('  '+m.chave_origem+': '+m.erro)}else if(m.residuos&&m.residuos.length){ruins++;log('  '+m.nome+': '+m.residuos.join('; '))}else if(m.nome)log('  '+m.nome+' ('+m.chave_destino+'): '+m.blocos+' blocos, sem resíduo da origem')});
+log('Tables no destino: '+r.tables_destino);msg('m_run',ruins?ruins+' Maestro(s) com pendência na verificação.':'Verificação ok: nenhum Maestro do destino aponta para a origem.',ruins?'wa':'ok')}
+
+function pendencias(){var p=el('pend');p.classList.remove('hide');p.innerHTML='<h2>Depois da migração (manual, no destino)</h2><ul>'+
+'<li>Configurações que ficavam em registros das Tables não vêm junto (sem dados): alçada (Table 5), RFQ (Table 8), validação por IA (Table 18), SMTP (Table 4). Configure pelas telas do Nexo no destino. O NEXO lê a alçada pela chave fixa 70 da Table 5: crie o registro e ajuste essa chave no código, se necessário.</li>'+
+'<li>Perfis de acesso (master, comprador, gestor) e vínculos comprador x categoria: cadastre na Central de Compradores do destino.</li>'+
+'<li>Constantes com IDs do ambiente (solicitação, urgências, impacto, auto-categorias, cliente padrão): revise na aba "Constantes a revisar" ou no construtor do Maestro.</li>'+
+'<li>Crons de rotina foram criados '+(el('op_cron').checked?'ativos':'desativados')+'. Ative depois de configurar o SMTP.</li>'+
+'<li>Embeds: confira posição no menu e permissões (departamentos, perfis) no destino.</li>'+
+'<li>No destino, não troque as chaves do operador informado aqui: o cron de autenticação do destino usa essas chaves (se trocar, atualize o cron junto). O ideal é usar no destino um operador só para integração.</li></ul>'}
+function baixar(){var rel={origem:S.origem&&S.origem.prefixo,destino:S.destino&&S.destino.prefixo,gerado_em:new Date().toISOString(),modo:ST&&ST.modo,tables:ST&&ST.tables,maestros:ST&&Object.keys(ST.maestros||{}).reduce(function(a,k){a[k]={chave_destino:ST.maestros[k].chave_destino};return a},{}),crons:ST&&ST.crons,embeds:ST&&ST.embeds,publicados:ST&&ST.publicados,log:LOGL};
+var bl=new Blob([JSON.stringify(rel,null,1)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='migracao_nexo_'+(rel.origem||'')+'_para_'+(rel.destino||'')+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},300)}
+</script>
+<script>
+var AMBS=[],AMB_INFO={},GR=null,SAU={},GPREF='';
+function mtab(x){['amb','tkt','tst','uso','bug','sat','mig'].forEach(function(k){el('aba_'+k).classList.toggle('hide',k!==x);el('mt_'+k).setAttribute('aria-selected',k===x?'true':'false')})}
+function ambNome(p){var a=AMBS.filter(function(x){return x.prefixo===p})[0];return a?a.nome:p}
+async function carregarAmbientes(status){if(!TICKET)return;var r=await api({acao:'mgr_ambientes'});
+if(r.ok!=='S'){msg('m_amb',r.erro||'Falha ao listar os ambientes.','er');el('amb_tb').innerHTML='';return}
+AMBS=r.ambientes||[];renderAmb();preencherSelect();
+if(status){el('b_amb_atu').disabled=true;for(var i=0;i<AMBS.length;i++){el('s_amb').textContent='Consultando '+AMBS[i].nome+'...';var x=await api({acao:'mgr_agente',prefixo:AMBS[i].prefixo,acao_agente:'info',params:{}});AMB_INFO[AMBS[i].prefixo]=x;renderAmb()}
+el('s_amb').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR');el('b_amb_atu').disabled=false}}
+function renderAmb(){var ok=0,er=0,tm=0;
+el('amb_tb').innerHTML=AMBS.length?AMBS.map(function(a){var i=AMB_INFO[a.prefixo];var st=!i?'<span class="st neu">não consultado</span>':(i.ok==='S'?'<span class="st ok">respondendo</span>':'<span class="st er">'+esc(i.erro||'sem resposta')+'</span>');
+if(i&&i.ok==='S'){ok++;tm+=i.maestros||0}else if(i)er++;
+return '<tr><td><b>'+esc(a.nome)+'</b>'+(a.observacao?'<div class="small">'+esc(a.observacao)+'</div>':'')+'</td><td class="mono">'+esc(a.prefixo)+'</td><td>'+(i&&i.ok==='S'?'v'+esc(i.versao_agente):(a.tem_agente?'cadastrado':'<span class="st wa">sem agente</span>'))+'</td><td>'+(i&&i.ok==='S'?i.maestros:'')+'</td><td>'+(i&&i.ok==='S'?i.tables:'')+'</td><td>'+(i&&i.ok==='S'?i.embeds:'')+'</td><td>'+(i&&i.ok==='S'?i.crons:'')+'</td><td>'+st+'</td><td><button class="btn sec" type="button" onclick="irTestar(\''+esc(a.prefixo)+'\')">Testar</button> <button class="btn sec" type="button" onclick="editarAmb(\''+esc(a.prefixo)+'\')">Editar</button></td></tr>'}).join(''):'<tr><td colspan="9" class="small">Nenhum ambiente cadastrado.</td></tr>';
+el('amb_kpis').innerHTML='<div class="kpi"><b>'+AMBS.length+'</b><span>ambientes cadastrados</span></div><div class="kpi"><b>'+ok+'</b><span>respondendo</span></div><div class="kpi"><b>'+er+'</b><span>com problema</span></div><div class="kpi"><b>'+tm+'</b><span>Maestros (soma)</span></div>'}
+function preencherSelect(){var s=el('t_amb'),v=s.value;s.innerHTML=AMBS.map(function(a){return '<option value="'+esc(a.prefixo)+'">'+esc(a.nome)+' ('+esc(a.prefixo)+')</option>'}).join('');if(v)s.value=v;
+var u=el('u_amb'),vu=u.value;u.innerHTML='<option value="*">Todos os ambientes (comparativo)</option>'+s.innerHTML;if(vu)u.value=vu;
+var sa=el('sa_amb'),vs=sa.value;sa.innerHTML=u.innerHTML;if(vs)sa.value=vs}
+function editarAmb(p){var a=AMBS.filter(function(x){return x.prefixo===p})[0];if(!a)return;el('n_pref').value=a.prefixo;el('n_nome').value=a.nome;el('n_url').value=a.agente_url||'';el('n_seg').value='';el('n_nome').focus()}
+function irTestar(p){el('t_amb').value=p;mtab('tst');testar()}
+async function salvarAmbiente(){var r=await api({acao:'mgr_salvar_ambiente',prefixo:el('n_pref').value.trim().toLowerCase(),nome:el('n_nome').value.trim(),agente_url:el('n_url').value.trim(),agente_segredo:el('n_seg').value.trim()});
+if(r.ok!=='S'){msg('m_ambn',r.erro||'Falha ao salvar.','er');return}msg('m_ambn','Ambiente salvo. Testando o agente...','ok');el('n_seg').value='';await carregarAmbientes(false);
+var i=await api({acao:'mgr_agente',prefixo:r.prefixo,acao_agente:'info',params:{}});AMB_INFO[r.prefixo]=i;renderAmb();msg('m_ambn',i.ok==='S'?'Ambiente salvo e agente respondendo ('+i.maestros+' Maestros).':'Ambiente salvo, mas o agente não respondeu: '+(i.erro||''),i.ok==='S'?'ok':'wa')}
+
+function stMaestro(m){var s=SAU[m.chave];if(m.pendente)return 'na';if(s&&s.ok==='S'&&s.falhas>0)return 'er';var bloq=(m.tables||[]).some(function(n){return GR.tables.some(function(t){return t.numero===n&&t.lista_ok==='N'})});if(bloq)return 'wa';if(!s)return 'na';if(!m.execucoes)return 'wa';return 'ok'}
+var COR={ok:['#e6f6ec','#0a7d3e'],er:['#fdecea','#b42318'],wa:['#fff4d6','#8a5a00'],na:['#eef1f7','#9aa6bf'],te:['#e8eefc','#1f4fd8']};
+function desenhar(){var ms=GR.maestros,by={};ms.forEach(function(m){by[m.chave]=m});
+var prof={},fila=[];GR.embeds.forEach(function(e){if(by[e.maestro]&&prof[e.maestro]==null){prof[e.maestro]=0;fila.push(e.maestro)}});
+while(fila.length){var c=fila.shift();(by[c].chama||[]).forEach(function(d){if(by[d]&&prof[d]==null){prof[d]=prof[c]+1;fila.push(d)}})}
+var mx=0;Object.keys(prof).forEach(function(k){mx=Math.max(mx,prof[k])});ms.forEach(function(m){if(prof[m.chave]==null)prof[m.chave]=mx+1});
+var cols={};ms.forEach(function(m){var d=prof[m.chave];(cols[d]=cols[d]||[]).push(m)});
+var NW=220,NH=46,GX=270,GY=62,X0=220,pos={},nc=0,nr=GR.embeds.length;
+Object.keys(cols).forEach(function(d){d=+d;nc=Math.max(nc,d+1);cols[d].sort(function(a,b){return String(a.nome).localeCompare(String(b.nome))});cols[d].forEach(function(m,i){pos[m.chave]={x:X0+d*GX,y:20+i*GY};nr=Math.max(nr,i+1)})});
+var W=X0+nc*GX+20,Hh=40+nr*GY,s='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+Hh+'" role="img" aria-label="Fluxograma dos Maestros de '+esc(GPREF)+'"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#8a97b3"/></marker></defs>';
+if(mx+1<nc)s+='<text x="'+(X0+(mx+1)*GX)+'" y="14" fill="#5b6b8c">Sem ligação com embeds</text>';
+function curva(a,b,cor){var x1=a.x,y1=a.y,x2=b.x,y2=b.y;var dx=Math.max(40,Math.abs(x2-x1)/2);return '<path d="M'+x1+','+y1+' C'+(x1+dx)+','+y1+' '+(x2-dx)+','+y2+' '+x2+','+y2+'" fill="none" stroke="'+(cor||'#8a97b3')+'" stroke-width="1.4" marker-end="url(#ar)"/>'}
+GR.embeds.forEach(function(e,i){var y=20+i*GY;if(by[e.maestro]&&pos[e.maestro])s+=curva({x:180,y:y+NH/2},{x:pos[e.maestro].x,y:pos[e.maestro].y+NH/2},'#1f4fd8')});
+ms.forEach(function(m){(m.chama||[]).forEach(function(d){if(pos[d]){var a=pos[m.chave],b=pos[d];s+=curva({x:a.x+NW,y:a.y+NH/2},{x:b.x,y:b.y+NH/2},stMaestro(by[d])==='er'?'#b42318':null)}})});
+GR.embeds.forEach(function(e,i){var y=20+i*GY,c=COR.te;s+='<g><rect x="10" y="'+y+'" width="170" height="'+NH+'" rx="9" fill="'+c[0]+'" stroke="'+c[1]+'"/><text x="20" y="'+(y+19)+'" fill="#14213d" font-weight="600">'+esc(String(e.titulo).slice(0,24))+'</text><text x="20" y="'+(y+36)+'" fill="#5b6b8c">'+esc(e.onde)+'</text></g>'});
+ms.forEach(function(m){var p=pos[m.chave],k=stMaestro(m),c=COR[k],sa=SAU[m.chave];var l2='#'+m.chave+' \u00b7 '+(m.execucoes||0)+' exec'+(sa&&sa.ok==='S'?(' \u00b7 '+sa.falhas+' falha(s)'):'');
+s+='<g class="nd" tabindex="0" role="button" aria-label="'+esc(m.nome+', '+l2)+'" onclick="detalhe(\''+m.chave+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();detalhe(\''+m.chave+'\')}"><rect x="'+p.x+'" y="'+p.y+'" width="'+NW+'" height="'+NH+'" rx="9" fill="'+c[0]+'" stroke="'+c[1]+'" stroke-width="1.5"/><text x="'+(p.x+10)+'" y="'+(p.y+19)+'" fill="#14213d" font-weight="600">'+esc(String(m.nome).slice(0,30))+'</text><text x="'+(p.x+10)+'" y="'+(p.y+36)+'" fill="'+c[1]+'">'+esc(l2)+'</text></g>'});
+el('t_graf').innerHTML=s+'</svg>'}
+function kpisTeste(){var ms=GR.maestros,fal=0,ex=0;ms.forEach(function(m){ex+=m.execucoes||0;if(SAU[m.chave]&&SAU[m.chave].falhas>0)fal++});var bl=GR.tables.filter(function(t){return t.lista_ok==='N'}),ci=GR.crons.filter(function(c){return c.ativo!=='S'});
+el('t_kpis').innerHTML='<div class="kpi"><b>'+ms.length+'</b><span>Maestros</span></div><div class="kpi"><b>'+ex.toLocaleString('pt-BR')+'</b><span>execuções (total)</span></div><div class="kpi"><b style="color:'+(fal?'#b42318':'#0a7d3e')+'">'+fal+'</b><span>Maestros com falha recente</span></div><div class="kpi"><b style="color:'+(bl.length?'#8a5a00':'#0a7d3e')+'">'+bl.length+'</b><span>Tables bloqueadas'+(bl.length?': '+esc(bl.map(function(t){return t.numero}).join(', ')):'')+'</span></div><div class="kpi"><b>'+ci.length+'</b><span>crons desligados</span></div><div class="kpi"><b>'+GR.embeds.length+'</b><span>embeds</span></div>'}
+function listaFalhas(){var lin=[];GR.maestros.forEach(function(m){var s=SAU[m.chave];if(!s||s.ok!=='S')return;s.execucoes_recentes.forEach(function(x){if(x.ok==='N')lin.push({m:m,x:x})})});
+el('t_fal').innerHTML=lin.length?'<h2>Onde quebrou ('+lin.length+')</h2><div class="tw"><table><thead><tr><th scope="col">Conta</th><th scope="col">Maestro</th><th scope="col">Bloco</th><th scope="col">Ação</th><th scope="col">Quando</th><th scope="col">Detalhe</th></tr></thead><tbody>'+lin.map(function(r){return '<tr><td class="mono">'+esc(GPREF)+'</td><td><button type="button" class="btn sec" style="padding:2px 8px" onclick="detalhe(\''+r.m.chave+'\')">'+esc(r.m.nome)+' (#'+r.m.chave+')</button></td><td class="mono">'+esc(r.x.bloco)+'</td><td class="mono">'+esc(r.x.acao||'')+'</td><td>'+esc(r.x.quando)+'</td><td class="mono">'+esc(r.x.detalhe)+'</td></tr>'}).join('')+'</tbody></table></div>':(Object.keys(SAU).length?'<p class="msg ok" style="display:block">Nenhuma falha nas execuções recentes analisadas.</p>':'')}
+function detalhe(ch){var m=GR.maestros.filter(function(x){return x.chave===ch})[0];if(!m)return;var s=SAU[ch];var by={};GR.maestros.forEach(function(x){by[x.chave]=x});
+var por=GR.maestros.filter(function(x){return (x.chama||[]).indexOf(ch)>-1}).map(function(x){return x.nome+' (#'+x.chave+')'});var emb=GR.embeds.filter(function(e){return e.maestro===ch}).map(function(e){return e.titulo+' ['+e.onde+']'});
+var tabs=(m.tables||[]).map(function(n){var t=GR.tables.filter(function(z){return z.numero===n})[0];return t?(n+' '+t.titulo+(t.lista_ok==='N'?' (BLOQUEADA)':'')):(n+' (não existe no ambiente!)')});
+var h='<h2>'+esc(m.nome)+' <span class="small">#'+esc(ch)+' \u00b7 conta '+esc(GPREF)+'</span></h2><div class="small">'+(m.blocos||0)+' blocos \u00b7 '+(m.execucoes||0)+' execuções no total \u00b7 última: '+esc(m.ultima||'nunca')+' \u00b7 versão do fluxo '+esc(m.hash||'')+'</div>'+
+'<p><b>Aberto por:</b> '+esc(emb.join('; ')||'-')+'<br><b>Chamado por:</b> '+esc(por.join('; ')||'-')+'<br><b>Chama:</b> '+esc((m.chama||[]).map(function(c){return (by[c]?by[c].nome:'?')+' (#'+c+')'}).join('; ')||'-')+'<br><b>Tables:</b> '+esc(tabs.join('; ')||'-')+'<br><b>Crons:</b> '+esc((m.crons||[]).join(', ')||'-')+'</p>';
+if(s&&s.ok==='S'){var f=s.execucoes_recentes.filter(function(x){return x.ok==='N'});h+='<p><b>Últimas '+s.amostra+' execuções:</b> '+(f.length?f.length+' com falha':'todas sem falha')+'.</p>';
+if(f.length)h+='<table><thead><tr><th scope="col">Quando</th><th scope="col">Bloco</th><th scope="col">Ação</th><th scope="col">Detalhe</th></tr></thead><tbody>'+f.map(function(x){return '<tr><td>'+esc(x.quando)+'</td><td class="mono">'+esc(x.bloco)+'</td><td class="mono">'+esc(x.acao||'')+'</td><td class="mono">'+esc(x.detalhe)+'</td></tr>'}).join('')+'</tbody></table>'}
+else if(s)h+='<p class="small">Não foi possível analisar: '+esc(s.erro||'')+'</p>';else h+='<p class="small">Execuções ainda não analisadas.</p>';
+var d=el('t_det');d.innerHTML=h;d.classList.remove('hide');d.scrollIntoView({behavior:'smooth',block:'nearest'})}
+async function testar(){var p=el('t_amb').value;if(!p)return;var b=el('b_tst');b.disabled=true;GPREF=p;SAU={};el('t_det').classList.add('hide');el('t_fal').innerHTML='';el('t_kpis').innerHTML='';
+el('s_tst').textContent='Lendo os Maestros, Tables, crons e embeds de '+ambNome(p)+' (cerca de 30 s)...';el('t_graf').innerHTML='<p class="small" style="padding:12px">Montando o fluxograma...</p>';
+var g=await api({acao:'mgr_agente',prefixo:p,acao_agente:'grafo',params:{}});
+if(g.ok!=='S'){el('s_tst').textContent='';el('t_graf').innerHTML='<p class="msg er" style="display:block;margin:12px">Falha ao ler o ambiente: '+esc(g.erro||'sem resposta')+'</p>';b.disabled=false;return}
+GR=g;desenhar();kpisTeste();
+for(var i=0;i<g.maestros.length;i++){var m=g.maestros[i];if(m.pendente)continue;el('s_tst').textContent='Analisando execuções: '+(i+1)+' de '+g.maestros.length+' ('+m.nome+')';
+var s=await api({acao:'mgr_agente',prefixo:p,acao_agente:'saude_maestro',params:{chave:m.chave}});SAU[m.chave]=s;desenhar();kpisTeste()}
+listaFalhas();var nf=g.maestros.filter(function(m){return SAU[m.chave]&&SAU[m.chave].falhas>0}).length;
+el('s_tst').textContent='Teste concluído às '+new Date().toLocaleTimeString('pt-BR')+': '+(nf?nf+' Maestro(s) com falha recente.':'nenhuma falha recente.');b.disabled=false}
+var USO={},UMODO='',BUGS=[],BUG_AMB=0;
+var MODS=['Abertura de RC','Rascunhos','Aprovacoes e alcada','Convites a fornecedores','Negociacao e follow-up','Propostas (portal do fornecedor)','Ordens de compra','Configuracao e acessos'];
+var MODN={'Abertura de RC':'Abertura de RC','Rascunhos':'Rascunhos','Aprovacoes e alcada':'Aprovações e alçada','Convites a fornecedores':'Convites a fornecedores','Negociacao e follow-up':'Negociação e follow-up','Propostas (portal do fornecedor)':'Propostas (portal do fornecedor)','Ordens de compra':'Ordens de compra','Configuracao e acessos':'Configuração e acessos'};
+function corHm(v,mx){if(!v)return ['#f3f5fa','#9aa6bf'];var t=Math.min(1,v/(mx||1));var a=[219,230,255],b=[31,79,216];var c=a.map(function(x,i){return Math.round(x+(b[i]-x)*t)});return ['rgb('+c.join(',')+')',t>0.5?'#fff':'#14213d']}
+function brl(v){return 'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function diasEntre(i,f){var out=[],d=new Date(i+'T12:00:00'),e=new Date(f+'T12:00:00');while(d<=e){out.push(d.toISOString().slice(0,10));d.setDate(d.getDate()+1)}return out}
+function baixarCsv(nome,linhas){var t=linhas.map(function(r){return r.map(function(c){c=String(c==null?'':c);return /[;"\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(';')}).join('\r\n');var bl=new Blob(['\ufeff'+t],{type:'text/csv;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=nome;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},300)}
+async function gerarUso(){var p=el('u_amb').value,d=+el('u_dias').value;if(!p)return;var alvos=p==='*'?AMBS.map(function(a){return a.prefixo}):[p];var b=el('b_uso');b.disabled=true;UMODO=p;
+for(var i=0;i<alvos.length;i++){el('s_uso').textContent='Lendo o uso de '+ambNome(alvos[i])+' ('+(i+1)+' de '+alvos.length+')...';USO[alvos[i]]=await api({acao:'mgr_agente',prefixo:alvos[i],acao_agente:'uso',params:{dias:d}})}
+b.disabled=false;el('s_uso').textContent='Gerado às '+new Date().toLocaleTimeString('pt-BR');if(p==='*')renderComp(alvos);else renderUsoAmb(p)}
+function totMod(u,m){var o=(u.modulos||{})[m]||{};return Object.keys(o).reduce(function(a,k){return a+o[k]},0)}
+function resumoCS(u){var tot=MODS.reduce(function(a,m){return a+totMod(u,m)},0);var usados=MODS.filter(function(m){return totMod(u,m)>0});var sem=MODS.filter(function(m){return !totMod(u,m)&&m!=='Rascunhos'});
+var dias=diasEntre(u.inicio,u.fim),meio=Math.floor(dias.length/2),a=0,z=0;MODS.forEach(function(m){if(m==='Configuracao e acessos')return;var o=(u.modulos||{})[m]||{};dias.forEach(function(d,i){if(i<meio)a+=o[d]||0;else z+=o[d]||0})});
+var tend=a+z===0?'sem atividade de compras no período':(z>a*1.2?'uso crescendo na segunda metade do período':(z<a*0.8?'uso caindo na segunda metade do período':'uso estável'));
+var k=u.kpis||{},tx=k.convites?Math.round(100*k.respondidos/k.convites):0;var top=(u.usuarios_ativos||[])[0];
+return 'No período de '+u.dias+' dias ('+u.inicio.split('-').reverse().join('/')+' a '+u.fim.split('-').reverse().join('/')+'): '+k.rcs+' RC(s) abertas ('+brl(k.valor_rcs)+' estimados), '+k.convites+' convite(s) a fornecedores com '+tx+'% de resposta, '+k.propostas+' proposta(s) e '+k.ocs+' OC(s) ('+brl(k.valor_ocs)+'). '+(u.usuarios_ativos||[]).length+' usuário(s) ativo(s)'+(top?' (mais ativo: '+top.nome+')':'')+'. Tendência: '+tend+'.'+(sem.length?' Módulos sem uso: '+sem.map(function(m){return MODN[m]}).join(', ')+'.':' Todos os módulos tiveram uso.')}
+function renderUsoAmb(p){var u=USO[p];if(!u||u.ok!=='S'){el('u_out').innerHTML='<p class="msg er" style="display:block">Falha ao ler o uso: '+esc((u&&u.erro)||'sem resposta')+'</p>';return}
+var k=u.kpis,tx=k.convites?Math.round(100*k.respondidos/k.convites):0,dias=diasEntre(u.inicio,u.fim),agr=dias.length>31,cols=[];
+if(agr){for(var i=0;i<dias.length;i+=7)cols.push({r:dias.slice(i,i+7),t:'sem. '+dias[i].slice(8,10)+'/'+dias[i].slice(5,7)})}else dias.forEach(function(d){cols.push({r:[d],t:d.slice(8,10)+'/'+d.slice(5,7)})});
+var mx=0,cel={};MODS.forEach(function(m){var o=u.modulos[m]||{};cel[m]=cols.map(function(c){var s=c.r.reduce(function(a,d){return a+(o[d]||0)},0);mx=Math.max(mx,s);return s})});
+var h='<h2>'+esc(ambNome(p))+' <span class="small">('+esc(p)+')</span></h2><p class="det" style="margin:6px 0 12px">'+esc(resumoCS(u))+'</p>'+
+'<div class="kpis"><div class="kpi"><b>'+k.rcs+'</b><span>RCs abertas</span></div><div class="kpi"><b>'+brl(k.valor_rcs)+'</b><span>valor estimado das RCs</span></div><div class="kpi"><b>'+k.convites+'</b><span>convites ('+tx+'% responderam)</span></div><div class="kpi"><b>'+k.propostas+'</b><span>propostas recebidas</span></div><div class="kpi"><b>'+k.ocs+'</b><span>OCs ('+brl(k.valor_ocs)+')</span></div><div class="kpi"><b>'+(u.usuarios_ativos||[]).length+'</b><span>usuários ativos</span></div></div>'+
+'<h2>Mapa de calor por módulo'+(agr?' (por semana)':' (por dia)')+'</h2><div class="tw" style="max-height:none"><table class="hm"><caption class="small" style="text-align:left;padding:6px 8px">Quantidade de eventos por módulo e '+(agr?'semana':'dia')+'. A cor é relativa a cada módulo: mais escuro = pico daquele módulo.</caption><thead><tr><th scope="col">Módulo</th>'+cols.map(function(c){return '<th scope="col" class="d">'+esc(c.t)+'</th>'}).join('')+'<th scope="col">Total</th></tr></thead><tbody>'+
+MODS.map(function(m){var t=0,mr=Math.max.apply(null,cel[m].concat([1]));return '<tr><th scope="row">'+esc(MODN[m])+'</th>'+cel[m].map(function(v,i){t+=v;var c=corHm(v,mr);return '<td class="c" style="background:'+c[0]+';color:'+c[1]+'" aria-label="'+esc(MODN[m]+', '+cols[i].t+': '+v)+'">'+(v||'')+'</td>'}).join('')+'<td><b>'+t+'</b></td></tr>'}).join('')+'</tbody></table></div>'+
+(u.fontes_indisponiveis&&u.fontes_indisponiveis.length?'<p class="msg wa" style="display:block">Sem leitura: '+esc(u.fontes_indisponiveis.join(', '))+'</p>':'')+
+'<div class="grid2" style="margin-top:14px"><div><h2>Usuários ativos</h2><div class="tw"><table><thead><tr><th scope="col">Usuário</th><th scope="col">Eventos</th></tr></thead><tbody>'+((u.usuarios_ativos||[]).slice(0,25).map(function(x){return '<tr><td>'+esc(x.nome)+'</td><td>'+x.eventos+'</td></tr>'}).join('')||'<tr><td colspan="2" class="small">Ninguém no período.</td></tr>')+'</tbody></table></div></div>'+
+'<div><h2>Execuções por Maestro</h2><div class="tw"><table><thead><tr><th scope="col">Maestro</th><th scope="col">Total</th><th scope="col">Última</th></tr></thead><tbody>'+(u.execucoes_por_maestro||[]).map(function(x){return '<tr><td>'+esc(x.nome)+' <span class="small">#'+esc(x.chave)+'</span></td><td>'+x.execucoes.toLocaleString('pt-BR')+'</td><td class="small">'+esc(x.ultima||'nunca')+'</td></tr>'}).join('')+'</tbody></table></div></div></div>';
+el('u_out').innerHTML=h}
+function renderComp(alvos){var mx=0,ok=alvos.filter(function(p){return USO[p]&&USO[p].ok==='S'});ok.forEach(function(p){MODS.forEach(function(m){mx=Math.max(mx,totMod(USO[p],m))})});
+var h='<h2>Comparativo entre ambientes</h2><div class="tw" style="max-height:none"><table class="hm"><caption class="small" style="text-align:left;padding:6px 8px">Eventos por módulo no período, por ambiente. Quanto mais escuro, mais uso.</caption><thead><tr><th scope="col">Módulo</th>'+ok.map(function(p){return '<th scope="col">'+esc(ambNome(p))+'</th>'}).join('')+'</tr></thead><tbody>'+
+MODS.map(function(m){return '<tr><th scope="row">'+esc(MODN[m])+'</th>'+ok.map(function(p){var v=totMod(USO[p],m),c=corHm(v,mx);return '<td class="c" style="background:'+c[0]+';color:'+c[1]+'" aria-label="'+esc(ambNome(p)+', '+MODN[m]+': '+v)+'">'+v+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'+
+'<h2 style="margin-top:14px">Indicadores por ambiente</h2><div class="tw" style="max-height:none"><table><thead><tr><th scope="col">Ambiente</th><th scope="col">RCs</th><th scope="col">Valor RCs</th><th scope="col">Convites</th><th scope="col">Resposta</th><th scope="col">Propostas</th><th scope="col">OCs</th><th scope="col">Usuários ativos</th><th scope="col">Resumo</th></tr></thead><tbody>'+
+alvos.map(function(p){var u=USO[p];if(!u||u.ok!=='S')return '<tr><td>'+esc(ambNome(p))+'</td><td colspan="8" class="small">sem resposta: '+esc((u&&u.erro)||'')+'</td></tr>';var k=u.kpis;return '<tr><td><b>'+esc(ambNome(p))+'</b></td><td>'+k.rcs+'</td><td>'+brl(k.valor_rcs)+'</td><td>'+k.convites+'</td><td>'+(k.convites?Math.round(100*k.respondidos/k.convites)+'%':'-')+'</td><td>'+k.propostas+'</td><td>'+k.ocs+'</td><td>'+(u.usuarios_ativos||[]).length+'</td><td class="small">'+esc(resumoCS(u))+'</td></tr>'}).join('')+'</tbody></table></div>';
+el('u_out').innerHTML=h}
+function csvUso(){var ps=Object.keys(USO).filter(function(p){return USO[p].ok==='S'&&(UMODO==='*'||p===UMODO)});if(!ps.length)return;var L=[['ambiente','prefixo','modulo','dia','eventos']];
+ps.forEach(function(p){var u=USO[p];MODS.forEach(function(m){var o=u.modulos[m]||{};Object.keys(o).sort().forEach(function(d){L.push([ambNome(p),p,MODN[m],d,o[d]])})})});
+L.push([]);L.push(['ambiente','prefixo','rcs','valor_rcs','convites','respondidos','propostas','ocs','valor_ocs','usuarios_ativos','resumo']);
+ps.forEach(function(p){var u=USO[p],k=u.kpis;L.push([ambNome(p),p,k.rcs,k.valor_rcs.toFixed(2).replace('.',','),k.convites,k.respondidos,k.propostas,k.ocs,k.valor_ocs.toFixed(2).replace('.',','),(u.usuarios_ativos||[]).length,resumoCS(u)])});
+baixarCsv('nexo_uso_'+(UMODO==='*'?'todos':UMODO)+'_'+new Date().toISOString().slice(0,10)+'.csv',L)}
+
+async function verificarBugs(){var b=el('b_bug');b.disabled=true;BUGS=[];BUG_AMB=0;renderBugs();
+for(var i=0;i<AMBS.length;i++){var p=AMBS[i].prefixo,n=AMBS[i].nome;el('s_bug').textContent=n+': lendo riscos...';
+var r=await api({acao:'mgr_agente',prefixo:p,acao_agente:'riscos',params:{}});
+if(r.ok!=='S'){BUGS.push({nivel:'falha',conta:p,modulo:'Agente',titulo:'Ambiente sem resposta',detalhe:r.erro||'',quando:'',acao:'Conferir o agente e o cron de autenticação.'});renderBugs();continue}
+r.riscos.forEach(function(x){BUGS.push({nivel:x.nivel,conta:p,modulo:x.modulo,titulo:x.titulo,detalhe:x.detalhe,quando:'',acao:x.como_resolver})});renderBugs();
+el('s_bug').textContent=n+': lendo os Maestros...';var g=await api({acao:'mgr_agente',prefixo:p,acao_agente:'grafo',params:{}});
+if(g.ok==='S'){for(var j=0;j<g.maestros.length;j++){var m=g.maestros[j];if(m.pendente)continue;el('s_bug').textContent=n+': execuções de '+m.nome+' ('+(j+1)+' de '+g.maestros.length+')';
+var s=await api({acao:'mgr_agente',prefixo:p,acao_agente:'saude_maestro',params:{chave:m.chave}});
+if(s.ok==='S')s.execucoes_recentes.forEach(function(x){if(x.ok==='N')BUGS.push({nivel:'falha',conta:p,modulo:m.nome+' (#'+m.chave+')',titulo:'Falha no bloco '+x.bloco+(x.acao?' ('+x.acao+')':''),detalhe:x.detalhe,quando:x.quando,acao:'Abrir o Maestro no ambiente e corrigir o bloco indicado.'})});renderBugs()}}
+BUG_AMB++;renderBugs()}
+b.disabled=false;el('s_bug').textContent='Verificação concluída às '+new Date().toLocaleTimeString('pt-BR')+'.'}
+function renderBugs(){var f=el('b_niv').value,L=BUGS.filter(function(x){return !f||x.nivel===f});var c={falha:0,alto:0,medio:0,baixo:0};BUGS.forEach(function(x){c[x.nivel]=(c[x.nivel]||0)+1});
+el('b_kpis').innerHTML='<div class="kpi"><b>'+BUG_AMB+' de '+AMBS.length+'</b><span>ambientes verificados</span></div><div class="kpi"><b style="color:#b42318">'+c.falha+'</b><span>falhas em execuções</span></div><div class="kpi"><b style="color:#b42318">'+c.alto+'</b><span>riscos altos</span></div><div class="kpi"><b style="color:#8a5a00">'+c.medio+'</b><span>riscos médios</span></div><div class="kpi"><b>'+c.baixo+'</b><span>riscos baixos</span></div>';
+var NV={falha:'falha',alto:'alto',medio:'médio',baixo:'baixo'};
+el('b_out').innerHTML=L.length?'<div class="tw" style="max-height:none"><table><thead><tr><th scope="col">Nível</th><th scope="col">Conta</th><th scope="col">Módulo / Maestro</th><th scope="col">Problema</th><th scope="col">Detalhe</th><th scope="col">Quando</th><th scope="col">Como resolver</th></tr></thead><tbody>'+L.map(function(x){return '<tr><td><span class="niv '+esc(x.nivel)+'">'+esc(NV[x.nivel]||x.nivel)+'</span></td><td class="mono">'+esc(x.conta)+'</td><td>'+esc(x.modulo)+'</td><td><b>'+esc(x.titulo)+'</b></td><td class="small">'+esc(x.detalhe)+'</td><td class="small">'+esc(x.quando)+'</td><td class="small">'+esc(x.acao)+'</td></tr>'}).join('')+'</tbody></table></div>':(BUG_AMB?'<p class="msg ok" style="display:block">Nada encontrado com esse filtro.</p>':'')}
+function csvBugs(){if(!BUGS.length)return;baixarCsv('nexo_bugs_'+new Date().toISOString().slice(0,10)+'.csv',[['nivel','conta','modulo','problema','detalhe','quando','como_resolver']].concat(BUGS.map(function(x){return [x.nivel,x.conta,x.modulo,x.titulo,x.detalhe,x.quando,x.acao]})))}
+/* ---- R28 Satisfacao (pesquisa do Nexo) ---- */
+var SAT={},SMODO='',SFILT='com';
+var SAT_ORD=['rc','minhas','mia','apr','alc','rfq','spend','torre','adm'];
+var SAT_MODN={rc:'Abertura de RC',minhas:'Minhas requisições',mia:'MIA (assistente)',apr:'Aprovações e ausência',alc:'Fila de RCs e alçada',rfq:'Cotações, propostas e OC',spend:'Spend',torre:'Sala de comando',adm:'Administração e configurações'};
+function fnota(v){return v==null||isNaN(v)?'-':Number(v).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})}
+function rotNota(v){return v==null?'sem respostas':(v<2.5?'crítico':(v<3.5?'atenção':(v<4.25?'bom':'ótimo')))}
+function corNota(v){if(v==null)return ['#f3f5fa','#5b6b8c'];if(v<2.5)return ['#fdecea','#b42318'];if(v<3.5)return ['#fff4d6','#8a5a00'];if(v<4.25)return ['#e6f6ec','#0a7d3e'];return ['#0a7d3e','#fff']}
+function fnps(n){return n==null?'-':(n>0?'+':'')+n}
+function med(vs){vs=vs.filter(function(v){return typeof v==='number'&&!isNaN(v)});return vs.length?vs.reduce(function(a,b){return a+b},0)/vs.length:null}
+function npsDe(vs){vs=vs.filter(function(v){return typeof v==='number'});if(!vs.length)return {n:0,score:null,p:0,d:0};var p=vs.filter(function(v){return v>=9}).length,d=vs.filter(function(v){return v<=6}).length;return {n:vs.length,score:Math.round(100*(p-d)/vs.length),p:p,d:d}}
+function satResp(ps){var L=[];ps.forEach(function(p){(SAT[p].respostas||[]).forEach(function(r){var x=Object.assign({},r);x.prefixo=p;L.push(x)})});return L}
+function satMods(L){var o={};L.forEach(function(r){Object.keys(r.modulos||{}).forEach(function(k){var v=r.modulos[k];o[k]=o[k]||{n:[],nu:0};if(v===0)o[k].nu++;else if(v>=1)o[k].n.push(v)})});return o}
+async function gerarSat(){var p=el('sa_amb').value,d=+el('sa_dias').value;if(!p)return;var alvos=p==='*'?AMBS.map(function(a){return a.prefixo}):[p];var b=el('b_sat');b.disabled=true;SMODO=p;SAT={};
+for(var i=0;i<alvos.length;i++){el('s_sat').textContent='Lendo as respostas de '+ambNome(alvos[i])+' ('+(i+1)+' de '+alvos.length+')...';SAT[alvos[i]]=await api({acao:'mgr_agente',prefixo:alvos[i],acao_agente:'satisfacao',params:{dias:d}})}
+b.disabled=false;el('s_sat').textContent='Gerado às '+new Date().toLocaleTimeString('pt-BR');renderSat()}
+function celNota(v,n){var c=corNota(v);return '<td class="c" style="background:'+c[0]+';color:'+c[1]+'">'+(v==null?'-':'<b>'+fnota(v)+'</b>'+(n!=null?' <span style="font-size:11px">('+n+')</span>':''))+'</td>'}
+function barras(dist,ordem,tot,rot){return '<table><tbody>'+ordem.map(function(k){var v=dist[k]||0,pc=tot?Math.round(100*v/tot):0;return '<tr><th scope="row" style="width:150px;background:none;position:static">'+esc(rot?rot(k):k)+'</th><td><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;background:#eef1f7;border-radius:6px;height:14px;overflow:hidden"><div style="height:100%;width:'+pc+'%;background:#1f4fd8"></div></div><span class="small" style="min-width:64px">'+v+' ('+pc+'%)</span></div></td></tr>'}).join('')+'</tbody></table>'}
+function renderSat(){var ps=Object.keys(SAT).filter(function(p){return SAT[p].ok==='S'});var falhas=Object.keys(SAT).filter(function(p){return SAT[p].ok!=='S'});
+var h=falhas.map(function(p){return '<p class="msg er" style="display:block">'+esc(ambNome(p))+': falha ao ler a pesquisa ('+esc(SAT[p].erro||'sem resposta')+'). Se o erro for "acao desconhecida", atualize o Agente de Gestão deste ambiente.</p>'}).join('');
+if(!ps.length){el('sa_out').innerHTML=h||'<p class="small">Nada para mostrar.</p>';return}
+var L=satResp(ps);var mg=med(L.map(function(r){return r.geral})),mn=med(L.map(function(r){return r.navegacao})),mv=med(L.map(function(r){return r.velocidade})),np=npsDe(L.map(function(r){return r.nps}));
+var nunca=ps.reduce(function(a,p){return a+(SAT[p].nao_mostrar_novamente||0)},0),adi=ps.reduce(function(a,p){return a+(SAT[p].adiamentos||0)},0);
+var usu={};L.forEach(function(r){usu[r.prefixo+'|'+r.email]=1});
+h+='<div class="kpis"><div class="kpi"><b>'+L.length+'</b><span>'+(L.length===1?'resposta':'respostas')+' ('+Object.keys(usu).length+' usuário(s))</span></div><div class="kpi"><b>'+fnota(mg)+' / 5</b><span>satisfação geral ('+rotNota(mg)+')</span></div><div class="kpi"><b>'+fnota(mn)+' / 5</b><span>navegação ('+rotNota(mn)+')</span></div><div class="kpi"><b>'+fnota(mv)+' / 5</b><span>velocidade</span></div><div class="kpi"><b>'+fnps(np.score)+'</b><span>NPS ('+np.p+' promotores, '+np.d+' detratores)</span></div><div class="kpi"><b>'+nunca+'</b><span>pediram "não mostrar novamente"'+(adi?' | '+adi+' adiamento(s)':'')+'</span></div></div>';
+if(!L.length){el('sa_out').innerHTML=h+'<p class="msg wa" style="display:block">Ainda não há respostas no período. A pesquisa aparece para cada usuário ao entrar no Nexo.</p>';return}
+var MM=satMods(L);var ks=SAT_ORD.filter(function(k){return MM[k]&&(MM[k].n.length||MM[k].nu)}).concat(Object.keys(MM).filter(function(k){return SAT_ORD.indexOf(k)<0}));
+var av=ks.filter(function(k){return MM[k].n.length}).map(function(k){return {k:k,m:med(MM[k].n),n:MM[k].n.length}}).sort(function(a,b){return b.m-a.m});
+var res='Satisfação geral '+fnota(mg)+'/5 ('+rotNota(mg)+') em '+L.length+' resposta(s); navegação '+fnota(mn)+'/5'+(mv!=null?', velocidade '+fnota(mv)+'/5':'')+'. NPS '+fnps(np.score)+(np.n?' ('+np.n+' respostas)':'')+'.';
+if(av.length)res+=' Melhor módulo: '+(SAT_MODN[av[0].k]||av[0].k)+' ('+fnota(av[0].m)+').';if(av.length>1)res+=' Precisa de mais atenção: '+(SAT_MODN[av[av.length-1].k]||av[av.length-1].k)+' ('+fnota(av[av.length-1].m)+').';
+var nu=ks.filter(function(k){return MM[k].nu>MM[k].n.length});if(nu.length)res+=' Pouco usados (mais "não uso" que notas): '+nu.map(function(k){return SAT_MODN[k]||k}).join(', ')+'.';
+if(nunca)res+=' '+nunca+' usuário(s) pediram para não ver mais a pesquisa.';
+h+='<div class="det" style="margin-top:0"><b>Resumo para o CS</b><p style="margin:4px 0 0">'+esc(res)+'</p></div>';
+if(ps.length>1){h+='<h3 style="font-size:1rem;margin:16px 0 8px">Comparativo entre ambientes</h3><div class="tw" style="max-height:none"><table><thead><tr><th scope="col">Ambiente</th><th scope="col">Respostas</th><th scope="col">Geral</th><th scope="col">Navegação</th><th scope="col">Velocidade</th><th scope="col">NPS</th><th scope="col">Não mostrar</th></tr></thead><tbody>'+
+ps.map(function(p){var s=SAT[p];return '<tr><th scope="row" style="background:none;position:static">'+esc(ambNome(p))+'</th><td>'+s.respostas_total+'</td>'+celNota(s.media_geral)+celNota(s.media_navegacao)+celNota(s.media_velocidade)+'<td>'+fnps(s.nps)+'</td><td>'+(s.nao_mostrar_novamente||0)+'</td></tr>'}).join('')+'</tbody></table></div>'}
+h+='<h3 style="font-size:1rem;margin:16px 0 4px">Nota por módulo'+(ps.length>1?' e ambiente':'')+'</h3><p class="small" style="margin:0 0 8px">Média de 1 a 5 e, entre parênteses, quantas notas. Cores: vermelho abaixo de 2,5 (crítico), amarelo até 3,5 (atenção), verde acima.</p>';
+h+='<div class="tw" style="max-height:none"><table class="hm"><thead><tr><th scope="col">Módulo</th>'+(ps.length>1?ps.map(function(p){return '<th scope="col">'+esc(ambNome(p))+'</th>'}).join(''):'')+'<th scope="col">'+(ps.length>1?'Todos':'Nota')+'</th><th scope="col">Não uso</th></tr></thead><tbody>'+
+ks.map(function(k){var row='<tr><th scope="row" style="background:none;position:static">'+esc(SAT_MODN[k]||k)+'</th>';
+if(ps.length>1)ps.forEach(function(p){var m=(SAT[p].modulos||{})[k];row+=celNota(m?m.media:null,m?m.n:null)});
+return row+celNota(med(MM[k].n),MM[k].n.length)+'<td>'+MM[k].nu+'</td></tr>'}).join('')+'</tbody></table></div>';
+var dg={},dn={};L.forEach(function(r){if(r.geral)dg[r.geral]=(dg[r.geral]||0)+1;if(typeof r.nps==='number')dn[r.nps]=(dn[r.nps]||0)+1});
+var RG=['','Muito insatisfeito','Insatisfeito','Neutro','Satisfeito','Muito satisfeito'];
+h+='<div class="grid2" style="margin-top:16px"><div><h3 style="font-size:1rem;margin:0 0 8px">Satisfação geral</h3>'+barras(dg,['5','4','3','2','1'],L.length,function(k){return k+' - '+RG[+k]})+'</div>'+
+'<div><h3 style="font-size:1rem;margin:0 0 8px">Recomendação (0 a 10)</h3>'+barras(dn,['10','9','8','7','6','5','4','3','2','1','0'],np.n,function(k){return k+(+k>=9?' (promotor)':(+k<=6?' (detrator)':' (neutro)'))})+'</div></div>';
+var perf={};L.forEach(function(r){var s=r.perfis||[];var t=s.indexOf('master')>-1?'Master':(s.indexOf('comprador')>-1?'Comprador':(s.indexOf('gestor')>-1?'Gestor / aprovador':'Solicitante'));perf[t]=perf[t]||[];perf[t].push(r.geral)});
+h+='<h3 style="font-size:1rem;margin:16px 0 8px">Por perfil</h3><div class="tw" style="max-height:none"><table><thead><tr><th scope="col">Perfil</th><th scope="col">Respostas</th><th scope="col">Satisfação geral</th></tr></thead><tbody>'+Object.keys(perf).sort().map(function(k){return '<tr><th scope="row" style="background:none;position:static">'+esc(k)+'</th><td>'+perf[k].length+'</td>'+celNota(med(perf[k]))+'</tr>'}).join('')+'</tbody></table></div>';
+h+='<h3 style="font-size:1rem;margin:16px 0 8px">Comentários e respostas</h3><div class="bar noprint" style="margin-top:0"><label for="sa_f" style="margin:0">Mostrar</label><select id="sa_f" onchange="SFILT=this.value;renderComent()"><option value="com">só com comentário</option><option value="baixa">notas baixas (geral até 2 ou NPS até 6)</option><option value="">todas as respostas</option></select></div><div id="sa_com"></div>';
+el('sa_out').innerHTML=h;el('sa_f').value=SFILT;renderComent()}
+function renderComent(){var ps=Object.keys(SAT).filter(function(p){return SAT[p].ok==='S'});var L=satResp(ps).filter(function(r){return SFILT==='com'?!!(r.comentario||'').trim():(SFILT==='baixa'?((r.geral&&r.geral<=2)||(typeof r.nps==='number'&&r.nps<=6)):true)}).sort(function(a,b){return a.quando<b.quando?1:-1});
+el('sa_com').innerHTML=L.length?'<div class="tw"><table><thead><tr><th scope="col">Quando</th>'+(ps.length>1?'<th scope="col">Ambiente</th>':'')+'<th scope="col">Usuário</th><th scope="col">Geral</th><th scope="col">Naveg.</th><th scope="col">NPS</th><th scope="col">Comentário</th></tr></thead><tbody>'+
+L.map(function(r){return '<tr><td class="small">'+esc(String(r.quando).slice(0,16).replace(/^(\d{4})-(\d{2})-(\d{2})/,'$3/$2/$1'))+'</td>'+(ps.length>1?'<td>'+esc(ambNome(r.prefixo))+'</td>':'')+'<td>'+esc(r.nome||r.email)+'<br><span class="small">'+esc((r.perfis||[]).join(', '))+'</span></td>'+celNota(r.geral)+celNota(r.navegacao)+'<td>'+(r.nps==null?'-':r.nps)+'</td><td>'+esc(r.comentario||'')+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="small">Nenhuma resposta com esse filtro.</p>'}
+function csvSat(){var ps=Object.keys(SAT).filter(function(p){return SAT[p].ok==='S'});var L=satResp(ps);if(!L.length)return;
+var cab=['ambiente','prefixo','quando','ciclo','nome','email','perfis','geral','navegacao','velocidade','nps'].concat(SAT_ORD.map(function(k){return 'modulo_'+k})).concat(['comentario']);
+baixarCsv('nexo_satisfacao_'+new Date().toISOString().slice(0,10)+'.csv',[cab].concat(L.map(function(r){return [ambNome(r.prefixo),r.prefixo,r.quando,r.ciclo,r.nome,r.email,(r.perfis||[]).join(' '),r.geral,r.navegacao,r.velocidade,r.nps].concat(SAT_ORD.map(function(k){var v=(r.modulos||{})[k];return v===0?'nao uso':(v==null?'':v)})).concat([r.comentario||''])})))}
+/* ---- S2 Tickets de suporte ---- */
+var SUP_URL="__SUP_URL__";
+var TK={l:[],etapas:[],tipos:{},sla:{},ops:[],equipe:[],agora:'',visao:'k',cur:null,det:null,cfg:null};
+var TK_COR={novo:'#1f4fd8',diagnostico:'#6c66f3',triagem:'#8a5a00',correcao:'#b45309',aprovacao:'#7607e8',validacao:'#0e7490',resolvido:'#0a7d3e',cancelado:'#5b6b8c'};
+async function supApi(p){p.ticket=TICKET;try{var r=await fetch(SUP_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});var j=await r.json();if(j&&j.resultado&&!j.ok)j=j.resultado;return j}catch(e){return {ok:'N',erro:'Sem resposta do servidor de suporte ('+e.message+').'}}}
+function tkD(s){s=String(s||'');var m=/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/.exec(s);return m?new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0)):null}
+function tkFmt(s){var d=tkD(s);return d?d.toLocaleDateString('pt-BR')+' '+d.toTimeString().slice(0,5):esc(s||'')}
+function tkUteis(a,b){if(!a||!b||b<=a)return 0;var h=0,d=new Date(a),n=0;while(d<b&&n<9000){n++;var nx=new Date(d);nx.setMinutes(0,0,0);nx.setHours(nx.getHours()+1);if(nx>b)nx=b;var w=d.getDay(),hr=d.getHours();if(w>0&&w<6&&hr>=8&&hr<18)h+=(nx-d)/36e5;d=nx}return h}
+function tkSla(t){var s=TK.sla[t.prioridade]||[0,0],ag=tkD(TK.agora)||new Date(),c=tkD(t.criado);var fim=t.etapa==='resolvido'||t.etapa==='cancelado';
+var r1=tkUteis(c,tkD(t.primeira_resposta)||(fim?tkD(t.resolvido_em||t.atualizado):ag)),r2=tkUteis(c,tkD(t.resolvido_em)||(fim?tkD(t.atualizado):ag));
+return {resp:r1,sol:r2,resp_alvo:s[0],sol_alvo:s[1],resp_est:s[0]>0&&r1>s[0],sol_est:s[1]>0&&r2>s[1],resp_ok:!!t.primeira_resposta}}
+function tkH(h){return h<1?Math.round(h*60)+' min':(h<10?h.toFixed(1).replace('.',','):Math.round(h))+' h'}
+function tkBadgeSla(t){if(t.etapa==='cancelado')return '';var s=tkSla(t);if(s.sol_est)return '<span class="st er">SLA de solução estourado</span>';if(!s.resp_ok&&s.resp_est)return '<span class="st er">sem 1ª resposta no prazo</span>';
+if(t.etapa==='resolvido')return '<span class="st ok">resolvido em '+tkH(s.sol)+' úteis</span>';if(s.sol_alvo&&s.sol>s.sol_alvo*0.8)return '<span class="st wa">SLA perto de estourar</span>';return ''}
+async function tkCarregar(){if(!TICKET)return;var b=el('k_atu');b.disabled=true;el('k_s').textContent='Carregando os tickets...';var r=await supApi({acao:'tk_lista'});b.disabled=false;
+if(r.ok!=='S'){el('k_s').textContent='';msg('k_m',r.erro||'Falha ao carregar os tickets.','er');return}el('k_m').className='msg';
+TK.l=r.tickets||[];TK.etapas=r.etapas||[];TK.tipos=r.tipos||{};TK.sla=r.sla||{};TK.ops=r.operadores||[];TK.equipe=r.equipe||[];TK.agora=r.agora||'';
+var sa=el('k_amb'),va=sa.value,pr={};TK.l.forEach(function(t){pr[t.prefixo]=1});AMBS.forEach(function(a){pr[a.prefixo]=1});sa.innerHTML='<option value="">todos</option>'+Object.keys(pr).sort().map(function(p){return '<option value="'+esc(p)+'">'+esc(ambNome(p))+'</option>'}).join('');sa.value=va;
+var st=el('k_tipo'),vt=st.value;st.innerHTML='<option value="">todos</option>'+Object.keys(TK.tipos).map(function(k){return '<option value="'+esc(k)+'">'+esc(TK.tipos[k])+'</option>'}).join('');st.value=vt;
+var sr=el('k_resp'),vr=sr.value;sr.innerHTML='<option value="">todos</option><option value="-">sem responsável</option>'+TK.ops.filter(function(o){return TK.equipe.indexOf(o.cod)>-1}).map(function(o){return '<option value="'+esc(o.cod)+'">'+esc(o.nome)+'</option>'}).join('');sr.value=vr;
+el('k_s').textContent=TK.l.length+' ticket(s) · atualizado às '+new Date().toLocaleTimeString('pt-BR');tkRender();if(TK.cur)tkAbrir(TK.cur,true)}
+function tkFiltrados(){var a=el('k_amb').value,ti=el('k_tipo').value,rp=el('k_resp').value,q=el('k_bus').value.trim().toLowerCase(),fe=el('k_fech').checked;
+return TK.l.filter(function(t){if(a&&t.prefixo!==a)return false;if(ti&&t.tipo!==ti)return false;if(rp==='-'&&t.responsavel)return false;if(rp&&rp!=='-'&&t.responsavel!==rp)return false;
+if(!fe&&(t.etapa==='resolvido'||t.etapa==='cancelado'))return false;if(q&&(t.cod+' '+t.titulo+' '+t.email+' '+t.nome).toLowerCase().indexOf(q)<0)return false;return true})}
+function tkVisao(v){TK.visao=v;el('k_vk').setAttribute('aria-pressed',v==='k'?'true':'false');el('k_vl').setAttribute('aria-pressed',v==='l'?'true':'false');tkRender()}
+function tkBarras(tit,o,cores){var ks=Object.keys(o).filter(function(k){return o[k]>0});var mx=Math.max.apply(null,ks.map(function(k){return o[k]}).concat([1]));
+return '<div><h3 style="font-size:.95rem;margin:4px 0 8px">'+esc(tit)+'</h3>'+(ks.length?ks.map(function(k){return '<div class="kb"><span>'+esc(k)+'</span><div><i style="width:'+Math.round(100*o[k]/mx)+'%;background:'+((cores&&cores[k])||'#1f4fd8')+'"></i></div><b>'+o[k]+'</b></div>'}).join(''):'<p class="small">Sem dados.</p>')+'</div>'}
+function tkRender(){var L=tkFiltrados(),T=TK.l.filter(function(t){var a=el('k_amb').value;return !a||t.prefixo===a});
+var ab=T.filter(function(t){return t.etapa!=='resolvido'&&t.etapa!=='cancelado'}),crit=ab.filter(function(t){return t.prioridade==='P1'||t.prioridade==='P2'});
+var est=ab.filter(function(t){var s=tkSla(t);return s.sol_est||(!s.resp_ok&&s.resp_est)});var ag=tkD(TK.agora)||new Date(),d30=new Date(ag.getTime()-30*864e5);
+var res=T.filter(function(t){return t.etapa==='resolvido'&&tkD(t.resolvido_em)&&tkD(t.resolvido_em)>=d30});var med=res.length?res.reduce(function(a,t){return a+tkSla(t).sol},0)/res.length:0;
+var noPrazo=res.filter(function(t){return !tkSla(t).sol_est}).length,reab=T.filter(function(t){return t.reaberto>0}).length;
+var bugs=T.filter(function(t){return t.tipo==='bug'||t.tipo==='configuracao'||t.tipo==='acesso'}),diag=bugs.filter(function(t){return t.diag_em}).length,fixa=T.filter(function(t){return t.fix_estado==='aplicado'}).length;
+el('k_kpis').innerHTML='<div class="kpi"><b>'+ab.length+'</b><span>abertos</span></div><div class="kpi"><b style="color:'+(crit.length?'#b42318':'#0a7d3e')+'">'+crit.length+'</b><span>abertos P1/P2</span></div>'+
+'<div class="kpi"><b style="color:'+(est.length?'#b42318':'#0a7d3e')+'">'+est.length+'</b><span>com SLA estourado</span></div><div class="kpi"><b>'+res.length+'</b><span>resolvidos em 30 dias'+(res.length?' ('+Math.round(100*noPrazo/res.length)+'% no prazo)':'')+'</span></div>'+
+'<div class="kpi"><b>'+(res.length?tkH(med):'-')+'</b><span>tempo médio de solução (úteis)</span></div><div class="kpi"><b>'+(bugs.length?Math.round(100*diag/bugs.length)+'%':'-')+'</b><span>bugs com diagnóstico do agente</span></div>'+
+'<div class="kpi"><b>'+fixa+'</b><span>Auto Fix aplicados</span></div><div class="kpi"><b>'+(T.length?Math.round(100*reab/T.length)+'%':'-')+'</b><span>reabertos</span></div>';
+var pe={},pa={},pt={};ab.forEach(function(t){pe[t.etapa_nome]=(pe[t.etapa_nome]||0)+1;pa[ambNome(t.prefixo)]=(pa[ambNome(t.prefixo)]||0)+1;pt[t.tipo_nome]=(pt[t.tipo_nome]||0)+1});
+var ce={};TK.etapas.forEach(function(e){ce[e.nome]=TK_COR[e.id]});
+el('k_graf').innerHTML=tkBarras('Abertos por etapa',pe,ce)+'<div>'+tkBarras('Abertos por ambiente',pa)+tkBarras('Abertos por tipo',pt)+'</div>';
+if(TK.visao==='k'){var et=TK.etapas.filter(function(e){return el('k_fech').checked||(e.id!=='resolvido'&&e.id!=='cancelado')});
+el('k_out').innerHTML='<div class="kbn" role="list" aria-label="Pipeline de solução">'+et.map(function(e){var cs=L.filter(function(t){return t.etapa===e.id});
+return '<section class="kcol" role="listitem" aria-label="'+esc(e.nome)+': '+cs.length+' ticket(s)"><h3 style="border-top-color:'+TK_COR[e.id]+'">'+esc(e.nome)+' <span>'+cs.length+'</span></h3>'+cs.map(tkCard).join('')+'</section>'}).join('')+'</div>'}
+else el('k_out').innerHTML=L.length?'<div class="tw" style="max-height:none"><table><thead><tr><th scope="col">Código</th><th scope="col">Título</th><th scope="col">Ambiente</th><th scope="col">Tipo</th><th scope="col">Prior.</th><th scope="col">Etapa</th><th scope="col">Responsável</th><th scope="col">Aberto em</th><th scope="col">SLA</th></tr></thead><tbody>'+
+L.map(function(t){return '<tr><td><button type="button" class="btn sec" style="padding:2px 8px" onclick="tkAbrir(\''+esc(t.cod)+'\')">'+esc(t.cod)+'</button></td><td>'+esc(t.titulo)+'<div class="small">'+esc(t.nome||t.email)+'</div></td><td class="mono">'+esc(t.prefixo)+'</td><td>'+esc(t.tipo_nome)+'</td><td><span class="pr '+esc(t.prioridade)+'">'+esc(t.prioridade)+'</span></td><td>'+esc(t.etapa_nome)+'</td><td>'+esc(t.responsavel_nome||'-')+'</td><td class="small">'+tkFmt(t.criado)+'</td><td>'+tkBadgeSla(t)+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="small">Nenhum ticket com esses filtros.</p>'}
+function tkCard(t){var dias=Math.floor(((tkD(TK.agora)||new Date())-(tkD(t.criado)||new Date()))/864e5);
+return '<button type="button" class="kcard'+(TK.cur===t.cod?' on':'')+'" onclick="tkAbrir(\''+esc(t.cod)+'\')" aria-label="'+esc(t.cod+', '+t.titulo+', prioridade '+t.prioridade)+'"><span class="kc1"><b class="mono">'+esc(t.cod)+'</b><span class="pr '+esc(t.prioridade)+'">'+esc(t.prioridade)+'</span></span><span class="kt">'+esc(t.titulo)+'</span>'+
+'<span class="small">'+esc(ambNome(t.prefixo))+' · '+esc(t.tipo_nome)+' · '+(dias>0?dias+' dia(s)':'hoje')+'</span><span class="small">'+(t.responsavel_nome?'Resp.: '+esc(t.responsavel_nome):'<i>sem responsável</i>')+(t.diag_em?' · diagnóstico '+esc(t.diag_confianca):'')+(t.fix_estado?' · fix '+esc(t.fix_estado):'')+'</span>'+tkBadgeSla(t)+'</button>'}
+async function tkAbrir(cod,silencioso){TK.cur=cod;var d=el('k_det');d.classList.remove('hide');if(!silencioso)d.innerHTML='<p class="small">Carregando o ticket '+esc(cod)+'...</p>';
+var r=await supApi({acao:'tk_ver',cod:cod});if(r.ok!=='S'){d.innerHTML='<p class="msg er" style="display:block">'+esc(r.erro||'Falha ao abrir o ticket.')+'</p>';return}TK.det=r;tkDet();if(!silencioso){d.focus();d.scrollIntoView({behavior:'smooth',block:'start'})}tkRender()}
+function tkOps(sel){return TK.ops.filter(function(o){return TK.equipe.indexOf(o.cod)>-1||o.cod===sel}).map(function(o){return '<option value="'+esc(o.cod)+'"'+(o.cod===sel?' selected':'')+'>'+esc(o.nome)+'</option>'}).join('')}
+function tkDet(){var r=TK.det,t=r.ticket,s=tkSla(t),dg=t.diag,fx=t.fix;var et=TK.etapas.map(function(e){return e.id});var ix=et.indexOf(t.etapa);
+var h='<div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap"><div style="flex:1;min-width:260px"><h2 id="k_det_t">'+esc(t.cod)+' · '+esc(t.titulo)+'</h2><div class="small">'+esc(ambNome(t.prefixo))+' ('+esc(t.prefixo)+') · '+esc(t.tipo_nome)+' · urgência '+esc(t.urgencia)+' · <span class="pr '+esc(t.prioridade)+'">'+esc(t.prioridade)+'</span> · aberto em '+tkFmt(t.criado)+' por '+esc(t.nome||'')+' &lt;'+esc(t.email)+'&gt;'+(t.tela_nome?' · tela: '+esc(t.tela_nome):'')+(t.status_nome?' · status no Desk: '+esc(t.status_nome):'')+'</div></div>'+
+'<button class="btn sec noprint" type="button" onclick="tkFechar()">Fechar</button></div>';
+h+='<ol class="steps" aria-label="Etapas do ticket" style="margin-top:10px">'+TK.etapas.filter(function(e){return e.id!=='cancelado'||t.etapa==='cancelado'}).map(function(e,i){var j=et.indexOf(e.id);return '<li class="'+(e.id===t.etapa?'on':(j<ix&&t.etapa!=='cancelado'?'done':''))+'">'+esc(e.nome)+'</li>'}).join('')+'</ol>';
+h+='<div class="kpis"><div class="kpi"><b>'+tkH(s.resp)+'</b><span>até a 1ª resposta'+(s.resp_alvo?' (alvo '+s.resp_alvo+' h)':'')+(s.resp_est?' · estourado':'')+'</span></div><div class="kpi"><b>'+tkH(s.sol)+'</b><span>'+(t.etapa==='resolvido'?'até a solução':'em aberto')+(s.sol_alvo?' (alvo '+s.sol_alvo+' h)':'')+(s.sol_est?' · estourado':'')+'</span></div><div class="kpi"><b>'+esc(t.responsavel_nome||'-')+'</b><span>responsável</span></div><div class="kpi"><b>'+(t.reaberto||0)+'</b><span>reaberturas</span></div></div>';
+h+='<div class="det" style="margin-top:0"><b>Descrição do cliente</b><p style="margin:4px 0 0;white-space:pre-wrap">'+esc(t.descricao)+'</p></div>';
+h+='<div class="grid2" style="margin-top:12px"><div class="card" style="margin:0"><h3 class="kh">Mover no pipeline</h3><label for="kd_et">Nova etapa</label><select id="kd_et">'+TK.etapas.map(function(e){return '<option value="'+e.id+'"'+(e.id===t.etapa?' selected':'')+'>'+esc(e.nome)+'</option>'}).join('')+'</select>'+
+'<label for="kd_msg">Mensagem ao cliente (vai por e-mail)</label><textarea id="kd_msg" rows="3" class="kta" placeholder="Opcional. Em Resolvido/Cancelado, uma mensagem padrão é enviada."></textarea><label for="kd_int">Nota interna (não vai ao cliente)</label><textarea id="kd_int" rows="2" class="kta"></textarea>'+
+'<label style="display:flex;gap:6px;align-items:center;font-weight:500;color:var(--tx)"><input type="checkbox" id="kd_not" checked> enviar e-mail ao cliente</label><div class="bar"><button class="btn" type="button" onclick="tkMover()">Salvar etapa</button></div></div>'+
+'<div class="card" style="margin:0"><h3 class="kh">Responsável</h3><label for="kd_op">Operador</label><select id="kd_op"><option value="">escolha...</option>'+tkOps(t.responsavel)+'</select><div class="bar"><button class="btn sec" type="button" onclick="tkAtribuir()">Atribuir</button></div>'+
+'<h3 class="kh" style="margin-top:14px">Comentar</h3><label for="kd_com">Texto</label><textarea id="kd_com" rows="3" class="kta"></textarea><div class="bar"><button class="btn sec" type="button" onclick="tkComentar(\'S\')">Nota interna</button><button class="btn sec" type="button" onclick="tkComentar(\'N\')">Responder ao cliente</button></div></div></div>';
+h+='<div id="kd_m" class="msg" role="status"></div>';
+h+='<div class="card" style="margin:12px 0 0"><h3 class="kh">Diagnóstico do agente</h3>';
+if(dg){var ach=dg.achados||[];h+='<p><span class="niv '+(dg.confianca==='alta'?'alto':(dg.confianca==='media'?'medio':'baixo'))+'">confiança '+esc(dg.confianca)+'</span> <span class="small">em '+tkFmt(dg.em)+' por '+esc(dg.por||'')+' · '+(dg.duracao_s||0)+' s</span></p><p><b>Causa provável:</b> '+esc(dg.causa_provavel)+'</p><p class="small"><b>Enviado ao cliente:</b> '+esc(dg.resumo_cliente)+'</p>';
+if(ach.length)h+='<div class="tw"><table><thead><tr><th scope="col">Maestro</th><th scope="col">Bloco</th><th scope="col">Ação</th><th scope="col">Quando</th><th scope="col">Detalhe</th><th scope="col">Auto Fix</th></tr></thead><tbody>'+ach.map(function(a,i){return '<tr><td>'+esc(a.nome)+' <span class="small">#'+esc(a.maestro)+'</span></td><td class="mono">'+esc(a.bloco)+'</td><td class="mono">'+esc(a.acao)+'</td><td class="small">'+esc(a.quando)+' ('+a.minutos_antes+' min antes)</td><td class="mono small">'+esc(a.detalhe)+'</td><td>'+(a.bloco?'<button class="btn sec" type="button" style="padding:3px 8px" onclick="tkFix(\'propor\','+i+')">Auto Fix</button>':'')+'</td></tr>'}).join('')+'</tbody></table></div>';
+else h+='<p class="small">Nenhuma falha de execução perto do horário do ticket.</p>';
+var tt=dg.teste_tela;if(tt)h+='<p class="small"><b>Teste da tela pelo agente:</b> '+(tt.ok==='S'?'abriu em '+tt.ms+' ms':'falhou: '+esc(tt.detalhe))+'</p>';
+if((dg.tabelas_bloqueadas||[]).length)h+='<p class="small"><b>Tables sem leitura:</b> '+esc(dg.tabelas_bloqueadas.join(', '))+'</p>';
+if((dg.riscos||[]).length)h+='<p class="small"><b>Riscos de configuração:</b> '+dg.riscos.map(function(x){return esc(x.titulo)+' ('+esc(x.nivel)+')'}).join('; ')+'</p>';
+if((dg.analisados||[]).length)h+='<p class="small"><b>Analisados:</b> '+dg.analisados.map(function(x){return esc(x.nome)+' #'+esc(x.maestro)+' ('+x.falhas+'/'+x.amostra+' falhas)'}).join('; ')+'</p>'}
+else h+='<p class="small">Ainda não diagnosticado.</p>';
+h+='<div class="bar"><button class="btn sec" type="button" id="kd_dg" onclick="tkDiag()">'+(dg?'Diagnosticar de novo':'Rodar diagnóstico')+'</button><span class="small">Só leitura: lê execuções, testa a tela, confere Tables e riscos do ambiente (até ~2 min).</span></div></div>';
+h+='<div class="card" style="margin:12px 0 0"><h3 class="kh">Auto Fix</h3>'+tkFixHtml(fx)+'</div>';
+var hist=(r.historico||[]).slice().reverse();h+='<div class="grid2" style="margin-top:12px"><div><h3 class="kh">Histórico do chamado (Desk)</h3><div class="tw"><table><tbody>'+(hist.map(function(x){return '<tr><td class="small" style="white-space:nowrap">'+tkFmt(x.quando)+'<br>'+esc(x.quem)+'<br>'+esc(x.status)+'</td><td style="white-space:pre-wrap">'+esc(x.texto)+(x.interna?'<div class="det" style="margin:6px 0 0;padding:6px 8px;white-space:pre-wrap"><b class="small">Interno:</b> '+esc(x.interna)+'</div>':'')+'</td></tr>'}).join('')||'<tr><td class="small">Sem interações.</td></tr>')+'</tbody></table></div></div>';
+var ev=(t.ev||[]).slice().reverse();h+='<div><h3 class="kh">Eventos e comentários</h3><div class="tw"><table><tbody>'+(r.comentarios||[]).map(function(c){return '<tr><td class="small" style="white-space:nowrap">'+esc(c.quando)+'<br>'+esc(c.quem)+'</td><td><span class="st neu">comentário</span> '+esc(c.texto)+'</td></tr>'}).join('')+
+ev.map(function(e){return '<tr><td class="small" style="white-space:nowrap">'+tkFmt(e.q)+'<br>'+esc(e.quem)+'</td><td>'+esc(e.o)+'</td></tr>'}).join('')+'</tbody></table></div></div></div>';
+el('k_det').innerHTML=h}
+function tkFixHtml(fx){if(!fx)return '<p class="small">Disponível quando o diagnóstico aponta o bloco que falhou (botão "Auto Fix" na tabela acima). A IA do Desk propõe uma correção mínima; nada é aplicado sem aprovação.</p>';
+var h='<p><b>'+esc(fx.nome)+'</b> <span class="small">#'+esc(fx.maestro)+'</span> · bloco <span class="mono">'+esc(fx.bloco)+'</span> · '+esc(fx.tipo)+' · <span class="niv '+(fx.risco==='alto'?'alto':(fx.risco==='baixo'?'baixo':'medio'))+'">risco '+esc(fx.risco)+'</span> · estado <b>'+esc(fx.estado)+'</b></p>';
+if(fx.causa)h+='<p><b>Causa (IA):</b> '+esc(fx.causa)+'</p>';if(fx.explicacao)h+='<p><b>O que muda:</b> '+esc(fx.explicacao)+'</p>';
+if((fx.checks||[]).length)h+='<p class="small"><b>Checagens:</b> '+fx.checks.map(esc).join(' · ')+'</p>';
+(fx.diff||[]).forEach(function(d,i){h+='<div class="kdiff" role="group" aria-label="Edição '+(i+1)+' na linha '+d.linha+'"><div class="small">Edição '+(i+1)+' · linha '+d.linha+'</div><pre>'+(d.antes?'<span class="kx">'+esc(d.antes)+'\n</span>':'')+'<del>'+esc(d.remove).split('\n').map(function(l){return '- '+l}).join('\n')+'</del>\n<ins>'+esc(d.adiciona).split('\n').map(function(l){return '+ '+l}).join('\n')+'</ins>'+(d.depois?'<span class="kx">\n'+esc(d.depois)+'</span>':'')+'</pre></div>'});
+var hm=fx.hmg;if(hm)h+='<p class="small"><b>Homologação ('+esc(hm.prefixo)+'):</b> '+(hm.aplicavel==='S'?(hm.desfeito_em?'aplicado e desfeito em '+tkFmt(hm.desfeito_em):(hm.aplicado_em?'aplicado em '+tkFmt(hm.aplicado_em)+' (Maestro '+esc(hm.chave)+'). Teste a tela no hmg antes de aprovar.':'disponível'+(hm.igual_producao==='S'?' (código idêntico ao da produção)':' (código do hmg difere, mas a edição se aplica)'))):'não aplicável: '+esc(hm.motivo||''))+'</p>';
+else if(fx.estado==='proposto')h+='<p class="small"><b>Homologação:</b> sem ambiente de homologação equivalente para este ambiente.</p>';
+if(fx.aplicado_em)h+='<p class="small"><b>Produção:</b> aplicado em '+tkFmt(fx.aplicado_em)+' por '+esc(fx.aplicado_por||'')+(fx.desfeito_em?' · desfeito em '+tkFmt(fx.desfeito_em)+' por '+esc(fx.desfeito_por||''):'')+'</p>';
+(fx.verificacoes||[]).slice(-3).forEach(function(v){h+='<p class="small">Verificação '+tkFmt(v.em)+': '+v.execucoes_depois+' execução(ões) depois, '+v.falhas_no_bloco+' falha(s) no bloco'+(v.desfeito?' → desfeito automaticamente':'')+'.</p>'});
+var bt='';var hmOk=hm&&hm.aplicavel==='S';
+if(fx.estado==='proposto'&&hmOk)bt+='<button class="btn" type="button" onclick="tkFix(\'hmg\')">Aplicar em homologação</button>';
+if(fx.estado==='homologacao')bt+='<button class="btn sec" type="button" onclick="tkFix(\'desfazer\',\'homologacao\')">Desfazer em homologação</button>';
+if(fx.estado==='homologacao'||(fx.estado==='proposto'&&!hmOk))bt+='<button class="btn dang" type="button" onclick="tkFix(\'prod\')">Aprovar e aplicar em produção</button>';
+if(fx.estado==='aplicado')bt+='<button class="btn sec" type="button" onclick="tkFix(\'verificar\')">Verificar execuções</button><button class="btn dang" type="button" onclick="tkFix(\'desfazer\',\'producao\')">Desfazer em produção</button>';
+if(fx.estado!=='aplicado'&&fx.estado!=='homologacao')bt+='<button class="btn sec" type="button" onclick="tkFix(\'propor\',0)">Gerar nova proposta</button>';
+return h+'<div class="bar">'+bt+'<span class="small" id="kd_fx_s" aria-live="polite"></span></div>'}
+function tkFechar(){TK.cur=null;el('k_det').classList.add('hide');tkRender()}
+function tkDm(t,c){msg('kd_m',t,c)}
+async function tkPos(r,ok){if(r.ok!=='S'){tkDm(r.erro||'Falha.','er');return false}await tkCarregar();tkDm(ok,'ok');return true}
+async function tkMover(){var r=await supApi({acao:'tk_mover',cod:TK.cur,etapa:el('kd_et').value,mensagem:el('kd_msg').value,interna:el('kd_int').value,notificar:el('kd_not').checked?'S':'N'});tkPos(r,'Etapa salva.')}
+async function tkAtribuir(){var o=el('kd_op').value;if(!o){tkDm('Escolha o operador.','er');return}tkPos(await supApi({acao:'tk_atribuir',cod:TK.cur,operador:o}),'Responsável atribuído.')}
+async function tkComentar(i){var tx=el('kd_com').value.trim();if(!tx){tkDm('Escreva o comentário.','er');return}tkPos(await supApi({acao:'tk_comentar',cod:TK.cur,texto:tx,interna:i}),i==='S'?'Nota interna registrada.':'Resposta enviada ao cliente.')}
+async function tkDiag(){var b=el('kd_dg');b.disabled=true;b.textContent='Diagnosticando...';tkDm('O agente está analisando o ambiente '+TK.det.ticket.prefixo+' (até ~2 min).','wa');var r=await supApi({acao:'tk_diagnosticar',cod:TK.cur});b.disabled=false;tkPos(r,'Diagnóstico registrado no chamado.')}
+async function tkFix(op,arg){var s=el('kd_fx_s');var p={cod:TK.cur};
+if(op==='propor'){p.acao='tk_fix_propor';p.achado=arg||0;s.textContent='A IA está analisando o bloco e preparando a correção (até ~2 min)...'}
+else if(op==='hmg'){if(!confirm('Aplicar a correção no ambiente de homologação? O Maestro do hmg é alterado (é possível desfazer).'))return;p.acao='tk_fix_hmg';s.textContent='Aplicando em homologação...'}
+else if(op==='prod'){var c=prompt('Isto altera o Maestro em PRODUÇÃO no ambiente '+TK.det.ticket.prefixo+'. O código anterior pode ser restaurado com "Desfazer". Digite APLICAR para confirmar.');if(c!=='APLICAR')return;p.acao='tk_fix_prod';p.confirmacao=c;s.textContent='Aplicando em produção...'}
+else if(op==='desfazer'){if(!confirm('Desfazer a correção em '+arg+'? O código do bloco volta exatamente ao anterior.'))return;p.acao='tk_fix_desfazer';p.onde=arg;s.textContent='Desfazendo...'}
+else if(op==='verificar'){p.acao='tk_fix_verificar';s.textContent='Lendo as execuções depois da correção...'}
+Array.prototype.forEach.call(el('k_det').querySelectorAll('button'),function(x){x.disabled=true});var r=await supApi(p);
+if(r.ok!=='S'){Array.prototype.forEach.call(el('k_det').querySelectorAll('button'),function(x){x.disabled=false});s.textContent='';tkDm(r.erro||'Falha.','er');return}
+var m={propor:(r.fix&&r.fix.estado==='sem_proposta')?'A IA não propôs correção: '+(r.fix.explicacao||''):'Proposta pronta: revise o diff e as checagens.',hmg:'Aplicado em homologação. Teste a tela no hmg.',prod:'Aplicado em produção e cliente avisado (etapa Validação).',desfazer:'Correção desfeita.',verificar:r.verificacao?(r.verificacao.desfeito?'Falhas depois da correção: desfeito automaticamente.':'Sem falhas no bloco depois da correção ('+r.verificacao.execucoes_depois+' execução(ões)).'):''}[op];
+await tkCarregar();tkDm(m,'ok')}
+async function tkCfgAbrir(){var c=el('k_cfg');c.classList.remove('hide');c.innerHTML='<p class="small">Carregando...</p>';var r=await supApi({acao:'tk_config'});if(r.ok!=='S'){c.innerHTML='<p class="msg er" style="display:block">'+esc(r.erro||'Falha')+'</p>';return}TK.cfg=r;tkCfg()}
+function tkCfg(){var r=TK.cfg,cf=r.config;var lin=r.operadores.map(function(o){return '<tr><td>'+esc(o.nome)+'<div class="small">'+esc(o.email)+'</div></td><td class="small">'+esc(o.grupo)+'</td><td><input type="checkbox" class="kc_eq" value="'+esc(o.cod)+'" aria-label="'+esc(o.nome)+' na equipe de suporte"'+((cf.equipe||[]).indexOf(o.cod)>-1?' checked':'')+'></td><td><input type="checkbox" class="kc_ob" value="'+esc(o.cod)+'" aria-label="'+esc(o.nome)+' recebe cópia dos chamados"'+((cf.observadores||[]).indexOf(o.cod)>-1?' checked':'')+'></td></tr>'}).join('');
+var h='<h2 id="k_cfg_t">Equipe de suporte e SLA</h2><div class="grid2"><div><h3 class="kh">Operadores</h3><p class="small">Equipe: pode ser responsável e é notificada nos comentários. Cópia: entra como observador em todo chamado novo (recebe os e-mails). O acesso ao Nexo Manager é liberado no deploy (lista de operadores autorizados).</p><div class="tw"><table><thead><tr><th scope="col">Operador</th><th scope="col">Grupo</th><th scope="col">Equipe</th><th scope="col">Cópia</th></tr></thead><tbody>'+lin+'</tbody></table></div></div>'+
+'<div><h3 class="kh">SLA (horas úteis, seg a sex, 8h às 18h)</h3><table><thead><tr><th scope="col">Prioridade</th><th scope="col">1ª resposta</th><th scope="col">Solução (0 = sem prazo)</th></tr></thead><tbody>'+['P1','P2','P3','P4'].map(function(p){var v=(cf.sla||{})[p]||[0,0];return '<tr><th scope="row">'+p+'</th><td><input type="number" min="0" id="kc_'+p+'_r" value="'+v[0]+'" style="width:80px" aria-label="'+p+': horas para a 1ª resposta"></td><td><input type="number" min="0" id="kc_'+p+'_s" value="'+v[1]+'" style="width:80px" aria-label="'+p+': horas para a solução"></td></tr>'}).join('')+'</tbody></table>'+
+'<h3 class="kh" style="margin-top:12px">Homologação do Auto Fix</h3><p class="small">Ambiente onde a correção é testada antes da produção.</p>'+r.ambientes.map(function(a){var v=(cf.homologacao||{})[a.prefixo]||'';return '<label for="kc_h_'+esc(a.prefixo)+'">'+esc(a.nome)+' ('+esc(a.prefixo)+')</label><select id="kc_h_'+esc(a.prefixo)+'" class="kc_h" data-p="'+esc(a.prefixo)+'"><option value="">sem homologação</option>'+r.ambientes.filter(function(x){return x.prefixo!==a.prefixo}).map(function(x){return '<option value="'+esc(x.prefixo)+'"'+(x.prefixo===v?' selected':'')+'>'+esc(x.nome)+'</option>'}).join('')+'</select>'}).join('')+
+'<label for="kc_lim">Limite de chamados por usuário por dia</label><input type="number" id="kc_lim" min="1" max="100" value="'+(cf.limite_dia||10)+'" style="width:90px">'+
+'<p class="small" style="margin-top:10px"><b>Agente de Correção instalado em:</b> '+(r.corretores.length?esc(r.corretores.join(', ')):'nenhum ambiente')+'</p></div></div>'+
+'<div class="bar"><button class="btn" type="button" onclick="tkCfgSalvar()">Salvar</button><button class="btn sec" type="button" onclick="el(\'k_cfg\').classList.add(\'hide\')">Fechar</button></div><div id="kc_m" class="msg" role="status"></div>';
+el('k_cfg').innerHTML=h;el('k_cfg').scrollIntoView({behavior:'smooth',block:'start'})}
+async function tkCfgSalvar(){var q=function(s){return Array.prototype.map.call(el('k_cfg').querySelectorAll(s+':checked'),function(x){return x.value})};var sla={};['P1','P2','P3','P4'].forEach(function(p){sla[p]=[+el('kc_'+p+'_r').value||0,+el('kc_'+p+'_s').value||0]});
+var hm={};Array.prototype.forEach.call(el('k_cfg').querySelectorAll('.kc_h'),function(s){if(s.value)hm[s.getAttribute('data-p')]=s.value});
+var r=await supApi({acao:'tk_config',salvar:{equipe:q('.kc_eq'),observadores:q('.kc_ob'),sla:sla,homologacao:hm,limite_dia:+el('kc_lim').value||10}});
+if(r.ok!=='S'){msg('kc_m',r.erro||'Falha ao salvar.','er');return}TK.cfg=r;tkCfg();msg('kc_m','Configuração salva.','ok');tkCarregar()}
+function tkCsv(){var L=tkFiltrados();if(!L.length)return;baixarCsv('nexo_tickets_'+new Date().toISOString().slice(0,10)+'.csv',[['codigo','ambiente','titulo','tipo','prioridade','etapa','responsavel','solicitante','email','aberto_em','primeira_resposta','resolvido_em','horas_uteis_1a_resposta','horas_uteis_solucao','sla_estourado','reaberto','diagnostico','auto_fix']].concat(L.map(function(t){var s=tkSla(t);return [t.cod,t.prefixo,t.titulo,t.tipo_nome,t.prioridade,t.etapa_nome,t.responsavel_nome,t.nome,t.email,t.criado,t.primeira_resposta,t.resolvido_em,s.resp.toFixed(1).replace('.',','),s.sol.toFixed(1).replace('.',','),(s.sol_est||s.resp_est)?'S':'N',t.reaberto,t.diag_confianca,t.fix_estado]})))}
+
+var _mtab0=mtab;mtab=function(x){_mtab0(x);if(x==='tkt'&&!TK.carregou){TK.carregou=1;tkCarregar()}};
+if(TICKET)carregarAmbientes(true);
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+#python,resultado!
+# BUGN: propostas por pacote
+def logica(memoria):
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid, q=""):
+  import requests
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def _put(H, tid, row):
+  import requests
+  return requests.put("https://api.desk.ms/TablesMaestro%d" % tid, headers=H, json={"TTableMaestro": row}, timeout=30)
+ def _full(row, a, b):
+  return {("Campo%d" % i): (row.get("Campo%d" % i) if row.get("Campo%d" % i) is not None else "") for i in range(a, b)}
+ def _cfg(H):
+  import json as _j
+  def _snap_to_cfg(_sn):
+   return {"Campo26": _sn.get("email_envio",""), "Campo1": _sn.get("prazo_resposta",""),
+    "Campo2": _sn.get("min_cotacoes",""), "Campo3": _sn.get("peso_preco",""),
+    "Campo4": _sn.get("peso_prazo",""), "Campo5": _sn.get("peso_condicoes",""),
+    "Campo6": _sn.get("fup_intervalo",""), "Campo7": _sn.get("fup_max",""),
+    "Campo8": _sn.get("peso_historico",""), "Campo9": _sn.get("prazo_max_entrega",""),
+    "Campo10": _sn.get("peso_qualidade",""), "Campo27": _sn.get("erp_endpoint",""),
+    "Campo28": _sn.get("erp_auth",""), "Campo29": _sn.get("instrucoes_mapa",""),
+    "Campo30": _sn.get("prazos_pagamento_aceitos",""), "Campo31": _sn.get("regras_aceite",""),
+    "Campo37": _sn.get("acompanhar_oc_endpoint",""), "Campo38": _sn.get("erp_resp_map","")}
+  try:
+   _bi = memoria.get("BEGIN_init", {})
+   _rk = str(_bi.get("chaveRFQ") or "").strip()
+   if not _rk:
+    _cf = str(_bi.get("chaveFornecedorRFQ") or "").strip()
+    if _cf:
+     for _c in _rows(H, 6):
+      if str(_c.get("Chave")) == _cf:
+       _rk = str(_c.get("Campo26") or "").strip(); break
+   if not _rk:
+    _oc = str(_bi.get("chaveOC") or "").strip()
+    if _oc:
+     for _o in _rows(H, 11):
+      if str(_o.get("Chave")) == _oc or str(_o.get("Campo26")) == _oc:
+       _rk = str(_o.get("Campo27") or _o.get("Campo26") or "").strip(); break
+   if _rk:
+    for _s in _rows(H, 25):
+     if str(_s.get("Campo26")) == _rk:
+      return _snap_to_cfg(_j.loads(_s.get("Campo27") or "{}"))
+  except Exception:
+   pass
+  rows = _rows(H, 8)
+  return rows[0] if rows else {}
+ def _smtp(H, cfg):
+  rows = _rows(H, 4)
+  alvo = rows[0] if rows else {}
+  idu = str(cfg.get("Campo26") or "").strip()
+  for x in rows:
+   if idu and str(x.get("Campo26") or "").strip() == idu:
+    alvo = x
+    break
+  return {"host": alvo.get("Campo27", ""), "senha": alvo.get("Campo28", ""), "user": alvo.get("Campo29", ""),
+   "from": alvo.get("Campo30", ""), "porta": str(alvo.get("Campo1", "") or "587")}
+
+ import requests, json, datetime
+ b = memoria.get("BEGIN_init", {})
+ H = _api(memoria)
+ out = {"ok": "N", "erro": "", "oc": "", "chaveOC": "", "status": ""}
+ try:
+  rfq = str(b.get("chaveRFQ", "")).strip()
+  import re as _re_bugn
+  _m_pac_bugn = _re_bugn.match(r"^(RFQ-.+)-(\d{2})$", rfq)
+  _pacote_rfq_bugn = _m_pac_bugn.group(1) if _m_pac_bugn else rfq
+  aprovador = str(b.get("aprovador", "")).strip()
+  if not rfq:
+   out["erro"] = "chaveRFQ obrigatoria"
+   return out
+  import re as _re
+  _m_pac = _re.match(r"^(RFQ-.+)-(\d{2})$", rfq)
+  _pacote_rfq = _m_pac.group(1) if _m_pac else rfq
+  rfqs = [x for x in _rows(H, 26, _pacote_rfq) if str(x.get("Campo27")) == rfq or str(x.get("Campo27", "")).startswith(_pacote_rfq + "-")]
+  if not rfqs:
+   out["erro"] = "RFQ nao encontrada"
+   return out
+  for _q in rfqs:
+   if str(_q.get("Campo33", "")).lower() != "cotacao aprovada":
+    out["erro"] = "A cotacao precisa estar aprovada antes de empacotar a OC"
+    return out
+  vencs = [x for x in _rows(H, 7, _pacote_rfq_bugn) if str(x.get("Campo26")) == rfq or str(x.get("Campo26")) == _pacote_rfq_bugn and str(x.get("Campo33")) == "Vencedora"]
+  if not vencs:
+   out["erro"] = "Nenhuma proposta vencedora marcada"
+   return out
+  v = vencs[0]
+  conv = [x for x in _rows(H, 6, rfq) if str(x.get("Chave")) == str(v.get("Campo27"))]
+  email_forn = conv[0].get("Campo32", "") if conv else ""
+  anexos = []
+  try:
+   ra = requests.post("https://files.desk.ms/v1/lista", headers=H, json={"codtable": str(v.get("Chave")), "tables": "TablesMaestro7"}, timeout=30)
+   anexos = [{"nome": a.get("name"), "url": a.get("urltmp", "")} for a in ((ra.json() or {}).get("root") or [])]
+  except Exception:
+   pass
+  try:
+   valor = float(str(v.get("Campo34") or "").replace(",", ".") or 0) or (float(v.get("Campo1") or 0) / 100.0)
+  except Exception:
+   valor = 0
+  agora = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+  # BUGN: OC por item do pacote -- 1 OC para cada linha de RFQ do pacote,
+  # reaproveitando a mesma proposta vencedora (fornecedor/preco/condicoes).
+  ocs_geradas = []
+  oc_code_principal = rfq.replace("RFQ-", "OC-", 1) if rfq.startswith("RFQ-") else "OC-" + rfq
+  chave_oc_principal = ""
+  status_principal = ""
+  for _q in rfqs:
+   rfq_i = str(_q.get("Campo27", ""))
+   oc_code_i = rfq_i.replace("RFQ-", "OC-", 1) if rfq_i.startswith("RFQ-") else "OC-" + rfq_i
+   ja_i = [x for x in _rows(H, 11, oc_code_i) if str(x.get("Campo26")) == oc_code_i]
+   if ja_i:
+    ocs_geradas.append(oc_code_i)
+    if oc_code_i == oc_code_principal:
+     chave_oc_principal = str(ja_i[0].get("Chave"))
+     status_principal = ja_i[0].get("Campo35", "")
+    continue
+   payload = {"oc": oc_code_i, "rfq": rfq_i, "rc": _q.get("Campo26", ""), "item": _q.get("Campo28", ""),
+    "quantidade": _q.get("Campo29", ""), "fornecedor": {"nome": v.get("Campo28", ""), "email": email_forn},
+    "valor_total": ("%.2f" % valor), "condicao_pagamento": v.get("Campo30", ""),
+    "prazo_entrega_dias": v.get("Campo29", ""), "aprovador": aprovador or _q.get("Campo51", ""),
+    "solicitante": _q.get("Campo34", ""), "centro_custo": _q.get("Campo32", ""),
+    "gerada_em": agora, "anexos": anexos, "origem": "comprAI/DeskManager"}
+   rput_i = _put(H, 11, {"Chave": "", "Campo26": oc_code_i, "Campo27": rfq_i, "Campo28": _q.get("Campo26", ""),
+    "Campo29": _q.get("Campo28", ""), "Campo30": _q.get("Campo29", ""), "Campo31": v.get("Campo28", ""),
+    "Campo32": email_forn, "Campo41": ("%.2f" % valor), "Campo33": v.get("Campo30", ""),
+    "Campo34": v.get("Campo29", ""), "Campo35": "OC Gerada", "Campo36": aprovador or _q.get("Campo51", ""),
+    "Campo37": agora, "Campo38": "", "Campo39": json.dumps(payload, ensure_ascii=False), "Campo40": ""})
+   ocs_geradas.append(oc_code_i)
+   if oc_code_i == oc_code_principal:
+    chave_oc_principal = rput_i.text.strip().strip('"')
+    status_principal = "OC Gerada"
+  out.update({"ok": "S", "oc": oc_code_principal, "chaveOC": chave_oc_principal, "status": status_principal or "OC Gerada"})
+  if len(rfqs) > 1:
+   out["ocs_pacote"] = ",".join(ocs_geradas)
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

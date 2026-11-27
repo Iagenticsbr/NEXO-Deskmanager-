@@ -1,0 +1,28 @@
+{
+ "sup_tid": 56,
+ "autocats": {
+  "bug": "7997",
+  "duvida": "7998",
+  "configuracao": "7999",
+  "acesso": "8000",
+  "melhoria": "8001"
+ },
+ "sup_chave": "9038",
+ "sup_url": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9038.h03cgCuwrYZEMoEKz9BjjAJN2Wp3aH1UQvHIRSbIJs5t0ofODP7PwTnA2eF8SVWs",
+ "nexo": {
+  "iagenticshmg": "8533",
+  "iagentics": "8238"
+ },
+ "corretores": {
+  "iagenticshmg": {
+   "segredo": "edf422767533aec9fd4683d0132546d31f1bab8cba493229f05824a78dde1292",
+   "chave": "8585",
+   "url": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagenticshmg.8585.pOAzVCXiFtn8RE1qHG0seQX28lIl7BgdsZQdKeFDf4KwoiDWbjcuP9tbnWAfL69O"
+  },
+  "iagentics": {
+   "segredo": "bb5d11c088236ff76abcf3da866d6d9181f7b106a1f7d331e7632189c4c0a823",
+   "chave": "9052",
+   "url": "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.9052.dxwNMtALpTaWYJM0Kz6DySbSvOEFfoah6eIG430LJAHjsz31Gn2lXv7gcuQPqUec"
+  }
+ }
+}

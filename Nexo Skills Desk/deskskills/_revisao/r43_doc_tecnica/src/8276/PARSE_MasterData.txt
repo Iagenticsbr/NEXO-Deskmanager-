@@ -1,0 +1,179 @@
+#python,resultado!
+def logica(memoria):
+    def _api(memoria):
+        t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+        return {"Authorization": t, "Content-Type": "application/json"}
+
+    def _rows(H, tid, q=""):
+        import requests
+        r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=30)
+        try:
+            return (r.json() or {}).get("root") or []
+        except Exception:
+            return []
+
+    def _put(H, tid, row):
+        import requests
+        return requests.put("https://api.desk.ms/TablesMaestro%d" % tid, headers=H, json={"TTableMaestro": row}, timeout=30)
+
+    import requests, json, base64, csv, io, datetime
+
+    b = memoria.get("BEGIN_init", {})
+    H = _api(memoria)
+    CATALOGO_TID = 17       # Nexo_Catalogo
+    CONFIG_TID = 8          # Nexo_RFQ_Config (guarda tb a config de ERP do Master Data)
+    LOG_TID = 22            # Nexo_MasterData_LogSync
+    CONECTOR_URL = "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8684.AMUJ9YSnBDRgz46RPN5E7bYf8xdtQOilnEmIyvSFGTV7qVals6ODIct2BQvXTpUC"  # webhook do Nexo - MasterData - Conector ERP (8684)
+    CAMPOS_MODELO = ["codigo", "descricao", "categoria", "subcategoria", "unidade", "preco_referencia", "moeda", "fornecedor_padrao", "ncm", "conta_contabil", "ativo", "palavras_chave"]
+
+    sub = str(b.get("sub_acao", "")).strip()
+    out = {"ok": False, "erro": ""}
+
+    def chamar_conector(payload):
+        r = requests.post(CONECTOR_URL, json=payload, timeout=90)
+        return r.json()
+
+    try:
+        if sub == "carregar":
+            rows = _rows(H, CATALOGO_TID)
+            ativos = [r for r in rows if str(r.get("Campo36", "")).strip().upper() != "N"]
+            rows8 = _rows(H, CONFIG_TID)
+            cfg8 = rows8[0] if rows8 else {}
+            logs = [l for l in _rows(H, LOG_TID) if str(l.get("Campo26", "")).strip() == "materiais"]
+            logs.sort(key=lambda l: int(l.get("Chave") or 0), reverse=True)
+            ultimo = logs[0] if logs else None
+            out.update({
+                "ok": True, "total_itens": len(rows), "total_ativos": len(ativos),
+                "erp_endpoint": cfg8.get("Campo34", "") or "",
+                "erp_auth_definido": bool(str(cfg8.get("Campo35", "") or "").strip()),
+                "erp_mapeamento": cfg8.get("Campo36", "") or "{}",
+                "ultimo_sync": ({
+                    "fonte": ultimo.get("Campo27", ""), "quando": ultimo.get("Campo35", ""),
+                    "processados": ultimo.get("Campo30", ""), "falhos": ultimo.get("Campo31", ""),
+                } if ultimo else None),
+            })
+            return out
+
+        if sub == "baixar_modelo":
+            linhas = [CAMPOS_MODELO,
+                ["MAT-0001", "Notebook Dell Latitude 14 i5 16GB", "TI e Tecnologia", "Equipamentos", "UN", "5200.00", "BRL", "Dell Computadores do Brasil", "84713012", "4.1.2.01", "S", "notebook,dell,laptop"],
+                ["SRV-0001", "Manutencao preventiva de ar-condicionado split", "Facilities e Infraestrutura", "Manutencao", "Servico", "350.00", "BRL", "", "", "4.1.4.05", "S", "ar condicionado,manutencao,climatizacao"],
+            ]
+            buf = io.StringIO()
+            w = csv.writer(buf)
+            for l in linhas:
+                w.writerow(l)
+            conteudo = buf.getvalue()
+            out.update({"ok": True, "arquivo_base64": base64.b64encode(conteudo.encode("utf-8-sig")).decode("ascii"), "nome_arquivo": "modelo_masterdata_nexo.csv"})
+            return out
+
+        if sub == "upload":
+            formato = str(b.get("formato", "")).strip().lower()
+            arq_b64 = b.get("arquivo_b64") or ""
+            if not arq_b64:
+                out["erro"] = "Nenhum arquivo recebido."
+                return out
+            try:
+                raw = base64.b64decode(arq_b64)
+            except Exception:
+                out["erro"] = "Arquivo invalido (base64 corrompido)."
+                return out
+            registros = []
+            if formato == "csv":
+                texto = raw.decode("utf-8-sig", errors="replace")
+                leitor = csv.DictReader(io.StringIO(texto))
+                registros = [dict(r) for r in leitor]
+            elif formato == "xlsx":
+                import openpyxl
+                wb = openpyxl.load_workbook(io.BytesIO(raw), read_only=True, data_only=True)
+                ws = wb.active
+                linhas_ws = list(ws.iter_rows(values_only=True))
+                if not linhas_ws:
+                    out["erro"] = "Planilha vazia."
+                    return out
+                cabecalho = [str(c or "").strip() for c in linhas_ws[0]]
+                for linha in linhas_ws[1:]:
+                    if not any(v is not None and str(v).strip() for v in linha):
+                        continue
+                    registros.append({cabecalho[i]: (linha[i] if i < len(linha) else "") for i in range(len(cabecalho)) if cabecalho[i]})
+            else:
+                out["erro"] = "Formato nao suportado. Use csv ou xlsx."
+                return out
+            if not registros:
+                out["erro"] = "Nenhum registro encontrado no arquivo. Confira se a primeira linha tem os nomes das colunas."
+                return out
+            if len(registros) > 500:
+                out["erro"] = "No maximo 500 registros por envio (arquivo tem %d)." % len(registros)
+                return out
+            registros_norm = []
+            for r in registros:
+                r2 = {str(k).strip(): ("" if v is None else str(v).strip()) for k, v in r.items()}
+                if any(r2.values()):
+                    registros_norm.append(r2)
+            payload = {"acao": "sincronizar", "tipo": "materiais", "fonte": "upload_" + formato, "formato": "json",
+                       "dados": registros_norm, "regra_conflito": "erp_prevalece", "executado_por": "Configuracoes RC (upload manual)"}
+            try:
+                resp = chamar_conector(payload)
+            except Exception as e:
+                out["erro"] = "Falha ao chamar o conector de Master Data: " + str(e)[:200]
+                return out
+            out.update({"ok": bool(resp.get("ok")), "processados": resp.get("processados", 0), "falhos": resp.get("falhos", 0),
+                        "detalhes_falhas": resp.get("detalhes_falhas", []), "log_id": resp.get("log_id", ""), "erro": resp.get("erro", "")})
+            return out
+
+        if sub == "salvar_config_erp":
+            rows8 = _rows(H, CONFIG_TID)
+            ch = str(rows8[0].get("Chave")) if rows8 else ""
+            row = {"Chave": ch, "Campo34": str(b.get("erp_endpoint", "") or "").strip(), "Campo36": str(b.get("erp_mapeamento", "") or "{}").strip()}
+            auth = str(b.get("erp_auth", "") or "").strip()
+            if auth:
+                # nunca apaga uma auth ja salva so porque o campo veio em branco
+                # (o front nunca ecoa a auth de volta, por seguranca)
+                row["Campo35"] = auth
+            r = _put(H, CONFIG_TID, row)
+            out["ok"] = (r.status_code == 200)
+            return out
+
+        if sub == "sincronizar_erp":
+            rows8 = _rows(H, CONFIG_TID)
+            cfg8 = rows8[0] if rows8 else {}
+            endpoint = str(cfg8.get("Campo34", "") or "").strip()
+            if not endpoint:
+                out["erro"] = "Nenhum endpoint de ERP configurado."
+                return out
+            auth = str(cfg8.get("Campo35", "") or "").strip()
+            try:
+                mapeamento = json.loads(cfg8.get("Campo36") or "{}")
+                if not isinstance(mapeamento, dict):
+                    mapeamento = {}
+            except Exception:
+                mapeamento = {}
+            hh = {}
+            if auth:
+                hh["Authorization"] = auth
+            try:
+                rerp = requests.get(endpoint, headers=hh, timeout=45)
+                dados_erp = rerp.json()
+            except Exception as e:
+                out["erro"] = "Falha ao consultar o endpoint do ERP: " + str(e)[:200]
+                return out
+            if not isinstance(dados_erp, list):
+                out["erro"] = "O endpoint do ERP nao devolveu uma lista de registros (formato inesperado)."
+                return out
+            payload = {"acao": "sincronizar", "tipo": "materiais", "fonte": "erp_rest", "formato": "json",
+                       "dados": dados_erp, "mapeamento": mapeamento, "regra_conflito": "erp_prevalece", "executado_por": "Configuracoes RC (sync ERP)"}
+            try:
+                resp = chamar_conector(payload)
+            except Exception as e:
+                out["erro"] = "Falha ao chamar o conector de Master Data: " + str(e)[:200]
+                return out
+            out.update({"ok": bool(resp.get("ok")), "processados": resp.get("processados", 0), "falhos": resp.get("falhos", 0),
+                        "detalhes_falhas": resp.get("detalhes_falhas", []), "log_id": resp.get("log_id", "")})
+            return out
+
+        out["erro"] = "sub_acao invalida. Use: carregar, baixar_modelo, upload, salvar_config_erp, sincronizar_erp."
+        return out
+    except Exception as e:
+        out["erro"] = str(e)[:300]
+        return out
+resultado = logica(memoria)

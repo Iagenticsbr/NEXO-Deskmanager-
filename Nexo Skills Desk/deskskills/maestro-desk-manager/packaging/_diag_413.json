@@ -1,0 +1,98 @@
+{
+  "faseA": [
+    {
+      "status": 200,
+      "server": null,
+      "headers": {},
+      "errbody": null,
+      "chave": 8276,
+      "b64_len": 187924,
+      "body_len": 188098
+    },
+    {
+      "status": 200,
+      "server": null,
+      "headers": {},
+      "errbody": null,
+      "chave": 8495,
+      "b64_len": 195320,
+      "body_len": 195496
+    },
+    {
+      "status": 200,
+      "server": null,
+      "headers": {},
+      "errbody": null,
+      "chave": 8238,
+      "b64_len": 254424,
+      "body_len": 254600
+    },
+    {
+      "status": 413,
+      "server": "Apache",
+      "headers": {
+        "Cache-control": "no-cache=\"set-cookie\"",
+        "Content-Type": "text/html; charset=iso-8859-1",
+        "Date": "Mon, 28 Sep 2026 14:44:11 GMT",
+        "Server": "Apache",
+        "Set-Cookie": "AWSELBCORS=B53D4D870483A9254CB7E476CD25F6B9594C8285A2BBB8A6F7349A24FA985A2AFDE3BB3A4FF11924D797FB38F4BE421043BC068EBE1EF0E99370C8B6CFDA4328C830E31427;PATH=/;MAX-AGE=2592000;SECURE;SAMESITE=None",
+        "Content-Length": "316",
+        "Connection": "Close"
+      },
+      "errbody": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>413 Request Entity Too Large</title>\n</head><body>\n<h1>Request Entity Too Large</h1>\nThe requested resource does not allow request data with POST requests, or the amount of data provided in\nthe request exceeds the capacity limit.\n</body></html>\n",
+      "chave": 8162,
+      "b64_len": 190744,
+      "body_len": 190922
+    }
+  ],
+  "faseB": [
+    {
+      "chave": 8276,
+      "b64_len": 187924,
+      "sequencia": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "n_200": 8,
+      "n_413": 0
+    },
+    {
+      "chave": 8495,
+      "b64_len": 195320,
+      "sequencia": [
+        413,
+        200,
+        200,
+        413,
+        413,
+        413,
+        413,
+        200
+      ],
+      "n_200": 3,
+      "n_413": 5
+    },
+    {
+      "chave": 8238,
+      "b64_len": 254424,
+      "sequencia": [
+        413,
+        413,
+        413,
+        413,
+        413,
+        413,
+        413,
+        413
+      ],
+      "n_200": 0,
+      "n_413": 8
+    }
+  ]
+}

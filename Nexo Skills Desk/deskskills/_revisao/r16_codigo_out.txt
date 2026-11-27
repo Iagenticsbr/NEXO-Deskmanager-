@@ -1,0 +1,135 @@
+﻿===== PARSE_Buscar_Fornecedor_Cadastro 3459
+#python,response!
+import requests, re
+
+auth = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+begin = memoria.get("BEGIN_init", {})
+cfg = memoria.get("PARSE_Config_Sourcing", {})
+headers_json = {"Authorization": auth, "Content-Type": "application/json"}
+
+categoria_filtro = str(begin.get("categoria", "") or "").strip().lower()
+nome_filtro = str(begin.get("nome", "") or "").strip().lower()
+cnpj_filtro = re.sub(r"\D", "", str(begin.get("cnpj", "") or ""))
+
+clientes_url = cfg.get("clientes_url", "https://api.desk.ms/Clientes")
+
+def _categoria_de(obs):
+    m = re.search(r"Categoria:\s*([^\n\r]+)", str(obs or ""), re.IGNORECASE)
+    return m.group(1).strip() if m else ""
+
+if not (categoria_filtro or nome_filtro or cnpj_filtro):
+    response = {"resultados_json": "[]", "erro": "Informe ao menos 1 filtro: categoria, nome ou CNPJ."}
+else:
+    resultados = []
+    try:
+        resp = requests.post(
+            clientes_url + "/lista", headers=headers_json,
+            json={"Pesquisa": "", "Ativo": "S", "Colunas": {
+                "Chave": "on", "Fornecedor": "on", "Fantasia": "on", "RazaoSocial": "on", "Email": "on"}},
+            timeout=30)
+        lista = (resp.json() or {}).get("root") or []
+    except Exception:
+        lista = []
+
+    # ultima participacao (RFQ_Fornecedores, Table 6): maior data de convite por chave_cliente
+    ultima_por_chave = {}
+    try:
+        r6 = requests.post("https://api.desk.ms/TablesMaestro6/lista", headers=headers_json,
+                            json={"Pesquisa": "", "Ativo": "1"}, timeout=30)
+        for lin in (r6.json() or {}).get("root") or []:
+            ck = str(lin.get("Campo29") or "").strip()
+            dt = str(lin.get("Campo36") or "").strip()
+            if ck and dt and (ck not in ultima_por_chave or dt > ultima_por_chave[ck]):
+                ultima_por_chave[ck] = dt
+    except Exception:
+        pass
+
+    for c in lista:
+        chave = str(c.get("Chave") or "")
+        fantasia = c.get("Fantasia") or ""
+        razao = c.get("RazaoSocial") or ""
+        email = c.get("Email") or ""
+        homologado = str(c.get("Fornecedor", "")).upper() == "S"
+
+        # detalhe (CNPJ e Observacoes/categoria s├│ v├¬m no endpoint de detalhe)
+        cnpj = ""
+        categoria = ""
+        try:
+            det = requests.post(clientes_url, headers=headers_json, json={"Chave": chave}, timeout=20)
+            tc = (det.json() or {}).get("TCliente") or {}
+            cnpj = tc.get("Cnpj") or ""
+            categoria = _categoria_de(tc.get("Observacoes"))
+        except Exception:
+            pass
+        cnpj_digitos = re.sub(r"\D", "", cnpj)
+
+        if categoria_filtro and categoria_filtro not in categoria.lower():
+            continue
+        if nome_filtro and nome_filtro not in fantasia.lower() and nome_filtro not in razao.lower():
+            continue
+        if cnpj_filtro and cnpj_filtro != cnpj_digitos:
+            continue
+        if not (categoria_filtro or nome_filtro) and not cnpj_filtro:
+            continue
+
+        resultados.append({
+            "chave": chave, "nome": fantasia, "razaoSocial": razao, "cnpj": cnpj,
+            "email": email, "categoria": categoria, "homologado": "S" if homologado else "N",
+            "ultimaParticipacao": ultima_por_chave.get(chave, "")
+        })
+        if len(resultados) >= 30:
+            break
+
+    response = {"resultados_json": __import__("json").dumps(resultados, ensure_ascii=False), "erro": ""}
+
+===== PARSE_Consultar_CNPJ_Cadastro 1447
+#python,response!
+import requests, re
+
+auth = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+begin = memoria.get("BEGIN_init", {})
+cfg = memoria.get("PARSE_Config_Sourcing", {})
+headers_json = {"Authorization": auth, "Content-Type": "application/json"}
+
+cnpj_filtro = re.sub(r"\D", "", str(begin.get("cnpj", "") or ""))
+clientes_url = cfg.get("clientes_url", "https://api.desk.ms/Clientes")
+
+out = {"encontrado": "N", "chave": "", "nome": "", "razaoSocial": "", "email": ""}
+if len(cnpj_filtro) == 14:
+    try:
+        resp = requests.post(clientes_url + "/lista", headers=headers_json,
+                              json={"Pesquisa": "", "Ativo": "S"}, timeout=30)
+        lista = (resp.json() or {}).get("root") or []
+        for c in lista:
+            chave = str(c.get("Chave") or "")
+            try:
+                det = requests.post(clientes_url, headers=headers_json, json={"Chave": chave}, timeout=20)
+                tc = (det.json() or {}).get("TCliente") or {}
+                cnpj_digitos = re.sub(r"\D", "", str(tc.get("Cnpj") or ""))
+                if cnpj_digitos == cnpj_filtro:
+                    out = {"encontrado": "S", "chave": chave, "nome": tc.get("Fantasia") or "",
+                           "razaoSocial": tc.get("RazaoSocial") or "", "email": tc.get("Email") or ""}
+                    break
+            except Exception:
+                continue
+    except Exception:
+        pass
+response = out
+
+
+--- front: sugerirFornecedores pos -1
+
+--- front: buscarFornecedorIA pos 65623
+function buscarFornecedorIA(btn){var termo=(el('busca_ia_termo')?el('busca_ia_termo').value:'').trim();if(!termo){toast('Digite palavras para buscar.',true);return}btn.disabled=true;var textoOriginal=btn.textContent;btn.textContent='BuscandoÔÇª';var q=DOS.rfq;var d=await api(W51,{acao:'Buscar Fornecedor IA',termos:termo,item:q.item,qtd:q.qtd,valor:q.valor});btn.disabled=false;btn.textContent=textoOriginal;var lst=[];try{lst=JSON.parse(d.resultados_json||'[]')}catch(e){}renderSugestoes(lst,'Resultados da busca',d.aviso_geral);}async function buscarFornecedorCadastro(btn){var categoria=(el('bc_categoria')?el('bc_categoria').value:'').trim();var nome=(el('bc_nome')?el('bc_nome').value:'').trim();var cnpj=(el('bc_cnpj')?el('bc_cnpj').value:'').trim();if(!categoria&&!nome&&!cnpj){toast('Informe ao menos 1 filtro: categoria, nome ou CNPJ.',true);return}btn.disabled=true;var textoOriginal=btn.textContent;btn.textContent='BuscandoÔÇª';var d=await api(W51,{acao:'Buscar Fornecedor Cadastro',categoria:categoria,nome:nome,cnpj:cnpj});btn.disabled=false;btn.textContent=textoOriginal;if(d.erro){toast(d.erro,true);return}var lst=[];try{lst=JSON.parse(d.resultados_json||'[]')}catch(e){}var mapeado=lst.map(function(x){return {tipo:'homologado',chave_cliente:x.chave,nome:x.nome||x.razaoSocial,email:x.email,motivo:x.razaoSocial&&x.razaoSocial!==x.nome?('Raz├úo social: '+x.razaoSocial):'',categoria:x.categoria,homologado:x.homologado,ultimaParticipacao:x.ultimaParticipacao};});renderSugestoes(mapeado
+
+--- front: buscarFornecedorCadastro pos 66159
+function buscarFornecedorCadastro(btn){var categoria=(el('bc_categoria')?el('bc_categoria').value:'').trim();var nome=(el('bc_nome')?el('bc_nome').value:'').trim();var cnpj=(el('bc_cnpj')?el('bc_cnpj').value:'').trim();if(!categoria&&!nome&&!cnpj){toast('Informe ao menos 1 filtro: categoria, nome ou CNPJ.',true);return}btn.disabled=true;var textoOriginal=btn.textContent;btn.textContent='BuscandoÔÇª';var d=await api(W51,{acao:'Buscar Fornecedor Cadastro',categoria:categoria,nome:nome,cnpj:cnpj});btn.disabled=false;btn.textContent=textoOriginal;if(d.erro){toast(d.erro,true);return}var lst=[];try{lst=JSON.parse(d.resultados_json||'[]')}catch(e){}var mapeado=lst.map(function(x){return {tipo:'homologado',chave_cliente:x.chave,nome:x.nome||x.razaoSocial,email:x.email,motivo:x.razaoSocial&&x.razaoSocial!==x.nome?('Raz├úo social: '+x.razaoSocial):'',categoria:x.categoria,homologado:x.homologado,ultimaParticipacao:x.ultimaParticipacao};});renderSugestoes(mapeado,'Fornecedores cadastrados',mapeado.length?null:'Nenhum fornecedor encontrado com esses filtros.');}async function consultarCnpjCadastro(){var cnpj=(el('bc_cnpj')?el('bc_cnpj').value:'').trim();var prev=el('bc_cnpj_preview');if(!prev)return;var digitos=cnpj.replace(/\D/g,'');if(digitos.length!==14){prev.innerHTML='';return}prev.innerHTML='ConsultandoÔÇª';var d=await api(W51,{acao:'Consultar CNPJ Cadastro',cnpj:cnpj});if(d.encontrado==='S'){prev.innerHTML='<span class="chip ok mini">J├í cadastrado</span> '+esc(d.nome||'')+(d.razaoSoci
+
+--- front: renderSugestoes pos 63589
+function renderSugestoes(lst,titulo,avisoGeral){if(!lst.length){el('sug_box').innerHTML=avisoGeral?('<div class="callout" style="margin-top:12px">&#9888; '+esc(avisoGeral)+'</div>'):'<div class="empty">Nenhum fornecedor encontrado.</div>';return}SUGS=lst;var aviso=avisoGeral?'<div class="callout" style="margin:10px 0 0">&#9888; '+esc(avisoGeral)+'</div>':'';el('sug_box').innerHTML='<h2 style="font-size:14px;margin-top:14px">'+esc(titulo)+'</h2>'+lst.map(function(s,i){var alerta=(s.compativel_rc===false)?'<span class="chip warn mini" title="'+esc(s.alerta||'Pode n├úo atender aos requisitos da RC')+'">&#9888; Verificar RC</span>':'';return '<div class="sug-item"><input type="checkbox" id="sug_'+i+'"><div><b>'+esc(s.nome||'')+'</b> <span class="badge-n">'+esc(s.tipo||'')+'</span> '+alerta+'<div class="mail">'+esc(s.email||'(sem e-mail ÔÇö informe ao convidar manualmente)')+'</div><div class="sub" style="margin:2px 0 0">'+esc(s.motivo||'')+'</div>'+(s.categoria?'<div class="sub" style="margin:2px 0 0">Categoria: '+esc(s.categoria)+'</div>':'')+(s.homologado?'<span class="badge-n" style="margin-left:4px">'+(s.homologado==='S'?'Homologado':'N├úo homologado')+'</span>':'')+(s.ultimaParticipacao?'<div class="sub" style="margin:2px 0 0">├Ültima participa├º├úo: '+fdate(s.ultimaParticipacao)+'</div>':'')+'</div></div>';}).join('')+aviso+'<div class="acao-bar"><label style="margin:0" for="sug_tpl">Template:</label><select id="sug_tpl" style="max-width:240px">'+tplOptions()+'</select><button cla
+
+--- front: convidarSugeridos pos 67968
+function convidarSugeridos(btn){var sel=SUGS.filter(function(s,i){return el('sug_'+i)&&el('sug_'+i).checked});if(!sel.length){toast('Selecione ao menos um fornecedor.',true);return}var semEmail=sel.filter(function(s){return !s.email});if(semEmail.length){toast('Fornecedor sem e-mail: convide manualmente informando o e-mail.',true);return}btn.disabled=true;var tpl=el('sug_tpl').value,okc=0;for(var i=0;i<sel.length;i++){var s=sel[i];var r=await api(W51,{acao:'Convidar Fornecedor',tipo:s.tipo||'mercado',chave_cliente:s.chave_cliente||'',nome:s.nome,email:s.email,motivo:s.motivo||'',chaveRFQ:DOS.rfq.rfq,chaveRC:DOS.rfq.rc,item:DOS.rfq.item,qtd:DOS.rfq.qtd,template:tpl});if(r.success==='true'||r.ok==='S')okc++;}toast(okc+' de '+sel.length+' convites enviados.');abrirDossie(DOS.rfq.rfq);}async function convidarManual(btn){var nome=el('m_nome').value.trim(),email=el('m_email').value.trim();if(!nome||!email||email.indexOf('@')===-1){toast('Informe nome e e-mail v├ílidos.',true);return}btn.disabled=true;var r=await api(W51,{acao:'Convidar Fornecedor',tipo:'mercado',chave_cliente:'',nome:nome,email:email,motivo:el('m_motivo').value.trim(),chaveRFQ:DOS.rfq.rfq,chaveRC:DOS.rfq.rc,item:DOS.rfq.item,qtd:DOS.rfq.qtd,template:el('m_tpl').value});if(r.success==='true'||r.ok==='S'){toast('Convite enviado para '+email+'.');abrirDossie(DOS.rfq.rfq)}else{toast('Falha no convite: '+esc(r.erro||r.raw||''),true);btn.disabled=false}}async function fup(chave,btn){btn.disabled=true;btn.textContent='Envi
+
+--- front: renderForn pos 60136
+function renderForn(){var h='<div class="busca-forn"><label style="font-size:11px;font-weight:700;color:var(--mut)">Buscar fornecedor cadastrado</label><div class="frm3" style="margin-top:4px"><div><label for="bc_categoria" style="margin:0 0 4px">Categoria</label><input id="bc_categoria" type="text" placeholder="Ex. Inform├ítica" value="'+esc(DOS.rfq.categoria||'')+'"></div><div><label for="bc_nome" style="margin:0 0 4px">Nome fantasia ou raz├úo social</label><input id="bc_nome" type="text" placeholder="Ex. Acme Materiais"></div><div><label for="bc_cnpj" style="margin:0 0 4px">CNPJ</label><input id="bc_cnpj" type="text" placeholder="00.000.000/0000-00" onblur="consultarCnpjCadastro()" oninput="el(\'bc_cnpj_preview\').innerHTML=\'\'"></div></div><div id="bc_cnpj_preview" class="sub" style="margin-top:2px"></div><div class="acao-bar" style="margin-top:4px"><button class="btn mini" onclick="buscarFornecedorCadastro(this)">Buscar</button></div></div><div class="busca-forn" style="margin-top:14px"><label style="font-size:11px;font-weight:700;color:var(--mut)">Buscar fornecedor com IA</label><div class="acao-bar" style="margin-top:4px"><input id="busca_ia_termo" type="text" placeholder="Palavras simples: ex. \'papelaria com entrega r├ípida\'" style="flex:1;min-width:180px" onkeydown="if(event.key===\'Enter\'){event.preventDefault();buscarFornecedorIA(this.nextElementSibling)}"><button class="btn mini" onclick="buscarFornecedorIA(this)">Buscar</button><button class="btn ghost mini" onc

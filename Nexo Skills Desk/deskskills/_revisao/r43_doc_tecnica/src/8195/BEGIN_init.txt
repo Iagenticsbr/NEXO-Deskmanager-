@@ -1,0 +1,14 @@
+{
+ "name": "BEGIN_init",
+ "response_model": {
+  "acao": "Ping",
+  "chaveRFQ": "",
+  "chaveRC": "",
+  "setup": "",
+  "nomeTemplate": "",
+  "categoriaTemplate": "",
+  "chaveTemplate": "",
+  "chaveOperador": "",
+  "papel": ""
+ }
+}

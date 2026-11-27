@@ -1,0 +1,7 @@
+BACKUP salvo em backups\BUGN-P3-8451-20260930T152129
+Marcador do bloco: #python,response!
+TRAVA_OK: sintaxe Python valida
+TRAVA_OK: apenas PARSE_Provisionar_Fornecedor mudou
+FLUXO_B64 69088 ROUNDTRIP_OK
+
+DRY-RUN concluido. Nenhuma gravacao feita.

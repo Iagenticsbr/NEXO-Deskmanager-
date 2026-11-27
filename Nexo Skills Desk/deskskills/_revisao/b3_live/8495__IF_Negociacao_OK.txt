@@ -1,0 +1,1 @@
+{{PARSE_EnviarNegociacao.ok}}="S"

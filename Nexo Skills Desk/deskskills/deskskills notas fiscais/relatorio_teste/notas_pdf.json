@@ -1,0 +1,1148 @@
+{
+ "pdf_p1.pdf": {
+  "cenario": "P1 DANFE limpo com frete e desconto (itens nao somam o total sem rateio)",
+  "resultado": "nova",
+  "status": "no_gasto",
+  "motivo": "",
+  "k": "1305",
+  "chave_unica": "35260940506070000130550010000045011064808941",
+  "duvidas": [],
+  "confianca": 100,
+  "camadas": [
+   {
+    "nome": "Regras do documento",
+    "ok": true,
+    "det": "chave de acesso valida; 2 CNPJ/CPF válido(s)"
+   },
+   {
+    "nome": "Leitor IA A (extrator)",
+    "ok": true,
+    "det": "2 item(ns) lido(s)"
+   },
+   {
+    "nome": "Leitor IA B (auditor)",
+    "ok": true,
+    "det": "2 item(ns) lido(s)"
+   },
+   {
+    "nome": "Árbitro IA",
+    "ok": true,
+    "det": "não foi preciso: leitores e regras concordaram"
+   },
+   {
+    "nome": "Checagens cruzadas",
+    "ok": true,
+    "det": "7 de 7 ok"
+   }
+  ],
+  "checagens": [
+   {
+    "nome": "Chave de acesso com dígito verificador válido",
+    "ok": true
+   },
+   {
+    "nome": "CNPJ do emitente confere com a chave",
+    "ok": true
+   },
+   {
+    "nome": "Número e serie conferem com a chave",
+    "ok": true
+   },
+   {
+    "nome": "Mês de emissão confere com a chave",
+    "ok": true
+   },
+   {
+    "nome": "Itens somam o valor total",
+    "ok": true,
+    "det": "itens + frete/impostos - desconto (100,00) somam o total; valor rateado nos itens (lista do leitor A, igual a do outro leitor)"
+   },
+   {
+    "nome": "Quantidade x valor unitário confere em todos os itens",
+    "ok": true,
+    "det": ""
+   },
+   {
+    "nome": "Comprador e um CNPJ cadastrado da empresa",
+    "ok": true
+   }
+  ],
+  "campos": {
+   "tipo": {
+    "valor": "NF-e",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "chave": {
+    "valor": "35260940506070000130550010000045011064808941",
+    "status": "confirmado",
+    "nota": "confirmado por chave de acesso e leitor A e leitor B"
+   },
+   "numero": {
+    "valor": "4501",
+    "status": "confirmado",
+    "nota": "confirmado por chave de acesso e regras e leitor A e leitor B"
+   },
+   "serie": {
+    "valor": "1",
+    "status": "confirmado",
+    "nota": "confirmado por chave de acesso e regras e leitor A e leitor B"
+   },
+   "data": {
+    "valor": "2026-09-06",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "emitente_doc": {
+    "valor": "40506070000130",
+    "status": "confirmado",
+    "nota": "confirmado por chave de acesso e regras e leitor A e leitor B"
+   },
+   "emitente_nome": {
+    "valor": "Plasticos Vale Embalagens Ltda",
+    "status": "confirmado",
+    "nota": "confirmado por leitor A e leitor B"
+   },
+   "comprador_doc": {
+    "valor": "73100001000181",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "moeda": {
+    "valor": "BRL",
+    "status": "confirmado",
+    "nota": "confirmado por leitor A e leitor B"
+   },
+   "valor_total": {
+    "valor": 10100.0,
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B e soma dos itens"
+   },
+   "itens": {
+    "valor": "2 item(ns)",
+    "status": "confirmado",
+    "nota": "itens + frete/impostos - desconto (100,00) somam o total; valor rateado nos itens (lista do leitor A, igual a do outro leitor)"
+   }
+  },
+  "s": 0.7
+ },
+ "pdf_p2.pdf": {
+  "cenario": "P2 leitor A leu o total errado (1 casa a menos)",
+  "resultado": "nova",
+  "status": "no_gasto",
+  "motivo": "",
+  "k": "1308",
+  "chave_unica": "35260830405060000155550010000045021097222331",
+  "duvidas": [],
+  "confianca": 94,
+  "camadas": [
+   {
+    "nome": "Regras do documento",
+    "ok": true,
+    "det": "chave de acesso valida; 2 CNPJ/CPF válido(s)"
+   },
+   {
+    "nome": "Leitor IA A (extrator)",
+    "ok": true,
+    "det": "1 item(ns) lido(s)"
+   },
+   {
+    "nome": "Leitor IA B (auditor)",
+    "ok": true,
+    "det": "1 item(ns) lido(s)"
+   },
+   {
+    "nome": "Árbitro IA",
+    "ok": true,
+    "det": "não foi preciso: leitores e regras concordaram"
+   },
+   {
+    "nome": "Checagens cruzadas",
+    "ok": true,
+    "det": "7 de 7 ok"
+   }
+  ],
+  "checagens": [
+   {
+    "nome": "Chave de acesso com dígito verificador válido",
+    "ok": true
+   },
+   {
+    "nome": "CNPJ do emitente confere com a chave",
+    "ok": true
+   },
+   {
+    "nome": "Número e serie conferem com a chave",
+    "ok": true
+   },
+   {
+    "nome": "Mês de emissão confere com a chave",
+    "ok": true
+   },
+   {
+    "nome": "Itens somam o valor total",
+    "ok": true,
+    "det": "itens somam o total (lista do leitor A, igual a do outro leitor)"
+   },
+   {
+    "nome": "Quantidade x valor unitário confere em todos os itens",
+    "ok": true,
+    "det": ""
+   },
+   {
+    "nome": "Comprador e um CNPJ cadastrado da empresa",
+    "ok": true
+   }
+  ],
+  "campos": {
+   "tipo": {
+    "valor": "NF-e",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "chave": {
+    "valor": "35260830405060000155550010000045021097222331",
+    "status": "confirmado",
+    "nota": "confirmado por chave de acesso e leitor A e leitor B"
+   },
+   "numero": {
+    "valor": "4502",
+    "status": "confirmado",
+    "nota": "confirmado por chave de acesso e regras e leitor A e leitor B"
+   },
+   "serie": {
+    "valor": "1",
+    "status": "confirmado",
+    "nota": "confirmado por chave de acesso e regras e leitor A e leitor B"
+   },
+   "data": {
+    "valor": "2026-08-12",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "emitente_doc": {
+    "valor": "30405060000155",
+    "status": "confirmado",
+    "nota": "confirmado por chave de acesso e regras e leitor A e leitor B"
+   },
+   "emitente_nome": {
+    "valor": "TechParts Informatica Ltda",
+    "status": "confirmado",
+    "nota": "confirmado por leitor A e leitor B"
+   },
+   "comprador_doc": {
+    "valor": "73100001000181",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "moeda": {
+    "valor": "BRL",
+    "status": "confirmado",
+    "nota": "confirmado por leitor A e leitor B"
+   },
+   "valor_total": {
+    "valor": 12445.0,
+    "status": "corrigido",
+    "nota": "confirmado por regras e leitor B e soma dos itens; descartado: leitor A leu 1244.5"
+   },
+   "itens": {
+    "valor": "1 item(ns)",
+    "status": "confirmado",
+    "nota": "itens somam o total (lista do leitor A, igual a do outro leitor)"
+   }
+  },
+  "s": 0.1
+ },
+ "pdf_p3.pdf": {
+  "cenario": "P3 leitor B trocou emitente e destinatario",
+  "resultado": "nova",
+  "status": "no_gasto",
+  "motivo": "",
+  "k": "1311",
+  "chave_unica": "35260711222333000181550010000045031719248650",
+  "duvidas": [],
+  "confianca": 88,
+  "camadas": [
+   {
+    "nome": "Regras do documento",
+    "ok": true,
+    "det": "chave de acesso valida; 2 CNPJ/CPF válido(s)"
+   },
+   {
+    "nome": "Leitor IA A (extrator)",
+    "ok": true,
+    "det": "1 item(ns) lido(s)"
+   },
+   {
+    "nome": "Leitor IA B (auditor)",
+    "ok": true,
+    "det": "1 item(ns) lido(s)"
+   },
+   {
+    "nome": "Árbitro IA",
+    "ok": true,
+    "det": "não foi preciso: leitores e regras concordaram"
+   },
+   {
+    "nome": "Checagens cruzadas",
+    "ok": true,
+    "det": "7 de 7 ok"
+   }
+  ],
+  "checagens": [
+   {
+    "nome": "Chave de acesso com dígito verificador válido",
+    "ok": true
+   },
+   {
+    "nome": "CNPJ do emitente confere com a chave",
+    "ok": true
+   },
+   {
+    "nome": "Número e serie conferem com a chave",
+    "ok": true
+   },
+   {
+    "nome": "Mês de emissão confere com a chave",
+    "ok": true
+   },
+   {
+    "nome": "Itens somam o valor total",
+    "ok": true,
+    "det": "itens somam o total (lista do leitor A, igual a do outro leitor)"
+   },
+   {
+    "nome": "Quantidade x valor unitário confere em todos os itens",
+    "ok": true,
+    "det": ""
+   },
+   {
+    "nome": "Comprador e um CNPJ cadastrado da empresa",
+    "ok": true
+   }
+  ],
+  "campos": {
+   "tipo": {
+    "valor": "NF-e",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "chave": {
+    "valor": "35260711222333000181550010000045031719248650",
+    "status": "confirmado",
+    "nota": "confirmado por chave de acesso e leitor A e leitor B"
+   },
+   "numero": {
+    "valor": "4503",
+    "status": "confirmado",
+    "nota": "confirmado por chave de acesso e regras e leitor A e leitor B"
+   },
+   "serie": {
+    "valor": "1",
+    "status": "confirmado",
+    "nota": "confirmado por chave de acesso e regras e leitor A e leitor B"
+   },
+   "data": {
+    "valor": "2026-07-05",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "emitente_doc": {
+    "valor": "11222333000181",
+    "status": "corrigido",
+    "nota": "confirmado por chave de acesso e regras e leitor A; descartado: leitor B leu 73100001000181 (inválido)"
+   },
+   "emitente_nome": {
+    "valor": "Contract Packaging Embalagens Ltda",
+    "status": "confirmado",
+    "nota": "confirmado por leitor A e leitor B"
+   },
+   "comprador_doc": {
+    "valor": "73100001000181",
+    "status": "corrigido",
+    "nota": "confirmado por regras e leitor A; descartado: leitor B leu 11222333000181"
+   },
+   "moeda": {
+    "valor": "BRL",
+    "status": "confirmado",
+    "nota": "confirmado por leitor A e leitor B"
+   },
+   "valor_total": {
+    "valor": 6225.0,
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B e soma dos itens"
+   },
+   "itens": {
+    "valor": "1 item(ns)",
+    "status": "confirmado",
+    "nota": "itens somam o total (lista do leitor A, igual a do outro leitor)"
+   }
+  },
+  "s": 0.1
+ },
+ "pdf_p4.pdf": {
+  "cenario": "P4 NFS-e de servico limpa",
+  "resultado": "nova",
+  "status": "no_gasto",
+  "motivo": "",
+  "k": "1314",
+  "chave_unica": "H9d2397cc1fbfae555e98d375",
+  "duvidas": [],
+  "confianca": 100,
+  "camadas": [
+   {
+    "nome": "Regras do documento",
+    "ok": true,
+    "det": "sem chave de acesso legível; 2 CNPJ/CPF válido(s)"
+   },
+   {
+    "nome": "Leitor IA A (extrator)",
+    "ok": true,
+    "det": "1 item(ns) lido(s)"
+   },
+   {
+    "nome": "Leitor IA B (auditor)",
+    "ok": true,
+    "det": "1 item(ns) lido(s)"
+   },
+   {
+    "nome": "Árbitro IA",
+    "ok": true,
+    "det": "não foi preciso: leitores e regras concordaram"
+   },
+   {
+    "nome": "Checagens cruzadas",
+    "ok": true,
+    "det": "3 de 3 ok"
+   }
+  ],
+  "checagens": [
+   {
+    "nome": "Itens somam o valor total",
+    "ok": true,
+    "det": "itens somam o total (lista do leitor A, igual a do outro leitor)"
+   },
+   {
+    "nome": "Quantidade x valor unitário confere em todos os itens",
+    "ok": true,
+    "det": ""
+   },
+   {
+    "nome": "Comprador e um CNPJ cadastrado da empresa",
+    "ok": true
+   }
+  ],
+  "campos": {
+   "tipo": {
+    "valor": "NFS-e",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "chave": {
+    "valor": null,
+    "status": "ausente",
+    "nota": "não encontrado no documento"
+   },
+   "numero": {
+    "valor": "1289",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "serie": {
+    "valor": null,
+    "status": "ausente",
+    "nota": "não encontrado no documento"
+   },
+   "data": {
+    "valor": "2026-10-03",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "emitente_doc": {
+    "valor": "60708090000100",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "emitente_nome": {
+    "valor": "Project Sunrise Consultoria Ltda",
+    "status": "confirmado",
+    "nota": "confirmado por leitor A e leitor B"
+   },
+   "comprador_doc": {
+    "valor": "73100001000181",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "moeda": {
+    "valor": "BRL",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "valor_total": {
+    "valor": 7400.0,
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B e soma dos itens"
+   },
+   "itens": {
+    "valor": "1 item(ns)",
+    "status": "confirmado",
+    "nota": "itens somam o total (lista do leitor A, igual a do outro leitor)"
+   }
+  },
+  "s": 0.1
+ },
+ "pdf_p5.pdf": {
+  "cenario": "P5 OCR trocou 1 digito do CNPJ do prestador (DV invalido)",
+  "resultado": "conferencia",
+  "status": "conferencia",
+  "motivo": "Conferir só: CNPJ/CPF do emitente",
+  "k": "1317",
+  "chave_unica": "Hc0b3c8d4b1ab051523b3142f",
+  "duvidas": [
+   "emitente_doc"
+  ],
+  "confianca": 75,
+  "camadas": [
+   {
+    "nome": "Regras do documento",
+    "ok": true,
+    "det": "sem chave de acesso legível; 1 CNPJ/CPF válido(s); 1 documento(s) com dígito inválido (provável erro de OCR)"
+   },
+   {
+    "nome": "Leitor IA A (extrator)",
+    "ok": true,
+    "det": "1 item(ns) lido(s)"
+   },
+   {
+    "nome": "Leitor IA B (auditor)",
+    "ok": true,
+    "det": "1 item(ns) lido(s)"
+   },
+   {
+    "nome": "Árbitro IA",
+    "ok": true,
+    "det": "0 de 1 campo(s) em dúvida decidido(s) com prova no texto"
+   },
+   {
+    "nome": "Checagens cruzadas",
+    "ok": false,
+    "det": "3 de 4 ok"
+   }
+  ],
+  "checagens": [
+   {
+    "nome": "Itens somam o valor total",
+    "ok": true,
+    "det": "itens somam o total (lista do leitor A, igual a do outro leitor)"
+   },
+   {
+    "nome": "Quantidade x valor unitário confere em todos os itens",
+    "ok": true,
+    "det": ""
+   },
+   {
+    "nome": "Documentos com dígito inválido no texto (provável erro de OCR)",
+    "ok": false,
+    "det": "65708090030115"
+   },
+   {
+    "nome": "Comprador e um CNPJ cadastrado da empresa",
+    "ok": true
+   }
+  ],
+  "campos": {
+   "tipo": {
+    "valor": "NFS-e",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "chave": {
+    "valor": null,
+    "status": "ausente",
+    "nota": "não encontrado no documento"
+   },
+   "numero": {
+    "valor": "3310",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "serie": {
+    "valor": null,
+    "status": "ausente",
+    "nota": "não encontrado no documento"
+   },
+   "data": {
+    "valor": "2026-09-21",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "emitente_doc": {
+    "valor": null,
+    "status": "duvida",
+    "nota": "valor lido não passou na validação (leitor A: 65708090030115, leitor B: 65708090030115)"
+   },
+   "emitente_nome": {
+    "valor": "LabMetro Calibracao Ltda",
+    "status": "confirmado",
+    "nota": "confirmado por leitor A e leitor B"
+   },
+   "comprador_doc": {
+    "valor": "73100001000181",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "moeda": {
+    "valor": "BRL",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "valor_total": {
+    "valor": 2950.0,
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B e soma dos itens"
+   },
+   "itens": {
+    "valor": "1 item(ns)",
+    "status": "confirmado",
+    "nota": "itens somam o total (lista do leitor A, igual a do outro leitor)"
+   }
+  },
+  "s": 0.1
+ },
+ "pdf_p6.pdf": {
+  "cenario": "P6 total da nota ilegivel no PDF",
+  "resultado": "conferencia",
+  "status": "conferencia",
+  "motivo": "Conferir só: valor total",
+  "k": "1320",
+  "chave_unica": "35260866708090000188550010000045061126339200",
+  "duvidas": [
+   "valor_total"
+  ],
+  "confianca": 80,
+  "camadas": [
+   {
+    "nome": "Regras do documento",
+    "ok": true,
+    "det": "chave de acesso valida; 2 CNPJ/CPF válido(s)"
+   },
+   {
+    "nome": "Leitor IA A (extrator)",
+    "ok": true,
+    "det": "2 item(ns) lido(s)"
+   },
+   {
+    "nome": "Leitor IA B (auditor)",
+    "ok": true,
+    "det": "2 item(ns) lido(s)"
+   },
+   {
+    "nome": "Árbitro IA",
+    "ok": true,
+    "det": "0 de 1 campo(s) em dúvida decidido(s) com prova no texto"
+   },
+   {
+    "nome": "Checagens cruzadas",
+    "ok": false,
+    "det": "6 de 7 ok"
+   }
+  ],
+  "checagens": [
+   {
+    "nome": "Chave de acesso com dígito verificador válido",
+    "ok": true
+   },
+   {
+    "nome": "CNPJ do emitente confere com a chave",
+    "ok": true
+   },
+   {
+    "nome": "Número e serie conferem com a chave",
+    "ok": true
+   },
+   {
+    "nome": "Mês de emissão confere com a chave",
+    "ok": true
+   },
+   {
+    "nome": "Itens somam o valor total",
+    "ok": false,
+    "det": "aguardando o valor total"
+   },
+   {
+    "nome": "Quantidade x valor unitário confere em todos os itens",
+    "ok": true,
+    "det": ""
+   },
+   {
+    "nome": "Comprador e um CNPJ cadastrado da empresa",
+    "ok": true
+   }
+  ],
+  "campos": {
+   "tipo": {
+    "valor": "NF-e",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "chave": {
+    "valor": "35260866708090000188550010000045061126339200",
+    "status": "confirmado",
+    "nota": "confirmado por chave de acesso e leitor A e leitor B"
+   },
+   "numero": {
+    "valor": "4506",
+    "status": "confirmado",
+    "nota": "confirmado por chave de acesso e regras e leitor A e leitor B"
+   },
+   "serie": {
+    "valor": "1",
+    "status": "confirmado",
+    "nota": "confirmado por chave de acesso e regras e leitor A e leitor B"
+   },
+   "data": {
+    "valor": "2026-08-18",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "emitente_doc": {
+    "valor": "66708090000188",
+    "status": "confirmado",
+    "nota": "confirmado por chave de acesso e regras e leitor A e leitor B"
+   },
+   "emitente_nome": {
+    "valor": "Ferramentaria Alfa Ltda",
+    "status": "confirmado",
+    "nota": "confirmado por leitor A e leitor B"
+   },
+   "comprador_doc": {
+    "valor": "73100001000181",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "moeda": {
+    "valor": "BRL",
+    "status": "confirmado",
+    "nota": "confirmado por leitor A e leitor B"
+   },
+   "valor_total": {
+    "valor": 3360.0,
+    "status": "duvida",
+    "nota": "só uma fonte leu (soma dos itens)"
+   },
+   "itens": {
+    "valor": "2 item(ns)",
+    "status": "aguardando",
+    "nota": "aguardando o valor total"
+   }
+  },
+  "s": 0.1
+ },
+ "pdf_p7.pdf": {
+  "cenario": "P7 invoice estrangeira em US$",
+  "resultado": "nova",
+  "status": "no_gasto",
+  "motivo": "",
+  "k": "1324",
+  "chave_unica": "H840e77f6417f9bd27e3f8ba0",
+  "duvidas": [],
+  "confianca": 100,
+  "camadas": [
+   {
+    "nome": "Regras do documento",
+    "ok": true,
+    "det": "sem chave de acesso legível; 1 CNPJ/CPF válido(s)"
+   },
+   {
+    "nome": "Leitor IA A (extrator)",
+    "ok": true,
+    "det": "1 item(ns) lido(s)"
+   },
+   {
+    "nome": "Leitor IA B (auditor)",
+    "ok": true,
+    "det": "1 item(ns) lido(s)"
+   },
+   {
+    "nome": "Árbitro IA",
+    "ok": true,
+    "det": "não foi preciso: leitores e regras concordaram"
+   },
+   {
+    "nome": "Checagens cruzadas",
+    "ok": true,
+    "det": "3 de 3 ok"
+   }
+  ],
+  "checagens": [
+   {
+    "nome": "Itens somam o valor total",
+    "ok": true,
+    "det": "itens somam o total (lista do leitor A, igual a do outro leitor)"
+   },
+   {
+    "nome": "Quantidade x valor unitário confere em todos os itens",
+    "ok": true,
+    "det": ""
+   },
+   {
+    "nome": "Comprador e um CNPJ cadastrado da empresa",
+    "ok": true
+   }
+  ],
+  "campos": {
+   "tipo": {
+    "valor": "Invoice",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "chave": {
+    "valor": null,
+    "status": "ausente",
+    "nota": "não encontrado no documento"
+   },
+   "numero": {
+    "valor": "GM-2026-118",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "serie": {
+    "valor": null,
+    "status": "ausente",
+    "nota": "não encontrado no documento"
+   },
+   "data": {
+    "valor": "2026-09-14",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "emitente_doc": {
+    "valor": null,
+    "status": "ausente",
+    "nota": "não encontrado no documento"
+   },
+   "emitente_nome": {
+    "valor": "Global Molds Inc",
+    "status": "confirmado",
+    "nota": "confirmado por leitor A e leitor B"
+   },
+   "comprador_doc": {
+    "valor": "73100001000181",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "moeda": {
+    "valor": "USD",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "valor_total": {
+    "valor": 3250.0,
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B e soma dos itens"
+   },
+   "itens": {
+    "valor": "1 item(ns)",
+    "status": "confirmado",
+    "nota": "itens somam o total (lista do leitor A, igual a do outro leitor)"
+   }
+  },
+  "s": 0.1
+ },
+ "pdf_p8.pdf": {
+  "cenario": "P8 proposta comercial (nao e nota)",
+  "resultado": "nao_e_nota",
+  "status": null,
+  "motivo": null,
+  "k": null,
+  "chave_unica": null,
+  "duvidas": null,
+  "confianca": null,
+  "camadas": null,
+  "checagens": null,
+  "campos": {},
+  "s": 0.0
+ },
+ "pdf_p9.pdf": {
+  "cenario": "P9 PDF de nota que ja entrou por XML (nao pode duplicar)",
+  "resultado": "ja_existia",
+  "status": "no_gasto",
+  "motivo": "",
+  "k": "1043",
+  "chave_unica": "35261011222333000181550010000010011858224123",
+  "duvidas": null,
+  "confianca": null,
+  "camadas": null,
+  "checagens": null,
+  "campos": {},
+  "s": 0.1
+ },
+ "pdf_p10.pdf": {
+  "cenario": "P10 leitor A leu o vencimento como emissao (arbitro decide)",
+  "resultado": "nova",
+  "status": "no_gasto",
+  "motivo": "",
+  "k": "1328",
+  "chave_unica": "35260630405060000155550010000045101490819350",
+  "duvidas": [],
+  "confianca": 96,
+  "camadas": [
+   {
+    "nome": "Regras do documento",
+    "ok": true,
+    "det": "chave de acesso valida; 2 CNPJ/CPF válido(s)"
+   },
+   {
+    "nome": "Leitor IA A (extrator)",
+    "ok": true,
+    "det": "1 item(ns) lido(s)"
+   },
+   {
+    "nome": "Leitor IA B (auditor)",
+    "ok": true,
+    "det": "1 item(ns) lido(s)"
+   },
+   {
+    "nome": "Árbitro IA",
+    "ok": true,
+    "det": "1 de 1 campo(s) em dúvida decidido(s) com prova no texto"
+   },
+   {
+    "nome": "Checagens cruzadas",
+    "ok": true,
+    "det": "7 de 7 ok"
+   }
+  ],
+  "checagens": [
+   {
+    "nome": "Chave de acesso com dígito verificador válido",
+    "ok": true
+   },
+   {
+    "nome": "CNPJ do emitente confere com a chave",
+    "ok": true
+   },
+   {
+    "nome": "Número e serie conferem com a chave",
+    "ok": true
+   },
+   {
+    "nome": "Mês de emissão confere com a chave",
+    "ok": true
+   },
+   {
+    "nome": "Itens somam o valor total",
+    "ok": true,
+    "det": "itens somam o total (lista do leitor A, igual a do outro leitor)"
+   },
+   {
+    "nome": "Quantidade x valor unitário confere em todos os itens",
+    "ok": true,
+    "det": ""
+   },
+   {
+    "nome": "Comprador e um CNPJ cadastrado da empresa",
+    "ok": true
+   }
+  ],
+  "campos": {
+   "tipo": {
+    "valor": "NF-e",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "chave": {
+    "valor": "35260630405060000155550010000045101490819350",
+    "status": "confirmado",
+    "nota": "confirmado por chave de acesso e leitor A e leitor B"
+   },
+   "numero": {
+    "valor": "4510",
+    "status": "confirmado",
+    "nota": "confirmado por chave de acesso e regras e leitor A e leitor B"
+   },
+   "serie": {
+    "valor": "1",
+    "status": "confirmado",
+    "nota": "confirmado por chave de acesso e regras e leitor A e leitor B"
+   },
+   "data": {
+    "valor": "2026-06-08",
+    "status": "arbitrado",
+    "nota": "decidido pelo árbitro: \"0.001/0001-81\nDATA DA EMISSÃO\n08/06/2026\""
+   },
+   "emitente_doc": {
+    "valor": "30405060000155",
+    "status": "confirmado",
+    "nota": "confirmado por chave de acesso e regras e leitor A e leitor B"
+   },
+   "emitente_nome": {
+    "valor": "TechParts Informatica Ltda",
+    "status": "confirmado",
+    "nota": "confirmado por leitor A e leitor B"
+   },
+   "comprador_doc": {
+    "valor": "73100001000181",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "moeda": {
+    "valor": "BRL",
+    "status": "confirmado",
+    "nota": "confirmado por leitor A e leitor B"
+   },
+   "valor_total": {
+    "valor": 4350.0,
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B e soma dos itens"
+   },
+   "itens": {
+    "valor": "1 item(ns)",
+    "status": "confirmado",
+    "nota": "itens somam o total (lista do leitor A, igual a do outro leitor)"
+   }
+  },
+  "s": 0.1
+ },
+ "pdf_p11.pdf": {
+  "cenario": "P11 OCR trocou 0 por O na chave de acesso",
+  "resultado": "nova",
+  "status": "no_gasto",
+  "motivo": "",
+  "k": "1331",
+  "chave_unica": "35260540506070000130550010000045111782204828",
+  "duvidas": [],
+  "confianca": 100,
+  "camadas": [
+   {
+    "nome": "Regras do documento",
+    "ok": true,
+    "det": "chave de acesso valida; 2 CNPJ/CPF válido(s)"
+   },
+   {
+    "nome": "Leitor IA A (extrator)",
+    "ok": true,
+    "det": "1 item(ns) lido(s)"
+   },
+   {
+    "nome": "Leitor IA B (auditor)",
+    "ok": true,
+    "det": "1 item(ns) lido(s)"
+   },
+   {
+    "nome": "Árbitro IA",
+    "ok": true,
+    "det": "não foi preciso: leitores e regras concordaram"
+   },
+   {
+    "nome": "Checagens cruzadas",
+    "ok": true,
+    "det": "7 de 7 ok"
+   }
+  ],
+  "checagens": [
+   {
+    "nome": "Chave de acesso com dígito verificador válido",
+    "ok": true
+   },
+   {
+    "nome": "CNPJ do emitente confere com a chave",
+    "ok": true
+   },
+   {
+    "nome": "Número e serie conferem com a chave",
+    "ok": true
+   },
+   {
+    "nome": "Mês de emissão confere com a chave",
+    "ok": true
+   },
+   {
+    "nome": "Itens somam o valor total",
+    "ok": true,
+    "det": "itens somam o total (lista do leitor A, igual a do outro leitor)"
+   },
+   {
+    "nome": "Quantidade x valor unitário confere em todos os itens",
+    "ok": true,
+    "det": ""
+   },
+   {
+    "nome": "Comprador e um CNPJ cadastrado da empresa",
+    "ok": true
+   }
+  ],
+  "campos": {
+   "tipo": {
+    "valor": "NF-e",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "chave": {
+    "valor": "35260540506070000130550010000045111782204828",
+    "status": "confirmado",
+    "nota": "confirmado por chave de acesso e leitor A e leitor B"
+   },
+   "numero": {
+    "valor": "4511",
+    "status": "confirmado",
+    "nota": "confirmado por chave de acesso e regras e leitor A e leitor B"
+   },
+   "serie": {
+    "valor": "1",
+    "status": "confirmado",
+    "nota": "confirmado por chave de acesso e regras e leitor A e leitor B"
+   },
+   "data": {
+    "valor": "2026-05-09",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "emitente_doc": {
+    "valor": "40506070000130",
+    "status": "confirmado",
+    "nota": "confirmado por chave de acesso e regras e leitor A e leitor B"
+   },
+   "emitente_nome": {
+    "valor": "Plasticos Vale Embalagens Ltda",
+    "status": "confirmado",
+    "nota": "confirmado por leitor A e leitor B"
+   },
+   "comprador_doc": {
+    "valor": "73100001000181",
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B"
+   },
+   "moeda": {
+    "valor": "BRL",
+    "status": "confirmado",
+    "nota": "confirmado por leitor A e leitor B"
+   },
+   "valor_total": {
+    "valor": 7680.0,
+    "status": "confirmado",
+    "nota": "confirmado por regras e leitor A e leitor B e soma dos itens"
+   },
+   "itens": {
+    "valor": "1 item(ns)",
+    "status": "confirmado",
+    "nota": "itens somam o total (lista do leitor A, igual a do outro leitor)"
+   }
+  },
+  "s": 0.1
+ },
+ "pdf_p12.pdf": {
+  "cenario": "P12 os dois leitores de IA falharam",
+  "resultado": "problema",
+  "status": "problema",
+  "motivo": "Data de emissão não identificada",
+  "k": "1334",
+  "chave_unica": "H4c008b98387a26dbfd90bee8",
+  "duvidas": null,
+  "confianca": null,
+  "camadas": null,
+  "checagens": null,
+  "campos": {},
+  "s": 0.1
+ }
+}

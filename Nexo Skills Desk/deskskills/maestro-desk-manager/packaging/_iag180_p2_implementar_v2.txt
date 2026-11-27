@@ -1,0 +1,17 @@
+BACKUP salvo em backups\IAG-180-P2-V2-8495-20260930T074520
+BEGIN_init.response_model OK (28 campos)
+FALSE_Existe_Tipo_de_Acao confirmado no formato original (return estatico)
+Bloco 'PARSE_EmailEntrada' existia (versao de diagnostico) -> substituido pela versao definitiva
+Caminho na tree ja existia (nada a adicionar)
+PARSE_EnviarNegociacao: assunto '[rfq-CHAVE]' + replyTo no out
+HTTP_Email_Negociacao: reply-to ja presente (nada a fazer)
+TRAVA_OK: todos os 53 blocos originais continuam presentes (total agora: 53)
+TRAVA_OK: blocos alterados/adicionados -> ['PARSE_EmailEntrada', 'PARSE_EnviarNegociacao'] (dentro do escopo esperado)
+Obs: os seguintes ja estavam no formato desejado (nenhuma mudanca necessaria): ['BEGIN_init', 'HTTP_Email_Negociacao']
+TRAVA_OK: sintaxe do bloco Python novo valida (ast.parse)
+TRAVA_OK: round-trip base64(urlencode(json)) confere. len_b64=243016
+TENTATIVA 1 -> HTTP-413
+TENTATIVA 2 -> HTTP-413
+TENTATIVA 3 -> 200 (resp=8495)
+VERIFICACAO: response_model_ok=True bloco_novo_ok=True marcador_ok=True replyto_ok=True false_intacto_ok=True
+Blocos totais depois: 53

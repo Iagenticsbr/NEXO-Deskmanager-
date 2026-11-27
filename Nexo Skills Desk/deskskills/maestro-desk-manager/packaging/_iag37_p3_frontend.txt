@@ -1,0 +1,13 @@
+BACKUP salvo em backups\IAG-37-P3-8195-20261002T071310
+PASSO 1 OK: seletor 'Eu sou' + checkbox 'gestor' inseridos na topbar
+PASSO 2 OK: boot() envia chaveOperador/papel e renderiza aviso de fila do gestor
+PASSO 3 OK: funcoes carregarOperadoresSeletor/onChangeEuSou/onChangeSouGestor/renderAvisoFilaGestor adicionadas
+PASSO 4 OK: box de aviso 'fila do gestor' inserido no HTML
+PASSO 5 OK: carregarOperadoresSeletor() chamado no load inicial
+Tamanho do PARSE_Page_Html: antes=78264 depois=80322 (delta=2058)
+TRAVA_OK: nenhum bloco adicionado/removido
+TRAVA_OK: unico bloco alterado foi PARSE_Page_Html
+TRAVA_OK: node --check no JS final OK
+TRAVA_OK: round-trip base64(urlencode(json)) confere. len_b64=228836
+TENTATIVA 1 -> 200 (resp=8195)
+VERIFICACAO: seletor_ok=True onchange_ok=True carregar_ok=True

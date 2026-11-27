@@ -1,0 +1,1 @@
+BEGIN_init;BEGIN_init.PARSE_Config;BEGIN_init.PARSE_Config.IF_MiniApp;BEGIN_init.PARSE_Config.IF_MiniApp.TRUE_MiniApp;BEGIN_init.PARSE_Config.IF_MiniApp.TRUE_MiniApp.PARSE_MiniApp;BEGIN_init.PARSE_Config.IF_MiniApp.TRUE_MiniApp.PARSE_MiniApp.PARSE_External_MiniApp;BEGIN_init.PARSE_Config.IF_MiniApp.FALSE_MiniApp;BEGIN_init.PARSE_Config.IF_MiniApp.FALSE_MiniApp.PARSE_App;

@@ -1,0 +1,18 @@
+#python,resultado!
+def logica(memoria):
+ import requests, datetime
+ p = memoria.get("PARSE_EnviarNegociacao", {})
+ out = {"ok": "N", "registrado": "N"}
+ try:
+  if str(p.get("ok")) != "S":
+   return out
+  H = {"Authorization": memoria.get("PARSE_Authorization", {}).get("Authorization", ""), "Content-Type": "application/json"}
+  requests.put("https://api.desk.ms/TablesMaestro10", headers=H, json={"TTableMaestro": {"Chave": "",
+   "Campo26": p.get("rfq", ""), "Campo27": p.get("convite", ""), "Campo28": p.get("fornecedor", ""),
+   "Campo29": "negociacao", "Campo30": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+   "Campo31": p.get("detalhe_txt", "E-mail de negociacao enviado")}}, timeout=30)
+  out.update({"ok": "S", "registrado": "S"})
+ except Exception:
+  pass
+ return out
+resultado = logica(memoria)

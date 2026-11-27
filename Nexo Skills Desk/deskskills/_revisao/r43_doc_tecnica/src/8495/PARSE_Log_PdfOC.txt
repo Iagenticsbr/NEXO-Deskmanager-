@@ -1,0 +1,42 @@
+#python,resultado!
+def logica(memoria):
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid, q=""):
+  import requests
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def _put(H, tid, row):
+  import requests
+  return requests.put("https://api.desk.ms/TablesMaestro%d" % tid, headers=H, json={"TTableMaestro": row}, timeout=30)
+ def _full(row, a, b):
+  return {("Campo%d" % i): (row.get("Campo%d" % i) if row.get("Campo%d" % i) is not None else "") for i in range(a, b)}
+
+ import datetime
+ p = memoria.get("PARSE_EnviarPdfOC", {})
+ out = {"ok": "N", "registrado": "N"}
+ try:
+  if str(p.get("ok")) != "S":
+   return out
+  H = _api(memoria)
+  ck = str(p.get("chaveOCInterna", "")).strip()
+  if not ck:
+   return out
+  ocs = [x for x in _rows(H, 11) if str(x.get("Chave")) == ck]
+  if not ocs:
+   return out
+  row = _full(ocs[0], 26, 42)
+  row["Chave"] = ck
+  row["Campo35"] = "PDF Enviado ao Fornecedor"
+  row["Campo42"] = p.get("tokenAceite", "")
+  row["Campo44"] = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+  _put(H, 11, row)
+  out.update({"ok": "S", "registrado": "S"})
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

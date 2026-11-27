@@ -1,0 +1,308 @@
+{
+ "TTableCMaestro": {
+  "ID": 8441,
+  "Chave": "000005",
+  "Titulo": "Config_Alcada_RC",
+  "Kanban": "",
+  "CamposExtras": "",
+  "Anexo": "N",
+  "AnexoTmp": "N",
+  "Parquet": "",
+  "AISearch": 0,
+  "AIRetorno": 0,
+  "App": "Panel",
+  "Menu": "",
+  "KanbanJsonExemplo": "{\n\t\"Campo28\": [\n\t\t{\n\t\t\t\"Name\": \"Backlog\",\n\t\t\t\"Color\": \"#808080\"\n\t\t},\n\t\t{\n\t\t\t\"Name\": \"Doing\",\n\t\t\t\"Color\": \"#00BCD5\"\n\t\t},\n\t\t{\n\t\t\t\"Name\": \"To Do\",\n\t\t\t\"Color\": \"#8E2E56\"\n\t\t},\n\t\t{\n\t\t\t\"Name\": \"Done\",\n\t\t\t\"Color\": \"#08A045\"\n\t\t}\n\t]\n}",
+  "CEJsonExemplo": "{\n\t\"Colunas\": [\n\t\t\"Campo26\",\n\t\t\"Campo27\"\n\t],\n\t\"Filtro\": {\n\t\t\"Campo1\": [\n\t\t\t\"1\",\n\t\t\t\"equal\"\n\t\t]\n\t}\n}",
+  "CEJsonExemplo2": "{\n\t\"CampoExtra43345\": {\n\t\t\"Colunas\": [\n\t\t\"Campo26\",\n\t\t\"Campo27\"\n\t\t],\n\t\t\"Filtro\": {\n\t\t\"Campo1\": [\n\t\t\t\"1\",\n\t\t\t\"equal\"\n\t\t]\n\t\t}\n\t}\n}\n",
+  "CEJsonLegenda": "likewith\nnotlikewith\nequal\nnotequal\nstartwith\nnotstartwith\nendwith\nnotendwith\ngreaterthan\ngreaterthanorequal\nlessthan\nlessthanorequal",
+  "DispBIs": "0"
+ },
+ "TColunas": [
+  {
+   "name": "Campo26",
+   "type": "text",
+   "label": "Aprovação por Categoria - Ativo",
+   "description": "S ou N",
+   "grid": "S",
+   "import": "S",
+   "export": "S",
+   "required": "N",
+   "Ex": "0"
+  },
+  {
+   "name": "Campo27",
+   "type": "text",
+   "label": "Aprovação por Categoria - Regras (JSON)",
+   "description": "Array de {categoria, limite, aprovador}",
+   "grid": "S",
+   "import": "S",
+   "export": "S",
+   "required": "N",
+   "Ex": "0"
+  },
+  {
+   "name": "Campo28",
+   "type": "text",
+   "label": "Aprovação por Equipe - Ativo",
+   "description": "S ou N",
+   "grid": "S",
+   "import": "S",
+   "export": "S",
+   "required": "N",
+   "Ex": "0"
+  },
+  {
+   "name": "Campo29",
+   "type": "text",
+   "label": "Aprovação por Equipe - Regras (JSON)",
+   "description": "Array de {equipe, aprovador}",
+   "grid": "S",
+   "import": "S",
+   "export": "S",
+   "required": "N",
+   "Ex": "0"
+  },
+  {
+   "name": "Campo30",
+   "type": "text",
+   "label": "Auto-aprovação - Ativo",
+   "description": "S ou N",
+   "grid": "S",
+   "import": "S",
+   "export": "S",
+   "required": "N",
+   "Ex": "0"
+  },
+  {
+   "name": "Campo1",
+   "type": "number",
+   "label": "Auto-aprovação - Valor Limite",
+   "description": "",
+   "grid": "S",
+   "import": "S",
+   "export": "S",
+   "required": "N",
+   "Ex": "0"
+  },
+  {
+   "name": "Campo31",
+   "type": "text",
+   "label": "Auto-aprovação - Categorias Elegíveis (JSON)",
+   "description": "Array de strings",
+   "grid": "S",
+   "import": "S",
+   "export": "S",
+   "required": "N",
+   "Ex": "0"
+  },
+  {
+   "name": "Campo32",
+   "type": "text",
+   "label": "Responsáveis por Aprovação (JSON)",
+   "description": "Array de {nome, cargo, vinculo, alcada, escalar}",
+   "grid": "S",
+   "import": "S",
+   "export": "S",
+   "required": "N",
+   "Ex": "0"
+  },
+  {
+   "name": "Campo33",
+   "type": "text",
+   "label": "Escalonamento por Valor - Ativo",
+   "description": "S ou N",
+   "grid": "S",
+   "import": "S",
+   "export": "S",
+   "required": "N",
+   "Ex": "0"
+  },
+  {
+   "name": "Campo2",
+   "type": "number",
+   "label": "Escalonamento - Valor Mínimo",
+   "description": "",
+   "grid": "S",
+   "import": "S",
+   "export": "S",
+   "required": "N",
+   "Ex": "0"
+  },
+  {
+   "name": "Campo3",
+   "type": "number",
+   "label": "Escalonamento - Valor Máximo",
+   "description": "",
+   "grid": "S",
+   "import": "S",
+   "export": "S",
+   "required": "N",
+   "Ex": "0"
+  },
+  {
+   "name": "Campo34",
+   "type": "text",
+   "label": "Notificação por Email - Ativo",
+   "description": "S ou N",
+   "grid": "S",
+   "import": "S",
+   "export": "S",
+   "required": "N",
+   "Ex": "0"
+  },
+  {
+   "name": "Campo35",
+   "type": "text",
+   "label": "SMTP Host",
+   "description": "",
+   "grid": "S",
+   "import": "S",
+   "export": "S",
+   "required": "N",
+   "Ex": "0"
+  },
+  {
+   "name": "Campo4",
+   "type": "number",
+   "label": "SMTP Porta",
+   "description": "",
+   "grid": "S",
+   "import": "S",
+   "export": "S",
+   "required": "N",
+   "Ex": "0"
+  },
+  {
+   "name": "Campo36",
+   "type": "text",
+   "label": "SMTP Segurança",
+   "description": "TLS, SSL ou Nenhum",
+   "grid": "S",
+   "import": "S",
+   "export": "S",
+   "required": "N",
+   "Ex": "0"
+  },
+  {
+   "name": "Campo37",
+   "type": "text",
+   "label": "SMTP Usuário",
+   "description": "",
+   "grid": "S",
+   "import": "S",
+   "export": "S",
+   "required": "N",
+   "Ex": "0"
+  },
+  {
+   "name": "Campo38",
+   "type": "text",
+   "label": "SMTP Senha",
+   "description": "",
+   "grid": "S",
+   "import": "S",
+   "export": "S",
+   "required": "N",
+   "Ex": "0"
+  },
+  {
+   "name": "Campo39",
+   "type": "text",
+   "label": "SMTP Remetente",
+   "description": "",
+   "grid": "S",
+   "import": "S",
+   "export": "S",
+   "required": "N",
+   "Ex": "0"
+  },
+  {
+   "name": "Campo40",
+   "type": "text",
+   "label": "Notificar RC Cancelada",
+   "description": "S ou N",
+   "grid": "S",
+   "import": "S",
+   "export": "S",
+   "required": "N",
+   "Ex": "0"
+  },
+  {
+   "name": "Campo41",
+   "type": "text",
+   "label": "Notificar RC Devolvida",
+   "description": "S ou N",
+   "grid": "S",
+   "import": "S",
+   "export": "S",
+   "required": "N",
+   "Ex": "0"
+  },
+  {
+   "name": "Campo42",
+   "type": "text",
+   "label": "Auto-aprovacao Valor Limite (R$)",
+   "description": "valor em reais, formato 9999.99",
+   "grid": "S",
+   "import": "S",
+   "export": "S",
+   "required": "N",
+   "Ex": "0"
+  },
+  {
+   "name": "Campo43",
+   "type": "text",
+   "label": "Escalonamento Valor Minimo (R$)",
+   "description": "valor em reais, formato 9999.99",
+   "grid": "S",
+   "import": "S",
+   "export": "S",
+   "required": "N",
+   "Ex": "0"
+  },
+  {
+   "name": "Campo44",
+   "type": "text",
+   "label": "Escalonamento Valor Maximo (R$)",
+   "description": "valor em reais, formato 9999.99",
+   "grid": "S",
+   "import": "S",
+   "export": "S",
+   "required": "N",
+   "Ex": "0"
+  }
+ ],
+ "TPerms": [
+  {
+   "CodPerfil": "[{\"4\":\"Administradores\"}]",
+   "criar": "S",
+   "editar": "S",
+   "excluir": "S",
+   "exportar": "S",
+   "tipoview": "0",
+   "operador": "",
+   "Ex": "0"
+  },
+  {
+   "CodPerfil": "[{\"5\":\"Gerente\"}]",
+   "criar": "S",
+   "editar": "S",
+   "excluir": "S",
+   "exportar": "S",
+   "tipoview": "0",
+   "operador": "",
+   "Ex": "0"
+  },
+  {
+   "CodPerfil": "[{\"6\":\"Operador - Basico\"}]",
+   "criar": "S",
+   "editar": "S",
+   "excluir": "S",
+   "exportar": "S",
+   "tipoview": "0",
+   "operador": "",
+   "Ex": "0"
+  }
+ ]
+}

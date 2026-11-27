@@ -1,0 +1,2 @@
+tempo: 99.9s
+{"ok": "S", "erro": "", "compradores_json": "[]", "categorias_json": "[\"Administrativo e Escritorio\", \"Compras - Material - Brinde/Doa\u00e7\u00e3o\", \"Facilities e Infraestrutura\", \"LOG-EMBALAGEM\", \"MRO-FIXACAO\", \"Marketing e Eventos\", \"TI e Tecnologia\", \"TI-HARDWARE\"]", "grupos_json

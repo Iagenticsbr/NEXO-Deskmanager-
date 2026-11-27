@@ -1,0 +1,6 @@
+BACKUP salvo em backups\IAG46-P4-8474-20260930T163620
+TRAVA_OK: sintaxe Python valida
+TRAVA_OK: apenas PARSE_Carregar mudou
+FLUXO_B64 121100 ROUNDTRIP_OK
+TENTATIVA 1 -> 200 (resp=8474)
+VERIFICACAO: fix_presente=True

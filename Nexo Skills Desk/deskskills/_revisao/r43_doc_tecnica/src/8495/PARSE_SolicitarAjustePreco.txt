@@ -1,0 +1,183 @@
+#python,resultado!
+def logica(memoria):
+ def _api(memoria):
+  t = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+  return {"Authorization": t, "Content-Type": "application/json"}
+ def _rows(H, tid, q=""):
+  import requests
+  r = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=30)
+  try:
+   return (r.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def _put(H, tid, row):
+  import requests
+  return requests.put("https://api.desk.ms/TablesMaestro%d" % tid, headers=H, json={"TTableMaestro": row}, timeout=30)
+ def _pacote(rfq):
+  import re as _re
+  m = _re.match(r"^(RFQ-.+)-(\d{2})$", str(rfq or ""))
+  return m.group(1) if m else str(rfq or "")
+ def _preco(p):
+  try:
+   v = str(p.get("Campo34") or "").replace(",", ".")
+   if v:
+    return float(v)
+   return float(p.get("Campo1") or 0) / 100.0
+  except Exception:
+   return 0.0
+ def _int(v, d=0):
+  try:
+   return int(float(str(v).replace(",", ".")))
+  except Exception:
+   return d
+ def _flt(v, d=0.0):
+  try:
+   return float(str(v).replace(",", "."))
+  except Exception:
+   return d
+ def _linhas_pacote(H, pacote):
+  rows = [x for x in _rows(H, 26, pacote) if str(x.get("Campo27", "")).startswith(pacote + "-") or str(x.get("Campo27", "")) == pacote]
+  rows.sort(key=lambda x: str(x.get("Campo27", "")))
+  return rows
+ def _props_pacote(H, pacote):
+  out = []
+  for x in _rows(H, 7, pacote):
+   c26 = str(x.get("Campo26", ""))
+   if c26 == pacote or c26.startswith(pacote + "-"):
+    out.append(x)
+  return out
+ def _convs_pacote(H, pacote):
+  out = []
+  for x in _rows(H, 6, pacote):
+   c26 = str(x.get("Campo26", ""))
+   if c26 == pacote or c26.startswith(pacote + "-"):
+    out.append(x)
+  return out
+ def _cfg(H, pacote):
+  import json as _j
+  def _snap(_sn):
+   return {"email_envio": _sn.get("email_envio", ""), "prazo_max_entrega": _sn.get("prazo_max_entrega", ""),
+    "prazos_pagamento_aceitos": _sn.get("prazos_pagamento_aceitos", ""), "instrucoes_mapa": _sn.get("instrucoes_mapa", ""),
+    "regras_aceite": _sn.get("regras_aceite", "")}
+  try:
+   for _s in _rows(H, 25):
+    c26 = str(_s.get("Campo26", ""))
+    if c26 == pacote or c26.startswith(pacote):
+     return _snap(_j.loads(_s.get("Campo27") or "{}"))
+  except Exception:
+   pass
+  rows = _rows(H, 8)
+  r0 = rows[0] if rows else {}
+  return {"email_envio": r0.get("Campo26", ""), "prazo_max_entrega": r0.get("Campo9", ""),
+   "prazos_pagamento_aceitos": r0.get("Campo30", ""), "instrucoes_mapa": r0.get("Campo29", ""),
+   "regras_aceite": r0.get("Campo31", "")}
+ def _smtp(H, email_envio):
+  rows = _rows(H, 4)
+  alvo = rows[0] if rows else {}
+  idu = str(email_envio or "").strip()
+  for x in rows:
+   if idu and str(x.get("Campo26") or "").strip() == idu:
+    alvo = x
+    break
+  return {"host": alvo.get("Campo27", ""), "senha": alvo.get("Campo28", ""), "user": alvo.get("Campo29", ""),
+   "from": alvo.get("Campo30", ""), "porta": str(alvo.get("Campo1", "") or "587")}
+ def _ev_sel(H, pacote):
+  """Ultimo evento de selecao (JSON) por pacote; None se nao houver."""
+  import json as _j
+  chave = "SELECAO:" + pacote
+  evs = [x for x in _rows(H, 21, chave) if str(x.get("Campo26")) == chave and str(x.get("Campo27")) in ("SelecaoSalva", "SelecaoConcluida")]
+  evs.sort(key=lambda x: (str(x.get("Campo29", "")), _int(x.get("Chave"), 0)))
+  if not evs:
+   return None, []
+  ult = evs[-1]
+  try:
+   return _j.loads(ult.get("Campo31") or "{}"), evs
+  except Exception:
+   return None, evs
+
+ import json, datetime, smtplib, html as htmlmod
+ from email.mime.text import MIMEText
+ from email.mime.multipart import MIMEMultipart
+ b = memoria.get("BEGIN_init", {})
+ H = _api(memoria)
+ out = {"ok": "N", "erro": "", "email_enviado": "N"}
+ try:
+  rfq = str(b.get("chaveRFQ", "")).strip()
+  cp = str(b.get("chaveProposta", "")).strip()
+  preco_neg = _flt(b.get("precoNegociado"), 0)
+  motivo = str(b.get("motivo", "")).strip()
+  autor = str(b.get("autor", "") or b.get("por", "")).strip() or "Comprador"
+  if not (rfq and cp and preco_neg > 0):
+   out["erro"] = "chaveRFQ, chaveProposta e precoNegociado (>0) sao obrigatorios"
+   return out
+  pacote = _pacote(rfq)
+  props = _props_pacote(H, pacote)
+  alvo = [p for p in props if str(p.get("Chave")) == cp]
+  if not alvo:
+   out["erro"] = "Proposta nao encontrada neste pacote"
+   return out
+  p = alvo[0]
+  preco_orig = _preco(p)
+  forn = p.get("Campo28", "")
+  cod_linha = str(p.get("Campo26", ""))
+  status_antes = p.get("Campo33", "")
+  agora = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+  # Registra o pedido de ajuste como evento (NAO altera a proposta — status preservado)
+  payload = {"pacote": pacote, "linha": cod_linha, "chave_proposta": cp, "fornecedor": forn,
+   "preco_original": round(preco_orig, 2), "preco_negociado": round(preco_neg, 2),
+   "economia": round(preco_orig - preco_neg, 2), "motivo": motivo, "autor": autor, "data": agora,
+   "status_proposta_preservado": status_antes}
+  _put(H, 21, {"Chave": "", "Campo26": "AJUSTEPRECO:" + pacote, "Campo27": "AjustePrecoSolicitado",
+   "Campo28": autor, "Campo29": agora, "Campo30": motivo[:200],
+   "Campo31": json.dumps(payload, ensure_ascii=False)})
+  _put(H, 10, {"Chave": "", "Campo26": cod_linha, "Campo27": cp, "Campo28": forn,
+   "Campo29": "negociacao", "Campo30": agora,
+   "Campo31": "Ajuste de preco solicitado a %s: %.2f -> %.2f%s" % (forn, preco_orig, preco_neg, (" (%s)" % motivo if motivo else ""))})
+  # Notifica o fornecedor por e-mail (SMTP/template da RFQ quando disponivel) — best-effort
+  try:
+   convs = [c for c in _convs_pacote(H, pacote) if str(c.get("Chave")) == str(p.get("Campo27"))]
+   if not convs:
+    convs = [c for c in _convs_pacote(H, pacote) if str(c.get("Campo31", "")).strip() == str(forn).strip()]
+   destino = convs[0].get("Campo32", "") if convs else ""
+   cfg = _cfg(H, pacote)
+   s = _smtp(H, cfg.get("email_envio"))
+   if destino and s["host"] and s["user"] and s["senha"]:
+    corpo = ("<!DOCTYPE html><html><body style='margin:0;background:#EEF2FB;font-family:Arial,sans-serif;padding:22px;'>"
+     "<div style='max-width:560px;margin:auto;background:#fff;border-radius:12px;overflow:hidden;'>"
+     "<div style='background:#060E28;padding:18px 26px;'><h2 style='color:#fff;margin:0;font-size:18px;'>Solicitacao de ajuste de preco — " + htmlmod.escape(cod_linha) + "</h2>"
+     "<p style='color:#0237FF;margin:4px 0 0;font-size:12px;'><b>Central de Compras - IAgentics</b></p></div>"
+     "<div style='padding:22px 26px;color:#333;font-size:14px;'><p>Ola, <b>" + htmlmod.escape(str(forn)) + "</b>!</p>"
+     "<p>Gostariamos de negociar o preco da sua proposta para esta cotacao.</p>"
+     "<p>Preco atual: <b>R$ " + ("%.2f" % preco_orig) + "</b><br>Preco pretendido: <b>R$ " + ("%.2f" % preco_neg) + "</b></p>"
+     + ("<p><b>Motivo:</b> " + htmlmod.escape(motivo) + "</p>" if motivo else "")
+     + "<p style='margin-top:16px;padding:12px 14px;background:#F7F9FE;border-radius:8px;font-size:13px;'>Para responder, basta responder a este e-mail. Sua proposta atual permanece registrada e valida.</p>"
+     "</div></div></body></html>")
+    msg = MIMEMultipart("alternative")
+    msg["Subject"] = "[rfq-" + cod_linha + "] Solicitacao de ajuste de preco"
+    msg["From"] = s["from"] or s["user"]
+    msg["To"] = destino
+    msg.attach(MIMEText(corpo, "html", "utf-8"))
+    porta = _int(s["porta"], 587)
+    if porta == 465:
+     srv = smtplib.SMTP_SSL(s["host"], porta, timeout=30)
+    else:
+     srv = smtplib.SMTP(s["host"], porta, timeout=30)
+     srv.starttls()
+    srv.login(s["user"], s["senha"])
+    srv.sendmail(s["from"] or s["user"], [destino], msg.as_string())
+    srv.quit()
+    out["email_enviado"] = "S"
+   else:
+    out["email_enviado"] = "SEM_SMTP"
+  except Exception as e:
+   out["email_enviado"] = "ERRO"
+   out["email_erro"] = str(e)[:120]
+  # Confirma que a proposta nao mudou de status
+  pos = [x for x in _props_pacote(H, pacote) if str(x.get("Chave")) == cp]
+  out["status_proposta"] = pos[0].get("Campo33", "") if pos else status_antes
+  out.update({"ok": "S", "fornecedor": forn, "preco_original": round(preco_orig, 2),
+   "preco_negociado": round(preco_neg, 2), "economia": round(preco_orig - preco_neg, 2)})
+ except Exception as e:
+  out["erro"] = str(e)[:200]
+ return out
+resultado = logica(memoria)

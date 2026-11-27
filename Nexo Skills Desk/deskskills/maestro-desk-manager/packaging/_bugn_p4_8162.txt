@@ -1,0 +1,7 @@
+BACKUP salvo em backups\BUGN-P4-8162-20260930T152414
+TRAVA_OK: sintaxe Python valida
+TRAVA_OK: apenas PARSE_Aprovar_RC mudou
+FLUXO_B64 198988 ROUNDTRIP_OK
+TENTATIVA 1 -> HTTP-413
+TENTATIVA 2 -> 200 (resp=8162)
+VERIFICACAO: marcador_presente=True

@@ -1,0 +1,11 @@
+{
+ "chave": "000005",
+ "nome": "CRON_nexospend_auth",
+ "tipo": 2,
+ "request": "{\r\n    \"method\": \"POST\",\r\n    \"header\": [\r\n        {\r\n            \"key\": \"Authorization\",\r\n            \"value\": \"***\"\r\n        },\r\n        {\r\n            \"key\": \"Content-Type\",\r\n            \"value\": \"application/json\"\r\n        },\r\n        {\r\n            \"key\": \"JsonPath\",\r\n            \"value\": \"true\"\r\n        }\r\n    ],\r\n    \"body\": {\r\n        \"PublicKey\": \"***\"\r\n    },\r\n    \"url\": \"<webhook do Maestro>\"\r\n}",
+ "agenda": {
+  "Ativar": "S",
+  "TimeZone": "America/Sao_Paulo",
+  "Timer": "? * ? ? ? ?"
+ }
+}

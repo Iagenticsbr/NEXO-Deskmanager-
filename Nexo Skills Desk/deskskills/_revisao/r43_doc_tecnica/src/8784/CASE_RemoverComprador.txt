@@ -1,0 +1,4 @@
+{
+ "name": "CASE_RemoverComprador",
+ "statement": "{{BEGIN_init.acao}}=\"RemoverComprador\""
+}

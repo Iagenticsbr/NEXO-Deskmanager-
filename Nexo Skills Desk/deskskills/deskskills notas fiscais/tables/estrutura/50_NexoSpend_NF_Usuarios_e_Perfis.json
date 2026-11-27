@@ -1,0 +1,47 @@
+{
+ "tid": 50,
+ "titulo": "NexoSpend NF - Usuarios e Perfis",
+ "colunas": [
+  {
+   "campo": "Campo26",
+   "rotulo": "operador_cod",
+   "descricao": "codigo do operador no Desk"
+  },
+  {
+   "campo": "Campo27",
+   "rotulo": "nome",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo28",
+   "rotulo": "email",
+   "descricao": ""
+  },
+  {
+   "campo": "Campo29",
+   "rotulo": "perfis",
+   "descricao": "JSON: gestor, analista, comprador, fiscal, admin"
+  },
+  {
+   "campo": "Campo30",
+   "rotulo": "categorias",
+   "descricao": "JSON: categorias do comprador"
+  },
+  {
+   "campo": "Campo31",
+   "rotulo": "ativo",
+   "descricao": "S/N"
+  },
+  {
+   "campo": "Campo32",
+   "rotulo": "avisos_json",
+   "descricao": "preferencias de aviso"
+  },
+  {
+   "campo": "Campo33",
+   "rotulo": "criado_em",
+   "descricao": ""
+  }
+ ],
+ "registros": 1
+}

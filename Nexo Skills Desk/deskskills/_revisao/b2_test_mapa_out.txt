@@ -1,0 +1,33 @@
+
+===== MapaMatriz RFQ-4B92BC3119774040-01 =====
+pacote: RFQ-4B92BC3119774040 | encerrada: True | fornecedores: ['Rodrigo Alves da Costa', 'Acessorios Prime Ltda']
+itens: 3
+  LINHA RFQ-4B92BC3119774040-01 | Notebook corporativo - HP EliteBook i7 32GB qtd 1 | melhor_preco: Rodrigo Alves da Costa | melhor_prazo: Rodrigo Alves da Costa | cotados: 1 | forn_unico: True | ult_compra: None
+      Rodrigo Alves da Costa pu=110.0 tot=110.0 prazo=10 cond=30 dias cf_prazo=True cf_pag=True neg=100.0
+      Acessorios Prime Ltda -- sem cotacao (parcial)
+  LINHA RFQ-4B92BC3119774040-02 | Periférico de TI - mouse qtd 1 | melhor_preco: None | melhor_prazo: None | cotados: 0 | forn_unico: False | ult_compra: None
+      Rodrigo Alves da Costa -- sem cotacao (parcial)
+      Acessorios Prime Ltda -- sem cotacao (parcial)
+  LINHA RFQ-4B92BC3119774040-03 | Periférico de TI - teclado qtd 1 | melhor_preco: None | melhor_prazo: None | cotados: 0 | forn_unico: False | ult_compra: None
+      Rodrigo Alves da Costa -- sem cotacao (parcial)
+      Acessorios Prime Ltda -- sem cotacao (parcial)
+total_por_fornecedor: {'Rodrigo Alves da Costa': 110.0}
+insights fonte: ia | resumo: Apenas o item 'Notebook corporativo' possui cotação válida. Os itens de periféricos (mouse e teclado) não apresentaram propostas, impossibilitando a análise de custo ou prazo para esses artigos. A rec
+  por_linha: [{"item": "Notebook corporativo - HP EliteBook i7 32GB", "recomendado": "Rodrigo Alves da Costa", "preco_unit": 110.0, "motivo": "Menor preco cotado para a linha (fornecedor unico)"}]
+  outliers: ["Preço unitário de R$ 110,00 para Notebook Corporativo HP EliteBook i7 32GB está drasticamente abaixo do valor de mercado (geralmente acima de R$ 5.000,00), sugerindo erro de registro ou má fé."]
+  riscos: ["Linha 'Notebook corporativo - HP EliteBook i7 32GB' tem apenas 1 fornecedor cotando (risco de dependencia).", "Risco de Fornecimento: Ausência total de cotações para os itens 'mouse' e 'teclado', impedindo a conclusão do ciclo de compras.", "Risco de Fraude/Erro Crítico: O preço irrealista do notebook exige validação imediata antes de qualquer emissão de pedido, sob pena de entrega inexistente ou produto adulterado.", "Risco de Dependência Única: Apenas um fornecedor cotou o notebook, eliminando a capacidade de negociação competitiva ou backup em caso de falha."]
+  combinacao_ia: [{"item": "Notebook corporativo - HP EliteBook i7 32GB", "fornecedor": "Rodrigo Alves da Costa", "motivo": "Única cotação recebida; preço de R$ 110,00 é considerado outlier negativo extremo (provável erro de digitação ou fraude), mas sem alternativas comparáveis no sistema."}]
+GetSelecao: {"ok": "S", "erro": "", "selecao_json": "{\"pacote\": \"RFQ-4B92BC3119774040\", \"selecao\": null, \"estado\": \"nenhuma\"}"}
+
+===== MapaMatriz RFQ-37DC65F6175B46D0-01 =====
+pacote: RFQ-37DC65F6175B46D0 | encerrada: False | fornecedores: ['Rodrigo Alves da Costa']
+itens: 1
+  LINHA RFQ-37DC65F6175B46D0-01 | Caneta Bic qtd 50 | melhor_preco: Rodrigo Alves da Costa | melhor_prazo: Rodrigo Alves da Costa | cotados: 1 | forn_unico: True | ult_compra: None
+      Rodrigo Alves da Costa pu=10.0 tot=500.0 prazo=60 cond=30 dias cf_prazo=True cf_pag=True neg=None
+total_por_fornecedor: {'Rodrigo Alves da Costa': 500.0}
+insights fonte: ia | resumo: Avaliação realizada para o item 'Caneta Bic' com uma única cotação disponível. A seleção é obrigatória devido à falta de concorrência, mas apresenta risco elevado de prazo de entrega excessivo.
+  por_linha: [{"item": "Caneta Bic", "recomendado": "Rodrigo Alves da Costa", "preco_unit": 10.0, "motivo": "Menor preco cotado para a linha (fornecedor unico)"}]
+  outliers: ["Preço unitário de R$ 10,00 por caneta pode ser considerado alto dependendo do modelo específico (Bic Cristal comum costuma ser significativamente mais barato em compras de 50 unidades), sugerindo poss"]
+  riscos: ["Linha 'Caneta Bic' tem apenas 1 fornecedor cotando (risco de dependencia).", "Fornecedor único: Ausência total de concorrência impede negociação de preço e aumenta dependência estratégica.", "Prazo crítico: Entrega em 60 dias é extremamente longa para itens de consumo imediato como canetas, podendo causar ruptura de estoque operacional.", "Condição comercial: Prazo de pagamento de 30 dias combinado com prazo de entrega de 60 dias gera um ciclo de caixa muito longo se houver necessidade de reposição rápida."]
+  combinacao_ia: [{"item": "Caneta Bic", "fornecedor": "Rodrigo Alves da Costa", "motivo": "Única fonte disponível; preço unitário de R$ 10,00 e condição de pagamento de 30 dias aceitos."}]
+GetSelecao: {"ok": "S", "erro": "", "selecao_json": "{\"pacote\": \"RFQ-37DC65F6175B46D0\", \"selecao\": null, \"estado\": \"nenhuma\"}"}

@@ -1,0 +1,59 @@
+[
+ {
+  "tipo": "Invoice",
+  "numero": "INV-2026-001",
+  "data": "2026-10-11",
+  "fornecedor_doc": "",
+  "fornecedor_nome": "Global Molds Inc",
+  "pais": "Estados Unidos",
+  "moeda": "USD",
+  "comprador_doc": "73100001000181",
+  "itens": [
+   {
+    "descricao": "Injection mold maintenance service",
+    "quantidade": 1,
+    "unidade": "SV",
+    "valor_total": 2500,
+    "servico": "1401"
+   }
+  ]
+ },
+ {
+  "tipo": "Invoice",
+  "numero": "INV-2026-002",
+  "data": "2026-06-11",
+  "fornecedor_doc": "",
+  "fornecedor_nome": "Global Molds Inc",
+  "pais": "Estados Unidos",
+  "moeda": "USD",
+  "comprador_doc": "73100001000181",
+  "itens": [
+   {
+    "descricao": "Injection mold maintenance service",
+    "quantidade": 1,
+    "unidade": "SV",
+    "valor_total": 2600,
+    "servico": "1401"
+   }
+  ]
+ },
+ {
+  "tipo": "Invoice",
+  "numero": "INV-2026-003",
+  "data": "2026-02-11",
+  "fornecedor_doc": "",
+  "fornecedor_nome": "Global Molds Inc",
+  "pais": "Estados Unidos",
+  "moeda": "USD",
+  "comprador_doc": "73100001000181",
+  "itens": [
+   {
+    "descricao": "Injection mold maintenance service",
+    "quantidade": 1,
+    "unidade": "SV",
+    "valor_total": 2700,
+    "servico": "1401"
+   }
+  ]
+ }
+]

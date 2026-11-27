@@ -1,0 +1,163 @@
+#python,resultado!
+def logica(memoria):
+ import requests, json, base64, hmac, hashlib, html, time, datetime
+ b = memoria.get("BEGIN_init", {})
+ token = memoria.get("PARSE_Authorization", {}).get("Authorization", "")
+ H = {"Authorization": token, "Content-Type": "application/json"}
+ SEG = "{{CST_PORTAL_SECRET}}"
+ WEBHOOK = "https://ue2pct2dnqdukbie6pcbshugcq0pkxcf.lambda-url.us-east-1.on.aws/?token=iagentics.8474.St5e7xQ2PvihMaMcXGsuZEWIzZwtd6ghPJjs9BSHRFUcb6zad3KyyXNl7qvRrWTA"
+ def esc(v):
+  return html.escape(str(v if v is not None else ""), quote=True)
+ def rows(tid, q=""):
+  try:
+   rr = requests.post("https://api.desk.ms/TablesMaestro%d/lista" % tid, headers=H, json={"Pesquisa": q, "Ativo": "1"}, timeout=30)
+   return (rr.json() or {}).get("root") or []
+  except Exception:
+   return []
+ def envelope(conteudo):
+  return {"type": "text/html", "base64": base64.b64encode(conteudo.encode("utf-8")).decode("ascii")}
+ def pagina(corpo):
+  return ("<!DOCTYPE html><html lang='pt-BR'><head><meta charset='UTF-8'>"
+   "<meta name='viewport' content='width=device-width, initial-scale=1.0'><title>Minhas Cotações</title><style>"
+   ":root{--esc:#060E28;--azul:#0062FF;--cinza:#EEF2FB;--mut:#4A5565;--line:rgba(6,14,40,.12);--ok:#009B3A;--oksf:#E4F3EA;--warn:#C98A00;--warnsf:#FAF0D6;--err:#E5484D;--errsf:#FDEBEC}"
+   "*{box-sizing:border-box;margin:0;padding:0}"
+   "body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--cinza);color:var(--esc);font-size:14px;padding:18px}"
+   ".wrap{max-width:820px;margin:auto}"
+   ".hero{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px 22px;margin-bottom:16px}"
+   ".hero h1{font-size:20px;margin-bottom:4px}.hero p{color:var(--mut);font-size:13px;overflow-wrap:anywhere}"
+   ".card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;margin-bottom:14px}"
+   ".card.resp{border-color:var(--ok)}"
+   ".ch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;min-width:0}"
+   ".code{font-weight:700;min-width:0;overflow-wrap:anywhere}"
+   ".chip{padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:600;background:var(--cinza);color:var(--mut);white-space:nowrap}"
+   ".chip.ok{background:var(--oksf);color:var(--ok)}.chip.warn{background:var(--warnsf);color:var(--warn)}"
+   "dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:9px;margin:10px 0 4px}"
+   "dl div{background:var(--cinza);border-radius:9px;padding:8px 11px}"
+   "dt{color:var(--mut);font-size:10.5px;text-transform:uppercase;letter-spacing:.4px}"
+   "dd{font-weight:600;margin-top:2px;word-break:break-word}"
+   "label{display:block;font-size:12px;color:var(--mut);font-weight:600;margin:11px 0 4px}"
+   "input,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-family:inherit;background:#fff}"
+   "textarea{min-height:62px;resize:vertical}"
+   "input:focus,textarea:focus{outline:2px solid var(--azul);border-color:transparent}"
+   ".g2{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}@media(max-width:560px){.g2{grid-template-columns:1fr}}"
+   "button{background:var(--azul);color:#fff;border:0;border-radius:8px;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer;margin-top:14px}"
+   "button.sec{background:#fff;color:var(--azul);border:1px solid var(--azul)}"
+   "button:disabled{opacity:.55;cursor:default}"
+   ".msg{margin-top:11px;padding:10px 13px;border-radius:8px;font-size:13.5px;display:none}"
+   ".msg.err{display:block;background:var(--errsf);color:var(--err)}.msg.ok{display:block;background:var(--oksf);color:var(--ok)}"
+   ".form{display:none;border-top:1px solid var(--line);margin-top:12px;padding-top:6px}.form.aberto{display:block}"
+   ".vazio{text-align:center;color:var(--mut);padding:26px 10px}"
+   ".hint{font-size:11.5px;color:var(--mut);margin-top:3px}"
+   "</style></head><body><div class='wrap'>" + corpo + "</div></body></html>")
+ try:
+  uid = str(b.get("usuario_cod", "")).strip()
+  cid = str(b.get("cliente_cod", "")).strip()
+  if not uid:
+   return envelope(pagina("<div class='hero'><h1>Minhas Cotações</h1><p>Este conteúdo deve ser acessado pelo Portal do Solicitante.</p></div>"))
+  nome_user = ""
+  email_user = ""
+  try:
+   du = requests.post("https://api.desk.ms/Usuarios", headers=H, json={"Chave": uid}, timeout=30).json()
+   u = du.get("TUsuario") or du.get("TCliente") or {}
+   nome_user = (str(u.get("Nome", "")).strip() + " " + str(u.get("Sobrenome", "")).strip()).strip()
+   email_user = str(u.get("Email", "")).strip().lower()
+   if not cid:
+    cid = str(u.get("CodCliente") or u.get("CodigoCliente") or "").strip()
+  except Exception:
+   pass
+  convites = []
+  for c in rows(6):
+   mesmo_cliente = cid and str(c.get("Campo29", "")).strip() == cid
+   mesmo_email = email_user and str(c.get("Campo32", "")).strip().lower() == email_user
+   if mesmo_cliente or mesmo_email:
+    convites.append(c)
+  exp = int(time.time()) + 1800
+  base_msg = uid + "|" + cid + "|" + str(exp)
+  assin = hmac.new(SEG.encode("utf-8"), base_msg.encode("utf-8"), hashlib.sha256).hexdigest()
+  sessao = base64.urlsafe_b64encode((base_msg + "|" + assin).encode("utf-8")).decode("ascii")
+  cfg_rows = rows(8)
+  cfg = cfg_rows[0] if cfg_rows else {}
+  try:
+   dias = int(float(cfg.get("Campo1") or 7))
+  except Exception:
+   dias = 7
+  rfqs = {}
+  for q in rows(3):
+   rfqs[str(q.get("Campo27", ""))] = q
+  props = {}
+  for p in rows(7):
+   props[str(p.get("Campo27", ""))] = p
+  blocos = []
+  pend = 0
+  for c in convites:
+   ck = str(c.get("Chave"))
+   rfq = str(c.get("Campo26", ""))
+   q = rfqs.get(rfq, {})
+   p = props.get(ck)
+   respondida = p is not None
+   if not respondida:
+    pend += 1
+   prazo_txt = "-"
+   dt = str(c.get("Campo36", ""))[:10]
+   if dt:
+    try:
+     prazo_txt = (datetime.datetime.strptime(dt, "%Y-%m-%d") + datetime.timedelta(days=dias)).strftime("%d/%m/%Y")
+    except Exception:
+     prazo_txt = "-"
+   chip = ("<span class='chip ok'>Proposta enviada</span>" if respondida else "<span class='chip warn'>Aguardando sua proposta</span>")
+   preco_v = esc((p or {}).get("Campo34") or "")
+   prazo_v = esc((p or {}).get("Campo29") or "")
+   cond_v = esc((p or {}).get("Campo30") or "")
+   obs_v = esc((p or {}).get("Campo31") or "")
+   rotulo_btn = "Atualizar proposta" if respondida else "Enviar proposta"
+   blocos.append(
+    "<div class='card" + (" resp" if respondida else "") + "'>"
+    "<div class='ch'><span class='code'>" + esc(rfq) + "</span>" + chip + "</div>"
+    "<dl><div><dt>Item</dt><dd>" + esc(q.get("Campo28", "-")) + "</dd></div>"
+    "<div><dt>Quantidade</dt><dd>" + esc(q.get("Campo29", "-")) + "</dd></div>"
+    "<div><dt>Necessário até</dt><dd>" + esc(q.get("Campo36", "-")) + "</dd></div>"
+    "<div><dt>Responder até</dt><dd>" + prazo_txt + "</dd></div></dl>"
+    "<button class='sec' type='button' onclick=\"abrir('" + ck + "')\">" + ("Ver / atualizar proposta" if respondida else "Responder cotação") + "</button>"
+    "<div class='form' id='f_" + ck + "'>"
+    "<div class='g2'><div><label>Preço total (R$)</label><input type='number' min='0.01' step='0.01' id='p_" + ck + "' value='" + preco_v + "'></div>"
+    "<div><label>Prazo de entrega (dias)</label><input type='number' min='1' step='1' id='z_" + ck + "' value='" + prazo_v + "'></div></div>"
+    "<label>Condição de pagamento</label><input type='text' maxlength='120' id='c_" + ck + "' value='" + cond_v + "'>"
+    "<label>Observações (opcional)</label><textarea maxlength='800' id='o_" + ck + "'>" + obs_v + "</textarea>"
+    "<label>Anexo da cotação (opcional, até 3 MB)</label><input type='file' id='a_" + ck + "' accept='.pdf,.png,.jpg,.jpeg,.xlsx,.xls,.doc,.docx'>"
+    "<div class='hint'>Formatos aceitos: PDF, imagem, planilha ou documento.</div>"
+    "<button type='button' id='b_" + ck + "' onclick=\"enviar('" + ck + "')\">" + rotulo_btn + "</button>"
+    "<div class='msg' id='m_" + ck + "'></div>"
+    "</div></div>")
+  if not blocos:
+   corpo_lista = ("<div class='card'><div class='vazio'>Nenhuma cotação atribuída a você neste momento.<br>"
+    "Quando a equipe de compras enviar um convite, ele aparece aqui e também no seu e-mail.</div></div>")
+  else:
+   corpo_lista = "".join(blocos)
+  hero = ("<div class='hero'><h1>Minhas Cotações</h1><p>Olá" + (", <b>" + esc(nome_user) + "</b>" if nome_user else "") +
+   ". Aqui estão as solicitações de cotação (RFQ) enviadas para você" +
+   (" — <b>" + str(pend) + "</b> aguardando resposta." if pend else ".") + "</p></div>")
+  script = ("<script>var W='" + WEBHOOK + "',S='" + sessao + "';"
+   "function abrir(k){var f=document.getElementById('f_'+k);f.classList.toggle('aberto');}"
+   "function msg(k,t,ok){var m=document.getElementById('m_'+k);m.className='msg '+(ok?'ok':'err');m.textContent=t;}"
+   "function ler(k){return new Promise(function(res){var el=document.getElementById('a_'+k);var f=el&&el.files&&el.files[0];"
+   "if(!f){res({b:'',n:'',t:''});return}if(f.size>3145728){res({e:'Anexo acima de 3 MB.'});return}"
+   "var r=new FileReader();r.onload=function(){res({b:String(r.result).split(',')[1]||'',n:f.name,t:f.type||'application/octet-stream'})};"
+   "r.onerror=function(){res({e:'Falha ao ler o anexo.'})};r.readAsDataURL(f);});}"
+   "async function enviar(k){var pr=document.getElementById('p_'+k).value,pz=document.getElementById('z_'+k).value,"
+   "cd=document.getElementById('c_'+k).value.trim(),ob=document.getElementById('o_'+k).value.trim();"
+   "if(!pr||Number(pr)<=0){msg(k,'Informe um preço válido.');return}"
+   "if(!pz||Number(pz)<1){msg(k,'Informe o prazo de entrega em dias.');return}"
+   "if(!cd){msg(k,'Informe a condição de pagamento.');return}"
+   "var ax=await ler(k);if(ax.e){msg(k,ax.e);return}"
+   "var btn=document.getElementById('b_'+k);btn.disabled=true;msg(k,'Enviando proposta…',true);"
+   "try{var rp=await fetch(W,{method:'POST',headers:{'Content-Type':'application/json'},"
+   "body:JSON.stringify({acao:'portal_proposta',s:S,cf:k,preco:pr,prazo:pz,condicao:cd,obs:ob,anexo_b64:ax.b,anexo_nome:ax.n,anexo_tipo:ax.t})});"
+   "var d=await rp.json().catch(function(){return {}});"
+   "if(d.ok==='S'){msg(k,(d.atualizada==='S'?'Proposta atualizada':'Proposta enviada')+' com sucesso!'+(d.anexo==='S'?' Anexo recebido.':(d.anexo==='ERRO'?' (falha no anexo)':'')),true);setTimeout(function(){location.reload()},1400);}"
+   "else{msg(k,d.erro||'Não foi possível enviar. Tente novamente.');btn.disabled=false;}"
+   "}catch(e){msg(k,'Erro: '+e.message);btn.disabled=false;}}"
+   "</script>")
+  return envelope(pagina(hero + corpo_lista + script))
+ except Exception as e:
+  return envelope(pagina("<div class='hero'><h1>Minhas Cotações</h1><p>Não foi possível carregar suas cotações: " + str(e)[:180] + "</p></div>"))
+resultado = logica(memoria)
