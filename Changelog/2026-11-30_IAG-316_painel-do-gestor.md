@@ -1,0 +1,46 @@
+# Changelog
+
+Entrega: IAG-316, painel de report do gestor na tela **Sala de comando > Visão geral e dashboards** do Nexo.
+Ambiente: homologação `iagenticshmg`, Maestro 8543. A produção não foi alterada.
+
+## [Unreleased] - 2026-11-30
+
+Publicado no hmg. Aguarda revisão do cliente interno e aprovação antes de ir para a produção.
+
+### Added
+- Filtros de **categoria** e **comprador** no topo da Visão geral. Valem para todas as abas, menos os Históricos.
+- **8 indicadores do gestor**, cada um com meta, situação (na meta, atenção, fora da meta), variação contra o período anterior de mesmo tamanho e mini gráfico dos últimos 12 meses:
+  - valor comprado (OC);
+  - saving realizado;
+  - spend sob gestão (OC com 2 ou mais propostas);
+  - compras fora do processo (OC sem RC ou sem cotação);
+  - ciclo RC → OC;
+  - cotações no SLA;
+  - backlog em aberto;
+  - aprovação de RC.
+- Quadro **Precisa de decisão**: RCs aguardando aprovação há 3 dias ou mais, cotações fora do SLA e OCs com erro no ERP, com responsável e dias parado.
+- **Evolução mensal** do valor em OC (12 meses).
+- **Equipe**: por comprador, cotações abertas, atrasadas e concluídas, % no SLA, ciclo e saving.
+- **Onde vai o dinheiro**: valor em OC por categoria, top 5 fornecedores e concentração dos 3 maiores.
+- Botão **Baixar report da reunião**: arquivo de 1 página com resumo (melhorou, piorou, fora da meta), indicadores, pendências, equipe e gastos. Abre no navegador e pode ser salvo em PDF.
+- Metas configuráveis sem mexer no código, por um registro na Table 21 (`CFG:metas_painel`). Enquanto não houver, a tela usa metas padrão e avisa.
+- Proposta da tela: `Painel Gestor/proposta-painel-gestor.md`.
+- Prints antes e depois: `Painel Gestor/prints/`.
+- Scripts de publicação, teste e prints: `Nexo Skills Desk/deskskills/_revisao/iag316_painel_gestor/`. A publicação tem simulação sem gravar, backup antes e volta da versão anterior.
+
+### Changed
+- Os 8 números soltos da Visão geral (RCs, aguardando aprovação, cotações, OCs, valor, saving, fora do SLA) foram substituídos pelos 8 indicadores do gestor.
+- "Casos críticos" virou **Precisa de decisão**, agora com responsável e mais tipos de pendência.
+- "Ciclo médio RC → OC" da aba Estratégico passa a considerar também RCs abertas antes do período.
+
+### Fixed
+- Nenhuma correção de erro nesta entrega.
+
+### Removed
+- Nada removido das outras abas. Uso, Saving, Negociações e SLA, Estratégico e os 3 Históricos continuam iguais.
+
+## Observações
+- Os números antigos foram conferidos com dados de teste e deram iguais aos da versão anterior nos 4 períodos (30d, 90d, 12m, tudo).
+- Na primeira publicação, a página abriu como texto por cerca de 10 minutos. A plataforma devolve a página codificada quando o HTML tem estilo de impressão. Corrigido removendo esse estilo. O caso ficou registrado na memória do projeto.
+- Os dados do hmg mostram lacunas que a tela agora deixa visíveis: 28,9% das OCs sem RC ou cotação ligada, valor de OC sem categoria e cotações sem comprador responsável.
+- Pendente: definir as metas com o time, revisão e aprovação, levar para a produção (Maestro 8704) e rodar a regressão.
