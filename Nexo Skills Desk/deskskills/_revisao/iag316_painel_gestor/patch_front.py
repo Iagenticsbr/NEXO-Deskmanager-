@@ -58,7 +58,7 @@ GERAL = """<section role="tabpanel" data-tab="geral" id="p_geral" aria-labelledb
 <label for="f_comp">Comprador <select id="f_comp" onchange="setFiltro()"><option value="">Todos</option></select></label>
 <span class="gper" id="gper"></span>
 <span class="sp"></span>
-<button class="btn" type="button" onclick="baixarReport()">Baixar report da reuni&atilde;o</button>
+<button class="btn" type="button" id="btnrep" onclick="baixarReport()">Baixar report da reuni&atilde;o (PDF)</button>
 </div>
 <div class="kp g8" id="kp"></div>
 <div class="metanote" id="metanote"></div>
@@ -190,10 +190,91 @@ function reportHtml(){
  h+='<p class="s" style="margin-top:24px">'+(g.metas_origem==='config'?'Metas configuradas pelo time.':'Metas padr&atilde;o, ainda a definir com o time.')+' Gerado pelo Nexo &middot; Sala de comando.</p></body></html>';
  return h;
 }
-function baixarReport(){
- if(!DADOS||!DADOS.gestor)return;
+function baixarHtml(){
  var nome='report-compras-'+String(DADOS.gerado_em||'').slice(0,10)+'.html';
  try{var bl=new Blob([reportHtml()],{type:'text/'+'ht'+'ml;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=nome;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}catch(e){}
+}
+/* PDF gerado no navegador (jsPDF + autotable, carregados so ao clicar). Sem a biblioteca, cai no HTML. */
+var PDF_LIBS=['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'];
+function carregaJs(u){return new Promise(function(ok,err){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=err;document.head.appendChild(s);});}
+function carregaPdf(){
+ if(window.jspdf&&window.jspdf.jsPDF&&window.jspdf.jsPDF.API.autoTable)return Promise.resolve();
+ return carregaJs(PDF_LIBS[0]).then(function(){return carregaJs(PDF_LIBS[1]);});
+}
+function pt(s){
+ s=plain(String(s==null?'':s));
+ var R=[['\u2265','>='],['\u2264','<='],['\u2192','->'],['\u25B2 ',''],['\u25BC ',''],['\u2013','-'],['\u2014','-'],['\u201C','"'],['\u201D','"'],['\u2026','...'],['\u00A0',' ']];
+ R.forEach(function(r){s=s.split(r[0]).join(r[1]);});
+ return s.replace(/[^\x00-\xFF]/g,'');
+}
+function gerarPdf(){
+ var d=DADOS||{},g=d.gestor||{},est=d.estrategico||{},per=g.periodo||{},L=kpiLinhas();
+ var doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
+ var W=doc.internal.pageSize.getWidth(),Hp=doc.internal.pageSize.getHeight(),M=14,y=0;
+ var ESC=[6,14,40],MUT=[74,85,101],AZ=[2,55,255],COR={ok:[0,155,58],warn:[185,119,14],err:[217,45,32]};
+ doc.setFillColor(AZ[0],AZ[1],AZ[2]);doc.rect(0,0,W,4,'F');
+ doc.setFont('helvetica','bold');doc.setFontSize(18);doc.setTextColor(ESC[0],ESC[1],ESC[2]);doc.text('Report de compras',M,15);
+ doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(MUT[0],MUT[1],MUT[2]);
+ var filt=[FCAT?'categoria '+FCAT:'',FCOMP?'comprador '+FCOMP:''].filter(Boolean).join(', ');
+ var _n=new Date(),_z=function(v){return (v<10?'0':'')+v;};
+ var ger=_n.getFullYear()+'-'+_z(_n.getMonth()+1)+'-'+_z(_n.getDate())+' '+_z(_n.getHours())+':'+_z(_n.getMinutes());
+ var sub=(per.ini?('Per\u00edodo '+dbr(per.ini)+' a '+dbr(per.fim)+', comparado com '+dbr(per.ant_ini)+' a '+dbr(per.ant_fim)):'Per\u00edodo: tudo')+(filt?'  |  Filtro: '+filt:'')+'  |  Gerado em '+dbr(ger)+' '+ger.slice(11,16);
+ doc.text(pt(sub),M,21,{maxWidth:W-2*M});
+ y=29;
+ function novaSe(h){if(y+h>Hp-16){doc.addPage();y=16;}}
+ function titulo(t){novaSe(14);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(ESC[0],ESC[1],ESC[2]);doc.text(pt(t),M,y);doc.setDrawColor(AZ[0],AZ[1],AZ[2]);doc.setLineWidth(0.5);doc.line(M,y+1.5,W-M,y+1.5);y+=5;}
+ function tabela(head,body,cfg){
+  var o={startY:y,head:[head],body:body,margin:{left:M,right:M,bottom:16},theme:'grid',
+   styles:{font:'helvetica',fontSize:8,cellPadding:1.4,textColor:ESC,lineColor:[221,227,239],lineWidth:0.2,overflow:'linebreak'},
+   headStyles:{fillColor:[238,242,251],textColor:ESC,fontStyle:'bold'}};
+  for(var k in (cfg||{}))o[k]=cfg[k];
+  doc.autoTable(o);y=doc.lastAutoTable.finalY+7;
+ }
+ function nomes(arr){return arr.length?arr.join(', '):'nenhum';}
+ var melhor=L.filter(function(x){return x.va.s>0;}).map(function(x){return pt(x.k.t);});
+ var pior=L.filter(function(x){return x.va.s<0;}).map(function(x){return pt(x.k.t);});
+ var fora=L.filter(function(x){return x.st==='err';}).map(function(x){return pt(x.k.t);});
+ titulo('Resumo');
+ doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(ESC[0],ESC[1],ESC[2]);
+ [['Melhorou: ',nomes(melhor)],['Piorou: ',nomes(pior)],['Fora da meta: ',nomes(fora)],['Precisa de decis\u00e3o: ',num(g.pendencias_total||0)+' item(ns) parado(s)']].forEach(function(r){
+  var ls=doc.splitTextToSize(pt(r[0]+r[1]),W-2*M-4);novaSe(ls.length*4.2+1);
+  doc.setFont('helvetica','bold');doc.text('-',M,y);doc.setFont('helvetica','normal');doc.text(ls,M+4,y);y+=ls.length*4.2+1;
+ });
+ y+=3;
+ titulo('Indicadores');
+ var sts=L.map(function(x){return x.st;});
+ tabela(['Indicador','Atual','Varia\u00e7\u00e3o','Meta','Situa\u00e7\u00e3o'],L.map(function(x){
+  return [pt(x.k.t),pt(fmtK(x.v,x.k.f)),pt(x.va.h),pt(x.k.meta?'atrasados '+txtMeta(x.m,'num'):txtMeta(x.m,x.k.f)),pt(ST_TXT[x.st]||'-')];}),
+  {columnStyles:{0:{cellWidth:44},1:{halign:'right',cellWidth:28},4:{cellWidth:22}},
+   didParseCell:function(c){if(c.section==='body'&&c.column.index===4&&COR[sts[c.row.index]]){c.cell.styles.textColor=COR[sts[c.row.index]];c.cell.styles.fontStyle='bold';}}});
+ var pd=(g.pendencias||[]).slice(0,12);
+ titulo('Precisa de decis\u00e3o ('+num(g.pendencias_total||0)+')'+((g.pendencias_total||0)>pd.length?' - os '+pd.length+' mais antigos':''));
+ if(pd.length)tabela(['Tipo','C\u00f3digo','Item','Respons\u00e1vel','Dias','Valor'],pd.map(function(x){return [pt(x.tipo),pt(x.codigo),pt(x.item),pt(x.responsavel),num(x.dias),pt(moeda(x.valor))];}),{columnStyles:{4:{halign:'right',cellWidth:12},5:{halign:'right',cellWidth:26}}});
+ else{doc.setFontSize(9);doc.text('Nada parado.',M,y);y+=8;}
+ var eq=g.equipe||[];
+ titulo('Equipe');
+ if(eq.length)tabela(['Comprador','Abertas','Atrasadas','Conclu\u00eddas','No SLA','Ciclo','Saving','Valor OC'],eq.map(function(e){return [pt(e.comprador),num(e.abertas),num(e.atrasadas),num(e.concluidas),pt(fmtK(e.sla_pct,'pct')),pt(fmtK(e.ciclo_dias,'dias')),pt(moeda(e.saving)),pt(moeda(e.valor_oc))];}),{columnStyles:{1:{halign:'right'},2:{halign:'right'},3:{halign:'right'},4:{halign:'right'},5:{halign:'right'},6:{halign:'right'},7:{halign:'right'}}});
+ else{doc.setFontSize(9);doc.text(pt('Sem cota\u00e7\u00f5es no per\u00edodo.'),M,y);y+=8;}
+ titulo('Onde vai o dinheiro');
+ var cats=(est.spend_por_categoria||[]).slice(0,6),forn=est.top_fornecedores||[],n=Math.max(cats.length,forn.length),lin=[];
+ for(var i=0;i<n;i++){var c=cats[i]||{},f=forn[i]||{};lin.push([pt(c.categoria||''),c.categoria!=null?pt(moeda(c.valor)):'',pt(f.fornecedor||''),f.fornecedor!=null?pt(moeda(f.valor)):'']);}
+ if(lin.length)tabela(['Categoria','Valor em OC','Top fornecedores','Valor em OC'],lin,{columnStyles:{1:{halign:'right'},3:{halign:'right'}}});
+ doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(MUT[0],MUT[1],MUT[2]);novaSe(6);
+ doc.text(pt('Top 3 fornecedores = '+String(est.concentracao_top3_pct||0).replace('.',',')+'% do valor em OC.'),M,y);y+=5;
+ var tp=doc.internal.getNumberOfPages();
+ for(var p=1;p<=tp;p++){
+  doc.setPage(p);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(MUT[0],MUT[1],MUT[2]);
+  doc.text(pt((g.metas_origem==='config'?'Metas configuradas pelo time.':'Metas padr\u00e3o, ainda a definir com o time.')+'  Nexo - Sala de comando'),M,Hp-8);
+  doc.text('P\u00e1gina '+p+' de '+tp,W-M,Hp-8,{align:'right'});
+ }
+ doc.save('report-compras-'+ger.slice(0,10)+'.pdf');
+}
+function baixarReport(){
+ if(!DADOS||!DADOS.gestor)return;
+ var b=el('btnrep'),t0=b?b.innerHTML:'';
+ if(b){b.disabled=true;b.innerHTML='Gerando PDF...';}
+ function fim(){if(b){b.disabled=false;b.innerHTML=t0;}}
+ carregaPdf().then(function(){try{gerarPdf();}catch(e){baixarHtml();}fim();}).catch(function(){baixarHtml();fim();});
 }
 """
 troca("/* ===== Hist\u00f3ricos (RFQs, RCs, Spend) ===== */", JS + "/* ===== Hist\u00f3ricos (RFQs, RCs, Spend) ===== */")

@@ -56,7 +56,7 @@ Cada card mostra o valor, a situação (na meta, atenção, fora da meta), a var
 - **Evolução mensal:** valor em OC dos últimos 12 meses.
 - **Equipe:** por comprador, cotações abertas, atrasadas e concluídas, % no SLA, ciclo e saving.
 - **Onde vai o dinheiro:** gasto por categoria, top 5 fornecedores e concentração.
-- **Report da reunião:** 1 página com resumo (melhorou, piorou, fora da meta), indicadores, pendências, equipe e gastos. Abre no navegador e dá para salvar em PDF. Exemplo: `prints/report-reuniao_exemplo.png`.
+- **Report da reunião (PDF):** o botão baixa um PDF de 1 a 2 páginas com resumo (melhorou, piorou, fora da meta), indicadores, pendências, equipe e gastos. Exemplo com os dados do hmg: `report-reuniao_exemplo.pdf` e `prints/report-reuniao_exemplo.png`.
 - As outras 7 abas continuam iguais.
 
 ## 6. O que a tela já mostra no hmg (dados de 90 dias)

@@ -22,19 +22,20 @@ Publicado no hmg. Aguarda revisão do cliente interno e aprovação antes de ir 
 - **Evolução mensal** do valor em OC (12 meses).
 - **Equipe**: por comprador, cotações abertas, atrasadas e concluídas, % no SLA, ciclo e saving.
 - **Onde vai o dinheiro**: valor em OC por categoria, top 5 fornecedores e concentração dos 3 maiores.
-- Botão **Baixar report da reunião**: arquivo de 1 página com resumo (melhorou, piorou, fora da meta), indicadores, pendências, equipe e gastos. Abre no navegador e pode ser salvo em PDF.
+- Botão **Baixar report da reunião (PDF)**: baixa o report em PDF, de 1 a 2 páginas, com resumo (melhorou, piorou, fora da meta), indicadores, pendências, equipe e gastos. Exemplo: `Nexo Skills Desk/deskskills/docs/nexo/produto/painel-gestor/report-reuniao_exemplo.pdf`.
 - Metas configuráveis sem mexer no código, por um registro na Table 21 (`CFG:metas_painel`). Enquanto não houver, a tela usa metas padrão e avisa.
 - Proposta da tela: `Nexo Skills Desk/deskskills/docs/nexo/produto/painel-gestor/proposta-painel-gestor.md`.
 - Prints antes e depois: `Nexo Skills Desk/deskskills/docs/nexo/produto/painel-gestor/prints/`.
 - Scripts de publicação, teste e prints: `Nexo Skills Desk/deskskills/_revisao/iag316_painel_gestor/`. A publicação tem simulação sem gravar, backup antes e volta da versão anterior.
 
 ### Changed
+- 01/12: o report da reunião passou de HTML para **PDF**, gerado no navegador. Se a biblioteca de PDF não carregar, a tela baixa a versão HTML.
 - Os 8 números soltos da Visão geral (RCs, aguardando aprovação, cotações, OCs, valor, saving, fora do SLA) foram substituídos pelos 8 indicadores do gestor.
 - "Casos críticos" virou **Precisa de decisão**, agora com responsável e mais tipos de pendência.
 - "Ciclo médio RC → OC" da aba Estratégico passa a considerar também RCs abertas antes do período.
 
 ### Fixed
-- Nenhuma correção de erro nesta entrega.
+- 01/12: a hora do "Gerado em" no report usa o horário local (antes vinha do servidor, 3 h à frente).
 
 ### Removed
 - Nada removido das outras abas. Uso, Saving, Negociações e SLA, Estratégico e os 3 Históricos continuam iguais.

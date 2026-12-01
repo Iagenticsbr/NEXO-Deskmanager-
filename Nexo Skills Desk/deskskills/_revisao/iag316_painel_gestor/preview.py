@@ -42,13 +42,17 @@ with sync_playwright() as p:
         pg.wait_for_timeout(2500)
         pg.screenshot(path=os.path.join(SAIDA, "geral_%dx%d.png" % (W, H)), full_page=True)
         if W == 1366:
-            with pg.expect_download() as dl:
+            with pg.expect_download(timeout=60000) as dl:
                 pg.click("text=Baixar report")
-            dl.value.save_as(os.path.join(SAIDA, "report-exemplo.html"))
+            nome = dl.value.suggested_filename
+            dl.value.save_as(os.path.join(SAIDA, "report-exemplo" + os.path.splitext(nome)[1]))
+            logs.append("[download] " + nome)
         pg.close()
-    rp = b.new_page(viewport={"width": 900, "height": 1200})
-    rp.goto("file:///" + os.path.join(SAIDA, "report-exemplo.html").replace("\\", "/"))
-    rp.screenshot(path=os.path.join(SAIDA, "report_exemplo.png"), full_page=True)
     b.close()
+
+pdf = os.path.join(SAIDA, "report-exemplo.pdf")
+if os.path.exists(pdf):
+    from render_pdf import render
+    render(pdf, os.path.join(SAIDA, "report_exemplo"))
 print("\n".join(logs) or "sem erros JS")
 print("preview em", SAIDA)
