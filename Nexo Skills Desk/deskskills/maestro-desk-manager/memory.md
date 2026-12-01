@@ -4,6 +4,53 @@
 
 ---
 
+### 2026-12-01 - R44 / IAG-307: TELA DE PARECER TECNICO DO REQUISITANTE (PUBLICADO SO NO iagenticshmg; iagentics/cvhhmg NAO)
+- **O que faz:** Compras pede, no dossie da RFQ, o parecer tecnico do requisitante. O requisitante abre pelo menu Requisicoes > Parecer tecnico ou pelo aviso no topo de Minhas requisicoes (o e-mail manda para o Nexo). Ele comenta no geral e por fornecedor (proposta), anexa laudos e especificacoes (ate 3 MB; pdf, png, jpg, doc(x), xls(x), txt, csv) e devolve com Aprovado, Aprovado com ressalvas ou Reprovado. Ressalvas e Reprovado exigem comentario geral. O parecer **so informa**: nao bloqueia AprovarCotacao, EmpacotarOC nem a selecao (decisao do usuario).
+- **Backend (Central de Compradores, hmg 8545):** 1 acao nova `ParecerTecnico` com `op` = listar | abrir | salvar | anexar | devolver (requisitante dono) e solicitar | consultar (comprador/master, mesmo escopo de categoria do IAG-37). Uma acao so, e nao 7, para nao repetir o guard num Maestro que ja tem 480 KB. Guard HMAC proprio (sem ctx, forjado, expirado e segredo errado sao negados). O dono e o e-mail do requisitante gravado na solicitacao: T26.Campo52 (o GerarRFQ grava ali o T1.Campo51), com fallback para o T1.Campo51 da RC.
+- **Dados (sem Table nem coluna nova):** T21 com `Campo26=PARECER:<rfq>` e `Campo27` = ParecerSolicitado | ParecerRascunho (atualizado no mesmo registro) | ParecerDevolvido. `Campo31` guarda o JSON com < e > escapados, porque a Table remove `<...>`. O ciclo sobe a cada novo pedido; o ciclo anterior vira historico. Os laudos ficam como arquivos no registro da RC na **T1** (Anexo=S), com o nome `PT-<sha1(rfq)[:6]>-c<ciclo>-<chaveProposta|GERAL>-<arquivo>`. A lista filtra por esse prefixo e nao mistura com os anexos da RC. **Nada vai para a T10** (Timeline), porque o resumo de rodadas conta todas as linhas da T10 como "trocas".
+- **E-mail:** SMTP da T4 (1a conta). Vai ao requisitante ao solicitar e a quem solicitou ao devolver. O hmg nao tem SMTP, entao a notificacao fica "simulado" e o pedido aparece no Nexo do requisitante. O link do e-mail e `https://<ambiente>.desk.ms`: o dossie manda o prefixo tirado do proprio W_CENTRAL e o backend valida o formato.
+- **Telas:**
+  - 8545 PARSE_Page_Html: aba/visao `parecer` (aceita NX_VIEW `parecer:<RFQ>`) e o bloco "pareceres aguardando voce" em Minhas requisicoes.
+  - 8531 (RFQ Agent) PARSE_Page_Html: bloco "Parecer tecnico do requisitante" abaixo do stepper do dossie, com solicitar e ver o resultado; `abrirDossie` e envolvido, so foi acrescentado um `<script>` no fim.
+  - 8533 (NEXO) PARSE_External_MiniApp: item de MENU `parecer` (n:'*', frame `minhas`, v:'parecer'). build_nx e CST_NX_FRAMES_B64 nao mudaram.
+- **Backups:** `_revisao/backups/R44-IAG307-iagenticshmg-8545-20261201T174107`, `...-8531-20261201T174330`, `...-8533-20261201T174337` (rollback = restaurar o JSON).
+- **Scripts:** `_revisao/r44_iag307/`
+  - `t3_deploy.py <amb> [--apply] [--so ...]`: dry-run por padrao; so os blocos esperados mudam; node --check; compile; sem `{{`; tree coerente; verifica a persistencia apos o PUT.
+  - `t2_local.py`: 56/56 PASS, contra API simulada (guard, dono x outro, escopo, anexos, 3 resultados, ciclos).
+  - `t4_live.py --leitura`: 14/14 PASS, ao vivo e so leitura (guard, sem acesso, sem perfil, RFQ inexistente, acoes antigas do 8545 ok).
+  - `t5_servido.py`: 7/7 PASS (telas servidas com o IAG-307 e todos os scripts passam no node --check).
+  - Codigo-fonte em `src/`.
+- **PENDENTE:**
+  1. A chave de API nova do hmg (operador do gustavo) nao tem permissao de `/lista` nem de gravacao nas Tables ("1.4 Este metodo nao pode ser acessado diretamente"); so a rota singular le. Por isso o `t4_live.py` completo (cria RFQ/RC/propostas [TESTE REG], solicita, comenta, anexa, devolve e limpa) **nao rodou**. Ele roda assim que o perfil desse operador tiver acesso as Tables 1, 7, 21 e 26, ou com outra chave.
+  2. Teste de interface no navegador nao feito (Playwright nao instalado nesta maquina).
+  3. `regress.py` aponta para o iagentics e nao foi rodado. Incluir o check do IAG-307 quando publicar em producao.
+  4. iagentics e cvhhmg: nao publicado. No cvhhmg a T10 (RC) foi criada sem anexo, entao laudos la exigem outra decisao.
+  5. Nao ha como remover um anexo enviado por engano (a API de arquivos nao foi explorada para delete).
+- **v2 (01/12 18:16, so hmg 8545, backup `R44-IAG307-iagenticshmg-8545-20261201T181634`; pedido do gustavo apos testar a tela):**
+  - **Tela no padrao do Nexo:**
+    - textarea com a mesma borda e fonte dos inputs (antes saia monoespacado), com contador de caracteres;
+    - resumo em blocos (como o d-resumo do dossie) e cartoes por fornecedor;
+    - "Seu parecer" em 3 cartoes que ganham a cor do resultado;
+    - barra de acoes no rodape e lista de pareceres clicavel;
+    - revisado em 1366 e 390 px por previa local (`t9_preview.py`, Edge headless com dados simulados).
+  - **Arquivos:** o input nativo foi trocado por uma caixa "Escolher laudo ou arraste o arquivo aqui". Aceita clique, arrastar e varios arquivos, e envia sozinho ao escolher (nao tem mais o botao "Anexar"). Cada anexo vira uma linha com icone, link e lixeira.
+  - **Remover anexo:** nova op `remover_anexo` (so o dono, so pendente). A API de arquivos do Desk **nao tem exclusao** (api-oficial so tem /v1/lista e /v1/enviar). Por isso a remocao e logica: o id vai para `removidos` no ParecerRascunho do ciclo e some para o requisitante e para Compras. O arquivo continua no registro da RC na T1. Salvar rascunho preserva `removidos`.
+  - O nome do arquivo agora leva id unico (`...-<alvo>-u<6hex>-<arquivo>`), entao da para anexar de novo um arquivo com o mesmo nome. Os nomes antigos continuam lidos.
+  - **Bug da v1 corrigido:** abrindo pela visao `parecer` do menu, `tab('parecer')` rodava antes do script do parecer e a tela ficava presa em "Carregando".
+  - **Testes:** `t2_local.py` 64/64, `t4_live.py --leitura` 15/15, `t5_servido.py` 7/7.
+- **Dado de teste para o teste manual (01/12, a pedido do gustavo):**
+  - Proposta **31580** na `RFQ-B187FB0D15BA42FC-01` (requisitante gustavo.mattioli@iagenticsbr.com), criada pelo fluxo real com `r44_iag307/t8_proposta_teste.py`: convite pelo Sourcing 8536, depois `enviar_proposta` no Portal 8537.
+  - Valores: R$ 4.500,00, 10 dias, 28 dias.
+  - Efeitos colaterais no hmg: convite T6 31578; Cliente e Solicitante do Desk "[TESTE] Fornecedor Alfa IAG-307" / fornecedor.alfa.iag307@teste.local; 2 linhas na T10 (convite e resposta).
+  - Apagar so com OK do dono.
+- **2o RFQ de teste (01/12, a pedido do gustavo), sem parecer, para o teste completo:** `RFQ-TESTE307EFF8F6BE-01` (T26 31586), requisitante gustavo.mattioli@iagenticsbr.com. Criado pelo fluxo real:
+  1. `t11_rc_teste.py` abre o formulario da casca como operador 12 e envia `submit_rc`. Resultado: RC-TESTE307EFF8F6BE-01 (T1 31584, PAC-TESTE307EFF8F6BE, Material - Ativo, R$ 0,01) e chamado **1226-000003** no Desk.
+  2. `t12_aprovar_rc.py` faz a alcada 8530 `Aprovar` com o aprovador "Teste IAG-307 (automacao)", que gera a RFQ.
+  3. `t8_proposta_teste.py` 2x: propostas 31591 (Alfa, R$ 1.890, 7 dias) e 31595 (Beta, R$ 1.650, 21 dias). Convites na T6. Cliente/Solicitante Desk novo "[TESTE] Fornecedor Beta IAG-307" (fornecedor.beta.iag307@teste.local).
+  - Apagar so com OK do dono.
+
+---
+
 ### 2026-11-25 - ORGANIZACAO DA PASTA deskskills (so arquivos locais; nada no Desk)
 - Raiz limpa: docs soltos movidos para `docs/` -> `docs/nexo/produto` (mapa_de_uso, mapa_configuracoes, plano_modulo_compra_automatica, nexo-ux-figma-make, NEXO_Configuracoes.docx/.pptx, 01_Nexo_Documentacao_e_Parecer_Tecnico, 03_Nexo_O_que_e_e_Modulos, Nexo_Plano_de_Melhorias), `docs/nexo/sustentacao` (SUPORTE_NEXO, 02_Nexo_Plano_de_Sustentacao_N1_N2_N3), `docs/nexo/relatorios` (RELATORIO_*, RELEASE_NOTES*, ONE_PAGE_CUSTOS_ANDAMENTO), `docs/ambientes` (MAPA_TELAS_FUNCIONALIDADES_IAGENTICS, BD Azure), `docs/outros-projetos/cmdb` (CMDB-*).
 - Arquivado em `_arquivo/` (nada apagado): `_claude_scratch`, `nexo-desk-proxima-fase` (skill do roadmap de setembro, concluido), `Skills/maestro-skill.md` (copia antiga da skill), `tools/build-sistema-docs.mjs`.

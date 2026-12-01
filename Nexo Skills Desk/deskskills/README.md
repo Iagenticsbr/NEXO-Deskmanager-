@@ -42,3 +42,4 @@ Pasta central do projeto **Nexo** (central de compras no Desk Manager) e dos dem
 | R40/R41 | `_revisao/r41_cvhhmg/` | Solicitantes CVH, teste de ponta a ponta e correções no cvhhmg |
 | R42 | `_revisao/r42_hmg_vinicius/` | Operador Vinicius no iagenticshmg |
 | R43 | `_revisao/r43_doc_tecnica/` | Documentação técnica por módulo |
+| R44 | `_revisao/r44_iag307/` | IAG-307 Parecer técnico do requisitante (publicado só no iagenticshmg) |
