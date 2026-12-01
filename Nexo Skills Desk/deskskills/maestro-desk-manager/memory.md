@@ -13,7 +13,7 @@
 - **ARMADILHA NOVA:** pagina com `@media print` (ou `window.print`) faz a plataforma devolver o GET como `{"BASE64": ...}` (application/json) em vez de HTML -> iframe mostra texto. O 8532 Spend Analysis Agent hmg ja esta assim (tem `@media print`). Tamanho NAO e a causa (8531 serve 145 KB em HTML). 1a publicacao 18:07 ficou ~10 min quebrada; corrigida 18:18 removendo print.
 - PUT ~250 KB (fluxo 83 KB -> 110 KB): passou no 1o ciclo nas 2 vezes.
 - Backups: `painel-gestor/backups/8543-antes-20261130T180757.json` (original com R52) e `8543-antes-20261130T181812.json` (1a versao). Rollback: `python deploy.py --voltar <backup>`.
-- Scripts: `_revisao/iag316_painel_gestor/` (patch_backend, patch_front, teste_backend, preview, deploy com dry-run/--aplicar/--voltar, shots, diff_live, check_page). Prints antes/depois e relatorio em `Docs/Painel Gestor/` no repo.
+- Scripts: `_revisao/iag316_painel_gestor/` (patch_backend, patch_front, teste_backend, preview, deploy com dry-run/--aplicar/--voltar, shots, diff_live, check_page). Prints antes/depois e relatorio em `docs/nexo/produto/painel-gestor/` no repo.
 - Dados do hmg revelados pela tela: 28,9% das OCs sem RC/RFQ, todo valor de OC "(sem categoria)", nenhuma cotacao com comprador (Campo53), ciclo RC->OC sem dado.
 - Pendente: revisao com o cliente interno; aprovacao escrita; metas; levar ao prod (8704) depois de aprovado; regressao (`nexo-regressao/regress.py`) nao rodada.
 
