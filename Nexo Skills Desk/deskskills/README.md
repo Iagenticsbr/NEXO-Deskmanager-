@@ -10,8 +10,6 @@ Pasta central do projeto **Nexo** (central de compras no Desk Manager) e dos dem
 |---|---|---|
 | `maestro-desk-manager/` | **A skill.** `SKILL.md` (como trabalhar no Desk Manager), `memory.md` (histórico de tudo), `references/api-oficial.md` (API do Desk), `knowledge/`, `INCIDENTE-*.md`, conexões `.env.<ambiente>` (**secretas**) | Não |
 | `docs/nexo/produto/` | O que é o Nexo: documentação e parecer técnico (01), módulos (03), mapa de uso, mapa de configurações, plano de melhorias, plano de compra automática, UX | Sim |
-| `docs/nexo/produto/painel-gestor/` | IAG-316 painel do gestor (Sala de comando): proposta, relatório da reunião e prints antes/depois | Sim |
-| `docs/nexo/produto/analise-envu/` | Análise do Spend Intelligence Dashboard da Envu: cálculos, dados necessários (md, xlsx) e o HTML original | Sim |
 | `docs/nexo/tecnica/` | Documentação técnica por módulo (10 PDFs: sumário, 8 módulos, dicionário de tabelas). Para regerar: `_revisao/r43_doc_tecnica/build.py` | Sim |
 | `docs/nexo/implantacoes/cvhhmg/` | Implantação na homologação da Veiling Holambra: planilha e conferência dos 38 solicitantes, prints, log do teste 19/19, rascunho do e-mail ao TI, pendências | Sim |
 | `docs/nexo/sustentacao/` | Modelo de suporte e plano de sustentação N1/N2/N3 | Sim |

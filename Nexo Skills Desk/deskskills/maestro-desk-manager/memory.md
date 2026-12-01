@@ -9,7 +9,7 @@
 - Conteudo: resumo (melhorou/piorou/fora da meta/pendencias), 8 indicadores com situacao colorida, 12 pendencias mais antigas, equipe, categorias x top fornecedores, rodape com pagina. Dados reais do hmg: 1 pagina; dados ficticios com 73 pendencias: 2 paginas.
 - So `PARSE_Page_Html` mudou (64 KB). Pagina continua servida como text/html (sem "print" no codigo; o deploy bloqueia).
 - Backups: `painel-gestor/backups/8543-antes-20261201T112658.json` e `8543-antes-20261201T115153.json`. Antes de publicar, `check_publicado.py` confirmou que ninguem mexeu no 8543 desde a publicacao anterior.
-- Video da tela passando pelas 8 abas (1min34, mp4): `video.py` (Playwright, so leitura). PDF real em `docs/nexo/produto/painel-gestor/`. O video fica so na copia local da pasta (nao versionado: as abas Uso e Historicos mostram nomes de pessoas do hmg).
+- Video da tela passando pelas 8 abas (1min34, mp4): `video.py` (Playwright, so leitura). PDF real em `Docs/Painel Gestor/` (raiz do repo). O video fica so na copia local da pasta (nao versionado: as abas Uso e Historicos mostram nomes de pessoas do hmg).
 - Armadilha: pypdfium2 bloqueado pela politica de aplicativos do Windows; render de PDF feito com pdf.js no Chrome (`render_pdf.py`).
 
 ### 2026-11-30 - IAG-316: PAINEL DO GESTOR na Sala de comando > Visao geral e dashboards (8543, iagenticshmg) - PUBLICADO so no hmg
@@ -22,7 +22,7 @@
 - **ARMADILHA NOVA:** pagina com `@media print` (ou `window.print`) faz a plataforma devolver o GET como `{"BASE64": ...}` (application/json) em vez de HTML -> iframe mostra texto. O 8532 Spend Analysis Agent hmg ja esta assim (tem `@media print`). Tamanho NAO e a causa (8531 serve 145 KB em HTML). 1a publicacao 18:07 ficou ~10 min quebrada; corrigida 18:18 removendo print.
 - PUT ~250 KB (fluxo 83 KB -> 110 KB): passou no 1o ciclo nas 2 vezes.
 - Backups: `painel-gestor/backups/8543-antes-20261130T180757.json` (original com R52) e `8543-antes-20261130T181812.json` (1a versao). Rollback: `python deploy.py --voltar <backup>`.
-- Scripts: `_revisao/iag316_painel_gestor/` (patch_backend, patch_front, teste_backend, preview, deploy com dry-run/--aplicar/--voltar, shots, diff_live, check_page). Prints antes/depois e relatorio em `docs/nexo/produto/painel-gestor/` no repo.
+- Scripts: `_revisao/iag316_painel_gestor/` (patch_backend, patch_front, teste_backend, preview, deploy com dry-run/--aplicar/--voltar, shots, diff_live, check_page). Prints antes/depois e relatorio em `Docs/Painel Gestor/` (raiz do repo) no repo.
 - Dados do hmg revelados pela tela: 28,9% das OCs sem RC/RFQ, todo valor de OC "(sem categoria)", nenhuma cotacao com comprador (Campo53), ciclo RC->OC sem dado.
 - Pendente: revisao com o cliente interno; aprovacao escrita; metas; levar ao prod (8704) depois de aprovado; regressao (`nexo-regressao/regress.py`) nao rodada.
 

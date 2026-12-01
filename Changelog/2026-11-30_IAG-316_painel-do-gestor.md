@@ -22,10 +22,10 @@ Publicado no hmg. Aguarda revisão do cliente interno e aprovação antes de ir 
 - **Evolução mensal** do valor em OC (12 meses).
 - **Equipe**: por comprador, cotações abertas, atrasadas e concluídas, % no SLA, ciclo e saving.
 - **Onde vai o dinheiro**: valor em OC por categoria, top 5 fornecedores e concentração dos 3 maiores.
-- Botão **Baixar report da reunião (PDF)**: baixa o report em PDF, de 1 a 2 páginas, com resumo (melhorou, piorou, fora da meta), indicadores, pendências, equipe e gastos. Exemplo: `Nexo Skills Desk/deskskills/docs/nexo/produto/painel-gestor/report-reuniao_exemplo.pdf`.
+- Botão **Baixar report da reunião (PDF)**: baixa o report em PDF, de 1 a 2 páginas, com resumo (melhorou, piorou, fora da meta), indicadores, pendências, equipe e gastos. Exemplo: `Docs/Painel Gestor/report-reuniao_exemplo.pdf`.
 - Metas configuráveis sem mexer no código, por um registro na Table 21 (`CFG:metas_painel`). Enquanto não houver, a tela usa metas padrão e avisa.
-- Proposta da tela: `Nexo Skills Desk/deskskills/docs/nexo/produto/painel-gestor/proposta-painel-gestor.md`.
-- Prints antes e depois: `Nexo Skills Desk/deskskills/docs/nexo/produto/painel-gestor/prints/`.
+- Proposta da tela: `Docs/Painel Gestor/proposta-painel-gestor.md`.
+- Prints antes e depois: `Docs/Painel Gestor/prints/`.
 - Scripts de publicação, teste e prints: `Nexo Skills Desk/deskskills/_revisao/iag316_painel_gestor/`. A publicação tem simulação sem gravar, backup antes e volta da versão anterior.
 
 ### Changed
