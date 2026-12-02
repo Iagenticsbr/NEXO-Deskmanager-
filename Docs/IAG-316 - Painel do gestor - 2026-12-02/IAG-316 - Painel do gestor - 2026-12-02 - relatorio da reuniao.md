@@ -22,9 +22,9 @@ Fontes: ClearPoint (exemplos de painel executivo), Learn How To Source (KPIs de 
 
 ## 3. Antes × depois
 
-- Antes: `prints/antes_visao-geral.png`
-- Depois: `prints/depois_visao-geral.png`
-- Lado a lado: `prints/antes_depois_visao-geral.png`
+- Antes: `IAG-316 - Painel do gestor - 2026-12-02 - print antes.png`
+- Depois: `IAG-316 - Painel do gestor - 2026-12-02 - print depois.png`
+- Lado a lado: `IAG-316 - Painel do gestor - 2026-12-02 - print antes e depois.png`
 
 | Antes | Depois |
 |---|---|
@@ -56,7 +56,7 @@ Cada card mostra o valor, a situação (na meta, atenção, fora da meta), a var
 - **Evolução mensal:** valor em OC dos últimos 12 meses.
 - **Equipe:** por comprador, cotações abertas, atrasadas e concluídas, % no SLA, ciclo e saving.
 - **Onde vai o dinheiro:** gasto por categoria, top 5 fornecedores e concentração.
-- **Report da reunião (PDF):** o botão baixa um PDF de 1 a 2 páginas com resumo (melhorou, piorou, fora da meta), indicadores, pendências, equipe e gastos. Exemplo com os dados do hmg: `report-reuniao_exemplo.pdf` e `prints/report-reuniao_exemplo.png`.
+- **Report da reunião (PDF):** o botão baixa um PDF de 1 a 2 páginas com resumo (melhorou, piorou, fora da meta), indicadores, pendências, equipe e gastos. Exemplo com os dados do hmg: `IAG-316 - Painel do gestor - 2026-12-02 - report da reuniao (exemplo).pdf` e `IAG-316 - Painel do gestor - 2026-12-02 - print report da reuniao.png`.
 - As outras 7 abas continuam iguais.
 
 ## 6. O que a tela já mostra no hmg (dados de 90 dias)

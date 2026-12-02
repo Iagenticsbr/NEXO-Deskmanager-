@@ -12,7 +12,7 @@
 - Testes com dados reais do hmg, sem gravar (proxy so deixa passar Listar, Dossie e ParecerTecnico consultar): RFQ-TESTEE2E-1786129924 (completa, 2 pag), RFQ-37DC65F6175B46D0-01 (simples, 1), RFQ-4B92BC3119774040 (3 itens, 1), RFQ-R8-DD03911050AB49E7-01 (8 rodadas, 1). Previa local aberta para o usuario aprovar antes (`ver_antes.py`).
 - PUT 485 KB (fluxo 212 -> 227 KB): gravou no 1o ciclo. GET continua text/html (sem "print" no codigo; o patch bloqueia).
 - Backup: `rfq-pdf/backups/8531-antes-20261202T101726.json`. Rollback: `python deploy.py --voltar <backup>`.
-- Scripts: `_revisao/iag318_rfq_pdf/`. Exemplos de PDF em `Docs/Report Cotacao/`.
+- Scripts: `_revisao/iag318_rfq_pdf/`. Exemplos de PDF em `Docs/IAG-318 - Report da cotacao em PDF - 2026-12-02/`.
 - Pendente (escopo da task): marca do cliente (nao existe config de logo/cores; sai com as cores do Nexo), envio por e-mail (precisa de acao nova no backend; SMTP T4 sem anexo), levar ao prod 8195.
 
 ### 2026-12-02 - IAG-316: funil da Visao geral centralizado e por coorte (8543, iagenticshmg) - PUBLICADO so no hmg
@@ -27,7 +27,7 @@
 - Conteudo: resumo (melhorou/piorou/fora da meta/pendencias), 8 indicadores com situacao colorida, 12 pendencias mais antigas, equipe, categorias x top fornecedores, rodape com pagina. Dados reais do hmg: 1 pagina; dados ficticios com 73 pendencias: 2 paginas.
 - So `PARSE_Page_Html` mudou (64 KB). Pagina continua servida como text/html (sem "print" no codigo; o deploy bloqueia).
 - Backups: `painel-gestor/backups/8543-antes-20261201T112658.json` e `8543-antes-20261201T115153.json`. Antes de publicar, `check_publicado.py` confirmou que ninguem mexeu no 8543 desde a publicacao anterior.
-- Video da tela passando pelas 8 abas (1min34, mp4): `video.py` (Playwright, so leitura). PDF real em `Docs/Painel Gestor/` (raiz do repo). Video em `Docs/Painel Gestor/video/` (versionado a pedido; as abas Uso e Historicos mostram nomes de pessoas do hmg).
+- Video da tela passando pelas 8 abas (1min34, mp4): `video.py` (Playwright, so leitura). PDF real em `Docs/IAG-316 - Painel do gestor - 2026-12-02/`. Video em `Docs/IAG-316 - Painel do gestor - 2026-12-02/` (versionado a pedido; as abas Uso e Historicos mostram nomes de pessoas do hmg).
 - Armadilha: pypdfium2 bloqueado pela politica de aplicativos do Windows; render de PDF feito com pdf.js no Chrome (`render_pdf.py`).
 
 ### 2026-11-30 - IAG-316: PAINEL DO GESTOR na Sala de comando > Visao geral e dashboards (8543, iagenticshmg) - PUBLICADO so no hmg
@@ -40,7 +40,7 @@
 - **ARMADILHA NOVA:** pagina com `@media print` (ou `window.print`) faz a plataforma devolver o GET como `{"BASE64": ...}` (application/json) em vez de HTML -> iframe mostra texto. O 8532 Spend Analysis Agent hmg ja esta assim (tem `@media print`). Tamanho NAO e a causa (8531 serve 145 KB em HTML). 1a publicacao 18:07 ficou ~10 min quebrada; corrigida 18:18 removendo print.
 - PUT ~250 KB (fluxo 83 KB -> 110 KB): passou no 1o ciclo nas 2 vezes.
 - Backups: `painel-gestor/backups/8543-antes-20261130T180757.json` (original com R52) e `8543-antes-20261130T181812.json` (1a versao). Rollback: `python deploy.py --voltar <backup>`.
-- Scripts: `_revisao/iag316_painel_gestor/` (patch_backend, patch_front, teste_backend, preview, deploy com dry-run/--aplicar/--voltar, shots, diff_live, check_page). Prints antes/depois e relatorio em `Docs/Painel Gestor/` (raiz do repo) no repo.
+- Scripts: `_revisao/iag316_painel_gestor/` (patch_backend, patch_front, teste_backend, preview, deploy com dry-run/--aplicar/--voltar, shots, diff_live, check_page). Prints antes/depois e relatorio em `Docs/IAG-316 - Painel do gestor - 2026-12-02/` no repo.
 - Dados do hmg revelados pela tela: 28,9% das OCs sem RC/RFQ, todo valor de OC "(sem categoria)", nenhuma cotacao com comprador (Campo53), ciclo RC->OC sem dado.
 - Pendente: revisao com o cliente interno; aprovacao escrita; metas; levar ao prod (8704) depois de aprovado; regressao (`nexo-regressao/regress.py`) nao rodada.
 

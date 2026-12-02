@@ -17,7 +17,8 @@ Publicado no hmg.
   - parecer técnico do requisitante;
   - trilha de aprovações e eventos (aprovação da RC, convites, respostas, negociação, aprovação da cotação e OC).
 - RFQ com vários itens (pacote): o PDF junta todos os itens, com a tabela "Itens da cotação" e os totais do pacote.
-- Exemplos com dados do hmg: `Docs/Report Cotacao/`.
+- Vídeo do botão funcionando: `Docs/IAG-318 - Report da cotacao em PDF - 2026-12-02/IAG-318 - Report da cotacao em PDF - 2026-12-02 - video.mp4`.
+- Exemplos com dados do hmg: `Docs/IAG-318 - Report da cotacao em PDF - 2026-12-02/`.
 - Scripts de publicação, teste e prévia: `Nexo Skills Desk/deskskills/_revisao/iag318_rfq_pdf/`.
 
 ### Changed
