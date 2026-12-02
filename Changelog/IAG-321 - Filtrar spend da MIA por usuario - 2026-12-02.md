@@ -1,6 +1,6 @@
 # Changelog
 
-Entrega: MIA, comando `/spend` com filtro por usuário (solicitante).
+Entrega: IAG-321, MIA, comando `/spend` com filtro por usuário (solicitante).
 Ambiente: homologação `iagenticshmg`, Maestro 8545 (Nexo - Central de Compradores, ação `MiaComando`). A produção (8784) não foi alterada.
 
 ## [Unreleased] - 2026-12-02
@@ -17,7 +17,7 @@ Publicado no hmg.
 - A resposta mostra o filtro no cabeçalho ("período: ... · solicitante: ..."). Totais, gráficos, OCs e fornecedores passam a considerar só as RCs desse solicitante.
 - Se a pessoa não for encontrada, a MIA avisa e lista os solicitantes disponíveis no escopo de quem perguntou.
 - `/ajuda` e `/mia` explicam o novo filtro.
-- Prints e vídeo: `Docs/MIA - Spend por usuario - 2026-12-02/`.
+- Prints e vídeo: `Docs/IAG-321 - Filtrar spend da MIA por usuario - 2026-12-02/`.
 
 ### Changed
 - Nada muda para quem usa `/spend` sem usuário: os comandos antigos dão o mesmo resultado.
