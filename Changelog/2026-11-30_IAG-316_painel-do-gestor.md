@@ -29,6 +29,7 @@ Publicado no hmg. Aguarda revisão do cliente interno e aprovação antes de ir 
 - Scripts de publicação, teste e prints: `Nexo Skills Desk/deskskills/_revisao/iag316_painel_gestor/`. A publicação tem simulação sem gravar, backup antes e volta da versão anterior.
 
 ### Changed
+- 02/12: funil de compras no formato de funil (barras centralizadas) e calculado a partir das RCs abertas no período, mostrando até onde cada uma chegou (RFQ e OC). Antes cada etapa contava tudo do período e o funil podia ficar invertido.
 - 01/12: o report da reunião passou de HTML para **PDF**, gerado no navegador. Se a biblioteca de PDF não carregar, a tela baixa a versão HTML.
 - Os 8 números soltos da Visão geral (RCs, aguardando aprovação, cotações, OCs, valor, saving, fora do SLA) foram substituídos pelos 8 indicadores do gestor.
 - "Casos críticos" virou **Precisa de decisão**, agora com responsável e mais tipos de pendência.

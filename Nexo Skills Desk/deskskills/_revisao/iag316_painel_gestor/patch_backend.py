@@ -253,6 +253,36 @@ GESTOR = r'''  # ==== Painel do gestor (IAG-316) ====
 '''
 src = src.replace(ANCORA_DADOS, GESTOR + ANCORA_DADOS)
 
+# 2b) funil por coorte (pedido 02/12): parte das RCs abertas no periodo e conta ate onde cada uma chegou
+ANCORA_FUNIL = '''  funil = [
+   {"etapa": "RC", "qtd": rcs_total},
+   {"etapa": "Aprovadas (alcada)", "qtd": rc_aprov},
+   {"etapa": "RFQ", "qtd": len(rfqs_f)},
+   {"etapa": "OC", "qtd": ocs_total},
+  ]
+'''
+assert src.count(ANCORA_FUNIL) == 1, "ancora do funil nao encontrada"
+FUNIL = '''  # funil por coorte (IAG-316): RCs abertas no periodo e ate onde cada uma chegou
+  coorte = set(str(r.get("Campo26") or "").strip() for r in rcs_f) - set([""])
+  rc_com_rfq = set(str(r.get("Campo26") or "").strip() for r in rfqs) & coorte
+  rfq_da_rc = {}
+  for r in rfqs:
+   rfq_da_rc.setdefault(str(r.get("Campo27") or "").strip(), str(r.get("Campo26") or "").strip())
+  rc_com_oc = set()
+  for o in ocs:
+   cr = str(o.get("Campo28") or "").strip() or rfq_da_rc.get(str(o.get("Campo27") or "").strip(), "")
+   if cr in coorte:
+    rc_com_oc.add(cr)
+  rc_aprov_c = set(str(r.get("Campo26") or "").strip() for r in rcs_f if _low(r.get("Campo33")) in ("aprovado", "aprovada")) | rc_com_rfq | rc_com_oc
+  funil = [
+   {"etapa": "RCs abertas", "qtd": len(coorte)},
+   {"etapa": "Aprovadas", "qtd": len(rc_aprov_c & coorte)},
+   {"etapa": "Viraram RFQ", "qtd": len(rc_com_rfq | rc_com_oc)},
+   {"etapa": "Chegaram a OC", "qtd": len(rc_com_oc)},
+  ]
+'''
+src = src.replace(ANCORA_FUNIL, FUNIL)
+
 # 3) inclui o bloco no retorno
 ANCORA_FIM = "  out[\"dados_json\"] = _j.dumps(dados, ensure_ascii=False)\n"
 assert src.count(ANCORA_FIM) == 1

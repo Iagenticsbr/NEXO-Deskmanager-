@@ -3,6 +3,24 @@
 > **REGRA (Ronaldo, 25/11/2026):** TODA alteracao, melhoria, correcao, teste ou documento do Nexo, do Nexo Manager ou de qualquer ambiente Desk Manager passa por esta skill e e registrada AQUI no mesmo dia (mais recente no topo): o que mudou, onde (ambiente/chave), backup, testes e pendencias. Scripts ficam em `deskskills/_revisao/rNN_*`, documentos em `deskskills/docs/`. Indice da pasta: `deskskills/README.md`.
 
 ---
+### 2026-12-02 - IAG-318: botao "Baixar report (PDF)" no Dossie da RFQ (8531 RFQ Agent, iagenticshmg) - PUBLICADO so no hmg
+- Pedido: botao na RFQ para extrair as informacoes da cotacao em PDF (IAG-318, E03.10). Prod (8195) NAO alterado.
+- So `PARSE_Page_Html` do 8531 mudou (+15 KB): 1 botao `#rep_rfq_btn` no cabecalho do Dossie (ao lado de Atualizar) + 1 `<script>` no fim da pagina (`window.baixarReportRFQ`). Nada existente foi alterado; demais 20 blocos e tree iguais.
+- PDF gerado no navegador (jsPDF 2.5.1 + autotable 3.8.2 via cdnjs, carregados so no clique) com o `DOS` ja carregado + `ParecerTecnico op=consultar` (W_CENTRAL, so leitura). Secoes: dados da cotacao, resultado e saving (negociacao e vs. estimado), propostas, rodadas (DOS.rodadas), parecer tecnico do requisitante, trilha (aprovacao da RC + timeline T10 + OC; ultimos 18 eventos).
+- Pacote com varios itens: se a rodada atual tem `itens` > 1, le o Dossie de cada linha `PACOTE-01..NN` (max 40) e inclui a tabela "Itens da cotacao" com totais; propostas ganham a coluna Item; trilha junta as linhas sem repetir.
+- T-04/T-05 do plano (rodadas e parecer do requisitante) ja existiam no 8531 (rodadas de 27/11, parecer via 8784 ParecerTecnico); o PDF so le.
+- Testes com dados reais do hmg, sem gravar (proxy so deixa passar Listar, Dossie e ParecerTecnico consultar): RFQ-TESTEE2E-1786129924 (completa, 2 pag), RFQ-37DC65F6175B46D0-01 (simples, 1), RFQ-4B92BC3119774040 (3 itens, 1), RFQ-R8-DD03911050AB49E7-01 (8 rodadas, 1). Previa local aberta para o usuario aprovar antes (`ver_antes.py`).
+- PUT 485 KB (fluxo 212 -> 227 KB): gravou no 1o ciclo. GET continua text/html (sem "print" no codigo; o patch bloqueia).
+- Backup: `rfq-pdf/backups/8531-antes-20261202T101726.json`. Rollback: `python deploy.py --voltar <backup>`.
+- Scripts: `_revisao/iag318_rfq_pdf/`. Exemplos de PDF em `Docs/Report Cotacao/`.
+- Pendente (escopo da task): marca do cliente (nao existe config de logo/cores; sai com as cores do Nexo), envio por e-mail (precisa de acao nova no backend; SMTP T4 sem anexo), levar ao prod 8195.
+
+### 2026-12-02 - IAG-316: funil da Visao geral centralizado e por coorte (8543, iagenticshmg) - PUBLICADO so no hmg
+- Pedido: funil no formato de grafico de funil (barras centralizadas, largura proporcional). Feito em `PARSE_Page_Html` (funcao `funil`, classe `.funil.v2`); vale para a Visao geral e para a aba Estrategico.
+- Calculo mudou em `PARSE_Dashboards` (`estrategico.funil`): antes cada etapa contava o que foi criado no periodo (hmg ficava 14 RC -> 239 OC, invertido). Agora parte das RCs abertas no periodo e conta ate onde cada uma chegou: RCs abertas -> Aprovadas (status aprovado, ou que ja tem RFQ/OC) -> Viraram RFQ (T26 Campo26) -> Chegaram a OC (T11 Campo28, ou via RFQ). Sempre decrescente; % = conversao da etapa anterior. hmg 90d: 14 / 14 / 14 / 0.
+- Teste local novo: funil decrescente e comecando em `kpis.rcs_total` nos 4 periodos; KPIs antigos iguais.
+- Backups: `painel-gestor/backups/8543-antes-20261202T091414.json` e `8543-antes-20261202T092101.json`.
+
 ### 2026-12-01 - IAG-316: report da reuniao agora baixa em PDF (8543, iagenticshmg) - PUBLICADO so no hmg
 - Pedido: o botao da Visao geral deve baixar PDF, nao HTML. Botao agora "Baixar report da reuniao (PDF)" (`#btnrep`).
 - Como: PDF gerado no navegador com jsPDF 2.5.1 + jspdf-autotable 3.8.2 (cdnjs), carregados so no clique. Se a biblioteca nao carregar, cai no download HTML antigo (`baixarHtml`). Fonte padrao Helvetica: texto passa por `pt()` (troca >= <= -> e remove caracteres fora do Latin-1). Hora do "Gerado em" vem do navegador (a do servidor e UTC, 3 h a frente).

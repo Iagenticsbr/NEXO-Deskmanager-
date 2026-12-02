@@ -71,7 +71,7 @@ GERAL = """<section role="tabpanel" data-tab="geral" id="p_geral" aria-labelledb
 <div class="card"><h2>Onde vai o dinheiro</h2><div class="sub" id="din_sub">Valor em OC no per&iacute;odo, por categoria</div><div id="din_cat"></div><div class="h3">Top 5 fornecedores</div><div id="din_forn"></div></div>
 </div>
 <div class="cols">
-<div class="card"><h2>Funil de compras</h2><div class="sub">RC &rarr; Al&ccedil;ada &rarr; RFQ &rarr; OC</div><div id="funilvg"></div></div>
+<div class="card"><h2>Funil de compras</h2><div class="sub">RCs abertas no per&iacute;odo e at&eacute; onde chegaram &middot; % = convers&atilde;o da etapa anterior</div><div id="funilvg"></div></div>
 <div class="card"><h2>Insights</h2><div class="sub">Calculados por regra sobre os dados do per&iacute;odo</div><ul class="ins" id="ins"></ul></div>
 </div>
 </section>"""
@@ -278,6 +278,23 @@ function baixarReport(){
 }
 """
 troca("/* ===== Hist\u00f3ricos (RFQs, RCs, Spend) ===== */", JS + "/* ===== Hist\u00f3ricos (RFQs, RCs, Spend) ===== */")
+
+# ---------- funil centralizado (pedido 01/12): barras centradas, largura proporcional ----------
+fi = src.index("function funil(arr){")
+ff = src.index("join('')+'</div>';\n}", fi) + len("join('')+'</div>';\n}")
+FUNIL = r"""function funil(arr){
+ if(!arr||!arr.length)return '<div class="empty">Sem dados.</div>';
+ var mx=Math.max.apply(null,arr.map(function(x){return x.qtd||0}).concat([1]));
+ return '<div class="funil v2" role="img" aria-label="Funil de compras">'+arr.map(function(x,i){var w=(x.qtd||0)>0?Math.max(6,Math.round((x.qtd||0)/mx*100)):0;
+  return '<div class="fstep"><span class="fn">'+esc(x.etapa)+'</span><span class="fbarw"><span class="fbar" style="width:'+w+'%" title="'+esc(x.etapa)+': '+num(x.qtd)+'">'+(w>=12?num(x.qtd):'')+'</span>'+(w<12?'<b class="fout">'+num(x.qtd)+'</b>':'')+'</span><span class="fc" title="em rela&ccedil;&atilde;o &agrave; etapa anterior">'+(i>0?String(x.conv_pct).replace('.',',')+'%':'')+'</span></div>';}).join('')+'</div>';
+}"""
+src = src[:fi] + FUNIL + src[ff:]
+assert src.index("</style>") < src.index("<body")
+src = src.replace("</style>", """.funil.v2{gap:6px}
+.funil.v2 .fbarw{background:none;display:flex;justify-content:center;align-items:center;gap:6px;min-height:34px}
+.funil.v2 .fbar{text-align:center;border-radius:4px;padding:8px 4px;min-width:0;background:linear-gradient(90deg,#0237FF,#4169ff)}
+.funil.v2 .fout{font-size:12px;color:var(--escuro)}
+</style>""", 1)
 
 assert "{{" not in src
 assert "print" not in src.lower(), "a plataforma devolve em BASE64 paginas com print"

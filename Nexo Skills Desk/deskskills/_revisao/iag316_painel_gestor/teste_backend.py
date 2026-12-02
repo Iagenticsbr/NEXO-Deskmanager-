@@ -104,6 +104,9 @@ for dias in (30, 90, 365, 0):
     g = n["gestor"]
     assert len(g["mensal"]) == 12 and g["equipe"] and "valor_oc" in g["atual"]
     assert (g["anterior"] is None) == (dias == 0)
+    fq = [e["qtd"] for e in n["estrategico"]["funil"]]
+    assert fq == sorted(fq, reverse=True), ("funil nao diminui", dias, fq)
+    assert fq[0] == n["kpis"]["rcs_total"], ("funil deve partir das RCs do periodo", fq)
     print("dias=%-3d ok | atual=%s" % (dias, {k: g["atual"][k] for k in ("valor_oc", "saving_pct", "sla_pct", "ciclo_dias", "backlog_atrasado")}))
 
 f1 = rodar(novo, dias=365, categoria="TI")
