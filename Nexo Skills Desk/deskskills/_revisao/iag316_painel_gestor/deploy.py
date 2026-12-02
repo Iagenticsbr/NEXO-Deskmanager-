@@ -15,7 +15,7 @@ ENV = r"C:\Users\MARCOS\Downloads\CICD\nexo-desk\NEXO-Deskmanager--main\NEXO-Des
 CHAVE = "8543"
 NOME_ESPERADO = "Nexo - Spend - Torre de Controle Geral"
 LIMITE_PUT = 148000
-BLOCOS = ["PARSE_Dashboards", "PARSE_Page_Html"]
+BLOCOS = ["PARSE_Dashboards", "PARSE_Page_Html", "PARSE_Historicos"]
 
 env = dict(l.strip().split("=", 1) for l in open(ENV, encoding="utf-8") if "=" in l and not l.startswith("#"))
 assert env["DESKMANAGER_PREFIXO"] == "iagenticshmg", "este script so publica no hmg"

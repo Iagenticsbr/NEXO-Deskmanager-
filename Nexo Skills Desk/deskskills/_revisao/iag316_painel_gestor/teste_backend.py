@@ -115,6 +115,28 @@ f2 = rodar(novo, dias=365, comprador="Ana Compras")
 assert [e["comprador"] for e in f2["gestor"]["equipe"]] == ["Ana Compras"]
 print("filtros ok | TI ocs:", f1["gestor"]["atual"]["ocs"], "| Ana rfqs:", f2["gestor"]["atual"]["rfqs"])
 
+# periodo personalizado (de/ate inclusivos)
+de = (agora - datetime.timedelta(days=40)).strftime("%Y-%m-%d")
+ate = (agora - datetime.timedelta(days=12)).strftime("%Y-%m-%d")
+c = rodar(novo, dias=90, de=de, ate=ate)
+fimx = datetime.datetime.strptime(ate, "%Y-%m-%d") + datetime.timedelta(days=1)
+inix = datetime.datetime.strptime(de, "%Y-%m-%d")
+esperado = sum(1 for r in T[1] if inix <= datetime.datetime.strptime(r["Campo34"], "%Y-%m-%d %H:%M:%S") < fimx)
+gp = c["gestor"]["periodo"]
+assert c["kpis"]["rcs_total"] == esperado, (c["kpis"]["rcs_total"], esperado)
+assert gp["personalizado"] == "S" and gp["ini"] == de and gp["fim"] == ate, gp
+assert c["gestor"]["anterior"] is not None and c["periodo_dias"] == (fimx - inix).days
+assert rodar(novo, dias=90, de=ate, ate=de)["kpis"]["rcs_total"] == esperado  # datas invertidas
+assert rodar(novo, dias=90, de="lixo", ate="")["kpis"] == rodar(novo, dias=90)["kpis"]  # sem datas validas = igual a antes
+print("periodo personalizado ok | %s a %s: %d RCs" % (de, ate, esperado))
+h_or, h_nv = os.path.join(AQUI, "live", "PARSE_Historicos.txt"), os.path.join(AQUI, "novo", "PARSE_Historicos.txt")
+for dd in (30, 90, 0):
+    a, n = rodar(h_or, dias=dd), rodar(h_nv, dias=dd)
+    a.pop("gerado_em", None); n.pop("gerado_em", None)
+    assert a == n, ("Historicos mudou sem datas", dd)
+hp = rodar(h_nv, dias=90, de=de, ate=ate)
+print("historicos ok | personalizado chaves:", sorted(hp.keys())[:8])
+
 ex = rodar(novo, dias=90)
 json.dump(ex, open(os.path.join(AQUI, "novo", "dados_exemplo.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("pendencias:", ex["gestor"]["pendencias_total"], "| equipe:", len(ex["gestor"]["equipe"]))

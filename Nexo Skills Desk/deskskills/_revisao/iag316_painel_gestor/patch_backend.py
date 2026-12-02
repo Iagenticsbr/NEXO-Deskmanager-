@@ -12,6 +12,10 @@ import os
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(AQUI, "live", "PARSE_Dashboards.txt"), encoding="utf-8").read()
+import sys as _sys
+_sys.path.insert(0, AQUI)
+import periodo_bloco
+src = periodo_bloco.aplica(src, "PARSE_Dashboards")
 
 # 1) filtros: logo depois do filtro de janela
 ANCORA_FILTRO = "  propostas_f = [p for p in propostas if (not limite) or str(p.get(\"Campo26\") or \"\").strip() in rfq_cods]\n"
@@ -139,7 +143,7 @@ GESTOR = r'''  # ==== Painel do gestor (IAG-316) ====
     "aprovacao_pct": round(ap / (ap + rp) * 100, 1) if (ap + rp) else None,
    }
 
-  fim_at = agora + datetime.timedelta(seconds=1)
+  fim_at = fim_per or (agora + datetime.timedelta(seconds=1))
   g_atual = _core(limite, fim_at)
   g_ant = None
   ini_ant = None
@@ -243,8 +247,9 @@ GESTOR = r'''  # ==== Painel do gestor (IAG-316) ====
 
   gestor = {
    "atual": g_atual, "anterior": g_ant, "metas": METAS, "metas_origem": metas_origem,
-   "periodo": {"ini": limite.strftime("%Y-%m-%d") if limite else "", "fim": agora.strftime("%Y-%m-%d"),
-               "ant_ini": ini_ant.strftime("%Y-%m-%d") if ini_ant else "", "ant_fim": limite.strftime("%Y-%m-%d") if limite else ""},
+   "periodo": {"ini": limite.strftime("%Y-%m-%d") if limite else "", "fim": ((fim_per - datetime.timedelta(days=1)) if fim_per else agora).strftime("%Y-%m-%d"),
+               "personalizado": "S" if fim_per else "N",
+               "ant_ini": ini_ant.strftime("%Y-%m-%d") if ini_ant else "", "ant_fim": (limite - datetime.timedelta(days=1)).strftime("%Y-%m-%d") if limite else ""},
    "mensal": mensal, "equipe": equipe[:30], "pendencias": pend[:30], "pendencias_total": len(pend),
    "opcoes": {"categorias": opc_cat[:200], "compradores": opc_comp[:200]},
    "filtros": {"categoria": f_cat, "comprador": str(b.get("comprador") or "").strip()},

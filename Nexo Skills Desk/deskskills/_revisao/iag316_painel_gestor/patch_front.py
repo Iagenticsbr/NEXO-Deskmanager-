@@ -296,6 +296,60 @@ src = src.replace("</style>", """.funil.v2{gap:6px}
 .funil.v2 .fout{font-size:12px;color:var(--escuro)}
 </style>""", 1)
 
+# ---------- periodo personalizado (pedido 02/12): De / Ate com calendario ----------
+troca('<button type="button" aria-pressed="false" onclick="setPeriodo(0,this)">Tudo</button>\n</div>',
+      '<button type="button" aria-pressed="false" onclick="setPeriodo(0,this)">Tudo</button>\n'
+      '<button type="button" aria-pressed="false" id="per_btn" onclick="abrePer(event)" aria-haspopup="dialog" aria-expanded="false" title="Escolher as datas">&#128197; <span id="per_lbl">Personalizado</span></button>\n'
+      '</div>\n'
+      '<div class="perpop" id="perpop" role="dialog" aria-label="Per&iacute;odo personalizado" hidden>'
+      '<div class="perrow"><label for="p_de">De<input type="date" id="p_de"></label><label for="p_ate">At&eacute;<input type="date" id="p_ate"></label></div>'
+      '<div class="perat"><button type="button" onclick="atalhoPer(7)">7 dias</button><button type="button" onclick="atalhoPer(15)">15 dias</button><button type="button" onclick="atalhoPer(\'mes\')">Este m&ecirc;s</button><button type="button" onclick="atalhoPer(\'mesant\')">M&ecirc;s passado</button></div>'
+      '<div class="permsg" id="per_msg"></div>'
+      '<div class="perbt"><button type="button" class="btn" onclick="fechaPer()">Cancelar</button><button type="button" class="btn pri" onclick="aplicaPer()">Aplicar</button></div>'
+      '</div>')
+troca("function setPeriodo(d,btn){PERIODO=d;HIST=null;", "function setPeriodo(d,btn){PERIODO=d;PDE='';PATE='';perLabel();fechaPer();HIST=null;")
+troca("dias:PERIODO,categoria:FCAT", "dias:(PDE?0:PERIODO),de:PDE,ate:PATE,categoria:FCAT")
+troca("{acao:'Historicos',dias:PERIODO,ctx:ctx()}", "{acao:'Historicos',dias:(PDE?0:PERIODO),de:PDE,ate:PATE,ctx:ctx()}")
+src = src.replace("</style>", """.top{position:sticky}
+.perpop{position:absolute;right:20px;top:52px;z-index:20;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(6,14,40,.16);padding:14px;width:330px}
+.perrow{display:flex;gap:10px}
+.perrow label{flex:1;display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:600;color:var(--mut)}
+.perrow input{padding:7px 8px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:13px;color:var(--escuro)}
+.perrow input:focus-visible{outline:3px solid var(--vibrante);outline-offset:1px}
+.perat{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.perat button{background:var(--cinza);border:0;border-radius:99px;padding:4px 10px;font:inherit;font-size:11.5px;font-weight:600;color:var(--mut);cursor:pointer}
+.perat button:hover{color:var(--vibrante)}
+.permsg{color:var(--err);font-size:12px;min-height:16px;margin-top:6px}
+.perbt{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+.btn.pri{background:var(--vibrante);color:#fff;border-color:var(--vibrante)}
+</style>""", 1)
+troca("/* ===== Painel do gestor (IAG-316) ===== */", r"""/* ===== Periodo personalizado (IAG-316) ===== */
+var PDE='',PATE='';
+function isoD(d){var z=function(v){return (v<10?'0':'')+v;};return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());}
+function brD(s){var p=String(s).split('-');return p[2]+'/'+p[1];}
+function perLabel(){var l=el('per_lbl');if(l)l.textContent=PDE?(brD(PDE)+' a '+brD(PATE)+'/'+PATE.slice(0,4)):'Personalizado';}
+function abrePer(ev){if(ev)ev.stopPropagation();var p=el('perpop');if(!p.hidden){fechaPer();return;}
+ var h=new Date(),a=new Date();a.setDate(h.getDate()-6);
+ el('p_de').value=PDE||isoD(a);el('p_ate').value=PATE||isoD(h);el('p_de').max=isoD(h);el('p_ate').max=isoD(h);
+ el('per_msg').textContent='';p.hidden=false;el('per_btn').setAttribute('aria-expanded','true');el('p_de').focus();}
+function fechaPer(){var p=el('perpop');if(p&&!p.hidden){p.hidden=true;el('per_btn').setAttribute('aria-expanded','false');}}
+function atalhoPer(k){var h=new Date(),a=new Date(),b=new Date();
+ if(k==='mes'){a=new Date(h.getFullYear(),h.getMonth(),1);b=h;}
+ else if(k==='mesant'){a=new Date(h.getFullYear(),h.getMonth()-1,1);b=new Date(h.getFullYear(),h.getMonth(),0);}
+ else{a.setDate(h.getDate()-(k-1));b=h;}
+ el('p_de').value=isoD(a);el('p_ate').value=isoD(b);el('per_msg').textContent='';}
+function aplicaPer(){var de=el('p_de').value,ate=el('p_ate').value;
+ if(!de||!ate){el('per_msg').textContent='Escolha as duas datas.';return;}
+ if(de>ate){el('per_msg').textContent='A data inicial tem que ser antes da final.';return;}
+ PDE=de;PATE=ate;PERIODO='p:'+de+':'+ate;HIST=null;
+ var bs=document.querySelectorAll('#seg button');for(var i=0;i<bs.length;i++)bs[i].setAttribute('aria-pressed',bs[i].id==='per_btn'?'true':'false');
+ perLabel();fechaPer();carregar();}
+document.addEventListener('click',function(e){var p=el('perpop');if(p&&!p.hidden&&!p.contains(e.target)&&e.target.id!=='per_btn')fechaPer();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')fechaPer();if(e.key==='Enter'&&el('perpop')&&!el('perpop').hidden&&el('perpop').contains(e.target))aplicaPer();});
+/* ===== Painel do gestor (IAG-316) ===== */""")
+troca("el('gper').innerHTML=per.ini?('Per&iacute;odo '", "el('gper').innerHTML=per.ini?((per.personalizado==='S'?'Per&iacute;odo escolhido ':'Per&iacute;odo ')")
+src = src.replace("Per&iacute;odo escolhido '+dbr(per.ini)", "Per&iacute;odo escolhido '+dbr(per.ini)")
+
 assert "{{" not in src
 assert "print" not in src.lower(), "a plataforma devolve em BASE64 paginas com print"
 src.encode("cp1252")

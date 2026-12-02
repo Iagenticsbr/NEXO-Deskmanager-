@@ -8,6 +8,7 @@ Ambiente: homologação `iagenticshmg`, Maestro 8543. A produção não foi alte
 Publicado no hmg. Aguarda revisão do cliente interno e aprovação antes de ir para a produção.
 
 ### Added
+- 02/12: **Período personalizado** ao lado de 30d / 90d / 12m / Tudo. Abre um calendário para escolher De e Até (os dois dias entram), com atalhos 7 dias, 15 dias, Este mês e Mês passado. Vale para todas as abas, inclusive os Históricos, e a comparação usa o período anterior de mesmo tamanho. Prints: `Docs/IAG-316 - Painel do gestor - 2026-12-02/IAG-316 - Painel do gestor - 2026-12-02 - print periodo personalizado.png`.
 - Filtros de **categoria** e **comprador** no topo da Visão geral. Valem para todas as abas, menos os Históricos.
 - **8 indicadores do gestor**, cada um com meta, situação (na meta, atenção, fora da meta), variação contra o período anterior de mesmo tamanho e mini gráfico dos últimos 12 meses:
   - valor comprado (OC);
@@ -36,6 +37,7 @@ Publicado no hmg. Aguarda revisão do cliente interno e aprovação antes de ir 
 - "Ciclo médio RC → OC" da aba Estratégico passa a considerar também RCs abertas antes do período.
 
 ### Fixed
+- 02/12: o texto "comparado com ... a ..." mostrava como fim do período anterior o primeiro dia do período atual. Agora mostra o último dia do período anterior.
 - 01/12: a hora do "Gerado em" no report usa o horário local (antes vinha do servidor, 3 h à frente).
 
 ### Removed

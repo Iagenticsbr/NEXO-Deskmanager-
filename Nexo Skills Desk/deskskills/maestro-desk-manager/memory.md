@@ -3,6 +3,13 @@
 > **REGRA (Ronaldo, 25/11/2026):** TODA alteracao, melhoria, correcao, teste ou documento do Nexo, do Nexo Manager ou de qualquer ambiente Desk Manager passa por esta skill e e registrada AQUI no mesmo dia (mais recente no topo): o que mudou, onde (ambiente/chave), backup, testes e pendencias. Scripts ficam em `deskskills/_revisao/rNN_*`, documentos em `deskskills/docs/`. Indice da pasta: `deskskills/README.md`.
 
 ---
+### 2026-12-02 (tarde) - IAG-316: periodo personalizado (De / Ate) na Sala de comando (8543, iagenticshmg) - PUBLICADO so no hmg
+- Pedido: alem dos atalhos 30d/90d/12m/Tudo, escolher qualquer intervalo de datas com calendario.
+- Front (`PARSE_Page_Html`): botao "Personalizado" no grupo de periodo; abre um quadro com dois `input type=date` (calendario nativo do navegador), atalhos 7 dias / 15 dias / Este mes / Mes passado, validacao (as duas datas, inicio antes do fim) e Aplicar/Cancelar (Esc fecha, Enter aplica). Depois de aplicar o botao mostra "01/11 a 07/11/2026"; clicar num atalho volta ao modo antigo. Envia `de`/`ate` (AAAA-MM-DD) com `dias=0`.
+- Backend: `PARSE_Dashboards` e `PARSE_Historicos` aceitam `de`/`ate` (os dois dias inclusos; datas invertidas sao trocadas; datas invalidas = comportamento antigo). Trecho comum em `periodo_bloco.py`. A comparacao do painel usa o periodo anterior de mesmo tamanho. `gestor.periodo` ganhou `personalizado` e `ant_fim` agora mostra o ultimo dia do periodo anterior (antes mostrava o primeiro dia do atual).
+- Testes locais: Historicos sem datas igual ao original (30/90/tudo); Dashboards com de/ate conta so as RCs do intervalo; invertido e invalido ok. Tela real: 01/11 a 07/11 aplicado, comparado com 25/10 a 31/10.
+- Backups: `painel-gestor/backups/8543-antes-20261202T164232.json` (antes do periodo) e o seguinte do mesmo dia.
+
 ### 2026-12-02 - IAG-318: botao "Baixar report (PDF)" no Dossie da RFQ (8531 RFQ Agent, iagenticshmg) - PUBLICADO so no hmg
 - Pedido: botao na RFQ para extrair as informacoes da cotacao em PDF (IAG-318, E03.10). Prod (8195) NAO alterado.
 - So `PARSE_Page_Html` do 8531 mudou (+15 KB): 1 botao `#rep_rfq_btn` no cabecalho do Dossie (ao lado de Atualizar) + 1 `<script>` no fim da pagina (`window.baixarReportRFQ`). Nada existente foi alterado; demais 20 blocos e tree iguais.
