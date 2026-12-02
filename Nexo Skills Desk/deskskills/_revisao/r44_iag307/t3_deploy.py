@@ -12,7 +12,7 @@ import front_8545, front_8531, front_8533  # noqa: E402
 
 MAPA = {"hmg": {"central": "8545", "rfq": "8531", "nexo": "8533"}, "iagentics": {"central": "8784", "rfq": "8195", "nexo": "8238"}}
 SRC = open(os.path.join(AQUI, "src", "PARSE_ParecerTecnico.py"), encoding="utf-8").read()
-PROIBIDAS = ("exec(", "eval(", "importlib", "__import__", "subprocess", "statistics", "pickle", "marshal")
+PROIBIDAS = ("exec(", "eval(", "importlib", "__import__", "subprocess", "statistics", "pickle", "marshal", "getattr(", "setattr(", "hasattr(")
 
 
 def bloco(fluxo, nome):

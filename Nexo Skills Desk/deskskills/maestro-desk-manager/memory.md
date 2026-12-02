@@ -4,6 +4,49 @@
 
 ---
 
+### 2026-12-02 - R45 / IAG-309: PARECER NA SELECAO E NO DOSSIE, COM PRAZO E LEMBRETE (PUBLICADO SO NO iagenticshmg)
+- **Decisoes do gustavo:**
+  - Prazo padrao de **3 dias uteis** (seg-sex, sem feriados), configurado pelo master em "Aprovacao do gestor". Compras pode trocar o prazo em cada pedido (0 a 30; 0 = vence hoje).
+  - Lembrete ao requisitante 1x por dia util, a partir do vencimento ate ele devolver.
+  - Historico do parecer = linha do tempo lida da T21, dentro do bloco do dossie. Nada vai para a T10.
+  - A dependencia "Apos R-02" foi tratada como erro, igual ao R-01.
+- **Backend (8545 `ParecerTecnico` v3):**
+  - `solicitar` grava `prazo_dias`, `vence_em` (data BR) e `ambiente` no ParecerSolicitado.
+  - `consultar`, `abrir` e `listar` devolvem `vence_em`, `atrasado`, `dias_atraso`, `lembretes` e `prazo_padrao`. `consultar` devolve tambem a `linha_do_tempo` de todos os ciclos (pedido, lembrete, devolvido com no_prazo).
+  - Pedido antigo sem `vence_em` usa a data do pedido + padrao.
+  - Datas: o servidor grava em UTC; o codigo converte para UTC-3 (`tm_gmtoff`).
+  - Config `CFG:parecer_prazo_dias` {"valor": n} (1 a 30), aceita pelo `SalvarConfigNexo` (patch no PERMITIDAS e no ramo do destravar_dias).
+- **Bug da IAG-307 corrigido no SMTP:** o `_email` lia as colunas da T4 trocadas (porta no Campo28, que e a senha), entao qualquer envio real dava "falha_envio". Mapa certo (tela 8276): Campo26 Id_uso RC_SMTP, Campo27 host, Campo28 senha, Campo29 usuario, Campo30 remetente, Campo1 porta. **O hmg TEM SMTP na T4**: o pedido de teste de 02/12 saiu por e-mail real (notificacao=email). A anotacao anterior "hmg sem SMTP" estava errada.
+- **Lembrete das 08:00:**
+  - `CRON_FUP_RFQ` (hmg 000003, ativo, "0 8 * * ? ?" America/Sao_Paulo) chama POST {acao:FUPAutomatico} no 8538. Conferido via `/CronMaestro` (a chave de API LE crons).
+  - Trecho novo e isolado no fim do `PARSE_FUPAuto`, `_iag309_lembrete`: so em dia util; pendente com vence_em <= hoje; pula RFQ ja "Cotacao Aprovada"; 1x por ciclo por dia (evento `ParecerLembrete` com `data`); no maximo 50 por rodada.
+  - E-mail ao requisitante pelo SMTP da T4, ou "simulado". Resultado em `out["pareceres_lembrados"]`. Falha no trecho nao derruba o FUP dos fornecedores.
+- **Telas:**
+  - 8531 (dossie, script v2 no lugar do v1): campo de prazo no pedido; pendente mostra vencimento, "Prazo vencido" e lembretes; "Historico do parecer (N)" com a linha do tempo.
+  - **Aba Selecao:** `renderOC` envolvido; cartao "Parecer tecnico do requisitante" no topo do `tb_oc` (resultado, comentarios por fornecedor, laudos ou "aguardando/prazo vencido"). A selecao continua liberada.
+  - 8545 v3: prazo no resumo do parecer do requisitante (vermelho se vencido), chip "Prazo vencido", vencimento no aviso de Minhas requisicoes e na lista; campo "Prazo do parecer tecnico" na visao fluxo.
+- **Armadilha nova:** a plataforma NAO expoe `getattr` (NameError na 1a publicacao, corrigida em seguida com `--hotfix`). `getattr(`/`setattr(`/`hasattr(` entraram na lista de palavras proibidas dos deploys e testes. `reversed` nao e usado em nenhum Maestro vivo e foi evitado.
+- **Backups:**
+  - `_revisao/backups/R45-IAG309-iagenticshmg-8545-20261202T151405`, `-8538-20261202T151413`, `-8531-20261202T151421`: pre-deploy.
+  - `-8545-20261202T151647` e `-8538-20261202T151655`: pre-hotfix.
+- **Scripts:** `_revisao/r45_iag309/`
+  - `t4_deploy.py <amb> [--apply] [--so ...] [--hotfix]`.
+  - `t2_local.py`: 87/87 (os 64 da IAG-307 + prazo, dias uteis, lembretes, linha do tempo, SMTP).
+  - `t3_fup_local.py`: 27/27 (vencido, vence hoje, futuro, devolvido, antigo, fechada, sem repetir no dia, sabado, SMTP, falha isolada, FUP de fornecedor intacto).
+  - `t6_live_leitura.py`: 19/19, ao vivo e so leitura.
+  - `t5_preview.py`: previas.
+  - Fontes em `src/` (front_8545_v3, front_8531_v2, fup_8538, cfg_8545, PARSE_ParecerTecnico).
+- **Dados de teste:**
+  - `RFQ-TESTE3077B64207F-01` (T26 31629, RC T1 via formulario, chamado novo no Desk; propostas 31634 Alfa R$ 980 / 31638 Beta R$ 910).
+  - Pedido de parecer com **prazo 0 (vence 02/12)** feito pelo gustavo via script, e-mail real enviado. O cron de 03/12 08:00 deve gravar o 1o `ParecerLembrete`.
+  - A `RFQ-B187...` (pendente, pedido antigo) vence em 04/12 pelo calculo.
+- **PENDENTE:**
+  1. Conferir o lembrete real depois das 08:00 de 03/12. Nao chamei o FUPAutomatico a mao porque ele tambem cobraria fornecedores "Convidado" de 12 RFQs do hmg.
+  2. iagentics/cvhhmg nao publicados.
+  3. Feriados fora do calculo.
+
+---
+
 ### 2026-12-01 - R44 / IAG-307: TELA DE PARECER TECNICO DO REQUISITANTE (PUBLICADO SO NO iagenticshmg; iagentics/cvhhmg NAO)
 - **O que faz:** Compras pede, no dossie da RFQ, o parecer tecnico do requisitante. O requisitante abre pelo menu Requisicoes > Parecer tecnico ou pelo aviso no topo de Minhas requisicoes (o e-mail manda para o Nexo). Ele comenta no geral e por fornecedor (proposta), anexa laudos e especificacoes (ate 3 MB; pdf, png, jpg, doc(x), xls(x), txt, csv) e devolve com Aprovado, Aprovado com ressalvas ou Reprovado. Ressalvas e Reprovado exigem comentario geral. O parecer **so informa**: nao bloqueia AprovarCotacao, EmpacotarOC nem a selecao (decisao do usuario).
 - **Backend (Central de Compradores, hmg 8545):** 1 acao nova `ParecerTecnico` com `op` = listar | abrir | salvar | anexar | devolver (requisitante dono) e solicitar | consultar (comprador/master, mesmo escopo de categoria do IAG-37). Uma acao so, e nao 7, para nao repetir o guard num Maestro que ja tem 480 KB. Guard HMAC proprio (sem ctx, forjado, expirado e segredo errado sao negados). O dono e o e-mail do requisitante gravado na solicitacao: T26.Campo52 (o GerarRFQ grava ali o T1.Campo51), com fallback para o T1.Campo51 da RC.
