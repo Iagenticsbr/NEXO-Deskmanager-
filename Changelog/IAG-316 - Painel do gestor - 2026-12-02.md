@@ -8,7 +8,7 @@ Ambiente: homologação `iagenticshmg`, Maestro 8543. A produção não foi alte
 Publicado no hmg. Aguarda revisão do cliente interno e aprovação antes de ir para a produção.
 
 ### Added
-- 02/12: **Período personalizado** ao lado de 30d / 90d / 12m / Tudo. Abre um calendário para escolher De e Até (os dois dias entram), com atalhos 7 dias, 15 dias, Este mês e Mês passado. Vale para todas as abas, inclusive os Históricos, e a comparação usa o período anterior de mesmo tamanho. Prints: `Docs/IAG-316 - Painel do gestor - 2026-12-02/IAG-316 - Painel do gestor - 2026-12-02 - print periodo personalizado.png`.
+- 02/12: **Período personalizado** ao lado de 30d / 90d / 12m / Tudo. Abre um calendário para escolher De e Até (os dois dias entram), com atalhos 7 dias, 15 dias, Este mês e Mês passado. Vale para todas as abas, inclusive os Históricos, e a comparação usa o período anterior de mesmo tamanho. Prints: `Docs/IAG-316 - Painel do gestor - 2026-12-02/IAG-316 - Painel do gestor - 2026-12-02 - print periodo personalizado.png`. Vídeo: `Docs/IAG-316 - Painel do gestor - 2026-12-02/IAG-316 - Painel do gestor - 2026-12-02 - video periodo personalizado.mp4`.
 - Filtros de **categoria** e **comprador** no topo da Visão geral. Valem para todas as abas, menos os Históricos.
 - **8 indicadores do gestor**, cada um com meta, situação (na meta, atenção, fora da meta), variação contra o período anterior de mesmo tamanho e mini gráfico dos últimos 12 meses:
   - valor comprado (OC);
