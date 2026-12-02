@@ -3,6 +3,17 @@
 > **REGRA (Ronaldo, 25/11/2026):** TODA alteracao, melhoria, correcao, teste ou documento do Nexo, do Nexo Manager ou de qualquer ambiente Desk Manager passa por esta skill e e registrada AQUI no mesmo dia (mais recente no topo): o que mudou, onde (ambiente/chave), backup, testes e pendencias. Scripts ficam em `deskskills/_revisao/rNN_*`, documentos em `deskskills/docs/`. Indice da pasta: `deskskills/README.md`.
 
 ---
+### 2026-12-02 (noite) - MIA: /spend com filtro por usuario (8545 MiaComando, iagenticshmg) - PUBLICADO so no hmg
+- Pedido: `/spend rodrigo` (spend so de um solicitante). Prod 8784 NAO alterado.
+- So `PARSE_MiaComando` do 8545 mudou (marcador `IAG-SPEND-USUARIO`); demais 80 blocos e tree iguais.
+- `_sep_per_usu`: o texto do comando vira periodo + usuario em qualquer ordem (texto todo como periodo; senao sufixo como periodo e o resto usuario; senao prefixo; senao tudo e usuario). Usa o `_periodo` que ja existia.
+- Filtro aplicado em `todos = _pacotes(_escopo_rcs())`, antes de tudo: casa todas as palavras no nome (Campo32, sem acento) ou o texto no e-mail (Campo51); aceita `@`. OCs/fornecedores seguem as RCs filtradas. Sem resultado: resposta `info` com os solicitantes do escopo. Resposta ganha `solicitante` e o rotulo no cabecalho.
+- Permissao inalterada (o filtro so restringe o escopo que o usuario ja via).
+- Testes locais (`mia-spend/teste.py`, dados ficticios): /spend, /spend 30d, /mia spend 90 dias, mes passado, intervalo de datas, /rc e pergunta livre identicos ao original; 10 casos novos com contagem certa; solicitante comum pedindo outra pessoa = info.
+- PUT 1,19 MB (fluxo 506 KB) gravou no 1o ciclo. Backup: `mia-spend/backups/8545-antes-20261202T173557.json`. Rollback: `python deploy.py --voltar <backup>`.
+- Video/prints na casca real do hmg: a casca do 8533 e obtida por POST no webhook com `operador_cod` (como o Painel do Desk faz) e servida pelo Playwright (`mia-spend/casca.py`, `video.py`). Ler a resposta como UTF-8 (`r.content.decode`), senao o menu sai com acento quebrado.
+- Arquivos: `Docs/MIA - Spend por usuario - 2026-12-02/`, `Changelog/MIA - Spend por usuario - 2026-12-02.md`, scripts em `_revisao/mia_spend_usuario/`.
+
 ### 2026-12-02 (tarde) - IAG-316: periodo personalizado (De / Ate) na Sala de comando (8543, iagenticshmg) - PUBLICADO so no hmg
 - Pedido: alem dos atalhos 30d/90d/12m/Tudo, escolher qualquer intervalo de datas com calendario.
 - Front (`PARSE_Page_Html`): botao "Personalizado" no grupo de periodo; abre um quadro com dois `input type=date` (calendario nativo do navegador), atalhos 7 dias / 15 dias / Este mes / Mes passado, validacao (as duas datas, inicio antes do fim) e Aplicar/Cancelar (Esc fecha, Enter aplica). Depois de aplicar o botao mostra "01/11 a 07/11/2026"; clicar num atalho volta ao modo antigo. Envia `de`/`ate` (AAAA-MM-DD) com `dias=0`.
