@@ -31,6 +31,11 @@
   - `t5_preview.py`.
 - **Armadilha:** o tree vivo do 8534 tem `TRUE_Existe_Tipo_de_Acao` duplicado (anterior). O deploy so exige tree identico.
 - **Dados de teste:** `RFQ-TESTE3077B64207F-01` ganhou o **ciclo 2** do parecer (pedido de 04/12, **sem precos**, prazo 3 dias uteis, vence 09/12, e-mail enviado). A regra global foi religada (S) no fim do teste.
+- **RFQ nova para o teste "sem precos" (04/12, a pedido do gustavo):** `RFQ-TESTE3071A165CFC-01` (T26 31770), sem parecer.
+  - RC via formulario, com chamado novo no Desk; aprovacao 8530 "Teste IAG-308 (automacao)".
+  - Propostas 31780 Alfa (R$ 1.240, 6 dias) e 31785 Beta (R$ 1.185, 18 dias).
+  - O Sourcing (8536) agora valida o dominio do e-mail por DNS (IAG-305, de outra pessoa) e recusa `@teste.local`. Os fornecedores novos usam `gustavo.mattioli+forn-alfa@` e `+forn-beta@iagenticsbr.com`: convites reais na caixa do gustavo e Clientes/Solicitantes novos no Desk ("[TESTE] Fornecedor Alfa/Beta IAG-308").
+  - Apagar so com OK do dono.
 - **ACHADO (IAG-309, nao resolvido):** o CRON_FUP_RFQ do hmg esta ativo, aponta para o 8538 certo e rodou (proximo 05/12 08:00), mas **nenhum lembrete foi gravado**.
   - Em 04/12 a `RFQ-B187...` (ciclo 2, vencia 04/12) deveria ter recebido.
   - Tambem nenhum FUP de fornecedor e registrado desde ago/2026, embora haja convites "Convidado" de outubro/novembro com intervalo de 2 dias.
