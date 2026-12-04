@@ -3,6 +3,15 @@
 > **REGRA (Ronaldo, 25/11/2026):** TODA alteracao, melhoria, correcao, teste ou documento do Nexo, do Nexo Manager ou de qualquer ambiente Desk Manager passa por esta skill e e registrada AQUI no mesmo dia (mais recente no topo): o que mudou, onde (ambiente/chave), backup, testes e pendencias. Scripts ficam em `deskskills/_revisao/rNN_*`, documentos em `deskskills/docs/`. Indice da pasta: `deskskills/README.md`.
 
 ---
+### 2026-12-04 - IAG-318: logo IAgentics no PDF da cotacao (8531 PARSE_Page_Html, iagenticshmg) - PUBLICADO so no hmg
+- Pedido: logo NOSSA (IAgentics) no PDF, nao a do cliente (o sistema nao guarda logo de cliente). Prod 8195 NAO alterado.
+- So `PARSE_Page_Html` do 8531 mudou (marcador `IAG-318-LOGO`); demais 20 blocos iguais. A pagina tinha crescido (outra entrega) depois da IAG-318, mas o script do PDF estava identico: patch aplicado em cima do pull novo (`rfq-pdf/live2/`).
+- Logo em `nexo-desk/logo/` (vieram JPEG, nao SVG). O degrade e `WhatsApp Image 2026-12-04 at 13.02.00.jpeg` (sem numero); `(1)` e azul claro e `(2)` e branco sobre branco (inutil). Conferir pela COR DOS PIXELS, nao pela ordem em que as imagens aparecem: troquei na 1a publicacao.
+- Reduzida para 600 px (PIL) e embutida como data:image/jpeg;base64 em `LOGO_IAG`; `doc.addImage(...,M,8,40,9.4)` dentro de try. O base64 e checado para nao conter "print" (a plataforma serviria a pagina em BASE64).
+- Verificacao: GET da pagina publicada (text/html + marcador) e PDF gerado a partir dela (`teste_logo.py live2/pagina_publicada.html teste_live`). Video: `video_logo.py`.
+- Backups: `rfq-pdf/backups/8531-antes-20261204T144037.json` e `8531-antes-20261204T144409.json`. Rollback: `python deploy2.py --voltar <backup>`.
+- Arquivos: `Docs/IAG-318 - Report da cotacao em PDF - 2026-12-04/`, `Changelog/IAG-318 - Report da cotacao em PDF - 2026-12-04.md`, scripts em `_revisao/rfq_pdf_logo/`.
+
 ### 2026-12-04 - IAG-322: Tab autocompleta comando da MIA (8533 PARSE_External_MiniApp, iagenticshmg) - PUBLICADO so no hmg
 - So `PARSE_External_MiniApp` do 8533 mudou (marcador `IAG-322-TAB`); demais 7 blocos e tree iguais. Prod 8238 NAO alterado.
 - Menu de comandos: `cmdBind(inp,menu)` liga o teclado nos dois campos (`#mi`/`#cmdm` na Inicio, `#mpi`/`#mpcmd` no flutuante). O R61 sobrescreve `window.cmdAtualizar`/`cmdPaint`/`cmdEscolher`; o keydown continua no `cmdBind` original, entao a tecla nova entra ali e chama `cmdTab(S)` (funcao global nova).
