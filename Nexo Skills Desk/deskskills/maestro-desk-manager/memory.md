@@ -4,6 +4,41 @@
 
 ---
 
+### 2026-12-04 - R46 / IAG-308: ENVIO DA RFQ PARA REVISAO TECNICA (STATUS, REGRA DE PRECOS) (PUBLICADO SO NO iagenticshmg)
+- **Decisoes do gustavo:**
+  - O botao continua so no dossie ("Solicitar parecer tecnico", da IAG-307).
+  - "Sem precos" esconde so o valor; o padrao e COM precos.
+  - "Em revisao tecnica" so enquanto o parecer esta pendente.
+  - Correcoes de fuso e do vencimento congelado (pendencias da IAG-309) NAO entraram.
+- **Antes de mexer:** o 8545 tinha 99 blocos (outra publicacao acrescentou Politica*/MiaChat*) e o 8531 tinha o redesenho R59-UX (lista com funil, Kanban por etapa G/ORD). As versoes IAG-309 continuavam intactas e os patches foram aplicados por cima.
+- **Status (8531):**
+  - `PARSE_Listar` le `PARECER:` na T21 (prefetch paralelo). Ciclo atual sem ParecerDevolvido = `status_detalhado` "em revisao tecnica", exceto em aprovacao/fechada/cancelada. Item ganha `parecer_pendente`/`parecer_vence_em`.
+  - Front: STATUS_ORDEM/STATUS_LBL, grupo R59 novo `revisao` entre "Analisar propostas" e "Em negociacao" (cor #C2410C, proxima acao "Acompanhar parecer tecnico" -> aba Selecao). Aparece no funil, no Kanban, na lista e no filtro.
+- **Regra de precos:**
+  - `CFG:parecer_mostrar_precos` {"ativo":"S"|"N"} na **T21** (nao na Table 8: o SalvarConfigRFQ regrava a linha inteira e coluna nova = schema).
+  - 8534 (Configuracoes, secao 05 Cotacao) ganhou o interruptor "Mostrar precos ao requisitante no parecer tecnico". `Carregar_Config_RFQ` devolve `parecer_mostrar_precos` (response_model atualizado). `Salvar_Config_RFQ` grava o evento so se o campo vier e o valor mudar. A Table 8 segue igual.
+  - 8545 `SalvarConfigNexo` aceita a chave (master), usado pelos testes.
+  - Backend do parecer v4: `solicitar` copia a regra para o pedido (`mostrar_precos`); `abrir` com "N" devolve `preco` vazio e `preco_oculto`; pedido antigo = S; `consultar` devolve `mostrar_precos` do pedido e `regra_mostrar_precos` atual.
+  - Telas: requisitante (8545 v4) mostra "Oculto por Compras" + aviso; dossie (8531 bloco v3) avisa no pedido e no pendente.
+- **E-mail com link:** mantido (IAG-307/309). No teste, `notificacao=email` (SMTP real do hmg).
+- **Backups:** `_revisao/backups/R46-IAG308-iagenticshmg-8545-20261204T090957`, `-8534-20261204T091005`, `-8531-20261204T091012`.
+- **Scripts:** `_revisao/r46_iag308/`
+  - `t4_deploy.py <amb> [--apply] [--so]`.
+  - `t2_local.py`: 101/101 (IAG-307 + 309 + 308).
+  - `t3_local_listar_cfg.py`: 29/29 (Listar e Regras contra API simulada).
+  - `t6_live.py leitura`: 17/17.
+  - `t6_live.py pedido <RFQ>`: 9/9, ponta a ponta. Desliga a regra, pede, confere o Kanban e o preco oculto, religa.
+  - `t5_preview.py`.
+- **Armadilha:** o tree vivo do 8534 tem `TRUE_Existe_Tipo_de_Acao` duplicado (anterior). O deploy so exige tree identico.
+- **Dados de teste:** `RFQ-TESTE3077B64207F-01` ganhou o **ciclo 2** do parecer (pedido de 04/12, **sem precos**, prazo 3 dias uteis, vence 09/12, e-mail enviado). A regra global foi religada (S) no fim do teste.
+- **ACHADO (IAG-309, nao resolvido):** o CRON_FUP_RFQ do hmg esta ativo, aponta para o 8538 certo e rodou (proximo 05/12 08:00), mas **nenhum lembrete foi gravado**.
+  - Em 04/12 a `RFQ-B187...` (ciclo 2, vencia 04/12) deveria ter recebido.
+  - Tambem nenhum FUP de fornecedor e registrado desde ago/2026, embora haja convites "Convidado" de outubro/novembro com intervalo de 2 dias.
+  - Indica que a rotina das 08:00 nao executa o FUPAutomatico de fato (ou ele falha antes do fim), problema anterior a IAG-309.
+  - Sem `/Logs` pela API. Confirmar no Painel (historico do cron) antes de chamar o FUPAutomatico a mao, porque ele cobraria fornecedores.
+
+---
+
 ### 2026-12-02 - R45 / IAG-309: PARECER NA SELECAO E NO DOSSIE, COM PRAZO E LEMBRETE (PUBLICADO SO NO iagenticshmg)
 - **Decisoes do gustavo:**
   - Prazo padrao de **3 dias uteis** (seg-sex, sem feriados), configurado pelo master em "Aprovacao do gestor". Compras pode trocar o prazo em cada pedido (0 a 30; 0 = vence hoje).
