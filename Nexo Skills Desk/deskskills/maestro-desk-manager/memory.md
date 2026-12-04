@@ -3,6 +3,16 @@
 > **REGRA (Ronaldo, 25/11/2026):** TODA alteracao, melhoria, correcao, teste ou documento do Nexo, do Nexo Manager ou de qualquer ambiente Desk Manager passa por esta skill e e registrada AQUI no mesmo dia (mais recente no topo): o que mudou, onde (ambiente/chave), backup, testes e pendencias. Scripts ficam em `deskskills/_revisao/rNN_*`, documentos em `deskskills/docs/`. Indice da pasta: `deskskills/README.md`.
 
 ---
+### 2026-12-04 - IAG-321: menu de filtros do /spend (periodo, solicitante, area, categoria) (8545 MiaComando, iagenticshmg) - PUBLICADO so no hmg
+- Pedido: `/spend` sozinho mostra os filtros em vez de ir direto; filtro por area. Prod 8784 NAO alterado.
+- So `PARSE_MiaComando` do 8545 mudou (marcador `IAG-SPEND-FILTROS`, por cima do `IAG-SPEND-USUARIO`); demais 98 blocos e tree iguais. O 8545 tinha mudado desde 02/12 (R61 politica/RC pelo chat), por isso o patch partiu de um pull novo (`live2/`).
+- "Area" = centro de custo da RC (Campo31), mesmo criterio do "uso por area" do Painel do Gestor (8543 PARSE_Dashboards). Categoria = Campo37.
+- Menu sem mexer no front: resposta `{"tipo":"insights","itens":[{titulo,texto,perg}]}` vira cartoes no chat do 8533 (`window.blocoHtml`), e o clique (`data-act="ask"`) manda o `perg` como comando. Valores com espaco vao entre aspas (`/spend area "1001 - TI" 30d`) para numeros do centro de custo nao virarem periodo.
+- Palavras-chave: area/centro de custo/cc/setor, usuario/solicitante/user, categoria/cat, periodo/filtros. Periodo pode vir antes ou depois. Sem palavra-chave: tenta solicitante, depois area, depois categoria (casa por comeco de palavra, sem acento).
+- Bug corrigido: `/spend ti` casava com o e-mail de todos (`@iagenticsbr.com` contem "ti"); e-mail so com `@` no texto.
+- Testes: `mia-spend/teste2.py` (dados ficticios) - comandos antigos identicos ao publicado, todos os cartoes geram spend. PUT 1,6 MB gravou no 1o ciclo. Backup: `mia-spend/backups/8545-antes-20261204T094649.json`. Rollback: `python deploy2.py --voltar <backup>`.
+- Arquivos: `Docs/IAG-321 - Filtrar spend da MIA por usuario - 2026-12-04/`, `Changelog/IAG-321 - Filtrar spend da MIA por usuario - 2026-12-04.md`, scripts em `_revisao/mia_spend_usuario/` (patch2, teste2, deploy2, video2).
+
 ### 2026-12-02 (noite) - IAG-321 MIA: /spend com filtro por usuario (8545 MiaComando, iagenticshmg) - PUBLICADO so no hmg
 - Pedido: `/spend rodrigo` (spend so de um solicitante). Prod 8784 NAO alterado.
 - So `PARSE_MiaComando` do 8545 mudou (marcador `IAG-SPEND-USUARIO`); demais 80 blocos e tree iguais.
