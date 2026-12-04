@@ -3,6 +3,15 @@
 > **REGRA (Ronaldo, 25/11/2026):** TODA alteracao, melhoria, correcao, teste ou documento do Nexo, do Nexo Manager ou de qualquer ambiente Desk Manager passa por esta skill e e registrada AQUI no mesmo dia (mais recente no topo): o que mudou, onde (ambiente/chave), backup, testes e pendencias. Scripts ficam em `deskskills/_revisao/rNN_*`, documentos em `deskskills/docs/`. Indice da pasta: `deskskills/README.md`.
 
 ---
+### 2026-12-04 - IAG-322: Tab autocompleta comando da MIA (8533 PARSE_External_MiniApp, iagenticshmg) - PUBLICADO so no hmg
+- So `PARSE_External_MiniApp` do 8533 mudou (marcador `IAG-322-TAB`); demais 7 blocos e tree iguais. Prod 8238 NAO alterado.
+- Menu de comandos: `cmdBind(inp,menu)` liga o teclado nos dois campos (`#mi`/`#cmdm` na Inicio, `#mpi`/`#mpcmd` no flutuante). O R61 sobrescreve `window.cmdAtualizar`/`cmdPaint`/`cmdEscolher`; o keydown continua no `cmdBind` original, entao a tecla nova entra ali e chama `cmdTab(S)` (funcao global nova).
+- `cmdTab`: lista (`S.det=false`) -> poe `c.h` (ex.: '/spend '); detalhe (`S.det=true`) -> 1a variacao de `c.vars` que comeca com o texto digitado, cortando no '…' (placeholder). Depois chama `cmdAtualizar(S)`. Shift/Alt/Ctrl+Tab e menu fechado nao sao tocados.
+- O bloco tem 2 `{{PARSE_MiniApp...}}` legitimos (nx_b64 e form_base64): o deploy confere que continuam 2, em vez de exigir zero.
+- Teste: `mia-tab/teste_previa.py` serve a casca real com o patch so no Playwright (`--so-flutuante` roda so o popup). Esc fecha o chat flutuante, entao para limpar o campo usar `fill("")`, nao Esc. Rodar UMA vez, com timeout curto e navegador fechado no finally: rodadas seguidas com sleep longo travaram o PC do usuario.
+- PUT 650 KB gravou no 1o ciclo. Backup: `mia-tab/backups/8533-antes-20261204T105814.json`. Rollback: `python deploy.py --voltar <backup>`.
+- Arquivos: `Docs/IAG-322 - Autocompletar comando da MIA com Tab - 2026-12-04/`, `Changelog/IAG-322 - Autocompletar comando da MIA com Tab - 2026-12-04.md`, scripts em `_revisao/mia_tab/`.
+
 ### 2026-12-04 - IAG-321: menu de filtros do /spend (periodo, solicitante, area, categoria) (8545 MiaComando, iagenticshmg) - PUBLICADO so no hmg
 - Pedido: `/spend` sozinho mostra os filtros em vez de ir direto; filtro por area. Prod 8784 NAO alterado.
 - So `PARSE_MiaComando` do 8545 mudou (marcador `IAG-SPEND-FILTROS`, por cima do `IAG-SPEND-USUARIO`); demais 98 blocos e tree iguais. O 8545 tinha mudado desde 02/12 (R61 politica/RC pelo chat), por isso o patch partiu de um pull novo (`live2/`).
