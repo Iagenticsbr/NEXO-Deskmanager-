@@ -1,0 +1,9 @@
+live*/
+_*.txt
+_*.json
+_*.log
+_*.png
+*.pdf
+rodada_*.txt
+residuo_backup_*.json
+__pycache__/

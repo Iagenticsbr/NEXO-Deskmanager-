@@ -1,0 +1,7 @@
+live*/
+backups/
+novo*/
+midia*/
+teste*/
+_*.txt
+__pycache__/
