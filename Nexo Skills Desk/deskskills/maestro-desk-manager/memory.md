@@ -3,6 +3,14 @@
 > **REGRA (Ronaldo, 25/11/2026):** TODA alteracao, melhoria, correcao, teste ou documento do Nexo, do Nexo Manager ou de qualquer ambiente Desk Manager passa por esta skill e e registrada AQUI no mesmo dia (mais recente no topo): o que mudou, onde (ambiente/chave), backup, testes e pendencias. Scripts ficam em `deskskills/_revisao/rNN_*`, documentos em `deskskills/docs/`. Indice da pasta: `deskskills/README.md`.
 
 ---
+### 2026-12-08 (fim) - IAG-313: botão "Notificar vencedores e perdedores" com OC gerada (8531 PARSE_Page_Html, iagenticshmg) - PUBLICADO só no hmg
+- Marcador `IAG-313-NOTIF`: um `<script>` no fim da página embrulha `renderOC` e, quando `DOS.oc` existe, acrescenta o cartão `#nx_notif_oc` com o botão que chama `nxNotificarResultado` (já existia, idempotente no servidor). Nada existente muda. Backup `rfq-pdf/backups/8531-antes-20261208T174244.json`; rollback `python deploy4.py --voltar <backup>`.
+- Conferido pela tela real do hmg: clique -> T10 `ResultadoNotificado` "ENVIADO" (Forn A e B) e e-mail chegou.
+- ARMADILHA DOS MEUS PRINTS: baixar a página publicada com `requests.get(...).text` lê UTF-8 como latin-1 e os prints saem com acento quebrado ("CotaÃ§Ãµes"). Usar `r.content.decode("utf-8")`. A tela real do Nexo estava certa. Regravei os prints/vídeos da IAG-318 (04/12 e 08/12) com a cópia certa (`regrava_pagina.py`).
+- Limpeza dos dados da regressão: `iag313/limpa313.py` (lista; `--limpar` apaga com cópia antes) pega só o código da RC de teste, o rótulo "[TESTE REG] IAG313" e os e-mails `marcos.farinha+forn.*`; apagou 51 linhas (48 das Tables + 3 usuários de fornecedor) e a busca seguinte deu 0.
+- Em terminal que devolve saída vazia: rodar com `control_bash_process`, esperar uma vez e ler uma vez; os scripts em geral escrevem em `_*.txt`.
+- Arquivos: `Changelog/IAG-313 - Regressao Fase 1 - 2026-12-08.md`, `Docs/IAG-313 - Regressao Fase 1 - 2026-12-08/`, scripts em `_revisao/iag313/` e `_revisao/rfq_pdf_fix/`.
+
 ### 2026-12-08 - IAG-313 regressão Fase 1 no hmg (manual) + IAG-318 correções do PDF (8531) - PDF PUBLICADO só no hmg
 - E2E automático (`nexo-regressao/e2e_fluxo.py`) NÃO roda mais no hmg: a trava R65-P1 (`_nxp1_gate`) pede o token do dispositivo (código por e-mail) em 41 ações de gravação (8531: GerarRFQ, SalvarSetupRFQ, AbrirRodada...; 8538: 16, ex. SalvarSelecao, EmpacotarOC, EnviarERP, NotificarResultado; 8545: 21). Só o portal 8537 e o convite 8536 ficam livres. Como o teste passa na trava (nx_srv de serviço, gerar nxd1 no teste ou código manual) é decisão do time; não contornar sem OK.
 - Chave do operador 13 não enxerga Tables pela API (tudo volta 0 linhas; 4/8 "método não pode ser acessado diretamente"). Usar `.env.hmg.supervisor` (fora do git por `.env.*`). A 1a rodada com a chave errada deu "resíduo 0" falso (varredura cega).
