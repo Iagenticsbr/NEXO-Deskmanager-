@@ -1,0 +1,10 @@
+live/
+backups/
+novo/
+midia/
+previa/
+previa_pub/
+casca.html
+_*.txt
+_*.log
+__pycache__/

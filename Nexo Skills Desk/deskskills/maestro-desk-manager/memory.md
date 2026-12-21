@@ -3,6 +3,111 @@
 > **REGRA (Ronaldo, 25/11/2026):** TODA alteracao, melhoria, correcao, teste ou documento do Nexo, do Nexo Manager ou de qualquer ambiente Desk Manager passa por esta skill e e registrada AQUI no mesmo dia (mais recente no topo): o que mudou, onde (ambiente/chave), backup, testes e pendencias. Scripts ficam em `deskskills/_revisao/rNN_*`, documentos em `deskskills/docs/`. Indice da pasta: `deskskills/README.md`.
 
 ---
+### 2026-12-08 (fim) - IAG-313: botão "Notificar vencedores e perdedores" com OC gerada (8531 PARSE_Page_Html, iagenticshmg) - PUBLICADO só no hmg
+- Marcador `IAG-313-NOTIF`: um `<script>` no fim da página embrulha `renderOC` e, quando `DOS.oc` existe, acrescenta o cartão `#nx_notif_oc` com o botão que chama `nxNotificarResultado` (já existia, idempotente no servidor). Nada existente muda. Backup `rfq-pdf/backups/8531-antes-20261208T174244.json`; rollback `python deploy4.py --voltar <backup>`.
+- Conferido pela tela real do hmg: clique -> T10 `ResultadoNotificado` "ENVIADO" (Forn A e B) e e-mail chegou.
+- ARMADILHA DOS MEUS PRINTS: baixar a página publicada com `requests.get(...).text` lê UTF-8 como latin-1 e os prints saem com acento quebrado ("CotaÃ§Ãµes"). Usar `r.content.decode("utf-8")`. A tela real do Nexo estava certa. Regravei os prints/vídeos da IAG-318 (04/12 e 08/12) com a cópia certa (`regrava_pagina.py`).
+- Limpeza dos dados da regressão: `iag313/limpa313.py` (lista; `--limpar` apaga com cópia antes) pega só o código da RC de teste, o rótulo "[TESTE REG] IAG313" e os e-mails `marcos.farinha+forn.*`; apagou 51 linhas (48 das Tables + 3 usuários de fornecedor) e a busca seguinte deu 0.
+- Em terminal que devolve saída vazia: rodar com `control_bash_process`, esperar uma vez e ler uma vez; os scripts em geral escrevem em `_*.txt`.
+- Arquivos: `Changelog/IAG-313 - Regressao Fase 1 - 2026-12-08.md`, `Docs/IAG-313 - Regressao Fase 1 - 2026-12-08/`, scripts em `_revisao/iag313/` e `_revisao/rfq_pdf_fix/`.
+
+### 2026-12-08 - IAG-313 regressão Fase 1 no hmg (manual) + IAG-318 correções do PDF (8531) - PDF PUBLICADO só no hmg
+- E2E automático (`nexo-regressao/e2e_fluxo.py`) NÃO roda mais no hmg: a trava R65-P1 (`_nxp1_gate`) pede o token do dispositivo (código por e-mail) em 41 ações de gravação (8531: GerarRFQ, SalvarSetupRFQ, AbrirRodada...; 8538: 16, ex. SalvarSelecao, EmpacotarOC, EnviarERP, NotificarResultado; 8545: 21). Só o portal 8537 e o convite 8536 ficam livres. Como o teste passa na trava (nx_srv de serviço, gerar nxd1 no teste ou código manual) é decisão do time; não contornar sem OK.
+- Chave do operador 13 não enxerga Tables pela API (tudo volta 0 linhas; 4/8 "método não pode ser acessado diretamente"). Usar `.env.hmg.supervisor` (fora do git por `.env.*`). A 1a rodada com a chave errada deu "resíduo 0" falso (varredura cega).
+- Regressão feita pela tela (`_revisao/iag313/regressao_manual.md`): passou RC, aprovação com código, RFQ automática na aprovação, convites, portal (inclusive atualizar proposta), parecer, negociar com todos, 2a rodada (`RFQ-R2-...`, começa vazia; "+ Fornecedores da Rodada 1"), mapa, seleção, aprovação que já gera a OC, Enviar ao ERP -> "Aguardando integracao ERP" (hmg sem endpoint). FALHA aberta: botão "Notificar vencedores e perdedores" só aparece com `sel.concluida && !DOS.oc`, e a aprovação sem alçada já gera a OC -> perdedores nunca são avisados (fica para depois, comentário na IAG-313).
+- E-mails de teste: Titan aceita "+" (`marcos.farinha+forn.a@iagenticsbr.com`). Remetente do hmg aparece "casotejoao". Link do e-mail do parecer leva só para https://iagenticshmg.desk.ms.
+- IAG-318 PDF (marcador `IAG-318-FIX1`): vencedora pela OC quando a proposta não está "vencedora" (seleção nova fica nos eventos SELECAO/APROVSEL), parecer procurado nas rodadas anteriores, tabela de rodadas com cabeçalho curto/larguras fixas, espaço em "Aprovado por". Backup `rfq-pdf/backups/8531-antes-20261208T165511.json`.
+- Teste do PDF: a página nova do 8531 demora mais para iniciar; esperar ~9 s antes de `abrirDossie`. RFQs antigas de teste (RFQ-TESTEE2E-1786129924, RFQ-4B92BC3119774040-01) foram apagadas do hmg; achar outras com `acha_rfq.py`.
+- Dados `[TESTE REG] IAG313` (RC-70A7F6F1EAF740E3-01, RFQ-70A7...-01 e RFQ-R2-..., OC-R2-...-F01, fornecedores Forn A/B/C) ficam no hmg até corrigir a notificação; depois limpar.
+- Arquivos: `Docs/IAG-313 - Regressao Fase 1 - 2026-12-08/`, `Docs/IAG-318 - Report da cotacao em PDF - 2026-12-08/`, `Changelog/IAG-318 - Report da cotacao em PDF - 2026-12-08.md`, scripts em `_revisao/iag313/` e `_revisao/rfq_pdf_fix/`.
+
+### 2026-12-04 - IAG-318: logo IAgentics no PDF da cotacao (8531 PARSE_Page_Html, iagenticshmg) - PUBLICADO so no hmg
+- Pedido: logo NOSSA (IAgentics) no PDF, nao a do cliente (o sistema nao guarda logo de cliente). Prod 8195 NAO alterado.
+- So `PARSE_Page_Html` do 8531 mudou (marcador `IAG-318-LOGO`); demais 20 blocos iguais. A pagina tinha crescido (outra entrega) depois da IAG-318, mas o script do PDF estava identico: patch aplicado em cima do pull novo (`rfq-pdf/live2/`).
+- Logo em `nexo-desk/logo/` (vieram JPEG, nao SVG). O degrade e `WhatsApp Image 2026-12-04 at 13.02.00.jpeg` (sem numero); `(1)` e azul claro e `(2)` e branco sobre branco (inutil). Conferir pela COR DOS PIXELS, nao pela ordem em que as imagens aparecem: troquei na 1a publicacao.
+- Reduzida para 600 px (PIL) e embutida como data:image/jpeg;base64 em `LOGO_IAG`; `doc.addImage(...,M,8,40,9.4)` dentro de try. O base64 e checado para nao conter "print" (a plataforma serviria a pagina em BASE64).
+- Verificacao: GET da pagina publicada (text/html + marcador) e PDF gerado a partir dela (`teste_logo.py live2/pagina_publicada.html teste_live`). Video: `video_logo.py`.
+- Backups: `rfq-pdf/backups/8531-antes-20261204T144037.json` e `8531-antes-20261204T144409.json`. Rollback: `python deploy2.py --voltar <backup>`.
+- Arquivos: `Docs/IAG-318 - Report da cotacao em PDF - 2026-12-04/`, `Changelog/IAG-318 - Report da cotacao em PDF - 2026-12-04.md`, scripts em `_revisao/rfq_pdf_logo/`.
+
+### 2026-12-04 - IAG-322: Tab autocompleta comando da MIA (8533 PARSE_External_MiniApp, iagenticshmg) - PUBLICADO so no hmg
+- So `PARSE_External_MiniApp` do 8533 mudou (marcador `IAG-322-TAB`); demais 7 blocos e tree iguais. Prod 8238 NAO alterado.
+- Menu de comandos: `cmdBind(inp,menu)` liga o teclado nos dois campos (`#mi`/`#cmdm` na Inicio, `#mpi`/`#mpcmd` no flutuante). O R61 sobrescreve `window.cmdAtualizar`/`cmdPaint`/`cmdEscolher`; o keydown continua no `cmdBind` original, entao a tecla nova entra ali e chama `cmdTab(S)` (funcao global nova).
+- `cmdTab`: lista (`S.det=false`) -> poe `c.h` (ex.: '/spend '); detalhe (`S.det=true`) -> 1a variacao de `c.vars` que comeca com o texto digitado, cortando no '…' (placeholder). Depois chama `cmdAtualizar(S)`. Shift/Alt/Ctrl+Tab e menu fechado nao sao tocados.
+- O bloco tem 2 `{{PARSE_MiniApp...}}` legitimos (nx_b64 e form_base64): o deploy confere que continuam 2, em vez de exigir zero.
+- Teste: `mia-tab/teste_previa.py` serve a casca real com o patch so no Playwright (`--so-flutuante` roda so o popup). Esc fecha o chat flutuante, entao para limpar o campo usar `fill("")`, nao Esc. Rodar UMA vez, com timeout curto e navegador fechado no finally: rodadas seguidas com sleep longo travaram o PC do usuario.
+- PUT 650 KB gravou no 1o ciclo. Backup: `mia-tab/backups/8533-antes-20261204T105814.json`. Rollback: `python deploy.py --voltar <backup>`.
+- Arquivos: `Docs/IAG-322 - Autocompletar comando da MIA com Tab - 2026-12-04/`, `Changelog/IAG-322 - Autocompletar comando da MIA com Tab - 2026-12-04.md`, scripts em `_revisao/mia_tab/`.
+
+### 2026-12-04 - IAG-321: menu de filtros do /spend (periodo, solicitante, area, categoria) (8545 MiaComando, iagenticshmg) - PUBLICADO so no hmg
+- Pedido: `/spend` sozinho mostra os filtros em vez de ir direto; filtro por area. Prod 8784 NAO alterado.
+- So `PARSE_MiaComando` do 8545 mudou (marcador `IAG-SPEND-FILTROS`, por cima do `IAG-SPEND-USUARIO`); demais 98 blocos e tree iguais. O 8545 tinha mudado desde 02/12 (R61 politica/RC pelo chat), por isso o patch partiu de um pull novo (`live2/`).
+- "Area" = centro de custo da RC (Campo31), mesmo criterio do "uso por area" do Painel do Gestor (8543 PARSE_Dashboards). Categoria = Campo37.
+- Menu sem mexer no front: resposta `{"tipo":"insights","itens":[{titulo,texto,perg}]}` vira cartoes no chat do 8533 (`window.blocoHtml`), e o clique (`data-act="ask"`) manda o `perg` como comando. Valores com espaco vao entre aspas (`/spend area "1001 - TI" 30d`) para numeros do centro de custo nao virarem periodo.
+- Palavras-chave: area/centro de custo/cc/setor, usuario/solicitante/user, categoria/cat, periodo/filtros. Periodo pode vir antes ou depois. Sem palavra-chave: tenta solicitante, depois area, depois categoria (casa por comeco de palavra, sem acento).
+- Bug corrigido: `/spend ti` casava com o e-mail de todos (`@iagenticsbr.com` contem "ti"); e-mail so com `@` no texto.
+- Testes: `mia-spend/teste2.py` (dados ficticios) - comandos antigos identicos ao publicado, todos os cartoes geram spend. PUT 1,6 MB gravou no 1o ciclo. Backup: `mia-spend/backups/8545-antes-20261204T094649.json`. Rollback: `python deploy2.py --voltar <backup>`.
+- Arquivos: `Docs/IAG-321 - Filtrar spend da MIA por usuario - 2026-12-04/`, `Changelog/IAG-321 - Filtrar spend da MIA por usuario - 2026-12-04.md`, scripts em `_revisao/mia_spend_usuario/` (patch2, teste2, deploy2, video2).
+
+### 2026-12-02 (noite) - IAG-321 MIA: /spend com filtro por usuario (8545 MiaComando, iagenticshmg) - PUBLICADO so no hmg
+- Pedido: `/spend rodrigo` (spend so de um solicitante). Prod 8784 NAO alterado.
+- So `PARSE_MiaComando` do 8545 mudou (marcador `IAG-SPEND-USUARIO`); demais 80 blocos e tree iguais.
+- `_sep_per_usu`: o texto do comando vira periodo + usuario em qualquer ordem (texto todo como periodo; senao sufixo como periodo e o resto usuario; senao prefixo; senao tudo e usuario). Usa o `_periodo` que ja existia.
+- Filtro aplicado em `todos = _pacotes(_escopo_rcs())`, antes de tudo: casa todas as palavras no nome (Campo32, sem acento) ou o texto no e-mail (Campo51); aceita `@`. OCs/fornecedores seguem as RCs filtradas. Sem resultado: resposta `info` com os solicitantes do escopo. Resposta ganha `solicitante` e o rotulo no cabecalho.
+- Permissao inalterada (o filtro so restringe o escopo que o usuario ja via).
+- Testes locais (`mia-spend/teste.py`, dados ficticios): /spend, /spend 30d, /mia spend 90 dias, mes passado, intervalo de datas, /rc e pergunta livre identicos ao original; 10 casos novos com contagem certa; solicitante comum pedindo outra pessoa = info.
+- PUT 1,19 MB (fluxo 506 KB) gravou no 1o ciclo. Backup: `mia-spend/backups/8545-antes-20261202T173557.json`. Rollback: `python deploy.py --voltar <backup>`.
+- Video/prints na casca real do hmg: a casca do 8533 e obtida por POST no webhook com `operador_cod` (como o Painel do Desk faz) e servida pelo Playwright (`mia-spend/casca.py`, `video.py`). Ler a resposta como UTF-8 (`r.content.decode`), senao o menu sai com acento quebrado.
+- Arquivos: `Docs/IAG-321 - Filtrar spend da MIA por usuario - 2026-12-02/`, `Changelog/IAG-321 - Filtrar spend da MIA por usuario - 2026-12-02.md`, scripts em `_revisao/mia_spend_usuario/`.
+
+### 2026-12-02 (tarde) - IAG-316: periodo personalizado (De / Ate) na Sala de comando (8543, iagenticshmg) - PUBLICADO so no hmg
+- Pedido: alem dos atalhos 30d/90d/12m/Tudo, escolher qualquer intervalo de datas com calendario.
+- Front (`PARSE_Page_Html`): botao "Personalizado" no grupo de periodo; abre um quadro com dois `input type=date` (calendario nativo do navegador), atalhos 7 dias / 15 dias / Este mes / Mes passado, validacao (as duas datas, inicio antes do fim) e Aplicar/Cancelar (Esc fecha, Enter aplica). Depois de aplicar o botao mostra "01/11 a 07/11/2026"; clicar num atalho volta ao modo antigo. Envia `de`/`ate` (AAAA-MM-DD) com `dias=0`.
+- Backend: `PARSE_Dashboards` e `PARSE_Historicos` aceitam `de`/`ate` (os dois dias inclusos; datas invertidas sao trocadas; datas invalidas = comportamento antigo). Trecho comum em `periodo_bloco.py`. A comparacao do painel usa o periodo anterior de mesmo tamanho. `gestor.periodo` ganhou `personalizado` e `ant_fim` agora mostra o ultimo dia do periodo anterior (antes mostrava o primeiro dia do atual).
+- Testes locais: Historicos sem datas igual ao original (30/90/tudo); Dashboards com de/ate conta so as RCs do intervalo; invertido e invalido ok. Tela real: 01/11 a 07/11 aplicado, comparado com 25/10 a 31/10.
+- Backups: `painel-gestor/backups/8543-antes-20261202T164232.json` (antes do periodo) e o seguinte do mesmo dia.
+
+### 2026-12-02 - IAG-318: botao "Baixar report (PDF)" no Dossie da RFQ (8531 RFQ Agent, iagenticshmg) - PUBLICADO so no hmg
+- Pedido: botao na RFQ para extrair as informacoes da cotacao em PDF (IAG-318, E03.10). Prod (8195) NAO alterado.
+- So `PARSE_Page_Html` do 8531 mudou (+15 KB): 1 botao `#rep_rfq_btn` no cabecalho do Dossie (ao lado de Atualizar) + 1 `<script>` no fim da pagina (`window.baixarReportRFQ`). Nada existente foi alterado; demais 20 blocos e tree iguais.
+- PDF gerado no navegador (jsPDF 2.5.1 + autotable 3.8.2 via cdnjs, carregados so no clique) com o `DOS` ja carregado + `ParecerTecnico op=consultar` (W_CENTRAL, so leitura). Secoes: dados da cotacao, resultado e saving (negociacao e vs. estimado), propostas, rodadas (DOS.rodadas), parecer tecnico do requisitante, trilha (aprovacao da RC + timeline T10 + OC; ultimos 18 eventos).
+- Pacote com varios itens: se a rodada atual tem `itens` > 1, le o Dossie de cada linha `PACOTE-01..NN` (max 40) e inclui a tabela "Itens da cotacao" com totais; propostas ganham a coluna Item; trilha junta as linhas sem repetir.
+- T-04/T-05 do plano (rodadas e parecer do requisitante) ja existiam no 8531 (rodadas de 27/11, parecer via 8784 ParecerTecnico); o PDF so le.
+- Testes com dados reais do hmg, sem gravar (proxy so deixa passar Listar, Dossie e ParecerTecnico consultar): RFQ-TESTEE2E-1786129924 (completa, 2 pag), RFQ-37DC65F6175B46D0-01 (simples, 1), RFQ-4B92BC3119774040 (3 itens, 1), RFQ-R8-DD03911050AB49E7-01 (8 rodadas, 1). Previa local aberta para o usuario aprovar antes (`ver_antes.py`).
+- PUT 485 KB (fluxo 212 -> 227 KB): gravou no 1o ciclo. GET continua text/html (sem "print" no codigo; o patch bloqueia).
+- Backup: `rfq-pdf/backups/8531-antes-20261202T101726.json`. Rollback: `python deploy.py --voltar <backup>`.
+- Scripts: `_revisao/iag318_rfq_pdf/`. Exemplos de PDF em `Docs/IAG-318 - Report da cotacao em PDF - 2026-12-02/`.
+- Pendente (escopo da task): marca do cliente (nao existe config de logo/cores; sai com as cores do Nexo), envio por e-mail (precisa de acao nova no backend; SMTP T4 sem anexo), levar ao prod 8195.
+
+### 2026-12-02 - IAG-316: funil da Visao geral centralizado e por coorte (8543, iagenticshmg) - PUBLICADO so no hmg
+- Pedido: funil no formato de grafico de funil (barras centralizadas, largura proporcional). Feito em `PARSE_Page_Html` (funcao `funil`, classe `.funil.v2`); vale para a Visao geral e para a aba Estrategico.
+- Calculo mudou em `PARSE_Dashboards` (`estrategico.funil`): antes cada etapa contava o que foi criado no periodo (hmg ficava 14 RC -> 239 OC, invertido). Agora parte das RCs abertas no periodo e conta ate onde cada uma chegou: RCs abertas -> Aprovadas (status aprovado, ou que ja tem RFQ/OC) -> Viraram RFQ (T26 Campo26) -> Chegaram a OC (T11 Campo28, ou via RFQ). Sempre decrescente; % = conversao da etapa anterior. hmg 90d: 14 / 14 / 14 / 0.
+- Teste local novo: funil decrescente e comecando em `kpis.rcs_total` nos 4 periodos; KPIs antigos iguais.
+- Backups: `painel-gestor/backups/8543-antes-20261202T091414.json` e `8543-antes-20261202T092101.json`.
+
+### 2026-12-01 - IAG-316: report da reuniao agora baixa em PDF (8543, iagenticshmg) - PUBLICADO so no hmg
+- Pedido: o botao da Visao geral deve baixar PDF, nao HTML. Botao agora "Baixar report da reuniao (PDF)" (`#btnrep`).
+- Como: PDF gerado no navegador com jsPDF 2.5.1 + jspdf-autotable 3.8.2 (cdnjs), carregados so no clique. Se a biblioteca nao carregar, cai no download HTML antigo (`baixarHtml`). Fonte padrao Helvetica: texto passa por `pt()` (troca >= <= -> e remove caracteres fora do Latin-1). Hora do "Gerado em" vem do navegador (a do servidor e UTC, 3 h a frente).
+- Conteudo: resumo (melhorou/piorou/fora da meta/pendencias), 8 indicadores com situacao colorida, 12 pendencias mais antigas, equipe, categorias x top fornecedores, rodape com pagina. Dados reais do hmg: 1 pagina; dados ficticios com 73 pendencias: 2 paginas.
+- So `PARSE_Page_Html` mudou (64 KB). Pagina continua servida como text/html (sem "print" no codigo; o deploy bloqueia).
+- Backups: `painel-gestor/backups/8543-antes-20261201T112658.json` e `8543-antes-20261201T115153.json`. Antes de publicar, `check_publicado.py` confirmou que ninguem mexeu no 8543 desde a publicacao anterior.
+- Video da tela passando pelas 8 abas (1min34, mp4): `video.py` (Playwright, so leitura). PDF real em `Docs/IAG-316 - Painel do gestor - 2026-12-02/`. Video em `Docs/IAG-316 - Painel do gestor - 2026-12-02/` (versionado a pedido; as abas Uso e Historicos mostram nomes de pessoas do hmg).
+- Armadilha: pypdfium2 bloqueado pela politica de aplicativos do Windows; render de PDF feito com pdf.js no Chrome (`render_pdf.py`).
+
+### 2026-11-30 - IAG-316: PAINEL DO GESTOR na Sala de comando > Visao geral e dashboards (8543, iagenticshmg) - PUBLICADO so no hmg
+- Pedido: a task IAG-316 e o report/painel do gestor (nao o Spend estilo Envu, que foi mal-entendido). Tela = menu `torre` do NEXO 8533 -> Maestro **8543** (no prod o equivalente e o 8704; prod NAO foi alterado).
+- Mudou so 2 blocos: `PARSE_Dashboards` (acao Dashboards ganha o bloco `gestor` nos dados + filtros opcionais `categoria`/`comprador`) e `PARSE_Page_Html` (aba Visao geral nova). Demais 11 blocos e tree iguais. As outras 7 abas iguais.
+- Aba nova: filtros categoria/comprador (valem para todas as abas menos Historicos); 8 indicadores com meta, situacao, variacao vs periodo anterior e mini grafico de 12 meses (valor OC, saving %, spend sob gestao = OC com 2+ propostas, fora do processo = OC sem RC ou sem RFQ, ciclo RC->OC, cotacoes no SLA, backlog, aprovacao de RC); "Precisa de decisao" (RC aguardando >= 3 dias, cotacao fora do SLA, OC Erro ERP, com responsavel e dias; substitui Casos criticos, a acao Resumo continua existindo); evolucao mensal; equipe por comprador (T26 Campo53); onde vai o dinheiro; funil e insights mantidos; botao "Baixar report da reuniao" (HTML de 1 pagina, imprimivel/PDF).
+- Metas: padrao no codigo (saving >= 5, sob gestao >= 80, fora do processo <= 10, ciclo <= 15 dias, SLA >= 90, backlog atrasado <= 0). Podem ser trocadas sem codigo por evento T21 `Campo26=CFG:metas_painel`, `Campo31` = JSON com as mesmas chaves (ex. `{"saving_pct":[7,"min"]}`). Pendente definir com o time.
+- KPIs antigos (kpis, uso, saving, negociacoes) conferidos iguais ao original com dados ficticios nos 4 periodos; `estrategico.ciclo_medio_rc_oc_dias` agora usa o calculo novo (considera RC criada antes do periodo).
+- Concorrencia: durante o trabalho outra pessoa publicou "R52 desempenho" (prefetch/cache) em PARSE_Dashboards e PARSE_Historicos do 8543. O deploy detectou, o patch foi refeito em cima da versao com R52 (mantida).
+- **ARMADILHA NOVA:** pagina com `@media print` (ou `window.print`) faz a plataforma devolver o GET como `{"BASE64": ...}` (application/json) em vez de HTML -> iframe mostra texto. O 8532 Spend Analysis Agent hmg ja esta assim (tem `@media print`). Tamanho NAO e a causa (8531 serve 145 KB em HTML). 1a publicacao 18:07 ficou ~10 min quebrada; corrigida 18:18 removendo print.
+- PUT ~250 KB (fluxo 83 KB -> 110 KB): passou no 1o ciclo nas 2 vezes.
+- Backups: `painel-gestor/backups/8543-antes-20261130T180757.json` (original com R52) e `8543-antes-20261130T181812.json` (1a versao). Rollback: `python deploy.py --voltar <backup>`.
+- Scripts: `_revisao/iag316_painel_gestor/` (patch_backend, patch_front, teste_backend, preview, deploy com dry-run/--aplicar/--voltar, shots, diff_live, check_page). Prints antes/depois e relatorio em `Docs/IAG-316 - Painel do gestor - 2026-12-02/` no repo.
+- Dados do hmg revelados pela tela: 28,9% das OCs sem RC/RFQ, todo valor de OC "(sem categoria)", nenhuma cotacao com comprador (Campo53), ciclo RC->OC sem dado.
+- Pendente: revisao com o cliente interno; aprovacao escrita; metas; levar ao prod (8704) depois de aprovado; regressao (`nexo-regressao/regress.py`) nao rodada.
+
 
 ### 2026-11-25 - ORGANIZACAO DA PASTA deskskills (so arquivos locais; nada no Desk)
 - Raiz limpa: docs soltos movidos para `docs/` -> `docs/nexo/produto` (mapa_de_uso, mapa_configuracoes, plano_modulo_compra_automatica, nexo-ux-figma-make, NEXO_Configuracoes.docx/.pptx, 01_Nexo_Documentacao_e_Parecer_Tecnico, 03_Nexo_O_que_e_e_Modulos, Nexo_Plano_de_Melhorias), `docs/nexo/sustentacao` (SUPORTE_NEXO, 02_Nexo_Plano_de_Sustentacao_N1_N2_N3), `docs/nexo/relatorios` (RELATORIO_*, RELEASE_NOTES*, ONE_PAGE_CUSTOS_ANDAMENTO), `docs/ambientes` (MAPA_TELAS_FUNCIONALIDADES_IAGENTICS, BD Azure), `docs/outros-projetos/cmdb` (CMDB-*).
