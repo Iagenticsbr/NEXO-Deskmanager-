@@ -1,0 +1,5 @@
+# copias do Maestro (contem URL/token do webhook) e backups
+live/
+backups/
+novo/
+_out.txt
