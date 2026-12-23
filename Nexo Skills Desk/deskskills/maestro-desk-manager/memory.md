@@ -3,6 +3,26 @@
 > **REGRA (Ronaldo, 25/11/2026):** TODA alteracao, melhoria, correcao, teste ou documento do Nexo, do Nexo Manager ou de qualquer ambiente Desk Manager passa por esta skill e e registrada AQUI no mesmo dia (mais recente no topo): o que mudou, onde (ambiente/chave), backup, testes e pendencias. Scripts ficam em `deskskills/_revisao/rNN_*`, documentos em `deskskills/docs/`. Indice da pasta: `deskskills/README.md`.
 
 ---
+### 2026-12-23 - Contratos v2: revisao de uso e jornada (9620, 8533, iagenticshmg) - PUBLICADO so no hmg, CHAVE DESLIGADA
+- Pedido do Ronaldo: coletar erros de UX e jornada, corrigir e conferir o escopo. Detalhe em `Docs/Contratos - Compra por contrato - 2026-12-23/README.md` e no changelog da mesma data.
+- Regra: unidade do contrato agora vem da lista da RC (texto livre como "fardo" nunca casava); preco mudado pela edicao completa entra no historico; fornecedor e codigo do item conferidos ao ativar.
+- Jornada: sino para o comprador e para quem pediu; `CRON_contratos_alerta` (000012, 8h) avisa contrato perto do fim; guia dos primeiros passos; formulario em blocos com erro no campo; celular.
+- Testes: simulador 31/31 (regras) e 19/19 (telas); hmg so leituras e bloqueios. Falta RC real com piloto.
+- Backups: `9620-antes-20261223T110917.json`, `8533-antes-20261223T110928.json` (com o agente desk-master, fora do repositorio).
+- Pendente: Agente Autonomo (8994) consultar contratos; envio ao ERP; regressao.
+
+### 2026-12-21 - Contratos v1 ate a OC + integracao com ERP pre-pronta (9620 e 9629 novos; 8530 e 8533) - PUBLICADO so no hmg, CHAVE DESLIGADA
+- Chave: T21 `CFG:contratos_v1` (desligado | pilotos | ligado), em Contratos > Configuracao. Tables novas 92 a 98. Marcadores `IAG-CONTRATOS-V1`, `IAG-CONTRATOS-MENU`, `IAG-ERP-MENU`.
+- 8530 `PARSE_Aprovar_RC`: com a chave ligada, item com contrato aceito vai para o comprador em vez de abrir RFQ; falha no 9620 = fluxo de sempre. 8533 `PARSE_MiniApp`: oferta do contrato no envio da RC.
+- Status novos na T1 `Campo33`: "Aprovado (contrato)" e "Atendido por contrato". OC por contrato na T11: `Campo27` = numero do contrato.
+- Decisoes do Ronaldo: localidades cadastradas no modulo; contrato duplicado permite com aviso; parar antes do envio ao ERP.
+- Sem IA: OCR da Desk e regras no codigo. ERP: troca de dados bloqueada no codigo.
+- ARMADILHAS: pagina servida por GET precisa comecar com `<!DOCTYPE htm>` (com `html` volta JSON em BASE64); Cofre de Documentos aceita o envio, mas o registro pela API responde que o arquivo nao chegou; criar Maestro devolve so a chave.
+- Backups: `8530-antes-20261221T230114.json`, `8533-antes-20261221T230121.json`.
+
+### 2026-12-21 - RFQ: copiar link do convite (8531 PARSE_Dossie e PARSE_Page_Html, iagenticshmg) - PUBLICADO so no hmg
+- Botao "Copiar link" em "Ja convidados" (marcador `IAG-CONVITE-LINK`). O link so vai para tela aberta com sessao do Nexo. Backup `8531-antes-20261221T163315.json`.
+
 ### 2026-12-08 (fim) - IAG-313: botão "Notificar vencedores e perdedores" com OC gerada (8531 PARSE_Page_Html, iagenticshmg) - PUBLICADO só no hmg
 - Marcador `IAG-313-NOTIF`: um `<script>` no fim da página embrulha `renderOC` e, quando `DOS.oc` existe, acrescenta o cartão `#nx_notif_oc` com o botão que chama `nxNotificarResultado` (já existia, idempotente no servidor). Nada existente muda. Backup `rfq-pdf/backups/8531-antes-20261208T174244.json`; rollback `python deploy4.py --voltar <backup>`.
 - Conferido pela tela real do hmg: clique -> T10 `ResultadoNotificado` "ENVIADO" (Forn A e B) e e-mail chegou.
